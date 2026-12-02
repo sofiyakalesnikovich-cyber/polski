@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Język polski — уроки и тренажёры</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #566273;
+      --border: #dde3ec;
+      --accent: #1d4ed8;
+      --accent-soft: #e8efff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 36px auto 64px;
+      padding: 0 16px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .title { font-weight: 700; font-size: 1.05rem; margin: 0 0 6px; }
+    .desc { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    a.btn {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+    a.btn:hover { opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Материалы по польскому языку</h1>
+      <p class="sub">Интерактивные уроки и тренажёры с автопроверкой</p>
+    </div>
+
+    <div class="grid">
+      <div class="item">
+        <div>
+          <span class="tag">Урок • B1</span>
+          <h2 class="title">Zdania złożone podrzędnie</h2>
+          <p class="desc">że, żeby, bo, ponieważ, kiedy, jeśli / jeśli... to — текст, задания и описание картинок.</p>
+        </div>
+        <a class="btn" href="zdania_zlozone_lesson.html">Открыть урок</a>
+      </div>
+
+      <div class="item">
+        <div>
+          <span class="tag">Тренажёр</span>
+          <h2 class="title">„żeby” w formie osobowej</h2>
+          <p class="desc">Трансформация высказываний с личными формами (żebyś...).</p>
+        </div>
+        <a class="btn" href="zeby_osobowe_trainer.html">Открыть тренажёр</a>
+      </div>
+
+      <div class="item">
+        <div>
+          <span class="tag">Тренажёр</span>
+          <h2 class="title">Stopniowanie przymiotników</h2>
+          <p class="desc">Степени сравнения прилагательных, исключения и конструкцию coraz.</p>
+        </div>
+        <a class="btn" href="stopniowanie_trainer.html">Открыть тренажёр</a>
+      </div>
+
+      <div class="item">
+        <div>
+          <span class="tag">Тренажёр</span>
+          <h2 class="title">Stopniowanie przysłówków</h2>
+          <p class="desc">Степени сравнения наречий, bardziej/mniej и связные конструкции.</p>
+        </div>
+        <a class="btn" href="przyslowki_trainer.html">Открыть тренажёр</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
