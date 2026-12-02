@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trenażer: Stopniowanie przymiotników</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #556070;
+      --border: #dde3ec;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 880px; margin: 24px auto 84px; padding: 0 16px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+    .card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .card.hidden { display: none; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .pill {
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .st { font-weight: 700; font-size: 0.88rem; }
+    .prompt { font-weight: 500; margin-bottom: 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"] {
+      flex: 1 1 260px;
+      padding: 8px 12px;
+      border: 1px solid #c3ccd8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: #e8edf4; color: var(--text); }
+    .btn-sm { background: #161d26; color: #fff; }
+    .meta {
+      display: none;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.15);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    body.show-keys .meta { display: block; }
+    .bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #161d26;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .bar-inner {
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Trenażer: Stopniowanie przymiotników</h1>
+      <div class="sub">Zadań: 56 • Wygenerowano: 2026-12-02 01:57</div>
+      <div class="actions">
+        <button type="button" class="btn-ghost" onclick="toggleKeys()">Klucze i podpowiedzi</button>
+        <button type="button" class="btn-ghost" id="errBtn" onclick="toggleErrors()">Tylko błędy</button>
+        <button type="button" class="btn-ghost" onclick="resetAll()">Wyczyść</button>
+      </div>
+    </div>
+    <div id="list">
+            <div class="card" id="card_0">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_0"></span>
+              </div>
+              <div class="prompt">A1. Ten laptop jest (szybszy – najszybszy) niż mój stary komputer.</div>
+              <div class="row">
+                <input type="text" id="in_0" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(0)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_0">
+                <div><strong>Podpowiedź:</strong> Сравнение двух объектов (szybszy niż...).</div>
+                <div><strong>Klucz:</strong> szybszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_1">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_1"></span>
+              </div>
+              <div class="prompt">A2. To jest (najwyższy – wyższy) budynek w całej dzielnicy.</div>
+              <div class="row">
+                <input type="text" id="in_1" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(1)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_1">
+                <div><strong>Podpowiedź:</strong> Превосходная степень среди всех зданий в районе (w całej dzielnicy).</div>
+                <div><strong>Klucz:</strong> najwyższy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_2">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_2"></span>
+              </div>
+              <div class="prompt">A3. Kasia jest (młodsza – najmłodsza) od swojego brata o cztery lata.</div>
+              <div class="row">
+                <input type="text" id="in_2" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(2)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_2">
+                <div><strong>Podpowiedź:</strong> Сравнение двух лиц (młodsza od brata).</div>
+                <div><strong>Klucz:</strong> młodsza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_3">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_3"></span>
+              </div>
+              <div class="prompt">A4. Wiosną dni są (dłuższe – najdłuższe) niż w grudniu.</div>
+              <div class="row">
+                <input type="text" id="in_3" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(3)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_3">
+                <div><strong>Podpowiedź:</strong> Сравнение весны и декабря (dłuższe niż...).</div>
+                <div><strong>Klucz:</strong> dłuższe</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_4">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_4"></span>
+              </div>
+              <div class="prompt">A5. To był (najtrudniejszy – trudniejszy) egzamin na całym roku.</div>
+              <div class="row">
+                <input type="text" id="in_4" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(4)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_4">
+                <div><strong>Podpowiedź:</strong> Максимум среди всех экзаменов за год.</div>
+                <div><strong>Klucz:</strong> najtrudniejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_5">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_5"></span>
+              </div>
+              <div class="prompt">A6. Nasze nowe biuro jest (jaśniejsze – najjaśniejsze) od poprzedniego.</div>
+              <div class="row">
+                <input type="text" id="in_5" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(5)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_5">
+                <div><strong>Podpowiedź:</strong> Сравнение двух офисов (jaśniejsze od poprzedniego).</div>
+                <div><strong>Klucz:</strong> jaśniejsze</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_6">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_6"></span>
+              </div>
+              <div class="prompt">A7. Marek okazał się (najlepszym – lepszym) kandydatem ze wszystkich uczestników.</div>
+              <div class="row">
+                <input type="text" id="in_6" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(6)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_6">
+                <div><strong>Podpowiedź:</strong> Лучший из всех участников (ze wszystkich).</div>
+                <div><strong>Klucz:</strong> najlepszym</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_7">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_7"></span>
+              </div>
+              <div class="prompt">A8. Ta kawa jest (bardziej – najbardziej) aromatyczna niż tamta.</div>
+              <div class="row">
+                <input type="text" id="in_7" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(7)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_7">
+                <div><strong>Podpowiedź:</strong> Описательная сравнительная степень перед niż.</div>
+                <div><strong>Klucz:</strong> bardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_8">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_8"></span>
+              </div>
+              <div class="prompt">A9. To są (najciekawsze – ciekawsze) warsztaty, w jakich brałam udział!</div>
+              <div class="row">
+                <input type="text" id="in_8" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(8)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_8">
+                <div><strong>Podpowiedź:</strong> Превосходная степень в восклицании о личном опыте.</div>
+                <div><strong>Klucz:</strong> najciekawsze</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_9">
+              <div class="top">
+                <span class="pill">A. Wybór formy</span>
+                <span class="st" id="st_9"></span>
+              </div>
+              <div class="prompt">A10. W tym mieście zimą powietrze bywa (bardziej – najbardziej) mroźne niż nad morzem.</div>
+              <div class="row">
+                <input type="text" id="in_9" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(9)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_9">
+                <div><strong>Podpowiedź:</strong> Сравнение с другим местом (niż nad morzem).</div>
+                <div><strong>Klucz:</strong> bardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_10">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_10"></span>
+              </div>
+              <div class="prompt">B1. Ten plecak jest (lekki) __________ niż moja torba.</div>
+              <div class="row">
+                <input type="text" id="in_10" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(10)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_10">
+                <div><strong>Podpowiedź:</strong> lekki → lżejszy (чередование k → ż, суффикс -ejszy).</div>
+                <div><strong>Klucz:</strong> lżejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_11">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_11"></span>
+              </div>
+              <div class="prompt">B2. Dzisiejsza lekcja była (krótki) __________ niż wczorajsza.</div>
+              <div class="row">
+                <input type="text" id="in_11" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(11)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_11">
+                <div><strong>Podpowiedź:</strong> krótki → krótszy, женский род (lekcja): krótsza.</div>
+                <div><strong>Klucz:</strong> krótsza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_12">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_12"></span>
+              </div>
+              <div class="prompt">B3. Nowy tramwaj jest (cichy) __________ niż stary autobus.</div>
+              <div class="row">
+                <input type="text" id="in_12" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(12)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_12">
+                <div><strong>Podpowiedź:</strong> cichy → cichszy.</div>
+                <div><strong>Klucz:</strong> cichszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_13">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_13"></span>
+              </div>
+              <div class="prompt">B4. Ten hotel jest (bliski) __________ centrum niż tamten pensjonat.</div>
+              <div class="row">
+                <input type="text" id="in_13" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(13)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_13">
+                <div><strong>Podpowiedź:</strong> bliski → bliższy (s → sz).</div>
+                <div><strong>Klucz:</strong> bliższy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_14">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_14"></span>
+              </div>
+              <div class="prompt">B5. Kto jest (starszy) __________ – Piotr czy Paweł?</div>
+              <div class="row">
+                <input type="text" id="in_14" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(14)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_14">
+                <div><strong>Podpowiedź:</strong> stary → starszy.</div>
+                <div><strong>Klucz:</strong> starszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_15">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_15"></span>
+              </div>
+              <div class="prompt">B6. Ola ma (krótkie) __________ włosy niż Zosia.</div>
+              <div class="row">
+                <input type="text" id="in_15" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(15)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_15">
+                <div><strong>Podpowiedź:</strong> krótki → krótszy, форма nie-męskoosobowa (włosy): krótsze.</div>
+                <div><strong>Klucz:</strong> krótsze</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_16">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_16"></span>
+              </div>
+              <div class="prompt">B7. Ta zupa jest (słony) __________ niż wczoraj.</div>
+              <div class="row">
+                <input type="text" id="in_16" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(16)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_16">
+                <div><strong>Podpowiedź:</strong> słony → słoniejszy, женский род (zupa): słoniejsza.</div>
+                <div><strong>Klucz:</strong> słoniejsza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_17">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_17"></span>
+              </div>
+              <div class="prompt">B8. Chyba ten film był (smutny) __________ niż książka.</div>
+              <div class="row">
+                <input type="text" id="in_17" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(17)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_17">
+                <div><strong>Podpowiedź:</strong> smutny → smutniejszy.</div>
+                <div><strong>Klucz:</strong> smutniejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_18">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_18"></span>
+              </div>
+              <div class="prompt">B9. On kupił (mały) __________ stół niż jego sąsiad.</div>
+              <div class="row">
+                <input type="text" id="in_18" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(18)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_18">
+                <div><strong>Podpowiedź:</strong> mały → mniejszy.</div>
+                <div><strong>Klucz:</strong> mniejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_19">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy (... niż)</span>
+                <span class="st" id="st_19"></span>
+              </div>
+              <div class="prompt">B10. Ten region jest (suchy) __________ niż północ kraju.</div>
+              <div class="row">
+                <input type="text" id="in_19" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(19)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_19">
+                <div><strong>Podpowiedź:</strong> suchy → suchszy.</div>
+                <div><strong>Klucz:</strong> suchszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_20">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_20"></span>
+              </div>
+              <div class="prompt">C1. Ten artykuł jest (prosty) __________ od tamtego raportu.</div>
+              <div class="row">
+                <input type="text" id="in_20" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(20)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_20">
+                <div><strong>Podpowiedź:</strong> prosty → prostszy.</div>
+                <div><strong>Klucz:</strong> prostszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_21">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_21"></span>
+              </div>
+              <div class="prompt">C2. Ta rzeka jest (szeroka) __________ od tamtego strumienia.</div>
+              <div class="row">
+                <input type="text" id="in_21" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(21)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_21">
+                <div><strong>Podpowiedź:</strong> szeroki → szerszy, женский род (rzeka): szersza.</div>
+                <div><strong>Klucz:</strong> szersza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_22">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_22"></span>
+              </div>
+              <div class="prompt">C3. Adam jest (cierpliwy) __________ od Tomka.</div>
+              <div class="row">
+                <input type="text" id="in_22" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(22)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_22">
+                <div><strong>Podpowiedź:</strong> Чаще употребляется bardziej cierpliwy.</div>
+                <div><strong>Klucz:</strong> bardziej cierpliwy / cierpliwszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_23">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_23"></span>
+              </div>
+              <div class="prompt">C4. Ocean jest (głęboki) __________ od zatoki.</div>
+              <div class="row">
+                <input type="text" id="in_23" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(23)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_23">
+                <div><strong>Podpowiedź:</strong> głęboki → głębszy.</div>
+                <div><strong>Klucz:</strong> głębszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_24">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_24"></span>
+              </div>
+              <div class="prompt">C5. Ten słownik jest (gruby) __________ od zeszytu.</div>
+              <div class="row">
+                <input type="text" id="in_24" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(24)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_24">
+                <div><strong>Podpowiedź:</strong> gruby → grubszy.</div>
+                <div><strong>Klucz:</strong> grubszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_25">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_25"></span>
+              </div>
+              <div class="prompt">C6. To pytanie jest (trudne) __________ od pierwszego.</div>
+              <div class="row">
+                <input type="text" id="in_25" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(25)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_25">
+                <div><strong>Podpowiedź:</strong> trudny → trudniejszy, средний род (pytanie): trudniejsze.</div>
+                <div><strong>Klucz:</strong> trudniejsze</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_26">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_26"></span>
+              </div>
+              <div class="prompt">C7. Hiszpan jest (niski) __________ od Norwega.</div>
+              <div class="row">
+                <input type="text" id="in_26" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(26)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_26">
+                <div><strong>Podpowiedź:</strong> niski → niższy.</div>
+                <div><strong>Klucz:</strong> niższy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_27">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_27"></span>
+              </div>
+              <div class="prompt">C8. Moja kurtka jest (ciepła) __________ od twojej.</div>
+              <div class="row">
+                <input type="text" id="in_27" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(27)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_27">
+                <div><strong>Podpowiedź:</strong> ciepły → cieplejszy, женский род (kurtka): cieplejsza.</div>
+                <div><strong>Klucz:</strong> cieplejsza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_28">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_28"></span>
+              </div>
+              <div class="prompt">C9. Karolina jest (punktualna) __________ od Michała.</div>
+              <div class="row">
+                <input type="text" id="in_28" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(28)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_28">
+                <div><strong>Podpowiedź:</strong> Описательная форма: bardziej punktualna.</div>
+                <div><strong>Klucz:</strong> bardziej punktualna</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_29">
+              <div class="top">
+                <span class="pill">C. Stopień wyższy (... od)</span>
+                <span class="st" id="st_29"></span>
+              </div>
+              <div class="prompt">C10. Który pociąg jest (szybki) __________: poranny czy wieczorny?</div>
+              <div class="row">
+                <input type="text" id="in_29" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(29)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_29">
+                <div><strong>Podpowiedź:</strong> szybki → szybszy (мужской род, pociąg).</div>
+                <div><strong>Klucz:</strong> szybszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_30">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_30"></span>
+              </div>
+              <div class="prompt">D1. To jest (nowoczesny) __________ projekt w całej firmie.</div>
+              <div class="row">
+                <input type="text" id="in_30" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(30)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_30">
+                <div><strong>Podpowiedź:</strong> naj- + nowoczesny → najnowocześniejszy.</div>
+                <div><strong>Klucz:</strong> najnowocześniejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_31">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_31"></span>
+              </div>
+              <div class="prompt">D2. Anna jest (zdolna) __________ studentką na naszym roku.</div>
+              <div class="row">
+                <input type="text" id="in_31" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(31)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_31">
+                <div><strong>Podpowiedź:</strong> Творительный падеж женского рода (kim? czym?): najzdolniejszą.</div>
+                <div><strong>Klucz:</strong> najzdolniejszą</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_32">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_32"></span>
+              </div>
+              <div class="prompt">D3. Założyłem moje (wygodne) __________ buty do biegania.</div>
+              <div class="row">
+                <input type="text" id="in_32" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(32)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_32">
+                <div><strong>Podpowiedź:</strong> Винительный падеж (buty): najwygodniejsze.</div>
+                <div><strong>Klucz:</strong> najwygodniejsze</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_33">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_33"></span>
+              </div>
+              <div class="prompt">D4. Zainteresowaliśmy się tą (ciekawa) __________ propozycją.</div>
+              <div class="row">
+                <input type="text" id="in_33" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(33)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_33">
+                <div><strong>Podpowiedź:</strong> Творительный падеж женского рода (tą propozycją): najciekawszą.</div>
+                <div><strong>Klucz:</strong> najciekawszą</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_34">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_34"></span>
+              </div>
+              <div class="prompt">D5. To jest (piękny) __________ widok, jaki kiedykolwiek widziałem!</div>
+              <div class="row">
+                <input type="text" id="in_34" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(34)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_34">
+                <div><strong>Podpowiedź:</strong> Мужской род (widok): najpiękniejszy.</div>
+                <div><strong>Klucz:</strong> najpiękniejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_35">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_35"></span>
+              </div>
+              <div class="prompt">D6. Wydaje mu się, że jest (sprytny) __________ w grupie.</div>
+              <div class="row">
+                <input type="text" id="in_35" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(35)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_35">
+                <div><strong>Podpowiedź:</strong> sprytny → najsprytniejszy.</div>
+                <div><strong>Klucz:</strong> najsprytniejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_36">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_36"></span>
+              </div>
+              <div class="prompt">D7. Podpisz dokument (cienki) __________ długopisem, który leży na biurku.</div>
+              <div class="row">
+                <input type="text" id="in_36" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(36)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_36">
+                <div><strong>Podpowiedź:</strong> Творительный падеж мужского рода (długopisem): najcieńszym.</div>
+                <div><strong>Klucz:</strong> najcieńszym</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_37">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_37"></span>
+              </div>
+              <div class="prompt">D8. Kupiliśmy (szybka) __________ łódź w przystani.</div>
+              <div class="row">
+                <input type="text" id="in_37" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(37)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_37">
+                <div><strong>Podpowiedź:</strong> Винительный падеж женского рода (łódź): najszybszą.</div>
+                <div><strong>Klucz:</strong> najszybszą</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_38">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_38"></span>
+              </div>
+              <div class="prompt">D9. Tomek zjadł (duża) __________ porcję makaronu.</div>
+              <div class="row">
+                <input type="text" id="in_38" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(38)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_38">
+                <div><strong>Podpowiedź:</strong> duży → największy, винительный падеж женского рода (porcję): największą.</div>
+                <div><strong>Klucz:</strong> największą</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_39">
+              <div class="top">
+                <span class="pill">D. Stopień najwyższy</span>
+                <span class="st" id="st_39"></span>
+              </div>
+              <div class="prompt">D10. To jest (bezpieczny) __________ odcinek trasy.</div>
+              <div class="row">
+                <input type="text" id="in_39" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(39)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_39">
+                <div><strong>Podpowiedź:</strong> Мужской род (odcinek): najbezpieczniejszy.</div>
+                <div><strong>Klucz:</strong> najbezpieczniejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_40">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_40"></span>
+              </div>
+              <div class="prompt">E1. Paweł jest bogaty. → Paweł jest __________.</div>
+              <div class="row">
+                <input type="text" id="in_40" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(40)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_40">
+                <div><strong>Podpowiedź:</strong> coraz + bogatszy.</div>
+                <div><strong>Klucz:</strong> coraz bogatszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_41">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_41"></span>
+              </div>
+              <div class="prompt">E2. Mój dziadek jest siwy. → Mój dziadek jest __________.</div>
+              <div class="row">
+                <input type="text" id="in_41" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(41)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_41">
+                <div><strong>Podpowiedź:</strong> coraz + siwszy.</div>
+                <div><strong>Klucz:</strong> coraz siwszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_42">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_42"></span>
+              </div>
+              <div class="prompt">E3. Woda w jeziorze jest zimna. → Woda w jeziorze jest __________.</div>
+              <div class="row">
+                <input type="text" id="in_42" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(42)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_42">
+                <div><strong>Podpowiedź:</strong> coraz + zimniejsza (женский род, woda).</div>
+                <div><strong>Klucz:</strong> coraz zimniejsza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_43">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_43"></span>
+              </div>
+              <div class="prompt">E4. Twoje notatki są przejrzyste. → Twoje notatki są __________.</div>
+              <div class="row">
+                <input type="text" id="in_43" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(43)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_43">
+                <div><strong>Podpowiedź:</strong> coraz + przejrzystsze (notatki).</div>
+                <div><strong>Klucz:</strong> coraz przejrzystsze</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_44">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_44"></span>
+              </div>
+              <div class="prompt">E5. Nasza sąsiadka jest miła. → Nasza sąsiadka jest __________.</div>
+              <div class="row">
+                <input type="text" id="in_44" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(44)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_44">
+                <div><strong>Podpowiedź:</strong> miły → milszy, женский род: coraz milsza.</div>
+                <div><strong>Klucz:</strong> coraz milsza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_45">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_45"></span>
+              </div>
+              <div class="prompt">E6. Spotkanie było nudne. → Spotkanie było __________.</div>
+              <div class="row">
+                <input type="text" id="in_45" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(45)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_45">
+                <div><strong>Podpowiedź:</strong> nudny → nudniejszy, средний род (spotkanie): coraz nudniejsze.</div>
+                <div><strong>Klucz:</strong> coraz nudniejsze</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_46">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_46"></span>
+              </div>
+              <div class="prompt">E7. Paczka robi się ciężka. → Paczka robi się __________.</div>
+              <div class="row">
+                <input type="text" id="in_46" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(46)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_46">
+                <div><strong>Podpowiedź:</strong> ciężki → cięższy, женский род (paczka): coraz cięższa.</div>
+                <div><strong>Klucz:</strong> coraz cięższa</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_47">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_47"></span>
+              </div>
+              <div class="prompt">E8. Z dnia na dzień pogoda stawała się wietrzna. → Z dnia na dzień pogoda stawała się __________.</div>
+              <div class="row">
+                <input type="text" id="in_47" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(47)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_47">
+                <div><strong>Podpowiedź:</strong> wietrzny → wietrzniejszy, женский род (pogoda): coraz wietrzniejsza.</div>
+                <div><strong>Klucz:</strong> coraz wietrzniejsza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_48">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_48"></span>
+              </div>
+              <div class="prompt">E9. Kot jest leniwy. → Kot jest __________.</div>
+              <div class="row">
+                <input type="text" id="in_48" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(48)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_48">
+                <div><strong>Podpowiedź:</strong> leniwy → leniwszy.</div>
+                <div><strong>Klucz:</strong> coraz leniwszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_49">
+              <div class="top">
+                <span class="pill">E. Coraz + stopień wyższy</span>
+                <span class="st" id="st_49"></span>
+              </div>
+              <div class="prompt">E10. Marta jest uważna. → Marta jest __________.</div>
+              <div class="row">
+                <input type="text" id="in_49" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(49)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_49">
+                <div><strong>Podpowiedź:</strong> uważny → uważniejszy, женский род (Marta): coraz uważniejsza.</div>
+                <div><strong>Klucz:</strong> coraz uważniejsza</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_50">
+              <div class="top">
+                <span class="pill">F. Kontekst i narracja</span>
+                <span class="st" id="st_50"></span>
+              </div>
+              <div class="prompt">F1. Szukamy (duże) __________ mieszkania niż nasza obecna kawalerka.</div>
+              <div class="row">
+                <input type="text" id="in_50" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(50)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_50">
+                <div><strong>Podpowiedź:</strong> Dopełniacz (szukamy kogo? czego? — mieszkania): większego.</div>
+                <div><strong>Klucz:</strong> większego</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_51">
+              <div class="top">
+                <span class="pill">F. Kontekst i narracja</span>
+                <span class="st" id="st_51"></span>
+              </div>
+              <div class="prompt">F2. Pokój od południa jest znacznie (jasny) __________ od północnego.</div>
+              <div class="row">
+                <input type="text" id="in_51" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(51)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_51">
+                <div><strong>Podpowiedź:</strong> jasny → jaśniejszy (мужской род, pokój).</div>
+                <div><strong>Klucz:</strong> jaśniejszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_52">
+              <div class="top">
+                <span class="pill">F. Kontekst i narracja</span>
+                <span class="st" id="st_52"></span>
+              </div>
+              <div class="prompt">F3. Czynsz jest trochę (wysoki) __________ niż w zeszłym roku.</div>
+              <div class="row">
+                <input type="text" id="in_52" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(52)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_52">
+                <div><strong>Podpowiedź:</strong> wysoki → wyższy.</div>
+                <div><strong>Klucz:</strong> wyższy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_53">
+              <div class="top">
+                <span class="pill">F. Kontekst i narracja</span>
+                <span class="st" id="st_53"></span>
+              </div>
+              <div class="prompt">F4. Wycieczka w góry była o wiele (udana) __________ niż weekend nad jeziorem.</div>
+              <div class="row">
+                <input type="text" id="in_53" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(53)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_53">
+                <div><strong>Podpowiedź:</strong> Описательная форма женского рода (wycieczka): bardziej udana.</div>
+                <div><strong>Klucz:</strong> bardziej udana</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_54">
+              <div class="top">
+                <span class="pill">F. Kontekst i narracja</span>
+                <span class="st" id="st_54"></span>
+              </div>
+              <div class="prompt">F5. Przewodnik okazał się (wesoły) __________ z całej naszej grupy.</div>
+              <div class="row">
+                <input type="text" id="in_54" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(54)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_54">
+                <div><strong>Podpowiedź:</strong> wesoły → najweselszy / najweselszym.</div>
+                <div><strong>Klucz:</strong> najweselszym / najweselszy</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_55">
+              <div class="top">
+                <span class="pill">F. Kontekst i narracja</span>
+                <span class="st" id="st_55"></span>
+              </div>
+              <div class="prompt">F6. Herbata wydawała się (smaczna) __________ od tej, którą piliśmy rano.</div>
+              <div class="row">
+                <input type="text" id="in_55" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(55)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_55">
+                <div><strong>Podpowiedź:</strong> smaczny → smaczniejszy, женский род (herbata): smaczniejsza.</div>
+                <div><strong>Klucz:</strong> smaczniejsza</div>
+              </div>
+            </div>
+            </div>
+  </div>
+  <div class="bar">
+    <div class="bar-inner">
+      <strong id="score">Wynik: 0 / 56</strong>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie</button>
+    </div>
+  </div>
+  <script>
+    const DATA = [{"block": "A. Wybór formy", "prompt": "A1. Ten laptop jest (szybszy – najszybszy) niż mój stary komputer.", "answers": ["szybszy"], "hint": "Сравнение двух объектов (szybszy niż...)."}, {"block": "A. Wybór formy", "prompt": "A2. To jest (najwyższy – wyższy) budynek w całej dzielnicy.", "answers": ["najwyższy"], "hint": "Превосходная степень среди всех зданий в районе (w całej dzielnicy)."}, {"block": "A. Wybór formy", "prompt": "A3. Kasia jest (młodsza – najmłodsza) od swojego brata o cztery lata.", "answers": ["młodsza"], "hint": "Сравнение двух лиц (młodsza od brata)."}, {"block": "A. Wybór formy", "prompt": "A4. Wiosną dni są (dłuższe – najdłuższe) niż w grudniu.", "answers": ["dłuższe"], "hint": "Сравнение весны и декабря (dłuższe niż...)."}, {"block": "A. Wybór formy", "prompt": "A5. To był (najtrudniejszy – trudniejszy) egzamin na całym roku.", "answers": ["najtrudniejszy"], "hint": "Максимум среди всех экзаменов за год."}, {"block": "A. Wybór formy", "prompt": "A6. Nasze nowe biuro jest (jaśniejsze – najjaśniejsze) od poprzedniego.", "answers": ["jaśniejsze"], "hint": "Сравнение двух офисов (jaśniejsze od poprzedniego)."}, {"block": "A. Wybór formy", "prompt": "A7. Marek okazał się (najlepszym – lepszym) kandydatem ze wszystkich uczestników.", "answers": ["najlepszym"], "hint": "Лучший из всех участников (ze wszystkich)."}, {"block": "A. Wybór formy", "prompt": "A8. Ta kawa jest (bardziej – najbardziej) aromatyczna niż tamta.", "answers": ["bardziej"], "hint": "Описательная сравнительная степень перед niż."}, {"block": "A. Wybór formy", "prompt": "A9. To są (najciekawsze – ciekawsze) warsztaty, w jakich brałam udział!", "answers": ["najciekawsze"], "hint": "Превосходная степень в восклицании о личном опыте."}, {"block": "A. Wybór formy", "prompt": "A10. W tym mieście zimą powietrze bywa (bardziej – najbardziej) mroźne niż nad morzem.", "answers": ["bardziej"], "hint": "Сравнение с другим местом (niż nad morzem)."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B1. Ten plecak jest (lekki) __________ niż moja torba.", "answers": ["lżejszy"], "hint": "lekki → lżejszy (чередование k → ż, суффикс -ejszy)."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B2. Dzisiejsza lekcja była (krótki) __________ niż wczorajsza.", "answers": ["krótsza"], "hint": "krótki → krótszy, женский род (lekcja): krótsza."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B3. Nowy tramwaj jest (cichy) __________ niż stary autobus.", "answers": ["cichszy"], "hint": "cichy → cichszy."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B4. Ten hotel jest (bliski) __________ centrum niż tamten pensjonat.", "answers": ["bliższy"], "hint": "bliski → bliższy (s → sz)."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B5. Kto jest (starszy) __________ – Piotr czy Paweł?", "answers": ["starszy"], "hint": "stary → starszy."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B6. Ola ma (krótkie) __________ włosy niż Zosia.", "answers": ["krótsze"], "hint": "krótki → krótszy, форма nie-męskoosobowa (włosy): krótsze."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B7. Ta zupa jest (słony) __________ niż wczoraj.", "answers": ["słoniejsza"], "hint": "słony → słoniejszy, женский род (zupa): słoniejsza."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B8. Chyba ten film był (smutny) __________ niż książka.", "answers": ["smutniejszy"], "hint": "smutny → smutniejszy."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B9. On kupił (mały) __________ stół niż jego sąsiad.", "answers": ["mniejszy"], "hint": "mały → mniejszy."}, {"block": "B. Stopień wyższy (... niż)", "prompt": "B10. Ten region jest (suchy) __________ niż północ kraju.", "answers": ["suchszy"], "hint": "suchy → suchszy."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C1. Ten artykuł jest (prosty) __________ od tamtego raportu.", "answers": ["prostszy"], "hint": "prosty → prostszy."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C2. Ta rzeka jest (szeroka) __________ od tamtego strumienia.", "answers": ["szersza"], "hint": "szeroki → szerszy, женский род (rzeka): szersza."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C3. Adam jest (cierpliwy) __________ od Tomka.", "answers": ["bardziej cierpliwy", "cierpliwszy"], "hint": "Чаще употребляется bardziej cierpliwy."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C4. Ocean jest (głęboki) __________ od zatoki.", "answers": ["głębszy"], "hint": "głęboki → głębszy."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C5. Ten słownik jest (gruby) __________ od zeszytu.", "answers": ["grubszy"], "hint": "gruby → grubszy."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C6. To pytanie jest (trudne) __________ od pierwszego.", "answers": ["trudniejsze"], "hint": "trudny → trudniejszy, средний род (pytanie): trudniejsze."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C7. Hiszpan jest (niski) __________ od Norwega.", "answers": ["niższy"], "hint": "niski → niższy."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C8. Moja kurtka jest (ciepła) __________ od twojej.", "answers": ["cieplejsza"], "hint": "ciepły → cieplejszy, женский род (kurtka): cieplejsza."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C9. Karolina jest (punktualna) __________ od Michała.", "answers": ["bardziej punktualna"], "hint": "Описательная форма: bardziej punktualna."}, {"block": "C. Stopień wyższy (... od)", "prompt": "C10. Który pociąg jest (szybki) __________: poranny czy wieczorny?", "answers": ["szybszy"], "hint": "szybki → szybszy (мужской род, pociąg)."}, {"block": "D. Stopień najwyższy", "prompt": "D1. To jest (nowoczesny) __________ projekt w całej firmie.", "answers": ["najnowocześniejszy"], "hint": "naj- + nowoczesny → najnowocześniejszy."}, {"block": "D. Stopień najwyższy", "prompt": "D2. Anna jest (zdolna) __________ studentką na naszym roku.", "answers": ["najzdolniejszą"], "hint": "Творительный падеж женского рода (kim? czym?): najzdolniejszą."}, {"block": "D. Stopień najwyższy", "prompt": "D3. Założyłem moje (wygodne) __________ buty do biegania.", "answers": ["najwygodniejsze"], "hint": "Винительный падеж (buty): najwygodniejsze."}, {"block": "D. Stopień najwyższy", "prompt": "D4. Zainteresowaliśmy się tą (ciekawa) __________ propozycją.", "answers": ["najciekawszą"], "hint": "Творительный падеж женского рода (tą propozycją): najciekawszą."}, {"block": "D. Stopień najwyższy", "prompt": "D5. To jest (piękny) __________ widok, jaki kiedykolwiek widziałem!", "answers": ["najpiękniejszy"], "hint": "Мужской род (widok): najpiękniejszy."}, {"block": "D. Stopień najwyższy", "prompt": "D6. Wydaje mu się, że jest (sprytny) __________ w grupie.", "answers": ["najsprytniejszy"], "hint": "sprytny → najsprytniejszy."}, {"block": "D. Stopień najwyższy", "prompt": "D7. Podpisz dokument (cienki) __________ długopisem, który leży na biurku.", "answers": ["najcieńszym"], "hint": "Творительный падеж мужского рода (długopisem): najcieńszym."}, {"block": "D. Stopień najwyższy", "prompt": "D8. Kupiliśmy (szybka) __________ łódź w przystani.", "answers": ["najszybszą"], "hint": "Винительный падеж женского рода (łódź): najszybszą."}, {"block": "D. Stopień najwyższy", "prompt": "D9. Tomek zjadł (duża) __________ porcję makaronu.", "answers": ["największą"], "hint": "duży → największy, винительный падеж женского рода (porcję): największą."}, {"block": "D. Stopień najwyższy", "prompt": "D10. To jest (bezpieczny) __________ odcinek trasy.", "answers": ["najbezpieczniejszy"], "hint": "Мужской род (odcinek): najbezpieczniejszy."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E1. Paweł jest bogaty. → Paweł jest __________.", "answers": ["coraz bogatszy"], "hint": "coraz + bogatszy."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E2. Mój dziadek jest siwy. → Mój dziadek jest __________.", "answers": ["coraz siwszy"], "hint": "coraz + siwszy."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E3. Woda w jeziorze jest zimna. → Woda w jeziorze jest __________.", "answers": ["coraz zimniejsza"], "hint": "coraz + zimniejsza (женский род, woda)."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E4. Twoje notatki są przejrzyste. → Twoje notatki są __________.", "answers": ["coraz przejrzystsze"], "hint": "coraz + przejrzystsze (notatki)."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E5. Nasza sąsiadka jest miła. → Nasza sąsiadka jest __________.", "answers": ["coraz milsza"], "hint": "miły → milszy, женский род: coraz milsza."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E6. Spotkanie było nudne. → Spotkanie było __________.", "answers": ["coraz nudniejsze"], "hint": "nudny → nudniejszy, средний род (spotkanie): coraz nudniejsze."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E7. Paczka robi się ciężka. → Paczka robi się __________.", "answers": ["coraz cięższa"], "hint": "ciężki → cięższy, женский род (paczka): coraz cięższa."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E8. Z dnia na dzień pogoda stawała się wietrzna. → Z dnia na dzień pogoda stawała się __________.", "answers": ["coraz wietrzniejsza"], "hint": "wietrzny → wietrzniejszy, женский род (pogoda): coraz wietrzniejsza."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E9. Kot jest leniwy. → Kot jest __________.", "answers": ["coraz leniwszy"], "hint": "leniwy → leniwszy."}, {"block": "E. Coraz + stopień wyższy", "prompt": "E10. Marta jest uważna. → Marta jest __________.", "answers": ["coraz uważniejsza"], "hint": "uważny → uważniejszy, женский род (Marta): coraz uważniejsza."}, {"block": "F. Kontekst i narracja", "prompt": "F1. Szukamy (duże) __________ mieszkania niż nasza obecna kawalerka.", "answers": ["większego"], "hint": "Dopełniacz (szukamy kogo? czego? — mieszkania): większego."}, {"block": "F. Kontekst i narracja", "prompt": "F2. Pokój od południa jest znacznie (jasny) __________ od północnego.", "answers": ["jaśniejszy"], "hint": "jasny → jaśniejszy (мужской род, pokój)."}, {"block": "F. Kontekst i narracja", "prompt": "F3. Czynsz jest trochę (wysoki) __________ niż w zeszłym roku.", "answers": ["wyższy"], "hint": "wysoki → wyższy."}, {"block": "F. Kontekst i narracja", "prompt": "F4. Wycieczka w góry była o wiele (udana) __________ niż weekend nad jeziorem.", "answers": ["bardziej udana"], "hint": "Описательная форма женского рода (wycieczka): bardziej udana."}, {"block": "F. Kontekst i narracja", "prompt": "F5. Przewodnik okazał się (wesoły) __________ z całej naszej grupy.", "answers": ["najweselszym", "najweselszy"], "hint": "wesoły → najweselszy / najweselszym."}, {"block": "F. Kontekst i narracja", "prompt": "F6. Herbata wydawała się (smaczna) __________ od tej, którą piliśmy rano.", "answers": ["smaczniejsza"], "hint": "smaczny → smaczniejszy, женский род (herbata): smaczniejsza."}];
+    let onlyErrors = false;
+
+    function norm(s) {
+      return (s || "")
+        .toLowerCase()
+        .replace(/[.,!?;:()„”"']/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function checkOne(i) {
+      const item = DATA[i];
+      const inp = document.getElementById(`in_${i}`);
+      const card = document.getElementById(`card_${i}`);
+      const st = document.getElementById(`st_${i}`);
+      const val = norm(inp.value);
+      const ok = val.length > 0 && item.answers.map(norm).includes(val);
+      card.classList.remove("ok", "err");
+      if (ok) {
+        card.classList.add("ok");
+        st.textContent = "✓ Dobrze";
+        st.style.color = "#1e6b30";
+      } else {
+        card.classList.add("err");
+        st.textContent = "✕ Błąd";
+        st.style.color = "#b71c1c";
+      }
+      updateScore();
+    }
+
+    function checkAll() {
+      DATA.forEach((_, i) => checkOne(i));
+    }
+
+    function updateScore() {
+      let okCount = 0;
+      DATA.forEach((item, i) => {
+        const val = norm(document.getElementById(`in_${i}`).value);
+        if (val.length > 0 && item.answers.map(norm).includes(val)) okCount += 1;
+      });
+      document.getElementById("score").textContent = `Wynik: ${okCount} / ${DATA.length}`;
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function toggleErrors() {
+      onlyErrors = !onlyErrors;
+      document.getElementById("errBtn").textContent = onlyErrors ? "Pokaż wszystkie" : "Tylko błędy";
+      DATA.forEach((_, i) => {
+        const card = document.getElementById(`card_${i}`);
+        card.classList.toggle("hidden", onlyErrors && !card.classList.contains("err"));
+      });
+    }
+
+    function resetAll() {
+      onlyErrors = false;
+      document.getElementById("errBtn").textContent = "Tylko błędy";
+      DATA.forEach((_, i) => {
+        document.getElementById(`in_${i}`).value = "";
+        document.getElementById(`st_${i}`).textContent = "";
+        document.getElementById(`card_${i}`).classList.remove("ok", "err", "hidden");
+      });
+      updateScore();
+    }
+
+    DATA.forEach((_, i) => {
+      document.getElementById(`in_${i}`).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkOne(i);
+      });
+    });
+  </script>
+</body>
+</html>

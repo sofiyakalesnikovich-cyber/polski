@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trenażer: Stopniowanie przysłówków</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #556070;
+      --border: #dde3ec;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 880px; margin: 24px auto 84px; padding: 0 16px; }
+    .hero, .notes-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+    .card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .card.hidden { display: none; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .pill {
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .st { font-weight: 700; font-size: 0.88rem; }
+    .prompt { font-weight: 500; margin-bottom: 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"] {
+      flex: 1 1 260px;
+      padding: 8px 12px;
+      border: 1px solid #c3ccd8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: #e8edf4; color: var(--text); }
+    .btn-sm { background: #161d26; color: #fff; }
+    .meta {
+      display: none;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.15);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    body.show-keys .meta { display: block; }
+    .note-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .note-item:last-child { border-bottom: none; }
+    .ru { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+    .bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #161d26;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .bar-inner {
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Trenażer: Stopniowanie przysłówków</h1>
+      <div class="sub">Zadań z autocheckiem: 66 • Wygenerowano: 2026-12-02 02:03</div>
+      <div class="actions">
+        <button type="button" class="btn-ghost" onclick="toggleKeys()">Klucze i podpowiedzi</button>
+        <button type="button" class="btn-ghost" id="errBtn" onclick="toggleErrors()">Tylko błędy</button>
+        <button type="button" class="btn-ghost" onclick="resetAll()">Wyczyść</button>
+      </div>
+    </div>
+    <div id="list">
+            <div class="card" id="card_0">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_0"></span>
+              </div>
+              <div class="prompt">A1. Jego kuzyn wypowiada się (+) __________ dyplomatycznie ze wszystkich kolegów w zespole.</div>
+              <div class="row">
+                <input type="text" id="in_0" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(0)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_0">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;+&#x27; и &#x27;ze wszystkich&#x27; → превосходная степень: najbardziej.</div>
+                <div><strong>Klucz:</strong> najbardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_1">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_1"></span>
+              </div>
+              <div class="prompt">A2. Ta recenzentka ocenia projekty (−) __________ surowo niż kierownik.</div>
+              <div class="row">
+                <input type="text" id="in_1" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(1)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_1">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;−&#x27; и сравнение с kierownik (niż) → mniej.</div>
+                <div><strong>Klucz:</strong> mniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_2">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_2"></span>
+              </div>
+              <div class="prompt">A3. Rozmawiajcie z nimi (−) __________ oficjalnie.</div>
+              <div class="row">
+                <input type="text" id="in_2" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(2)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_2">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;−&#x27; в сравнении с обычным тоном → mniej.</div>
+                <div><strong>Klucz:</strong> mniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_3">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_3"></span>
+              </div>
+              <div class="prompt">A4. Na tym spotkaniu było (−) __________ drętwo niż się obawialiśmy.</div>
+              <div class="row">
+                <input type="text" id="in_3" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(3)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_3">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;−&#x27; перед niż → mniej.</div>
+                <div><strong>Klucz:</strong> mniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_4">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_4"></span>
+              </div>
+              <div class="prompt">A5. Paweł zachowuje się (+) __________ impulsywnie ze wszystkich gości na sali.</div>
+              <div class="row">
+                <input type="text" id="in_4" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(4)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_4">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;+&#x27; и &#x27;ze wszystkich&#x27; → najbardziej.</div>
+                <div><strong>Klucz:</strong> najbardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_5">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_5"></span>
+              </div>
+              <div class="prompt">A6. Zachowuj się (−) __________ gwałtownie!</div>
+              <div class="row">
+                <input type="text" id="in_5" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(5)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_5">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;−&#x27; в побуждении → mniej.</div>
+                <div><strong>Klucz:</strong> mniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_6">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_6"></span>
+              </div>
+              <div class="prompt">A7. On traktuje ją (+) __________ chłodno, niż trzeba.</div>
+              <div class="row">
+                <input type="text" id="in_6" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(6)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_6">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;+&#x27; в сравнении (&#x27;niż trzeba&#x27;) → bardziej.</div>
+                <div><strong>Klucz:</strong> bardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_7">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_7"></span>
+              </div>
+              <div class="prompt">A8. Gdyby ona jeszcze piekła (−) __________ tłusto!</div>
+              <div class="row">
+                <input type="text" id="in_7" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(7)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_7">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;−&#x27; → mniej.</div>
+                <div><strong>Klucz:</strong> mniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_8">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_8"></span>
+              </div>
+              <div class="prompt">A9. Marta opowiadała (−) __________ barwnie ze wszystkich uczestników spotkania.</div>
+              <div class="row">
+                <input type="text" id="in_8" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(8)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_8">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;−&#x27; и &#x27;ze wszystkich&#x27; → najmniej.</div>
+                <div><strong>Klucz:</strong> najmniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_9">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_9"></span>
+              </div>
+              <div class="prompt">A10. Nazwa tego deseru brzmi (+) __________ egzotycznie, dlatego go spróbuję!</div>
+              <div class="row">
+                <input type="text" id="in_9" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(9)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_9">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;+&#x27; → bardziej.</div>
+                <div><strong>Klucz:</strong> bardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_10">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_10"></span>
+              </div>
+              <div class="prompt">A11. Ten konsultant odpowiada na pytania (+) __________ rzeczowo ze wszystkich ekspertów.</div>
+              <div class="row">
+                <input type="text" id="in_10" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(10)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_10">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;+&#x27; и &#x27;ze wszystkich&#x27; → najbardziej.</div>
+                <div><strong>Klucz:</strong> najbardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_11">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_11"></span>
+              </div>
+              <div class="prompt">A12. W weekendy pracujemy (−) __________ intensywnie niż w środku tygodnia.</div>
+              <div class="row">
+                <input type="text" id="in_11" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(11)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_11">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;−&#x27; и niż → mniej.</div>
+                <div><strong>Klucz:</strong> mniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_12">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_12"></span>
+              </div>
+              <div class="prompt">A13. O tej porze roku na dworze robi się (−) __________ chłodno niż w październiku.</div>
+              <div class="row">
+                <input type="text" id="in_12" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(12)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_12">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;−&#x27; и niż → mniej.</div>
+                <div><strong>Klucz:</strong> mniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_13">
+              <div class="top">
+                <span class="pill">A. Bardziej/najbardziej (+) lub mniej/najmniej (−)</span>
+                <span class="st" id="st_13"></span>
+              </div>
+              <div class="prompt">A14. Zawsze reaguje (+) __________ nerwowo ze wszystkich członków komisji.</div>
+              <div class="row">
+                <input type="text" id="in_13" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(13)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_13">
+                <div><strong>Podpowiedź:</strong> Знак &#x27;+&#x27; и &#x27;ze wszystkich&#x27; → najbardziej.</div>
+                <div><strong>Klucz:</strong> najbardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_14">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_14"></span>
+              </div>
+              <div class="prompt">B1. Mów (wyraźnie) __________!</div>
+              <div class="row">
+                <input type="text" id="in_14" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(14)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_14">
+                <div><strong>Podpowiedź:</strong> wyraźnie → wyraźniej.</div>
+                <div><strong>Klucz:</strong> wyraźniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_15">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_15"></span>
+              </div>
+              <div class="prompt">B2. Proszę pisać (starannie) __________!</div>
+              <div class="row">
+                <input type="text" id="in_15" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(15)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_15">
+                <div><strong>Podpowiedź:</strong> starannie → staranniej.</div>
+                <div><strong>Klucz:</strong> staranniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_16">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_16"></span>
+              </div>
+              <div class="prompt">B3. W tej piekarni jest (tanio) __________ niż w centrum.</div>
+              <div class="row">
+                <input type="text" id="in_16" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(16)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_16">
+                <div><strong>Podpowiedź:</strong> tanio → taniej.</div>
+                <div><strong>Klucz:</strong> taniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_17">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_17"></span>
+              </div>
+              <div class="prompt">B4. Kuba biega (szybko) __________ od Marka.</div>
+              <div class="row">
+                <input type="text" id="in_17" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(17)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_17">
+                <div><strong>Podpowiedź:</strong> szybko → szybciej.</div>
+                <div><strong>Klucz:</strong> szybciej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_18">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_18"></span>
+              </div>
+              <div class="prompt">B5. Mój tata (dobrze) __________ gotuje zupę niż ja.</div>
+              <div class="row">
+                <input type="text" id="in_18" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(18)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_18">
+                <div><strong>Podpowiedź:</strong> Исключение: dobrze → lepiej.</div>
+                <div><strong>Klucz:</strong> lepiej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_19">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_19"></span>
+              </div>
+              <div class="prompt">B6. Nie czekajmy na nich (długo) __________!</div>
+              <div class="row">
+                <input type="text" id="in_19" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(19)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_19">
+                <div><strong>Podpowiedź:</strong> długo → dłużej.</div>
+                <div><strong>Klucz:</strong> dłużej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_20">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_20"></span>
+              </div>
+              <div class="prompt">B7. Ewa wygląda (młodo) __________ niż jej siostra.</div>
+              <div class="row">
+                <input type="text" id="in_20" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(20)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_20">
+                <div><strong>Podpowiedź:</strong> młodo → młodziej.</div>
+                <div><strong>Klucz:</strong> młodziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_21">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_21"></span>
+              </div>
+              <div class="prompt">B8. Czuję się (źle) __________ niż rano.</div>
+              <div class="row">
+                <input type="text" id="in_21" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(21)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_21">
+                <div><strong>Podpowiedź:</strong> Исключение: źle → gorzej.</div>
+                <div><strong>Klucz:</strong> gorzej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_22">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_22"></span>
+              </div>
+              <div class="prompt">B9. Mam teraz (blisko) __________ do biura niż wcześniej.</div>
+              <div class="row">
+                <input type="text" id="in_22" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(22)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_22">
+                <div><strong>Podpowiedź:</strong> blisko → bliżej.</div>
+                <div><strong>Klucz:</strong> bliżej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_23">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_23"></span>
+              </div>
+              <div class="prompt">B10. Skoczył (daleko) __________ od kolegi.</div>
+              <div class="row">
+                <input type="text" id="in_23" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(23)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_23">
+                <div><strong>Podpowiedź:</strong> daleko → dalej.</div>
+                <div><strong>Klucz:</strong> dalej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_24">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_24"></span>
+              </div>
+              <div class="prompt">B11. Zosia rozwiązuje zadania (sprawnie) __________ niż Tomek.</div>
+              <div class="row">
+                <input type="text" id="in_24" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(24)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_24">
+                <div><strong>Podpowiedź:</strong> sprawnie → sprawniej.</div>
+                <div><strong>Klucz:</strong> sprawniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_25">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_25"></span>
+              </div>
+              <div class="prompt">B12. W tym roku podróżujemy (rzadko) __________ niż dwa lata temu.</div>
+              <div class="row">
+                <input type="text" id="in_25" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(25)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_25">
+                <div><strong>Podpowiedź:</strong> rzadko → rzadziej.</div>
+                <div><strong>Klucz:</strong> rzadziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_26">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_26"></span>
+              </div>
+              <div class="prompt">B13. W pokoju zrobiło się (ciepło) __________ niż po południu.</div>
+              <div class="row">
+                <input type="text" id="in_26" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(26)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_26">
+                <div><strong>Podpowiedź:</strong> ciepło → cieplej.</div>
+                <div><strong>Klucz:</strong> cieplej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_27">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_27"></span>
+              </div>
+              <div class="prompt">B14. Przeczytałem ten rozdział (uważnie) __________ niż poprzedni.</div>
+              <div class="row">
+                <input type="text" id="in_27" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(27)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_27">
+                <div><strong>Podpowiedź:</strong> uważnie → uważniej.</div>
+                <div><strong>Klucz:</strong> uważniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_28">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_28"></span>
+              </div>
+              <div class="prompt">B15. Autokar jechał (wolno) __________ niż pociąg.</div>
+              <div class="row">
+                <input type="text" id="in_28" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(28)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_28">
+                <div><strong>Podpowiedź:</strong> wolno → wolniej.</div>
+                <div><strong>Klucz:</strong> wolniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_29">
+              <div class="top">
+                <span class="pill">B. Stopień wyższy przysłówków</span>
+                <span class="st" id="st_29"></span>
+              </div>
+              <div class="prompt">B16. Dzisiaj wstałem (wcześnie) __________ niż zwykle.</div>
+              <div class="row">
+                <input type="text" id="in_29" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(29)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_29">
+                <div><strong>Podpowiedź:</strong> wcześnie → wcześniej.</div>
+                <div><strong>Klucz:</strong> wcześniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_30">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_30"></span>
+              </div>
+              <div class="prompt">C1. Adam zdobył (mało) __________ punktów z całego zespołu.</div>
+              <div class="row">
+                <input type="text" id="in_30" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(30)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_30">
+                <div><strong>Podpowiedź:</strong> mało → mniej → najmniej.</div>
+                <div><strong>Klucz:</strong> najmniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_31">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_31"></span>
+              </div>
+              <div class="prompt">C2. Olek wczoraj zjadł (dużo) __________ ze wszystkich i dziś źle się czuje.</div>
+              <div class="row">
+                <input type="text" id="in_31" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(31)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_31">
+                <div><strong>Podpowiedź:</strong> dużo → więcej → najwięcej.</div>
+                <div><strong>Klucz:</strong> najwięcej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_32">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_32"></span>
+              </div>
+              <div class="prompt">C3. Zosia śmiała się (głośno) __________ w całej sali.</div>
+              <div class="row">
+                <input type="text" id="in_32" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(32)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_32">
+                <div><strong>Podpowiedź:</strong> głośno → głośniej → najgłośniej.</div>
+                <div><strong>Klucz:</strong> najgłośniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_33">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_33"></span>
+              </div>
+              <div class="prompt">C4. Te buty podobają mi się (bardzo) __________ ze wszystkich.</div>
+              <div class="row">
+                <input type="text" id="in_33" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(33)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_33">
+                <div><strong>Podpowiedź:</strong> bardzo → bardziej → najbardziej.</div>
+                <div><strong>Klucz:</strong> najbardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_34">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_34"></span>
+              </div>
+              <div class="prompt">C5. Gdzie tu jest (blisko) __________ apteka?</div>
+              <div class="row">
+                <input type="text" id="in_34" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(34)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_34">
+                <div><strong>Podpowiedź:</strong> blisko → bliżej → najbliżej.</div>
+                <div><strong>Klucz:</strong> najbliżej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_35">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_35"></span>
+              </div>
+              <div class="prompt">C6. Piotrek wygląda (poważnie) __________ w całej ekipie.</div>
+              <div class="row">
+                <input type="text" id="in_35" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(35)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_35">
+                <div><strong>Podpowiedź:</strong> poważnie → poważniej → najpoważniej.</div>
+                <div><strong>Klucz:</strong> najpoważniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_36">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_36"></span>
+              </div>
+              <div class="prompt">C7. Tańczyła (lekko) __________ ze wszystkich osób na parkiecie.</div>
+              <div class="row">
+                <input type="text" id="in_36" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(36)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_36">
+                <div><strong>Podpowiedź:</strong> lekko → lżej → najlżej.</div>
+                <div><strong>Klucz:</strong> najlżej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_37">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_37"></span>
+              </div>
+              <div class="prompt">C8. Zaprezentuj się (dobrze) __________ jak potrafisz!</div>
+              <div class="row">
+                <input type="text" id="in_37" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(37)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_37">
+                <div><strong>Podpowiedź:</strong> dobrze → lepiej → najlepiej.</div>
+                <div><strong>Klucz:</strong> najlepiej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_38">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_38"></span>
+              </div>
+              <div class="prompt">C9. Postaw lampkę tu, gdzie jest (widno) __________.</div>
+              <div class="row">
+                <input type="text" id="in_38" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(38)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_38">
+                <div><strong>Podpowiedź:</strong> widno → widniej → najwidniej.</div>
+                <div><strong>Klucz:</strong> najwidniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_39">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_39"></span>
+              </div>
+              <div class="prompt">C10. Wpadajcie do nas jak (często) __________!</div>
+              <div class="row">
+                <input type="text" id="in_39" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(39)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_39">
+                <div><strong>Podpowiedź:</strong> często → częściej → najczęściej.</div>
+                <div><strong>Klucz:</strong> najczęściej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_40">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_40"></span>
+              </div>
+              <div class="prompt">C11. Gdzie ci będzie (wygodnie) __________ pracować?</div>
+              <div class="row">
+                <input type="text" id="in_40" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(40)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_40">
+                <div><strong>Podpowiedź:</strong> wygodnie → wygodniej → najwygodniej.</div>
+                <div><strong>Klucz:</strong> najwygodniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_41">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_41"></span>
+              </div>
+              <div class="prompt">C12. Ze wszystkich zawodników wystartował (szybko) __________.</div>
+              <div class="row">
+                <input type="text" id="in_41" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(41)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_41">
+                <div><strong>Podpowiedź:</strong> szybko → szybciej → najszybciej.</div>
+                <div><strong>Klucz:</strong> najszybciej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_42">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_42"></span>
+              </div>
+              <div class="prompt">C13. Wyjaśnił problem (prosto) __________ ze wszystkich prelegentów.</div>
+              <div class="row">
+                <input type="text" id="in_42" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(42)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_42">
+                <div><strong>Podpowiedź:</strong> prosto → prościej → najprościej.</div>
+                <div><strong>Klucz:</strong> najprościej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_43">
+              <div class="top">
+                <span class="pill">C. Stopień najwyższy przysłówków</span>
+                <span class="st" id="st_43"></span>
+              </div>
+              <div class="prompt">C14. Z całego roku najlepiej czuję się wtedy, gdy jest (ciepło) __________.</div>
+              <div class="row">
+                <input type="text" id="in_43" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(43)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_43">
+                <div><strong>Podpowiedź:</strong> ciepło → cieplej → najcieplej.</div>
+                <div><strong>Klucz:</strong> najcieplej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_44">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_44"></span>
+              </div>
+              <div class="prompt">D1. Uśmiechała się do niego miło. → Uśmiechała się do niego __________.</div>
+              <div class="row">
+                <input type="text" id="in_44" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(44)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_44">
+                <div><strong>Podpowiedź:</strong> coraz + milej.</div>
+                <div><strong>Klucz:</strong> coraz milej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_45">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_45"></span>
+              </div>
+              <div class="prompt">D2. Kasia ubiera się elegancko. → Kasia ubiera się __________.</div>
+              <div class="row">
+                <input type="text" id="in_45" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(45)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_45">
+                <div><strong>Podpowiedź:</strong> coraz + bardziej elegancko / eleganckiej.</div>
+                <div><strong>Klucz:</strong> coraz bardziej elegancko / coraz eleganckiej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_46">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_46"></span>
+              </div>
+              <div class="prompt">D3. Szedł prędko – prawie biegł. → Szedł __________ – prawie biegł.</div>
+              <div class="row">
+                <input type="text" id="in_46" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(46)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_46">
+                <div><strong>Podpowiedź:</strong> coraz + prędzej.</div>
+                <div><strong>Klucz:</strong> coraz prędzej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_47">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_47"></span>
+              </div>
+              <div class="prompt">D4. Był bardzo poruszony i ściskał ją mocno. → ...i ściskał ją __________.</div>
+              <div class="row">
+                <input type="text" id="in_47" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(47)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_47">
+                <div><strong>Podpowiedź:</strong> coraz + mocniej.</div>
+                <div><strong>Klucz:</strong> coraz mocniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_48">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_48"></span>
+              </div>
+              <div class="prompt">D5. Mówił cicho i niewyraźnie. → Mówił __________ i __________.</div>
+              <div class="row">
+                <input type="text" id="in_48" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(48)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_48">
+                <div><strong>Podpowiedź:</strong> coraz + ciszej / niewyraźniej.</div>
+                <div><strong>Klucz:</strong> coraz ciszej i niewyraźniej / coraz ciszej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_49">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_49"></span>
+              </div>
+              <div class="prompt">D6. Pies kopał głęboko. → Pies kopał __________.</div>
+              <div class="row">
+                <input type="text" id="in_49" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(49)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_49">
+                <div><strong>Podpowiedź:</strong> coraz + głębiej.</div>
+                <div><strong>Klucz:</strong> coraz głębiej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_50">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_50"></span>
+              </div>
+              <div class="prompt">D7. W tym mieście jest czysto. → W tym mieście jest __________.</div>
+              <div class="row">
+                <input type="text" id="in_50" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(50)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_50">
+                <div><strong>Podpowiedź:</strong> coraz + czyściej.</div>
+                <div><strong>Klucz:</strong> coraz czyściej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_51">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_51"></span>
+              </div>
+              <div class="prompt">D8. Iza często spóźnia się na zajęcia. → Iza __________ spóźnia się na zajęcia.</div>
+              <div class="row">
+                <input type="text" id="in_51" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(51)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_51">
+                <div><strong>Podpowiedź:</strong> coraz + częściej.</div>
+                <div><strong>Klucz:</strong> coraz częściej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_52">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_52"></span>
+              </div>
+              <div class="prompt">D9. Robi się zimno. → Robi się __________.</div>
+              <div class="row">
+                <input type="text" id="in_52" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(52)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_52">
+                <div><strong>Podpowiedź:</strong> coraz + zimniej.</div>
+                <div><strong>Klucz:</strong> coraz zimniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_53">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_53"></span>
+              </div>
+              <div class="prompt">D10. W miarę jak mówił, robiło mu się lekko na sercu. → ...robiło mu się __________ na sercu.</div>
+              <div class="row">
+                <input type="text" id="in_53" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(53)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_53">
+                <div><strong>Podpowiedź:</strong> lekko → lżej → coraz lżej.</div>
+                <div><strong>Klucz:</strong> coraz lżej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_54">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_54"></span>
+              </div>
+              <div class="prompt">D11. Samochody jechały wolno przez korek. → Samochody jechały __________ przez korek.</div>
+              <div class="row">
+                <input type="text" id="in_54" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(54)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_54">
+                <div><strong>Podpowiedź:</strong> coraz + wolniej.</div>
+                <div><strong>Klucz:</strong> coraz wolniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_55">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_55"></span>
+              </div>
+              <div class="prompt">D12. Wieczorem robiło się ciemno. → Wieczorem robiło się __________.</div>
+              <div class="row">
+                <input type="text" id="in_55" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(55)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_55">
+                <div><strong>Podpowiedź:</strong> coraz + ciemniej.</div>
+                <div><strong>Klucz:</strong> coraz ciemniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_56">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_56"></span>
+              </div>
+              <div class="prompt">D13. Coraz rzadziej spotykamy się w tygodniu. → Spotykamy się w tygodniu __________.</div>
+              <div class="row">
+                <input type="text" id="in_56" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(56)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_56">
+                <div><strong>Podpowiedź:</strong> coraz + rzadziej.</div>
+                <div><strong>Klucz:</strong> coraz rzadziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_57">
+              <div class="top">
+                <span class="pill">D. Coraz + stopień wyższy</span>
+                <span class="st" id="st_57"></span>
+              </div>
+              <div class="prompt">D14. Z godziny na godzinę wiało silnie. → Z godziny na godzinę wiało __________.</div>
+              <div class="row">
+                <input type="text" id="in_57" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(57)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_57">
+                <div><strong>Podpowiedź:</strong> coraz + silniej.</div>
+                <div><strong>Klucz:</strong> coraz silniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_58">
+              <div class="top">
+                <span class="pill">E. Tekst (stopień wyższy)</span>
+                <span class="st" id="st_58"></span>
+              </div>
+              <div class="prompt">E1. ...jeździ tramwajem i (rzadko) __________ chodzi pieszo.</div>
+              <div class="row">
+                <input type="text" id="in_58" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(58)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_58">
+                <div><strong>Podpowiedź:</strong> rzadko → rzadziej.</div>
+                <div><strong>Klucz:</strong> rzadziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_59">
+              <div class="top">
+                <span class="pill">E. Tekst (stopień wyższy)</span>
+                <span class="st" id="st_59"></span>
+              </div>
+              <div class="prompt">E2. (Chętnie) __________ też planuje weekendowe trasy...</div>
+              <div class="row">
+                <input type="text" id="in_59" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(59)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_59">
+                <div><strong>Podpowiedź:</strong> chętnie → chętniej.</div>
+                <div><strong>Klucz:</strong> chętniej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_60">
+              <div class="top">
+                <span class="pill">E. Tekst (stopień wyższy)</span>
+                <span class="st" id="st_60"></span>
+              </div>
+              <div class="prompt">E3. ...i stara się robić to (krótko) __________ niż przedtem...</div>
+              <div class="row">
+                <input type="text" id="in_60" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(60)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_60">
+                <div><strong>Podpowiedź:</strong> krótko → krócej.</div>
+                <div><strong>Klucz:</strong> krócej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_61">
+              <div class="top">
+                <span class="pill">E. Tekst (stopień wyższy)</span>
+                <span class="st" id="st_61"></span>
+              </div>
+              <div class="prompt">E4. ...aby mieć (dużo) __________ czasu na odpoczynek.</div>
+              <div class="row">
+                <input type="text" id="in_61" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(61)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_61">
+                <div><strong>Podpowiedź:</strong> dużo → więcej.</div>
+                <div><strong>Klucz:</strong> więcej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_62">
+              <div class="top">
+                <span class="pill">E. Tekst (stopień wyższy)</span>
+                <span class="st" id="st_62"></span>
+              </div>
+              <div class="prompt">E5. Jazda rowerem fascynuje go (bardzo) __________ niż inne formy ruchu.</div>
+              <div class="row">
+                <input type="text" id="in_62" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(62)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_62">
+                <div><strong>Podpowiedź:</strong> bardzo → bardziej.</div>
+                <div><strong>Klucz:</strong> bardziej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_63">
+              <div class="top">
+                <span class="pill">E. Tekst (stopień wyższy)</span>
+                <span class="st" id="st_63"></span>
+              </div>
+              <div class="prompt">E6. ...na spotkania dociera (dobrze) __________ niż dawniej...</div>
+              <div class="row">
+                <input type="text" id="in_63" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(63)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_63">
+                <div><strong>Podpowiedź:</strong> dobrze → lepiej.</div>
+                <div><strong>Klucz:</strong> lepiej</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_64">
+              <div class="top">
+                <span class="pill">E. Tekst (stopień wyższy)</span>
+                <span class="st" id="st_64"></span>
+              </div>
+              <div class="prompt">E7. ...jest coraz (często) __________ smutny...</div>
+              <div class="row">
+                <input type="text" id="in_64" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(64)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_64">
+                <div><strong>Podpowiedź:</strong> В тексте контекст описания состояния/частоты (częstszy / coraz częściej).</div>
+                <div><strong>Klucz:</strong> częstszy / często</div>
+              </div>
+            </div>
+            
+            <div class="card" id="card_65">
+              <div class="top">
+                <span class="pill">E. Tekst (stopień wyższy)</span>
+                <span class="st" id="st_65"></span>
+              </div>
+              <div class="prompt">E8. ...bo Michał ma dla niego (mało) __________ czasu.</div>
+              <div class="row">
+                <input type="text" id="in_65" placeholder="Wpisz odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-sm" onclick="checkOne(65)">Sprawdź</button>
+              </div>
+              <div class="meta" id="meta_65">
+                <div><strong>Podpowiedź:</strong> mało → mniej.</div>
+                <div><strong>Klucz:</strong> mniej</div>
+              </div>
+            </div>
+            </div>
+    <div class="notes-box">
+      <h2>F. Konstrukcje i tłumaczenia (praca ustna / pisemna)</h2>
+      <div class='note-item'><div><strong>F1. Chcielibyśmy lepiej poznać kulturę włoską.</strong></div><div class='ru'>Мы хотели бы лучше узнать итальянскую культуру. (lepiej — сравн. от dobrze).</div></div>
+<div class='note-item'><div><strong>F2. Musisz ostrożniej przechodzić przez przejście dla pieszych.</strong></div><div class='ru'>Ты должен/должна осторожнее переходить пешеходный переход.</div></div>
+<div class='note-item'><div><strong>F3. Krzysztof coraz rzadziej włącza telewizor.</strong></div><div class='ru'>Кшиштоф всё реже включает телевизор. (coraz + rzadziej = всё реже).</div></div>
+<div class='note-item'><div><strong>F4. Wytłumacz nam to jaśniej!</strong></div><div class='ru'>Объясни нам это яснее / понятнее!</div></div>
+<div class='note-item'><div><strong>F5. Ciocia gorzej wygląda niż przed rokiem.</strong></div><div class='ru'>Тётя выглядит хуже, чем год назад. (gorzej — сравн. от źle).</div></div>
+<div class='note-item'><div><strong>F6. Teresa ostatnio więcej czyta, ale mniej gra w gry.</strong></div><div class='ru'>Тереса в последнее время больше читает, но меньше играет в игры.</div></div>
+<div class='note-item'><div><strong>F7. Podobno najzabawniej było na początku spotkania, na które, niestety, przyszedłem najpóźniej ze wszystkich.</strong></div><div class='ru'>Говорят, веселее всего было в начале встречи, на которую я, к сожалению, пришёл позже всех.</div></div>
+<div class='note-item'><div><strong>F8. Im szybciej szliśmy, tym bardziej nam było ciepło.</strong></div><div class='ru'>Чем быстрее мы шли, тем теплее нам было. (im..., tym... — пропорциональное сравнение).</div></div>
+<div class='note-item'><div><strong>F9. Wakacje coraz bliżej, a my jeszcze nie mamy zarezerwowanego noclegu.</strong></div><div class='ru'>Каникулы всё ближе, а у нас ещё не забронирован ночлег.</div></div>
+<div class='note-item'><div><strong>F10. Bilety będą dostępne najwcześniej jutro rano.</strong></div><div class='ru'>Билеты будут доступны не раньше завтрашнего утра.</div></div>
+<div class='note-item'><div><strong>F11. Kasia coraz śmielej mówi po hiszpańsku przy znajomych z Madrytu.</strong></div><div class='ru'>Кася всё смелее говорит по-испански при знакомых из Мадрида.</div></div>
+<div class='note-item'><div><strong>F12. Czasem wydaje mi się, że im Janusz jest starszy, tym bardziej swobodnie się zachowuje.</strong></div><div class='ru'>Иногда мне кажется, что чем старше Януш, тем свободнее он себя ведёт.</div></div>
+<div class='note-item'><div><strong>F13. Zrobiło się najciszej około północy.</strong></div><div class='ru'>Тише всего стало около полуночи.</div></div>
+<div class='note-item'><div><strong>F14. Im więcej ćwiczysz, tym łatwiej przychodzi ci dobór właściwych form.</strong></div><div class='ru'>Чем больше ты тренируешься, тем легче тебе даётся подбор правильных форм.</div></div>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="bar-inner">
+      <strong id="score">Wynik: 0 / 66</strong>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie</button>
+    </div>
+  </div>
+  <script>
+    const DATA = [{"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A1. Jego kuzyn wypowiada się (+) __________ dyplomatycznie ze wszystkich kolegów w zespole.", "answers": ["najbardziej"], "hint": "Знак '+' и 'ze wszystkich' → превосходная степень: najbardziej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A2. Ta recenzentka ocenia projekty (−) __________ surowo niż kierownik.", "answers": ["mniej"], "hint": "Знак '−' и сравнение с kierownik (niż) → mniej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A3. Rozmawiajcie z nimi (−) __________ oficjalnie.", "answers": ["mniej"], "hint": "Знак '−' в сравнении с обычным тоном → mniej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A4. Na tym spotkaniu było (−) __________ drętwo niż się obawialiśmy.", "answers": ["mniej"], "hint": "Знак '−' перед niż → mniej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A5. Paweł zachowuje się (+) __________ impulsywnie ze wszystkich gości na sali.", "answers": ["najbardziej"], "hint": "Знак '+' и 'ze wszystkich' → najbardziej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A6. Zachowuj się (−) __________ gwałtownie!", "answers": ["mniej"], "hint": "Знак '−' в побуждении → mniej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A7. On traktuje ją (+) __________ chłodno, niż trzeba.", "answers": ["bardziej"], "hint": "Знак '+' в сравнении ('niż trzeba') → bardziej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A8. Gdyby ona jeszcze piekła (−) __________ tłusto!", "answers": ["mniej"], "hint": "Знак '−' → mniej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A9. Marta opowiadała (−) __________ barwnie ze wszystkich uczestników spotkania.", "answers": ["najmniej"], "hint": "Знак '−' и 'ze wszystkich' → najmniej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A10. Nazwa tego deseru brzmi (+) __________ egzotycznie, dlatego go spróbuję!", "answers": ["bardziej"], "hint": "Знак '+' → bardziej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A11. Ten konsultant odpowiada na pytania (+) __________ rzeczowo ze wszystkich ekspertów.", "answers": ["najbardziej"], "hint": "Знак '+' и 'ze wszystkich' → najbardziej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A12. W weekendy pracujemy (−) __________ intensywnie niż w środku tygodnia.", "answers": ["mniej"], "hint": "Знак '−' и niż → mniej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A13. O tej porze roku na dworze robi się (−) __________ chłodno niż w październiku.", "answers": ["mniej"], "hint": "Знак '−' и niż → mniej."}, {"block": "A. Bardziej/najbardziej (+) lub mniej/najmniej (−)", "prompt": "A14. Zawsze reaguje (+) __________ nerwowo ze wszystkich członków komisji.", "answers": ["najbardziej"], "hint": "Знак '+' и 'ze wszystkich' → najbardziej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B1. Mów (wyraźnie) __________!", "answers": ["wyraźniej"], "hint": "wyraźnie → wyraźniej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B2. Proszę pisać (starannie) __________!", "answers": ["staranniej"], "hint": "starannie → staranniej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B3. W tej piekarni jest (tanio) __________ niż w centrum.", "answers": ["taniej"], "hint": "tanio → taniej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B4. Kuba biega (szybko) __________ od Marka.", "answers": ["szybciej"], "hint": "szybko → szybciej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B5. Mój tata (dobrze) __________ gotuje zupę niż ja.", "answers": ["lepiej"], "hint": "Исключение: dobrze → lepiej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B6. Nie czekajmy na nich (długo) __________!", "answers": ["dłużej"], "hint": "długo → dłużej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B7. Ewa wygląda (młodo) __________ niż jej siostra.", "answers": ["młodziej"], "hint": "młodo → młodziej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B8. Czuję się (źle) __________ niż rano.", "answers": ["gorzej"], "hint": "Исключение: źle → gorzej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B9. Mam teraz (blisko) __________ do biura niż wcześniej.", "answers": ["bliżej"], "hint": "blisko → bliżej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B10. Skoczył (daleko) __________ od kolegi.", "answers": ["dalej"], "hint": "daleko → dalej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B11. Zosia rozwiązuje zadania (sprawnie) __________ niż Tomek.", "answers": ["sprawniej"], "hint": "sprawnie → sprawniej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B12. W tym roku podróżujemy (rzadko) __________ niż dwa lata temu.", "answers": ["rzadziej"], "hint": "rzadko → rzadziej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B13. W pokoju zrobiło się (ciepło) __________ niż po południu.", "answers": ["cieplej"], "hint": "ciepło → cieplej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B14. Przeczytałem ten rozdział (uważnie) __________ niż poprzedni.", "answers": ["uważniej"], "hint": "uważnie → uważniej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B15. Autokar jechał (wolno) __________ niż pociąg.", "answers": ["wolniej"], "hint": "wolno → wolniej."}, {"block": "B. Stopień wyższy przysłówków", "prompt": "B16. Dzisiaj wstałem (wcześnie) __________ niż zwykle.", "answers": ["wcześniej"], "hint": "wcześnie → wcześniej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C1. Adam zdobył (mało) __________ punktów z całego zespołu.", "answers": ["najmniej"], "hint": "mało → mniej → najmniej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C2. Olek wczoraj zjadł (dużo) __________ ze wszystkich i dziś źle się czuje.", "answers": ["najwięcej"], "hint": "dużo → więcej → najwięcej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C3. Zosia śmiała się (głośno) __________ w całej sali.", "answers": ["najgłośniej"], "hint": "głośno → głośniej → najgłośniej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C4. Te buty podobają mi się (bardzo) __________ ze wszystkich.", "answers": ["najbardziej"], "hint": "bardzo → bardziej → najbardziej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C5. Gdzie tu jest (blisko) __________ apteka?", "answers": ["najbliżej"], "hint": "blisko → bliżej → najbliżej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C6. Piotrek wygląda (poważnie) __________ w całej ekipie.", "answers": ["najpoważniej"], "hint": "poważnie → poważniej → najpoważniej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C7. Tańczyła (lekko) __________ ze wszystkich osób na parkiecie.", "answers": ["najlżej"], "hint": "lekko → lżej → najlżej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C8. Zaprezentuj się (dobrze) __________ jak potrafisz!", "answers": ["najlepiej"], "hint": "dobrze → lepiej → najlepiej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C9. Postaw lampkę tu, gdzie jest (widno) __________.", "answers": ["najwidniej"], "hint": "widno → widniej → najwidniej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C10. Wpadajcie do nas jak (często) __________!", "answers": ["najczęściej"], "hint": "często → częściej → najczęściej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C11. Gdzie ci będzie (wygodnie) __________ pracować?", "answers": ["najwygodniej"], "hint": "wygodnie → wygodniej → najwygodniej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C12. Ze wszystkich zawodników wystartował (szybko) __________.", "answers": ["najszybciej"], "hint": "szybko → szybciej → najszybciej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C13. Wyjaśnił problem (prosto) __________ ze wszystkich prelegentów.", "answers": ["najprościej"], "hint": "prosto → prościej → najprościej."}, {"block": "C. Stopień najwyższy przysłówków", "prompt": "C14. Z całego roku najlepiej czuję się wtedy, gdy jest (ciepło) __________.", "answers": ["najcieplej"], "hint": "ciepło → cieplej → najcieplej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D1. Uśmiechała się do niego miło. → Uśmiechała się do niego __________.", "answers": ["coraz milej"], "hint": "coraz + milej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D2. Kasia ubiera się elegancko. → Kasia ubiera się __________.", "answers": ["coraz bardziej elegancko", "coraz eleganckiej"], "hint": "coraz + bardziej elegancko / eleganckiej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D3. Szedł prędko – prawie biegł. → Szedł __________ – prawie biegł.", "answers": ["coraz prędzej"], "hint": "coraz + prędzej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D4. Był bardzo poruszony i ściskał ją mocno. → ...i ściskał ją __________.", "answers": ["coraz mocniej"], "hint": "coraz + mocniej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D5. Mówił cicho i niewyraźnie. → Mówił __________ i __________.", "answers": ["coraz ciszej i niewyraźniej", "coraz ciszej"], "hint": "coraz + ciszej / niewyraźniej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D6. Pies kopał głęboko. → Pies kopał __________.", "answers": ["coraz głębiej"], "hint": "coraz + głębiej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D7. W tym mieście jest czysto. → W tym mieście jest __________.", "answers": ["coraz czyściej"], "hint": "coraz + czyściej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D8. Iza często spóźnia się na zajęcia. → Iza __________ spóźnia się na zajęcia.", "answers": ["coraz częściej"], "hint": "coraz + częściej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D9. Robi się zimno. → Robi się __________.", "answers": ["coraz zimniej"], "hint": "coraz + zimniej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D10. W miarę jak mówił, robiło mu się lekko na sercu. → ...robiło mu się __________ na sercu.", "answers": ["coraz lżej"], "hint": "lekko → lżej → coraz lżej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D11. Samochody jechały wolno przez korek. → Samochody jechały __________ przez korek.", "answers": ["coraz wolniej"], "hint": "coraz + wolniej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D12. Wieczorem robiło się ciemno. → Wieczorem robiło się __________.", "answers": ["coraz ciemniej"], "hint": "coraz + ciemniej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D13. Coraz rzadziej spotykamy się w tygodniu. → Spotykamy się w tygodniu __________.", "answers": ["coraz rzadziej"], "hint": "coraz + rzadziej."}, {"block": "D. Coraz + stopień wyższy", "prompt": "D14. Z godziny na godzinę wiało silnie. → Z godziny na godzinę wiało __________.", "answers": ["coraz silniej"], "hint": "coraz + silniej."}, {"block": "E. Tekst (stopień wyższy)", "prompt": "E1. ...jeździ tramwajem i (rzadko) __________ chodzi pieszo.", "answers": ["rzadziej"], "hint": "rzadko → rzadziej."}, {"block": "E. Tekst (stopień wyższy)", "prompt": "E2. (Chętnie) __________ też planuje weekendowe trasy...", "answers": ["chętniej"], "hint": "chętnie → chętniej."}, {"block": "E. Tekst (stopień wyższy)", "prompt": "E3. ...i stara się robić to (krótko) __________ niż przedtem...", "answers": ["krócej"], "hint": "krótko → krócej."}, {"block": "E. Tekst (stopień wyższy)", "prompt": "E4. ...aby mieć (dużo) __________ czasu na odpoczynek.", "answers": ["więcej"], "hint": "dużo → więcej."}, {"block": "E. Tekst (stopień wyższy)", "prompt": "E5. Jazda rowerem fascynuje go (bardzo) __________ niż inne formy ruchu.", "answers": ["bardziej"], "hint": "bardzo → bardziej."}, {"block": "E. Tekst (stopień wyższy)", "prompt": "E6. ...na spotkania dociera (dobrze) __________ niż dawniej...", "answers": ["lepiej"], "hint": "dobrze → lepiej."}, {"block": "E. Tekst (stopień wyższy)", "prompt": "E7. ...jest coraz (często) __________ smutny...", "answers": ["częstszy", "często"], "hint": "В тексте контекст описания состояния/частоты (częstszy / coraz częściej)."}, {"block": "E. Tekst (stopień wyższy)", "prompt": "E8. ...bo Michał ma dla niego (mało) __________ czasu.", "answers": ["mniej"], "hint": "mało → mniej."}];
+    let onlyErrors = false;
+
+    function norm(s) {
+      return (s || "")
+        .toLowerCase()
+        .replace(/[.,!?;:()„”"']/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function checkOne(i) {
+      const item = DATA[i];
+      const inp = document.getElementById(`in_${i}`);
+      const card = document.getElementById(`card_${i}`);
+      const st = document.getElementById(`st_${i}`);
+      const val = norm(inp.value);
+      const ok = val.length > 0 && item.answers.map(norm).includes(val);
+      card.classList.remove("ok", "err");
+      if (ok) {
+        card.classList.add("ok");
+        st.textContent = "✓ Dobrze";
+        st.style.color = "#1e6b30";
+      } else {
+        card.classList.add("err");
+        st.textContent = "✕ Błąd";
+        st.style.color = "#b71c1c";
+      }
+      updateScore();
+    }
+
+    function checkAll() {
+      DATA.forEach((_, i) => checkOne(i));
+    }
+
+    function updateScore() {
+      let okCount = 0;
+      DATA.forEach((item, i) => {
+        const val = norm(document.getElementById(`in_${i}`).value);
+        if (val.length > 0 && item.answers.map(norm).includes(val)) okCount += 1;
+      });
+      document.getElementById("score").textContent = `Wynik: ${okCount} / ${DATA.length}`;
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function toggleErrors() {
+      onlyErrors = !onlyErrors;
+      document.getElementById("errBtn").textContent = onlyErrors ? "Pokaż wszystkie" : "Tylko błędy";
+      DATA.forEach((_, i) => {
+        const card = document.getElementById(`card_${i}`);
+        card.classList.toggle("hidden", onlyErrors && !card.classList.contains("err"));
+      });
+    }
+
+    function resetAll() {
+      onlyErrors = false;
+      document.getElementById("errBtn").textContent = "Tylko błędy";
+      DATA.forEach((_, i) => {
+        document.getElementById(`in_${i}`).value = "";
+        document.getElementById(`st_${i}`).textContent = "";
+        document.getElementById(`card_${i}`).classList.remove("ok", "err", "hidden");
+      });
+      updateScore();
+    }
+
+    DATA.forEach((_, i) => {
+      document.getElementById(`in_${i}`).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkOne(i);
+      });
+    });
+  </script>
+</body>
+</html>
