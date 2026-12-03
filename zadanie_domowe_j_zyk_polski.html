@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadanie domowe: Spójniki i zdania złożone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .gap-input {
+      display: inline-block;
+      vertical-align: baseline;
+      transition: all 0.2s ease;
+    }
+    .gap-input input {
+      font-weight: 500;
+      color: #1e293b;
+      border-bottom-width: 2px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .gap-input input:focus {
+      border-color: #4f46e5;
+      background-color: #f0fdf4;
+    }
+    .is-correct input {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+    .is-incorrect input {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+    .tab-active {
+      border-bottom: 3px solid #4f46e5;
+      color: #4f46e5;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header & Sticky Bar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-200">
+          PL
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-800 leading-tight">Język Polski — Zadanie Domowe</h1>
+          <p class="text-xs text-slate-500">Przekształcenia i zdania złożone: <span class="font-medium text-slate-700">żebym / żeby, jeśli... to, ponieważ / bo, kiedy</span></p>
+        </div>
+      </div>
+
+      <!-- Overall Score & Global Controls -->
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Wynik ogólny</div>
+          <div class="text-xl font-extrabold text-indigo-600">
+            <span id="score-counter">0</span> / <span id="total-counter">35</span>
+          </div>
+        </div>
+        <div class="w-32 bg-slate-100 h-3 rounded-full overflow-hidden hidden sm:block border border-slate-200">
+          <div id="overall-progress-bar" class="bg-indigo-600 h-full w-0 transition-all duration-500"></div>
+        </div>
+        <button id="check-all-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded-xl text-sm transition shadow-sm hover:shadow">
+          Sprawdź wszystko
+        </button>
+        <button id="reset-all-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium px-3 py-2 rounded-xl text-sm transition border border-slate-200" title="Zresetuj wszystko">
+          ↺
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 mt-8">
+    
+    <!-- Hero / Instructions -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-8">
+      <h2 class="text-xl font-bold text-slate-800 mb-2">Instrukcja wykonania zadania</h2>
+      <p class="text-slate-600 text-sm leading-relaxed mb-4">
+        Uzupełnij luki w 5 poniższych tekstach właściwymi spójnikami oraz poprawnymi formami czasowników z uwzględnieniem podanych w nawiasach wskazówek (osoba, rodzaj, liczba, aspekty).
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-medium">ponieważ / bo</span>
+        <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-medium">kiedy</span>
+        <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-medium">żeby / żebym / żebyś ...</span>
+        <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-medium">Jeśli ... (to)</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs for 5 Texts -->
+    <div class="flex border-b border-slate-200 mb-6 overflow-x-auto scrollbar-none">
+      <button class="tab-btn tab-active px-5 py-3 text-sm font-medium whitespace-nowrap transition" data-tab="0">
+        Tekst 1: Egzamin i stres
+      </button>
+      <button class="tab-btn px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap transition" data-tab="1">
+        Tekst 2: Praca i projekty
+      </button>
+      <button class="tab-btn px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap transition" data-tab="2">
+        Tekst 3: Wyjazd w góry
+      </button>
+      <button class="tab-btn px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap transition" data-tab="3">
+        Tekst 4: Porządki domowe
+      </button>
+      <button class="tab-btn px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap transition" data-tab="4">
+        Tekst 5: Nauka języków
+      </button>
+    </div>
+
+    <!-- Container for Text Cards -->
+    <div id="texts-container">
+      <!-- Dynamic cards rendered by JS -->
+    </div>
+
+  </main>
+
+  <script>
+    // Data definition for all 5 texts, prompts, and acceptable answers
+    const homeworkData = [
+      {
+        id: 1,
+        title: "Tekst 1. Przygotowania do egzaminu i stres",
+        paragraphs: [
+          `Ostatnio cały czas myślę o zbliżającym się egzaminie, {{gap:1}} bardzo zależy mi na dobrym wyniku. Zazwyczaj najlepiej uczę się późnym wieczorem, {{gap:2}} w domu robi się w końcu cicho. Czasami jednak boję się, {{gap:3}} zabraknie mi czasu na powtórkę wszystkich notatek. Lektor doradzał mi, {{gap:4}} sobie dokładny plan działania już tydzień temu. {{gap:5}} nie zacznę powtarzać systematycznie od jutra, {{gap:6}} w ostatni dzień wpadnę w panikę. A przecież nie chcę tego, {{gap:7}} przed samym wejściem na salę.`
+        ],
+        gaps: {
+          1: { prompt: "(1) przyczyna", valid: ["ponieważ", "bo"] },
+          2: { prompt: "(2) czas", valid: ["kiedy"] },
+          3: { prompt: "(3) obawa", valid: ["że"] },
+          4: { prompt: "(4 — zrobić, ja, r. żeński)", valid: ["żebym zrobiła"] },
+          5: { prompt: "(5) warunek", valid: ["Jeśli", "Jeżeli", "jesli", "jezeli"] },
+          6: { prompt: "(6) skutek (opcjonalnie)", valid: ["to", ""] },
+          7: { prompt: "(7 — denerwować się, ja, r. żeński)", valid: ["żebym się denerwowała", "żebym denerwowała się"] }
+        }
+      },
+      {
+        id: 2,
+        title: "Tekst 2. Praca, zespół i nowe projekty",
+        paragraphs: [
+          `W naszym dziale ostatnio sporo się dzieje, {{gap:1}} wchodzi nowy system raportowania. Najlepiej pracuje mi się w trybie hybrydowym, {{gap:2}} mogę skupić się na analizie bez ciągłego rozpraszania. Kierownik poprosił nas, {{gap:3}} krótkie podsumowanie do piątku. {{gap:4}} wszyscy wyślą swoje dane na czas, {{gap:5}} spotkanie w poniedziałek pójdzie znacznie sprawniej. Muszę też przypomnieć Markowi, {{gap:6}} na wiadomość od klienta, {{gap:7}} sprawa czeka już od wczoraj.`
+        ],
+        gaps: {
+          1: { prompt: "(1) przyczyna", valid: ["bo", "ponieważ"] },
+          2: { prompt: "(2) czas", valid: ["kiedy"] },
+          3: { prompt: "(3 — przygotować, my, r. męskoosobowy)", valid: ["żebyśmy przygotowali"] },
+          4: { prompt: "(4) warunek", valid: ["Jeśli", "Jeżeli", "jesli", "jezeli"] },
+          5: { prompt: "(5) skutek (opcjonalnie)", valid: ["to", ""] },
+          6: { prompt: "(6 — odpisać, on)", valid: ["żeby odpisał"] },
+          7: { prompt: "(7) przyczyna", valid: ["bo", "ponieważ"] }
+        }
+      },
+      {
+        id: 3,
+        title: "Tekst 3. Wyjazd w góry i plany na weekend",
+        paragraphs: [
+          `W ten weekend planujemy krótki wypad w góry, {{gap:1}} mamy już dość siedzenia w mieście. Lubię wyjeżdżać wcześnie rano, {{gap:2}} wtedy na szlakach nie ma jeszcze tłumów. Zosia zaproponowała, {{gap:3}} ze sobą termosy i dodatkową bluzę. {{gap:4}} pogoda się zepsuje, {{gap:5}} zamiast długiej wędrówki wybierzemy krótszą trasę albo kawiarnię w dolinie. Tomek prosił, {{gap:6}} rozkład autobusów, {{gap:7}} nie utknąć na przystanku.`
+        ],
+        gaps: {
+          1: { prompt: "(1) przyczyna", valid: ["bo", "ponieważ"] },
+          2: { prompt: "(2) czas", valid: ["kiedy"] },
+          3: { prompt: "(3 — zabrać, my, r. niemęskoosobowy)", valid: ["żebyśmy zabrały"] },
+          4: { prompt: "(4) warunek", valid: ["Jeśli", "Jeżeli", "jesli", "jezeli"] },
+          5: { prompt: "(5) skutek (opcjonalnie)", valid: ["to", ""] },
+          6: { prompt: "(6 — sprawdzić, ja, r. męski)", valid: ["żebym sprawdził"] },
+          7: { prompt: "(7) cel", valid: ["żeby"] }
+        }
+      },
+      {
+        id: 4,
+        title: "Tekst 4. Porządki, obowiązki i codzienna rutyna",
+        paragraphs: [
+          `W sobotę rano zazwyczaj robię generalne porządki, {{gap:1}} w tygodniu nie mam na to ani chwili. Najchętniej sprzątam wtedy, {{gap:2}} włączę ulubiony podcast. Współlokatorzy obiecali, {{gap:3}} dzisiaj śmieci i zrobić zakupy spożywcze. {{gap:4}} nie podzielimy się obowiązkami sprawiedliwie, {{gap:5}} na koniec dnia ktoś będzie wyraźnie niezadowolony. Mama zawsze powtarzała, {{gap:6}} trudnych spraw na ostatnią chwilę, {{gap:7}} potem robi się z tego niepotrzebny chaos.`
+        ],
+        gaps: {
+          1: { prompt: "(1) przyczyna", valid: ["ponieważ", "bo"] },
+          2: { prompt: "(2) czas", valid: ["kiedy"] },
+          3: { prompt: "(3 — wynieść, oni)", valid: ["żeby wynieśli"] },
+          4: { prompt: "(4) warunek", valid: ["Jeśli", "Jeżeli", "jesli", "jezeli"] },
+          5: { prompt: "(5) skutek (opcjonalnie)", valid: ["to", ""] },
+          6: { prompt: "(6 — odkładać [forma przecząca], ja, r. żeński)", valid: ["żebym nie odkładała"] },
+          7: { prompt: "(7) przyczyna", valid: ["bo", "ponieważ"] }
+        }
+      },
+      {
+        id: 5,
+        title: "Tekst 5. Nauka języków obcych i nowe nawyki",
+        paragraphs: [
+          `Staram się ćwiczyć język codziennie po kilkanaście minut, {{gap:1}} regularność daje lepsze efekty niż długie maratony raz na miesiąc. Nowe słówka najszybciej zapamiętuję, {{gap:2}} układam z nimi własne przykłady. Nauczycielka zasugerowała, {{gap:3}} krótkie materiały wideo bez napisów. {{gap:4}} zacznę rozumieć większość nagrania bez zaglądania do słownika, {{gap:5}} od razu poczuję większą pewność w rozmowie. Bardzo zależy mi na tym, {{gap:6}} swobodniej, {{gap:7}} w pracy coraz częściej trzeba zabierać głos na spotkaniach.`
+        ],
+        gaps: {
+          1: { prompt: "(1) przyczyna", valid: ["ponieważ", "bo"] },
+          2: { prompt: "(2) czas", valid: ["kiedy"] },
+          3: { prompt: "(3 — oglądać, wy, r. męskoosobowy)", valid: ["żebyście oglądali"] },
+          4: { prompt: "(4) warunek", valid: ["Jeśli", "Jeżeli", "jesli", "jezeli"] },
+          5: { prompt: "(5) skutek (opcjonalnie)", valid: ["to", ""] },
+          6: { prompt: "(6 — mówić, ja, r. żeński)", valid: ["żebym mówiła"] },
+          7: { prompt: "(7) przyczyna", valid: ["bo", "ponieważ"] }
+        }
+      }
+    ];
+
+    let activeTabIndex = 0;
+
+    // Render Text Cards into HTML
+    function renderApp() {
+      const container = document.getElementById('texts-container');
+      container.innerHTML = '';
+
+      homeworkData.forEach((textData, textIdx) => {
+        const card = document.createElement('div');
+        card.id = `text-card-${textIdx}`;
+        card.className = `text-card bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 ${textIdx === activeTabIndex ? 'block' : 'hidden'}`;
+
+        let cardHTML = `
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+            <h3 class="text-xl font-bold text-slate-800">${textData.title}</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+              Punkty: <span id="card-score-${textIdx}">0</span> / ${Object.keys(textData.gaps).length}
+            </span>
+          </div>
+        `;
+
+        textData.paragraphs.forEach(paragraph => {
+          let parsedParagraph = paragraph;
+
+          // Replace gap tokens {{gap:N}} with inline input elements
+          Object.keys(textData.gaps).forEach(gapKey => {
+            const gap = textData.gaps[gapKey];
+            const gapToken = `{{gap:${gapKey}}}`;
+            
+            // Rendered HTML element for the gap
+            const inputHTML = `
+              <span class="gap-input my-1 inline-flex flex-col align-middle mx-1" id="wrapper-${textIdx}-${gapKey}">
+                <input type="text" 
+                       id="input-${textIdx}-${gapKey}" 
+                       data-text="${textIdx}" 
+                       data-gap="${gapKey}"
+                       placeholder="..."
+                       class="px-2 py-1 text-center bg-slate-50 border-b-2 border-slate-300 rounded-t-md text-sm sm:text-base focus:bg-white min-w-[110px] max-w-[220px]"
+                       autocomplete="off" 
+                       spellcheck="false" />
+                <span class="text-[10px] text-slate-400 font-normal px-1 mt-0.5 text-center leading-tight truncate">
+                  ${gap.prompt}
+                </span>
+                <span id="hint-${textIdx}-${gapKey}" class="hidden text-[11px] font-semibold text-emerald-600 mt-0.5 text-center"></span>
+              </span>
+            `;
+
+            parsedParagraph = parsedParagraph.replace(gapToken, inputHTML);
+          });
+
+          cardHTML += `<p class="text-slate-700 leading-relaxed sm:leading-loose text-base sm:text-lg mb-4">${parsedParagraph}</p>`;
+        });
+
+        // Buttons for checking & resetting single text
+        cardHTML += `
+          <div class="mt-8 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-2">
+              <button onclick="checkSingleText(${textIdx})" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-xl text-sm transition shadow-sm hover:shadow">
+                Sprawdź ten tekst
+              </button>
+              <button onclick="revealHints(${textIdx})" class="bg-amber-50 hover:bg-amber-100 text-amber-700 font-medium px-4 py-2.5 rounded-xl text-sm border border-amber-200 transition">
+                Pokaż odpowiedzi przy błędach
+              </button>
+            </div>
+            <button onclick="resetSingleText(${textIdx})" class="text-slate-400 hover:text-slate-600 font-medium text-xs underline">
+              Zresetuj ten tekst
+            </button>
+          </div>
+        `;
+
+        card.innerHTML = cardHTML;
+        container.appendChild(card);
+      });
+
+      attachInputListeners();
+    }
+
+    // Attach automatic real-time check and scoring listeners
+    function attachInputListeners() {
+      document.querySelectorAll('.gap-input input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const textIdx = parseInt(e.target.dataset.text);
+          const gapKey = parseInt(e.target.dataset.gap);
+          validateField(textIdx, gapKey, false);
+          updateScores();
+        });
+      });
+    }
+
+    // Normalize Polish strings for fair comparison
+    function normalizeString(str) {
+      if (!str) return '';
+      return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Single field validation
+    function validateField(textIdx, gapKey, forceShowHint = false) {
+      const inputEl = document.getElementById(`input-${textIdx}-${gapKey}`);
+      const wrapperEl = document.getElementById(`wrapper-${textIdx}-${gapKey}`);
+      const hintEl = document.getElementById(`hint-${textIdx}-${gapKey}`);
+      const val = normalizeString(inputEl.value);
+
+      const validList = homeworkData[textIdx].gaps[gapKey].valid;
+      const isCorrect = validList.some(v => normalizeString(v) === val);
+
+      // Reset states
+      wrapperEl.classList.remove('is-correct', 'is-incorrect');
+      hintEl.classList.add('hidden');
+
+      if (val === '') {
+        return false;
+      }
+
+      if (isCorrect) {
+        wrapperEl.classList.add('is-correct');
+        return true;
+      } else {
+        wrapperEl.classList.add('is-incorrect');
+        if (forceShowHint) {
+          hintEl.textContent = `Poprawnie: ${validList.filter(Boolean).join(' / ')}`;
+          hintEl.classList.remove('hidden');
+        }
+        return false;
+      }
+    }
+
+    // Check specific text tab
+    function checkSingleText(textIdx) {
+      const gaps = homeworkData[textIdx].gaps;
+      Object.keys(gaps).forEach(gapKey => {
+        validateField(textIdx, gapKey, true);
+      });
+      updateScores();
+    }
+
+    // Reveal hints for wrong or blank entries
+    function revealHints(textIdx) {
+      const gaps = homeworkData[textIdx].gaps;
+      Object.keys(gaps).forEach(gapKey => {
+        const inputEl = document.getElementById(`input-${textIdx}-${gapKey}`);
+        const val = normalizeString(inputEl.value);
+        const validList = gaps[gapKey].valid;
+        const isCorrect = validList.some(v => normalizeString(v) === val);
+
+        if (!isCorrect) {
+          validateField(textIdx, gapKey, true);
+          const hintEl = document.getElementById(`hint-${textIdx}-${gapKey}`);
+          hintEl.textContent = `Odpowiedź: ${validList.filter(Boolean).join(' / ')}`;
+          hintEl.classList.remove('hidden');
+        }
+      });
+    }
+
+    // Reset single text fields
+    function resetSingleText(textIdx) {
+      const gaps = homeworkData[textIdx].gaps;
+      Object.keys(gaps).forEach(gapKey => {
+        const inputEl = document.getElementById(`input-${textIdx}-${gapKey}`);
+        const wrapperEl = document.getElementById(`wrapper-${textIdx}-${gapKey}`);
+        const hintEl = document.getElementById(`hint-${textIdx}-${gapKey}`);
+        
+        inputEl.value = '';
+        wrapperEl.classList.remove('is-correct', 'is-incorrect');
+        hintEl.classList.add('hidden');
+      });
+      updateScores();
+    }
+
+    // Global Check All
+    function checkAll() {
+      homeworkData.forEach((_, textIdx) => {
+        checkSingleText(textIdx);
+      });
+    }
+
+    // Global Reset All
+    function resetAll() {
+      homeworkData.forEach((_, textIdx) => {
+        resetSingleText(textIdx);
+      });
+    }
+
+    // Calculate Scores across the entire homework
+    function updateScores() {
+      let totalCorrect = 0;
+      let grandTotal = 0;
+
+      homeworkData.forEach((textData, textIdx) => {
+        let textCorrect = 0;
+        const keys = Object.keys(textData.gaps);
+        grandTotal += keys.length;
+
+        keys.forEach(gapKey => {
+          const inputEl = document.getElementById(`input-${textIdx}-${gapKey}`);
+          const val = normalizeString(inputEl.value);
+          const validList = textData.gaps[gapKey].valid;
+          if (validList.some(v => normalizeString(v) === val)) {
+            textCorrect++;
+          }
+        });
+
+        document.getElementById(`card-score-${textIdx}`).textContent = textCorrect;
+        totalCorrect += textCorrect;
+      });
+
+      document.getElementById('score-counter').textContent = totalCorrect;
+      document.getElementById('total-counter').textContent = grandTotal;
+
+      const progressPercent = Math.round((totalCorrect / grandTotal) * 100);
+      document.getElementById('overall-progress-bar').style.width = `${progressPercent}%`;
+    }
+
+    // Tab switcher handler
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-slate-500');
+        });
+
+        e.target.classList.add('tab-active');
+        e.target.classList.remove('text-slate-500');
+
+        activeTabIndex = parseInt(e.target.dataset.tab);
+
+        document.querySelectorAll('.text-card').forEach((card, idx) => {
+          if (idx === activeTabIndex) {
+            card.classList.remove('hidden');
+            card.classList.add('block');
+          } else {
+            card.classList.add('hidden');
+            card.classList.remove('block');
+          }
+        });
+      });
+    });
+
+    // Global button listeners
+    document.getElementById('check-all-btn').addEventListener('click', checkAll);
+    document.getElementById('reset-all-btn').addEventListener('click', resetAll);
+
+    // Initialize application
+    window.onload = () => {
+      renderApp();
+      updateScores();
+    };
+  </script>
+</body>
+</html>
