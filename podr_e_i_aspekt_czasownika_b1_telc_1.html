@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podróże, Hotel i Aspekt Czasownika (B1 / telc)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .gap-input {
+      display: inline-block;
+      vertical-align: baseline;
+      transition: all 0.2s ease;
+    }
+
+    .gap-input input {
+      font-weight: 600;
+      color: #0f172a;
+      border-bottom-width: 2px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .gap-input input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #1d4ed8;
+      background-color: #eff6ff;
+      outline: none;
+    }
+
+    .is-correct input,
+    .is-correct select {
+      border-color: #15803d !important;
+      background-color: #dcfce7 !important;
+      color: #14532d !important;
+    }
+
+    .is-incorrect input,
+    .is-incorrect select {
+      border-color: #b91c1c !important;
+      background-color: #fee2e2 !important;
+      color: #7f1d1d !important;
+    }
+
+    .tab-btn.tab-active {
+      border-bottom: 3px solid #1d4ed8;
+      color: #1d4ed8;
+      font-weight: 700;
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white border-b border-slate-300 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center text-white font-extrabold text-base shadow-sm">
+          B1
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-950 leading-tight">
+            Podróże, hotel i aspekt czasownika
+          </h1>
+          <p class="text-xs font-semibold text-blue-800">
+            Przygotowanie do telc B1 • 3 grupy aspektowe • Lekcja 60 minut
+          </p>
+        </div>
+      </div>
+
+      <!-- Score & Global Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="text-right mr-1">
+          <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider">Wynik</div>
+          <div class="text-lg font-extrabold text-blue-800">
+            <span id="score-counter">0</span> / <span id="total-counter">30</span>
+          </div>
+        </div>
+        <button id="copy-report-btn" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-3 py-2 rounded-xl text-xs sm:text-sm transition shadow-sm flex items-center gap-1.5">
+          <span>📋</span> <span>Kopiuj raport</span>
+        </button>
+        <button id="check-all-btn" type="button" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-3 py-2 rounded-xl text-xs sm:text-sm transition shadow-sm">
+          Sprawdź wszystko
+        </button>
+        <button id="reset-all-btn" type="button" class="bg-white hover:bg-slate-100 text-slate-900 font-bold px-2.5 py-2 rounded-xl text-sm transition border border-slate-300" title="Wyczyść odpowiedzi">
+          ↺
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-200">
+      <div id="progress-bar" class="h-full bg-blue-700 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- Status Banner -->
+    <div id="status-banner" class="hidden p-3.5 rounded-xl border text-sm font-semibold flex items-center justify-between gap-3">
+      <span id="status-message"></span>
+      <button id="close-banner-btn" type="button" class="font-bold px-2 py-0.5 rounded hover:bg-black/10">✕</button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex border-b border-slate-300 overflow-x-auto gap-1 sm:gap-2 bg-white px-2 rounded-t-xl border-x border-t">
+      <button type="button" class="tab-btn tab-active px-3.5 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap transition" data-tab="rule">
+        📖 Zasady i Pamiętka
+      </button>
+      <button type="button" class="tab-btn px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 whitespace-nowrap transition" data-tab="ex1">
+        Zadanie 1: Czytanie B1
+      </button>
+      <button type="button" class="tab-btn px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 whitespace-nowrap transition" data-tab="ex2">
+        Zadanie 2: Grupy i Transformacje
+      </button>
+      <button type="button" class="tab-btn px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 whitespace-nowrap transition" data-tab="ex3">
+        Zadanie 3: Wyjazd i Rezerwacja
+      </button>
+      <button type="button" class="tab-btn px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 whitespace-nowrap transition" data-tab="ex4">
+        Zadanie 4: Mówienie / Reklamacja
+      </button>
+      <button type="button" class="tab-btn px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 whitespace-nowrap transition" data-tab="postcheck">
+        Kontrola po zajęciach
+      </button>
+    </nav>
+
+    <!-- TAB 1: ZASADY I PAMIĘTKA -->
+    <section id="tab-content-rule" class="tab-content block">
+      <div class="bg-white p-6 sm:p-8 rounded-b-2xl rounded-tr-2xl border border-slate-300 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+          <h2 class="text-xl font-extrabold text-slate-950">
+            Diagnostyka 3 grup aspektowych i wybór czasownika (B1 / telc)
+          </h2>
+          <p class="text-sm font-medium text-slate-800 mt-1">
+            W języku polskim aspekt <strong>niedokonany</strong> oznacza proces, powtarzalność, tło i brak akcentu na finał. Aspekt <strong>dokonany</strong> oznacza konkretny wynik, zmianę sytuacji lub jednoznaczny krok.
+          </p>
+        </div>
+
+        <!-- Diagnostic Rule Card -->
+        <div class="p-5 rounded-2xl bg-blue-900 text-white space-y-3 shadow-sm">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">💡</span>
+            <h3 class="text-base font-extrabold text-white uppercase tracking-wide">
+              Szybka reguła diagnostyczna (Zasada 3 kroków)
+            </h3>
+          </div>
+          <p class="text-sm font-medium text-blue-100 leading-relaxed">
+            Aby bezbłędnie przyporządkować czasownik do właściwej grupy aspektowej, porównaj formę niedokonaną i dokonaną:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-slate-950">
+            <div class="bg-white p-3.5 rounded-xl">
+              <div class="text-xs font-black text-blue-900 uppercase">Grupa 1</div>
+              <div class="text-sm font-bold mt-0.5">Ten sam rdzeń + Przedrostek</div>
+              <div class="text-xs text-slate-600 mt-1">np. <em>rezerwować → zarezerwować</em></div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl">
+              <div class="text-xs font-black text-emerald-900 uppercase">Grupa 2</div>
+              <div class="text-sm font-bold mt-0.5">Zmiana przyrostka / tematu</div>
+              <div class="text-xs text-slate-600 mt-1">np. <em>sprawdzać → sprawdzić</em></div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl">
+              <div class="text-xs font-black text-amber-900 uppercase">Grupa 3</div>
+              <div class="text-sm font-bold mt-0.5">Zupełnie inny rdzeń</div>
+              <div class="text-xs text-slate-600 mt-1">np. <em>brać → wziąć</em></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Aspectual Groups Detailed Table -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-900">1. Prefiksy (za-, sp-, wy-, po-)</div>
+            <p class="text-xs font-medium text-slate-900">
+              Przedrostek nadaje dokonaność, nie zmieniając rdzenia słowa.
+            </p>
+            <ul class="text-xs font-bold text-slate-950 bg-white p-3 rounded-lg border border-blue-100 space-y-1">
+              <li>• rezerwować → <strong>za</strong>rezerwować</li>
+              <li>• pakować → <strong>s</strong>pakować</li>
+              <li>• drukować → <strong>wy</strong>drukować</li>
+              <li>• dzwonić → <strong>za</strong>dzwonić</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">2. Sufiksy i wymiana tematu</div>
+            <p class="text-xs font-medium text-slate-900">
+              Różnica polega na zmianie przyrostka lub samogłoski w temacie.
+            </p>
+            <ul class="text-xs font-bold text-slate-950 bg-white p-3 rounded-lg border border-emerald-100 space-y-1">
+              <li>• sprawdz<strong>ać</strong> → sprawdz<strong>ić</strong></li>
+              <li>• wrac<strong>ać</strong> → wróc<strong>ić</strong></li>
+              <li>• kupow<strong>ać</strong> → kup<strong>ić</strong></li>
+              <li>• odwiedz<strong>ać</strong> → odwiedz<strong>ić</strong></li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-950">3. Różne rdzenie (Supletywizm)</div>
+            <p class="text-xs font-medium text-slate-900">
+              Formy pochodzą od całkowicie odmiennych słów.
+            </p>
+            <ul class="text-xs font-bold text-slate-950 bg-white p-3 rounded-lg border border-amber-100 space-y-1">
+              <li>• brać → <strong>wziąć</strong></li>
+              <li>• mówić → <strong>powiedzieć</strong></li>
+              <li>• widzieć → <strong>zobaczyć</strong></li>
+              <li>• jeździć → <strong>pojechać</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-300 space-y-3">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-950">
+            Słownictwo tematyczne B1 (Podróże, hotel, bagaż)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-medium text-slate-900">
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <strong>Rezerwacja i nocleg:</strong> <em>zameldować się / wymeldować się, doba hotelowa, bezkosztowa rezygnacja, awaria klimatyzacji, złożyć reklamację, domagać się rekompensaty.</em>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <strong>Bagaż i lotnisko:</strong> <em>bagaż podręczny / rejestrowany, przekroczyć limit wagi, nadbagaż, karta pokładowa, nadać bagaż na taśmie, opóźnienie lotu.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-bold text-slate-900">
+            Etap: Ściągawka — <span id="section-status-rule" class="text-blue-800">niesprawdzony</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-section-check="rule" class="section-check-btn bg-blue-700 hover:bg-blue-800 text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition">
+              Sprawdź ten etap
+            </button>
+            <button type="button" data-goto-tab="ex1" class="goto-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-300 transition">
+              Przejdź do Zadania 1 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ZADANIE 1 -->
+    <section id="tab-content-ex1" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-b-2xl rounded-tr-2xl border border-slate-300 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-950">
+              Zadanie 1. Czytanie B1 — Historia nieudanego wyjazdu do Lizbony
+            </h2>
+            <p class="text-sm font-medium text-slate-800 mt-1">
+              Przeczytaj tekst, uzupełnij luki (1–5), wykonaj quiz Prawda/Fałsz (6–10) oraz odpowiedz na pytania analityczne.
+            </p>
+          </div>
+          <button type="button" id="reveal-ex1-btn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 hover:bg-blue-200 border border-blue-300 transition">
+            Pokaż odpowiedzi
+          </button>
+        </div>
+
+        <!-- Long B1 Text with Dropdowns (1-5) -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-300 space-y-4 text-slate-950 text-sm sm:text-base leading-relaxed">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-950">
+            Historia nieudanego wyjazdu do Lizbony
+          </h3>
+          <p>
+            Podczas ostatniego wyjazdu służbowego do Lizbony prawie wszystko poszło nie tak, jak planowałem. Pokój w centrum miasta
+            <span class="gap-input">
+              <select id="ex1-select-1" class="px-2.5 py-1 rounded-lg border-2 border-blue-600 bg-white font-bold text-slate-950">
+                <option value="">— wybierz —</option>
+                <option value="zarezerwowałem">zarezerwowałem</option>
+                <option value="rezerwowałem">rezerwowałem</option>
+              </select>
+            </span>
+            z miesięcznym wyprzedzeniem, ponieważ na przełomie sierpnia i września w mieście odbywa się mnóstwo wydarzeń kulturalnych. Niestety, już na lotnisku okazało się, że mój bagaż rejestrowany
+            <span class="gap-input">
+              <select id="ex1-select-2" class="px-2.5 py-1 rounded-lg border-2 border-blue-600 bg-white font-bold text-slate-950">
+                <option value="">— wybierz —</option>
+                <option value="przekroczył">przekroczył</option>
+                <option value="przekraczał">przekraczał</option>
+              </select>
+            </span>
+            limit wagi o dwa kilogramy, więc musiałem zapłacić za nadbagaż i szybko przełożyć część rzeczy do bagażu podręcznego.
+          </p>
+          <p>
+            Sam lot miał duże opóźnienie z powodu silnego wiatru i burzy nad Atlantykiem, dlatego do hotelu dotarłem dopiero po północy. Recepcjonista poinformował mnie, że doba hotelowa minęła wcześniej, a pokój został zwolniony. Przez ponad dwadzieścia minut spokojnie, ale stanowczo
+            <span class="gap-input">
+              <select id="ex1-select-3" class="px-2.5 py-1 rounded-lg border-2 border-blue-600 bg-white font-bold text-slate-950">
+                <option value="">— wybierz —</option>
+                <option value="tłumaczyłem">tłumaczyłem</option>
+                <option value="przetłumaczyłem">przetłumaczyłem</option>
+              </select>
+            </span>
+            mu, że wysłałem wiadomość o opóźnionym przylocie i mam potwierdzenie rezerwacji z bezkosztową rezygnacją do późnego wieczora.
+          </p>
+          <p>
+            Ostatecznie otrzymałem inny pokój, ale w środku panował upał z powodu awarii klimatyzacji, a karta pokładowa na powrót wciąż nie była wydrukowana. Następnego dnia rano postanowiłem
+            <span class="gap-input">
+              <select id="ex1-select-4" class="px-2.5 py-1 rounded-lg border-2 border-blue-600 bg-white font-bold text-slate-950">
+                <option value="">— wybierz —</option>
+                <option value="złożyć">złożyć</option>
+                <option value="składać">składać</option>
+              </select>
+            </span>
+            oficjalną reklamację w recepcji i zażądać rekompensaty za niedogodności. Mimo stresu na szczęście
+            <span class="gap-input">
+              <select id="ex1-select-5" class="px-2.5 py-1 rounded-lg border-2 border-blue-600 bg-white font-bold text-slate-950">
+                <option value="">— wybierz —</option>
+                <option value="zdążyłem">zdążyłem</option>
+                <option value="zdążałem">zdążałem</option>
+              </select>
+            </span>
+            na zbiórkę przed popołudniową wycieczką z przewodnikiem po zabytkowej dzielnicy Alfama.
+          </p>
+        </div>
+
+        <!-- Prawda / Fałsz (6-10) -->
+        <div class="p-5 rounded-2xl bg-white border border-slate-300 space-y-3">
+          <h3 class="text-base font-extrabold text-slate-950">
+            Część 1B. Prawda czy Fałsz? (6–10)
+          </h3>
+          <div class="space-y-2.5 text-sm text-slate-950">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span>6. Bagaż rejestrowany podróżnego ważył dokładnie tyle, ile wynosił dopuszczalny limit.</span>
+              <select id="ex1-pf-6" class="px-3 py-1.5 rounded-lg border-2 border-slate-400 bg-white font-bold">
+                <option value="">— wybierz —</option>
+                <option value="Prawda">Prawda</option>
+                <option value="Fałsz">Fałsz</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span>7. Narrator dotarł do hotelu po północy z powodu opóźnionego lotu.</span>
+              <select id="ex1-pf-7" class="px-3 py-1.5 rounded-lg border-2 border-slate-400 bg-white font-bold">
+                <option value="">— wybierz —</option>
+                <option value="Prawda">Prawda</option>
+                <option value="Fałsz">Fałsz</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span>8. W nowym pokoju klimatyzacja działała bez zarzutu.</span>
+              <select id="ex1-pf-8" class="px-3 py-1.5 rounded-lg border-2 border-slate-400 bg-white font-bold">
+                <option value="">— wybierz —</option>
+                <option value="Prawda">Prawda</option>
+                <option value="Fałsz">Fałsz</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span>9. Podróżny zdecydował się złożyć reklamację i poprosić o rekompensatę.</span>
+              <select id="ex1-pf-9" class="px-3 py-1.5 rounded-lg border-2 border-slate-400 bg-white font-bold">
+                <option value="">— wybierz —</option>
+                <option value="Prawda">Prawda</option>
+                <option value="Fałsz">Fałsz</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span>10. Narrator spóźnił się na wycieczkę z przewodnikiem po dzielnicy Alfama.</span>
+              <select id="ex1-pf-10" class="px-3 py-1.5 rounded-lg border-2 border-slate-400 bg-white font-bold">
+                <option value="">— wybierz —</option>
+                <option value="Prawda">Prawda</option>
+                <option value="Fałsz">Fałsz</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comprehension & Aspect Reasoning Questions -->
+        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-3 text-sm text-slate-950">
+          <h3 class="text-base font-extrabold text-blue-950">
+            Część 1C. Pytania do tekstu i analiza aspektu (do omówienia na lekcji)
+          </h3>
+          <ul class="list-disc pl-5 space-y-2 font-medium">
+            <li><strong>Dlaczego recepcjonista chciał zwolnić pokój i jak zareagował gość?</strong> (Znajdź w tekście argumenty związane z dobą hotelową i opóźnieniem lotu).</li>
+            <li><strong>Dlaczego w zdaniu o rozmowie z recepcjonistą użyto formy <em>tłumaczyłem</em> (niedokonany), a w zdaniu o wycieczce — <em>zdążyłem</em> (dokonany)?</strong></li>
+            <li><strong>Jakie konsekwencje miał nadbagaż na lotnisku?</strong> (Jakie czynności musiał wykonać podróżny przed odlotem?).</li>
+          </ul>
+        </div>
+
+        <div id="ans-ex1-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 leading-relaxed space-y-1">
+          <div><strong>Klucz (luki 1–5):</strong> 1. zarezerwowałem • 2. przekroczył • 3. tłumaczyłem • 4. złożyć • 5. zdążyłem.</div>
+          <div><strong>Klucz (Prawda/Fałsz 6–10):</strong> 6. Fałsz • 7. Prawda • 8. Fałsz • 9. Prawda • 10. Fałsz.</div>
+          <div><strong>Wskazówka do pytań:</strong> <em>tłumaczyłem</em> podkreśla trwający ponad 20 minut proces wyjaśniania; <em>zdążyłem</em> oznacza osiągnięty efekt (dotarcie na czas na zbiórkę).</div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-bold text-slate-900">
+            Etap: Zadanie 1 — <span id="section-status-ex1" class="text-blue-800">niesprawdzony</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-section-check="ex1" class="section-check-btn bg-blue-700 hover:bg-blue-800 text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition">
+              Sprawdź ten etap
+            </button>
+            <button type="button" data-goto-tab="ex2" class="goto-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-300 transition">
+              Przejdź do Zadania 2 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ZADANIE 2 (GRUPY ASPEKTOWE I TRANSFORMACJE) -->
+    <section id="tab-content-ex2" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-b-2xl rounded-tr-2xl border border-slate-300 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-950">
+              Zadanie 2. Rozpoznawanie 3 grup aspektowych i transformacje (1–10)
+            </h2>
+            <p class="text-sm font-medium text-slate-800 mt-1">
+              W części 2A określ numer grupy (1, 2 lub 3) dla podanej pary aspektowej. W części 2B uzupełnij transformacje zdań.
+            </p>
+          </div>
+          <button type="button" id="reveal-ex2-btn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 hover:bg-blue-200 border border-blue-300 transition">
+            Pokaż odpowiedzi
+          </button>
+        </div>
+
+        <!-- Part 2A: Group Classification (1-5) -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-300 space-y-3 text-sm text-slate-950">
+          <h3 class="text-base font-extrabold text-slate-950">
+            Część 2A. Określ grupę pary aspektowej (1–5)
+          </h3>
+
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span>1. <strong>rezerwować → zarezerwować</strong> (przedrostek <em>za-</em>, ten sam rdzeń)</span>
+            <select id="ex2-grp-1" class="px-3 py-1.5 rounded-lg border-2 border-blue-600 bg-white font-bold">
+              <option value="">— grupa —</option>
+              <option value="1">Grupa 1 (prefiks)</option>
+              <option value="2">Grupa 2 (sufiks / temat)</option>
+              <option value="3">Grupa 3 (inny rdzeń)</option>
+            </select>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span>2. <strong>kupować → kupić</strong> (zmiana przyrostka / tematu)</span>
+            <select id="ex2-grp-2" class="px-3 py-1.5 rounded-lg border-2 border-blue-600 bg-white font-bold">
+              <option value="">— grupa —</option>
+              <option value="1">Grupa 1 (prefiks)</option>
+              <option value="2">Grupa 2 (sufiks / temat)</option>
+              <option value="3">Grupa 3 (inny rdzeń)</option>
+            </select>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span>3. <strong>brać → wziąć</strong> (zupełnie inny rdzeń)</span>
+            <select id="ex2-grp-3" class="px-3 py-1.5 rounded-lg border-2 border-blue-600 bg-white font-bold">
+              <option value="">— grupa —</option>
+              <option value="1">Grupa 1 (prefiks)</option>
+              <option value="2">Grupa 2 (sufiks / temat)</option>
+              <option value="3">Grupa 3 (inny rdzeń)</option>
+            </select>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span>4. <strong>drukować → wydrukować</strong> (przedrostek <em>wy-</em>, ten sam rdzeń)</span>
+            <select id="ex2-grp-4" class="px-3 py-1.5 rounded-lg border-2 border-blue-600 bg-white font-bold">
+              <option value="">— grupa —</option>
+              <option value="1">Grupa 1 (prefiks)</option>
+              <option value="2">Grupa 2 (sufiks / temat)</option>
+              <option value="3">Grupa 3 (inny rdzeń)</option>
+            </select>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span>5. <strong>mówić → powiedzieć</strong> (różne rdzenie)</span>
+            <select id="ex2-grp-5" class="px-3 py-1.5 rounded-lg border-2 border-blue-600 bg-white font-bold">
+              <option value="">— grupa —</option>
+              <option value="1">Grupa 1 (prefiks)</option>
+              <option value="2">Grupa 2 (sufiks / temat)</option>
+              <option value="3">Grupa 3 (inny rdzeń)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Part 2B: Sentence Transformations (6-10) -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-300 space-y-4 text-sm sm:text-base text-slate-950">
+          <h3 class="text-base font-extrabold text-slate-950">
+            Część 2B. Transformacje zdań — wpisz brakującą formę dokonaną (6–10)
+          </h3>
+
+          <p>
+            6. Wczoraj długo pakowałam walizkę, a wieczorem w końcu
+            <span class="gap-input">
+              <input type="text" id="ex2-trans-6" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[180px]" placeholder="np. spakowałam walizkę" />
+            </span>
+            na wyjazd. <span class="text-xs text-slate-600 font-semibold">[pakować → spakować, grupa 1]</span>
+          </p>
+
+          <p>
+            7. Jeśli teraz nie znajdziemy wolnego pokoju, jutro rano
+            <span class="gap-input">
+              <input type="text" id="ex2-trans-7" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[180px]" placeholder="np. zarezerwuję pokój" />
+            </span>
+            z wyprzedzeniem przez internet. <span class="text-xs text-slate-600 font-semibold">[rezerwować → zarezerwować, grupa 1]</span>
+          </p>
+
+          <p>
+            8. Zanim wyjdziemy na dworzec, jeszcze raz
+            <span class="gap-input">
+              <input type="text" id="ex2-trans-8" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[180px]" placeholder="np. sprawdzę rozkład" />
+            </span>
+            godzinę odjazdu pociągu. <span class="text-xs text-slate-600 font-semibold">[sprawdzać → sprawdzić, grupa 2]</span>
+          </p>
+
+          <p>
+            9. Nie chcę płacić za nadbagaż, więc na pokład
+            <span class="gap-input">
+              <input type="text" id="ex2-trans-9" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[180px]" placeholder="np. wezmę mały bagaż" />
+            </span>
+            podręczny. <span class="text-xs text-slate-600 font-semibold">[brać → wziąć, grupa 3]</span>
+          </p>
+
+          <p>
+            10. Po wycieczce z przewodnikiem na pewno
+            <span class="gap-input">
+              <input type="text" id="ex2-trans-10" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[180px]" placeholder="np. wrócimy o 18:00" />
+            </span>
+            do hotelu. <span class="text-xs text-slate-600 font-semibold">[wracać → wrócić, grupa 2]</span>
+          </p>
+        </div>
+
+        <div id="ans-ex2-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 leading-relaxed space-y-1">
+          <div><strong>Klucz (Grupy 1–5):</strong> 1. Grupa 1 • 2. Grupa 2 (<em>kupować → kupić</em>) • 3. Grupa 3 • 4. Grupa 1 • 5. Grupa 3.</div>
+          <div><strong>Klucz (Transformacje 6–10):</strong> 6. spakowałam walizkę • 7. zarezerwuję pokój • 8. sprawdzę rozkład • 9. wezmę mały bagaż • 10. wrócimy o 18:00.</div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-bold text-slate-900">
+            Etap: Zadanie 2 — <span id="section-status-ex2" class="text-blue-800">niesprawdzony</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-section-check="ex2" class="section-check-btn bg-blue-700 hover:bg-blue-800 text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition">
+              Sprawdź ten etap
+            </button>
+            <button type="button" data-goto-tab="ex3" class="goto-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-300 transition">
+              Przejdź do Zadania 3 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ZADANIE 3 (WYJAZD I REZERWACJA — CZAS PRZESZŁY I PRZYSZŁY) -->
+    <section id="tab-content-ex3" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-b-2xl rounded-tr-2xl border border-slate-300 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-950">
+              Zadanie 3. Wyjazd, hotel i bagaż — czas przeszły i przyszły (1–10)
+            </h2>
+            <p class="text-sm font-medium text-slate-800 mt-1">
+              Wpisz poprawną formę czasownika zgodnie ze wskazówką czasu, osoby, rodzaju i aspektu.
+            </p>
+          </div>
+          <button type="button" id="reveal-ex3-btn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 hover:bg-blue-200 border border-blue-300 transition">
+            Pokaż odpowiedzi
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-300 space-y-4 text-slate-950 text-sm sm:text-base leading-relaxed">
+          <p>
+            1. Wczoraj wieczorem przez godzinę
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-1" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[140px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[sprawdzać → sprawdzić • ja, r.ż., przeszły, proces]</strong> potwierdzenie rezerwacji w hotelu.
+          </p>
+          <p>
+            2. Na szczęście na czas
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-2" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[130px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[zdążyć • ja, r.ż., przeszły, wynik]</strong> na odprawę bagażową przed odlotem.
+          </p>
+          <p>
+            3. Po przylocie od razu
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-3" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[170px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[zameldować się • ja, r.ż., przeszły, dokonany]</strong> w hotelu w centrum.
+          </p>
+          <p>
+            4. Ponieważ pokój był głośny, rano
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-4" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[190px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[złożyć reklamację • ja, r.ż., przeszły, dokonany]</strong> w recepcji.
+          </p>
+          <p>
+            5. Podczas zeszłorocznych wakacji w Lizbonie codziennie
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-5" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[150px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[kupować → kupić • my, przeszły, grupa 2, powtarzalność]</strong> świeże owoce na lokalnym targu.
+          </p>
+          <p>
+            6. Jutro rano sprawnie
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-6" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[130px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[nadać • ja, przyszły prosty]</strong> bagaż rejestrowany na lotnisku.
+          </p>
+          <p>
+            7. We wtorek po południu
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-7" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[190px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[uczestniczyć • ja, r.ż., przyszły złożony]</strong> w wycieczce z przewodnikiem.
+          </p>
+          <p>
+            8. Czy wczoraj w końcu
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-8" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[150px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[zarezerwować • ty, r.m., przeszły, grupa 1]</strong> pokój z wyprzedzeniem?
+          </p>
+          <p>
+            9. Kiedy przyjedziemy do hotelu, od razu
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-9" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[140px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[wziąć • my, przyszły prosty, grupa 3]</strong> klucze w recepcji.
+          </p>
+          <p>
+            10. Jeżeli samolot się spóźni, na pewno
+            <span class="gap-input">
+              <input type="text" id="ex3-inp-10" class="px-2 py-1 border-b-2 border-blue-600 font-bold min-w-[140px]" />
+            </span>
+            <strong class="text-blue-900 text-xs">[zadzwonić • ja, przyszły prosty, grupa 1]</strong> do hotelu.
+          </p>
+
+          <div id="ans-ex3-box" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+            <strong>Klucz:</strong> 1. sprawdzałam • 2. zdążyłam • 3. zameldowałam się • 4. złożyłam reklamację • 5. kupowaliśmy / kupowałyśmy (<em>kupować → kupić</em>, grupa 2) • 6. nadam • 7. będę uczestniczyć / będę uczestniczyła • 8. zarezerwowałeś • 9. weźmiemy • 10. zadzwonię.
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-bold text-slate-900">
+            Etap: Zadanie 3 — <span id="section-status-ex3" class="text-blue-800">niesprawdzony</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-section-check="ex3" class="section-check-btn bg-blue-700 hover:bg-blue-800 text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition">
+              Sprawdź ten etap
+            </button>
+            <button type="button" data-goto-tab="ex4" class="goto-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-300 transition">
+              Przejdź do Zadania 4 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ZADANIE 4 (MÓWIENIE / PISANIE TELC) -->
+    <section id="tab-content-ex4" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-b-2xl rounded-tr-2xl border border-slate-300 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+          <h2 class="text-xl font-extrabold text-slate-950">Zadanie 4. Mówienie i Argumentacja (Format telc B1)</h2>
+          <p class="text-sm font-medium text-slate-800 mt-1">
+            W części ustnej egzaminu telc B1 oceniane jest uargumentowanie stanowiska oraz elastyczne użycie leksyki tematycznej.
+          </p>
+        </div>
+
+        <!-- Roleplay Scenario -->
+        <div class="p-5 rounded-xl bg-blue-50 border border-blue-200 space-y-3 text-sm">
+          <h3 class="font-extrabold text-blue-950 text-base">Sytuacja 1: Reklamacja w hotelu (Scenka ustna)</h3>
+          <p class="text-slate-900">
+            Przyjeżdżasz do hotelu po długiej podróży. Okazuje się, że w pokoju nie działa klimatyzacja, a rezerwacja wycieczki z przewodnikiem została pomylona. 
+            Przedstaw sytuację recepcjoniście, zażądaj zmiany pokoju i zaproponuj rozwiązanie kompromisowe.
+          </p>
+          <div class="text-xs font-bold text-blue-900 bg-white p-3 rounded-lg border border-blue-100">
+            Wskazówka leksykalna: <em>Chciałbym / Chciałabym złożyć reklamację..., Zarezerwowałem pokój z wyprzedzeniem..., Oczekuję rekompensaty lub zmiany pokoju...</em>
+          </div>
+        </div>
+
+        <!-- Argumentation Prompt -->
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-300 space-y-3 text-sm">
+          <h3 class="font-extrabold text-slate-950 text-base">Sytuacja 2: Wypowiedź argumentacyjna (5–7 zdań)</h3>
+          <p class="text-slate-900">
+            <strong>Pytanie egzaminacyjne:</strong> <em>Co jest ważniejsze podczas wyjazdu: szczegółowe planowanie i rezerwacje z wyprzedzeniem czy spontaniczność i elastyczność? Dlaczego?</em>
+          </p>
+          <p class="text-xs text-slate-600">
+            Użyj spójników warunku i przyczyny (<em>ponieważ, jeśli, żeby</em>) oraz co najmniej 3 czasowników w odpowiednim aspekcie.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <label for="speaking-notes-area" class="block text-sm font-bold text-slate-950">
+            Twoje notatki / Odpowiedź ustrukturyzowana do raportu:
+          </label>
+          <textarea id="speaking-notes-area" rows="6" class="w-full p-4 rounded-xl border border-slate-400 bg-white text-slate-950 text-sm leading-relaxed" placeholder="Wpisz tutaj swoją odpowiedź lub notatki z rozmowy ustnej..."></textarea>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-bold text-slate-900">
+            Etap: Zadanie 4 — <span id="section-status-ex4" class="text-blue-800">niesprawdzony</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-section-check="ex4" class="section-check-btn bg-blue-700 hover:bg-blue-800 text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition">
+              Sprawdź ten etap
+            </button>
+            <button type="button" data-goto-tab="postcheck" class="goto-tab-btn bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition">
+              Kontrola po zajęciach →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: KONTROLA PO ZAJĘCIACH -->
+    <section id="tab-content-postcheck" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-b-2xl rounded-tr-2xl border border-slate-300 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-950">
+              Kontrola po zajęciach (Samoocena i Podsumowanie)
+            </h2>
+            <p class="text-sm font-medium text-slate-800 mt-1">
+              Oceń opanowanie poszczególnych modułów 60-minutowego урока telc B1.
+            </p>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-blue-100 border border-blue-300 text-right">
+            <div class="text-[11px] font-extrabold uppercase text-blue-950">Gotowość</div>
+            <div id="postcheck-readiness" class="text-base font-extrabold text-blue-900">0 / 5 opanowane</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-sm text-slate-950">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 flex flex-wrap items-center justify-between gap-3">
+            <span>1. Słownictwo: hotel, rezerwacja, bagaż, reklamacja</span>
+            <select id="pc-status-vocab" class="pc-select px-3 py-1 rounded-lg border border-slate-400 font-bold bg-white">
+              <option value=""></option>
+              <option value="Уверенно">Уверенно</option>
+              <option value="Нужно повторить">Нужно повторить</option>
+              <option value="Сложно">Сложно</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 flex flex-wrap items-center justify-between gap-3">
+            <span>2. Diagnostyka 3 grup aspektowych (prefiksy, sufiksy, inny rdzeń)</span>
+            <select id="pc-status-groups" class="pc-select px-3 py-1 rounded-lg border border-slate-400 font-bold bg-white">
+              <option value=""></option>
+              <option value="Уверенно">Уверенно</option>
+              <option value="Нужно повторить">Нужно повторить</option>
+              <option value="Сложно">Сложно</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 flex flex-wrap items-center justify-between gap-3">
+            <span>3. Czytanie i analiza tekstu B1 (Prawda/Fałsz)</span>
+            <select id="pc-status-reading" class="pc-select px-3 py-1 rounded-lg border border-slate-400 font-bold bg-white">
+              <option value=""></option>
+              <option value="Уверенно">Уверенно</option>
+              <option value="Нужно повторить">Нужно повторить</option>
+              <option value="Сложно">Сложно</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 flex flex-wrap items-center justify-between gap-3">
+            <span>4. Transformacje zdań i czas przyszły/przeszły</span>
+            <select id="pc-status-transform" class="pc-select px-3 py-1 rounded-lg border border-slate-400 font-bold bg-white">
+              <option value=""></option>
+              <option value="Уверенно">Уверенно</option>
+              <option value="Нужно повторить">Нужно повторить</option>
+              <option value="Сложно">Сложно</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 flex flex-wrap items-center justify-between gap-3">
+            <span>5. Mówienie: scenka reklamacyjna i argumentacja B1</span>
+            <select id="pc-status-speaking" class="pc-select px-3 py-1 rounded-lg border border-slate-400 font-bold bg-white">
+              <option value=""></option>
+              <option value="Уверенно">Уверенно</option>
+              <option value="Нужно повторить">Нужно повторить</option>
+              <option value="Сложно">Сложно</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="postcheck-notes-area" class="block text-sm font-bold text-slate-950">
+            Uwagi i punkty do powtórzenia z nauczycielem:
+          </label>
+          <textarea id="postcheck-notes-area" rows="3" class="w-full p-3.5 rounded-xl border border-slate-400 bg-white text-slate-950 text-sm leading-relaxed" placeholder="Wpisz trudniejsze słowa lub zagadnienia gramatyczne..."></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" id="run-postcheck-btn" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+            Sprawdź całą lekcję
+          </button>
+          <button type="button" id="copy-report-postcheck-btn" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+            📋 Kopiuj raport dla nauczyciela
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Expected Answers Data Structure (Total = 30 scoreable items)
+    const answersEx1Text = {
+      1: "zarezerwowałem",
+      2: "przekroczył",
+      3: "tłumaczyłem",
+      4: "złożyć",
+      5: "zdążyłem"
+    };
+
+    const answersEx1PF = {
+      6: "Fałsz",
+      7: "Prawda",
+      8: "Fałsz",
+      9: "Prawda",
+      10: "Fałsz"
+    };
+
+    const answersEx2Group = {
+      1: "1",
+      2: "2",
+      3: "3",
+      4: "1",
+      5: "3"
+    };
+
+    const answersEx2Trans = {
+      6: ["spakowałam walizkę", "spakowalam walizke", "spakowałam"],
+      7: ["zarezerwuję pokój", "zarezerwuje pokoj", "zarezerwuję"],
+      8: ["sprawdzę rozkład", "sprawdze rozklad", "sprawdzę"],
+      9: ["wezmę mały bagaż", "wezme maly bagaz", "wezmę bagaż", "wezmę"],
+      10: ["wrócimy o 18:00", "wrocimy o 18:00", "wrócimy"]
+    };
+
+    const answersEx3Luki = {
+      1: ["sprawdzałam", "sprawdzalam"],
+      2: ["zdążyłam", "zdazylam"],
+      3: ["zameldowałam się", "zameldowalam sie"],
+      4: ["złożyłam reklamację", "zlozylam reklamacje"],
+      5: ["zwiedzaliśmy", "zwiedzałyśmy", "zwiedzalismy", "zwiedzalysmy"],
+      6: ["nadam"],
+      7: ["będę uczestniczyć", "będę uczestniczyła", "bede uczestniczyc", "bede uczestniczyla"],
+      8: ["zarezerwowałeś", "zarezerwowales"],
+      9: ["weźmiemy", "wezmiemy"],
+      10: ["zadzwonię", "zadzwonie"]
+    };
+
+    function normalizeText(value) {
+      if (!value) return "";
+      return value.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function showBanner(message, type = "info") {
+      const banner = document.getElementById("status-banner");
+      const msgEl = document.getElementById("status-message");
+      msgEl.textContent = message;
+      banner.className = "p-3.5 rounded-xl border text-sm font-semibold flex items-center justify-between gap-3 ";
+      if (type === "success") {
+        banner.className += "bg-emerald-100 border-emerald-300 text-emerald-950";
+      } else if (type === "error") {
+        banner.className += "bg-red-100 border-red-300 text-red-950";
+      } else {
+        banner.className += "bg-blue-100 border-blue-300 text-blue-950";
+      }
+      banner.classList.remove("hidden");
+    }
+
+    document.getElementById("close-banner-btn").addEventListener("click", () => {
+      document.getElementById("status-banner").classList.add("hidden");
+    });
+
+    // 100% Functional Tab Switching Navigation
+    function activateTab(targetTab) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        if (btn.dataset.tab === targetTab) {
+          btn.classList.add("tab-active");
+          btn.classList.remove("text-slate-700");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("text-slate-700");
+        }
+      });
+
+      document.querySelectorAll(".tab-content").forEach((sec) => {
+        if (sec.id === `tab-content-${targetTab}`) {
+          sec.classList.remove("hidden");
+          sec.classList.add("block");
+        } else {
+          sec.classList.add("hidden");
+          sec.classList.remove("block");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const targetTab = e.currentTarget.dataset.tab;
+        activateTab(targetTab);
+      });
+    });
+
+    document.querySelectorAll(".goto-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const targetTab = e.currentTarget.dataset.gotoTab;
+        if (targetTab) activateTab(targetTab);
+      });
+    });
+
+    function updatePostcheckReadiness() {
+      const ids = ["pc-status-vocab", "pc-status-groups", "pc-status-reading", "pc-status-transform", "pc-status-speaking"];
+      let filled = 0;
+      let confident = 0;
+      ids.forEach((id) => {
+        const val = document.getElementById(id).value;
+        if (val) {
+          filled++;
+          if (val === "Уверенно") confident++;
+        }
+      });
+      const badge = document.getElementById("postcheck-readiness");
+      if (badge) {
+        badge.textContent = `${filled} / 5 (${confident} уверенно)`;
+      }
+    }
+
+    function checkAll() {
+      let score = 0;
+
+      // Ex 1 Dropdowns (1-5)
+      for (let i = 1; i <= 5; i++) {
+        const sel = document.getElementById(`ex1-select-${i}`);
+        if (sel.value === answersEx1Text[i]) {
+          sel.classList.remove("is-incorrect");
+          sel.classList.add("is-correct");
+          score++;
+        } else if (sel.value !== "") {
+          sel.classList.remove("is-correct");
+          sel.classList.add("is-incorrect");
+        } else {
+          sel.classList.remove("is-correct", "is-incorrect");
+        }
+      }
+
+      // Ex 1 Prawda / Fałsz (6-10)
+      for (let i = 6; i <= 10; i++) {
+        const sel = document.getElementById(`ex1-pf-${i}`);
+        if (sel.value === answersEx1PF[i]) {
+          sel.classList.remove("is-incorrect");
+          sel.classList.add("is-correct");
+          score++;
+        } else if (sel.value !== "") {
+          sel.classList.remove("is-correct");
+          sel.classList.add("is-incorrect");
+        } else {
+          sel.classList.remove("is-correct", "is-incorrect");
+        }
+      }
+
+      // Ex 2 Groups (1-5)
+      for (let i = 1; i <= 5; i++) {
+        const sel = document.getElementById(`ex2-grp-${i}`);
+        if (sel.value === answersEx2Group[i]) {
+          sel.classList.remove("is-incorrect");
+          sel.classList.add("is-correct");
+          score++;
+        } else if (sel.value !== "") {
+          sel.classList.remove("is-correct");
+          sel.classList.add("is-incorrect");
+        } else {
+          sel.classList.remove("is-correct", "is-incorrect");
+        }
+      }
+
+      // Ex 2 Transformations (6-10)
+      for (let i = 6; i <= 10; i++) {
+        const inp = document.getElementById(`ex2-trans-${i}`);
+        const normVal = normalizeText(inp.value);
+        if (answersEx2Trans[i].map(normalizeText).includes(normVal)) {
+          inp.classList.remove("is-incorrect");
+          inp.classList.add("is-correct");
+          score++;
+        } else if (normVal !== "") {
+          inp.classList.remove("is-correct");
+          inp.classList.add("is-incorrect");
+        } else {
+          inp.classList.remove("is-correct", "is-incorrect");
+        }
+      }
+
+      // Ex 3 Gaps (1-10)
+      for (let i = 1; i <= 10; i++) {
+        const inp = document.getElementById(`ex3-inp-${i}`);
+        const normVal = normalizeText(inp.value);
+        if (answersEx3Luki[i].map(normalizeText).includes(normVal)) {
+          inp.classList.remove("is-incorrect");
+          inp.classList.add("is-correct");
+          score++;
+        } else if (normVal !== "") {
+          inp.classList.remove("is-correct");
+          inp.classList.add("is-incorrect");
+        } else {
+          inp.classList.remove("is-correct", "is-incorrect");
+        }
+      }
+
+      document.getElementById("score-counter").textContent = score;
+      const pct = Math.round((score / 30) * 100);
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+      updatePostcheckReadiness();
+    }
+
+    function checkSection(sectionKey) {
+      checkAll();
+      const statusEl = document.getElementById(`section-status-${sectionKey}`);
+      if (sectionKey === "rule") {
+        if (statusEl) statusEl.textContent = "sprawdzony ✓";
+        showBanner("Etap «Zasady i Pamiętka» został przejrzany.", "success");
+        return;
+      }
+
+      if (sectionKey === "ex1") {
+        let ok = 0;
+        for (let i = 1; i <= 5; i++) {
+          if (document.getElementById(`ex1-select-${i}`).value === answersEx1Text[i]) ok++;
+        }
+        for (let i = 6; i <= 10; i++) {
+          if (document.getElementById(`ex1-pf-${i}`).value === answersEx1PF[i]) ok++;
+        }
+        if (statusEl) statusEl.textContent = `${ok} / 10 poprawnie`;
+        showBanner(`Wynik Zadania 1: ${ok} / 10 poprawnie.`, "success");
+        return;
+      }
+
+      if (sectionKey === "ex2") {
+        let ok = 0;
+        for (let i = 1; i <= 5; i++) {
+          if (document.getElementById(`ex2-grp-${i}`).value === answersEx2Group[i]) ok++;
+        }
+        for (let i = 6; i <= 10; i++) {
+          const val = normalizeText(document.getElementById(`ex2-trans-${i}`).value);
+          if (answersEx2Trans[i].map(normalizeText).includes(val)) ok++;
+        }
+        if (statusEl) statusEl.textContent = `${ok} / 10 poprawnie`;
+        showBanner(`Wynik Zadania 2: ${ok} / 10 poprawnie.`, "success");
+        return;
+      }
+
+      if (sectionKey === "ex3") {
+        let ok = 0;
+        for (let i = 1; i <= 10; i++) {
+          const val = normalizeText(document.getElementById(`ex3-inp-${i}`).value);
+          if (answersEx3Luki[i].map(normalizeText).includes(val)) ok++;
+        }
+        if (statusEl) statusEl.textContent = `${ok} / 10 poprawnie`;
+        showBanner(`Wynik Zadania 3: ${ok} / 10 poprawnie.`, "success");
+        return;
+      }
+
+      if (sectionKey === "ex4") {
+        const hasNotes = document.getElementById("speaking-notes-area").value.trim().length > 0;
+        if (statusEl) {
+          statusEl.textContent = hasNotes ? "notatki zapisane ✓" : "brak notatek";
+        }
+        showBanner(hasNotes ? "Zadanie 4 zapisane." : "Wpisz notatki w Zadaniu 4.", hasNotes ? "success" : "info");
+      }
+    }
+
+    document.querySelectorAll(".section-check-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const key = e.currentTarget.dataset.sectionCheck;
+        if (key) checkSection(key);
+      });
+    });
+
+    document.querySelectorAll(".pc-select").forEach((sel) => {
+      sel.addEventListener("change", updatePostcheckReadiness);
+    });
+
+    // Reveal Answers Logic
+    document.getElementById("reveal-ex1-btn").addEventListener("click", () => {
+      document.getElementById("ans-ex1-box").classList.toggle("hidden");
+    });
+
+    document.getElementById("reveal-ex2-btn").addEventListener("click", () => {
+      document.getElementById("ans-ex2-box").classList.toggle("hidden");
+    });
+
+    document.getElementById("reveal-ex3-btn").addEventListener("click", () => {
+      document.getElementById("ans-ex3-box").classList.toggle("hidden");
+    });
+
+    function resetAll() {
+      for (let i = 1; i <= 5; i++) {
+        const s = document.getElementById(`ex1-select-${i}`);
+        s.value = "";
+        s.classList.remove("is-correct", "is-incorrect");
+
+        const g = document.getElementById(`ex2-grp-${i}`);
+        g.value = "";
+        g.classList.remove("is-correct", "is-incorrect");
+      }
+
+      for (let i = 6; i <= 10; i++) {
+        const pf = document.getElementById(`ex1-pf-${i}`);
+        pf.value = "";
+        pf.classList.remove("is-correct", "is-incorrect");
+
+        const tr = document.getElementById(`ex2-trans-${i}`);
+        tr.value = "";
+        tr.classList.remove("is-correct", "is-incorrect");
+      }
+
+      for (let i = 1; i <= 10; i++) {
+        const luki = document.getElementById(`ex3-inp-${i}`);
+        luki.value = "";
+        luki.classList.remove("is-correct", "is-incorrect");
+      }
+
+      document.getElementById("ans-ex1-box").classList.add("hidden");
+      document.getElementById("ans-ex2-box").classList.add("hidden");
+      document.getElementById("ans-ex3-box").classList.add("hidden");
+
+      document.getElementById("speaking-notes-area").value = "";
+      document.getElementById("postcheck-notes-area").value = "";
+      document.querySelectorAll(".pc-select").forEach((sel) => (sel.value = ""));
+
+      ["rule", "ex1", "ex2", "ex3", "ex4"].forEach((key) => {
+        const st = document.getElementById(`section-status-${key}`);
+        if (st) st.textContent = "niesprawdzony";
+      });
+
+      checkAll();
+      showBanner("Pola zostały zresetowane.", "info");
+    }
+
+    function copyReport() {
+      checkAll();
+      const score = document.getElementById("score-counter").textContent;
+      const notes = document.getElementById("speaking-notes-area").value.trim() || "brak";
+      const pcNotes = document.getElementById("postcheck-notes-area").value.trim() || "brak";
+
+      const pcSummary = [
+        `Słownictwo: ${document.getElementById("pc-status-vocab").value || "—"}`,
+        `Grupy aspektowe: ${document.getElementById("pc-status-groups").value || "—"}`,
+        `Czytanie B1: ${document.getElementById("pc-status-reading").value || "—"}`,
+        `Transformacje: ${document.getElementById("pc-status-transform").value || "—"}`,
+        `Mówienie: ${document.getElementById("pc-status-speaking").value || "—"}`
+      ].join(" | ");
+
+      const reportText = [
+        "=== RAPORT ZAJĘĆ: PODRÓŻE I ASPEKT CZASOWNIKA (TELC B1) ===",
+        `Wynik ogólny: ${score} / 30 pkt`,
+        `Zadanie 4 Notatki/Odpowiedź: ${notes}`,
+        `Samoocena opanowania: ${pcSummary}`,
+        `Uwagi dla nauczyciela: ${pcNotes}`,
+        "=========================================================="
+      ].join("\n");
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = reportText;
+      tempArea.style.position = "absolute";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      showBanner("Raport skopiowany do schowka!", "success");
+    }
+
+    document.querySelectorAll("select, input[type=\"text\"]").forEach((el) => {
+      el.addEventListener("input", checkAll);
+      el.addEventListener("change", checkAll);
+    });
+
+    document.getElementById("check-all-btn").addEventListener("click", () => {
+      checkAll();
+      showBanner(`Sprawdzono: ${document.getElementById("score-counter").textContent} / 30 pkt.`, "success");
+    });
+
+    document.getElementById("reset-all-btn").addEventListener("click", resetAll);
+    document.getElementById("copy-report-btn").addEventListener("click", copyReport);
+    document.getElementById("copy-report-postcheck-btn").addEventListener("click", copyReport);
+    document.getElementById("run-postcheck-btn").addEventListener("click", () => {
+      checkAll();
+      ["rule", "ex1", "ex2", "ex3", "ex4"].forEach((key) => checkSection(key));
+      showBanner("Pełna kontrola lekcji wykonana.", "success");
+    });
+
+    window.addEventListener("load", () => {
+      checkAll();
+      activateTab("rule");
+    });
+  </script>
+</body>
+</html>
