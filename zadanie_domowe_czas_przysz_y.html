@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadanie domowe: Czas Przyszły (Złożony i Prosty)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .gap-input {
+      display: inline-block;
+      vertical-align: baseline;
+      transition: all 0.2s ease;
+    }
+    .gap-input input {
+      font-weight: 500;
+      color: #1e293b;
+      border-bottom-width: 2px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .gap-input input:focus {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+    }
+    .is-correct input, .is-correct select {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+    .is-incorrect input, .is-incorrect select {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+    .tab-active {
+      border-bottom: 3px solid #4f46e5;
+      color: #4f46e5;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header & Sticky Score Bar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-200">
+          PL
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-800 leading-tight">Gramatyka: Czas Przyszły</h1>
+          <p class="text-xs text-slate-500">Czas przyszły złożony (niedokonany) i prosty (dokonany)</p>
+        </div>
+      </div>
+
+      <!-- Score & Action Buttons -->
+      <div class="flex items-center gap-3">
+        <div class="text-right mr-2">
+          <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Wynik ogólny</div>
+          <div class="text-lg font-extrabold text-indigo-600">
+            <span id="score-counter">0</span> / <span id="total-counter">21</span>
+          </div>
+        </div>
+        <button id="copy-report-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs sm:text-sm transition shadow-sm flex items-center gap-1.5">
+          <span>📋</span> <span class="hidden sm:inline">Kopiuj raport</span>
+        </button>
+        <button id="check-all-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs sm:text-sm transition shadow-sm">
+          Sprawdź wszystko
+        </button>
+        <button id="reset-all-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium px-2.5 py-2 rounded-xl text-sm transition border border-slate-200" title="Zresetuj wszystko">
+          ↺
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 mt-6">
+
+    <!-- Navigation Tabs -->
+    <div class="flex border-b border-slate-200 mb-6 overflow-x-auto scrollbar-none gap-1 sm:gap-2">
+      <button class="tab-btn tab-active px-4 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap transition" data-tab="rule">
+        📖 Pamiętka (Zasady)
+      </button>
+      <button class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-700 whitespace-nowrap transition" data-tab="ex1">
+        Zadanie 1: Wybór formy
+      </button>
+      <button class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-700 whitespace-nowrap transition" data-tab="ex2">
+        Zadanie 2: Transformacja
+      </button>
+      <button class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-700 whitespace-nowrap transition" data-tab="ex3">
+        Zadanie 3: Tekst z lukami
+      </button>
+      <button class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-700 whitespace-nowrap transition" data-tab="ex4">
+        Zadanie 4: Mini-pisanie
+      </button>
+    </div>
+
+    <!-- TAB 0: RULE SUMMARY / PAMIĘTKA -->
+    <div id="tab-content-rule" class="tab-content block">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-xl font-bold text-slate-800">Pamiętka: Czas przyszły w języku polskim</h2>
+          <p class="text-sm text-slate-500 mt-1">Szybkie podsumowanie dwóch typów czasu przyszłego dla czasowników dokonanych i niedokonanych.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Czas Przyszły Złożony -->
+          <div class="bg-indigo-50/70 border border-indigo-100 p-5 rounded-xl space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span>
+              <h3 class="font-bold text-indigo-900 text-base">1. Czas przyszły złożony (Niedokonany)</h3>
+            </div>
+            <p class="text-xs text-indigo-950 leading-relaxed">
+              Stosujemy dla czynności **długotrwałych, powtarzających się lub bez sprecyzowanego końca** (np. <i>będę czytać / będę czytała</i>).
+            </p>
+            <div class="bg-white p-3 rounded-lg border border-indigo-100 text-xs space-y-2">
+              <div class="font-semibold text-indigo-900 border-b pb-1">Dwie poprawne warianty budowy:</div>
+              <div class="flex justify-between text-slate-700">
+                <span><b>Forma A:</b> będę / będziesz / będzie... + <b>bezokolicznik</b></span>
+                <span class="text-slate-400">będę czytać</span>
+              </div>
+              <div class="flex justify-between text-slate-700">
+                <span><b>Forma B:</b> będę / będziesz / będzie... + <b>forma na -ł/-ła/-li/-ły</b></span>
+                <span class="text-slate-400">będę czytał / czytała</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Czas Przyszły Prosty -->
+          <div class="bg-emerald-50/70 border border-emerald-100 p-5 rounded-xl space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span>
+              <h3 class="font-bold text-emerald-900 text-base">2. Czas przyszły prosty (Dokonany)</h3>
+            </div>
+            <p class="text-xs text-emerald-950 leading-relaxed">
+              Stosujemy dla czynności **jednorazowych, konkretnych i zakończonych sukcesem** (np. <i>przeczytam cały rozdział</i>).
+            </p>
+            <div class="bg-white p-3 rounded-lg border border-emerald-100 text-xs space-y-2">
+              <div class="font-semibold text-emerald-900 border-b pb-1">Tworzenie:</div>
+              <p class="text-slate-700">Formy odmiany czasownika **dokonanego** (odmieniają się tak samo jak czas teraźniejszy, ale mają znaczenie przyszłe):</p>
+              <div class="text-slate-600 grid grid-cols-2 gap-1 pt-1 italic">
+                <span>napisać → napiszę, napiszesz</span>
+                <span>zrobić → zrobię, zrobisz</span>
+                <span>kupić → kupię, kupisz</span>
+                <span>zjeść → zjem, zjesz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Grammar Matrix -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Tabela porównawcza aspektu i czasu przyszłego</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-300 text-slate-500">
+                  <th class="py-2 px-3 font-semibold">Aspekt czasownika</th>
+                  <th class="py-2 px-3 font-semibold">Przykład (Infinitive)</th>
+                  <th class="py-2 px-3 font-semibold">Czas Przyszły</th>
+                  <th class="py-2 px-3 font-semibold">Znaczenie / Kontekst</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <td class="py-2 px-3 font-medium">Niedokonany (proces)</td>
+                  <td class="py-2 px-3 italic">czytać</td>
+                  <td class="py-2 px-3 font-semibold text-indigo-700">będę czytać / będę czytała</td>
+                  <td class="py-2 px-3">Będę spędzać czas na czytaniu (długo).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-medium">Dokonany (rezultat)</td>
+                  <td class="py-2 px-3 italic">przeczytać</td>
+                  <td class="py-2 px-3 font-semibold text-emerald-700">przeczytam</td>
+                  <td class="py-2 px-3">Zakończę czytanie książki od A do Z.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: ZADANIE 1 -->
+    <div id="tab-content-ex1" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+          <div>
+            <h3 class="text-xl font-bold text-slate-800">Zadanie 1. Wybór formy (Złożony czy Prosty?)</h3>
+            <p class="text-xs text-slate-500 mt-1">Wybierz właściwą formę czasownika na podstawie kontekstu (proces vs rezultat).</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">6 punktów</span>
+        </div>
+
+        <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+          <div class="p-3.5 bg-slate-50 rounded-xl flex flex-wrap items-center gap-2 border border-slate-100" id="ex1-item-1">
+            <span>1. Od przyszłego tygodnia na pewno</span>
+            <select id="ex1-select-1" class="px-2.5 py-1 rounded-lg border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-indigo-500">
+              <option value="">-- wybierz --</option>
+              <option value="będę chodzić">będę chodzić</option>
+              <option value="pójdę">pójdę</option>
+            </select>
+            <span>na siłownię trzy razy w tygodniu.</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-xl flex flex-wrap items-center gap-2 border border-slate-100" id="ex1-item-2">
+            <span>2. Wieczorem na spokojnie</span>
+            <select id="ex1-select-2" class="px-2.5 py-1 rounded-lg border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-indigo-500">
+              <option value="">-- wybierz --</option>
+              <option value="będę czytać">będę czytać</option>
+              <option value="przeczytam">przeczytam</option>
+            </select>
+            <span>cały ten rozdział do końca.</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-xl flex flex-wrap items-center gap-2 border border-slate-100" id="ex1-item-3">
+            <span>3. Za dziesięć minut</span>
+            <select id="ex1-select-3" class="px-2.5 py-1 rounded-lg border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-indigo-500">
+              <option value="">-- wybierz --</option>
+              <option value="będzie zaczynać się">będzie zaczynać się</option>
+              <option value="zacznie się">zacznie się</option>
+            </select>
+            <span>spotkanie z zespołem.</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-xl flex flex-wrap items-center gap-2 border border-slate-100" id="ex1-item-4">
+            <span>4. Przez cały weekend</span>
+            <select id="ex1-select-4" class="px-2.5 py-1 rounded-lg border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-indigo-500">
+              <option value="">-- wybierz --</option>
+              <option value="będziemy przygotowywać">będziemy przygotowywać</option>
+              <option value="przygotujemy">przygotujemy</option>
+            </select>
+            <span>prezentację na projekt.</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-xl flex flex-wrap items-center gap-2 border border-slate-100" id="ex1-item-5">
+            <span>5. Jeśli wyjdziesz wcześniej, na pewno</span>
+            <select id="ex1-select-5" class="px-2.5 py-1 rounded-lg border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-indigo-500">
+              <option value="">-- wybierz --</option>
+              <option value="będziesz wracać">będziesz wracać</option>
+              <option value="wrócisz">wrócisz</option>
+            </select>
+            <span>bez stania w korkach.</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-xl flex flex-wrap items-center gap-2 border border-slate-100" id="ex1-item-6">
+            <span>6. Jutro po południu</span>
+            <select id="ex1-select-6" class="px-2.5 py-1 rounded-lg border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-indigo-500">
+              <option value="">-- wybierz --</option>
+              <option value="nie będę mieć">nie będę mieć</option>
+              <option value="nie mam">nie mam</option>
+            </select>
+            <span>czasu, bo mam trzy rozmowy.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ZADANIE 2 -->
+    <div id="tab-content-ex2" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+          <div>
+            <h3 class="text-xl font-bold text-slate-800">Zadanie 2. Zmień perspektywę (Przekształcenia)</h3>
+            <p class="text-xs text-slate-500 mt-1">Przekształć formę z bezokolicznikiem na formę osobową z rodzajami (lub odwrotnie).</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">5 punktów</span>
+        </div>
+
+        <div class="space-y-5 text-slate-700 text-sm sm:text-base">
+          <!-- Item 1 -->
+          <div class="p-4 bg-slate-50 rounded-xl space-y-2 border border-slate-100" id="ex2-wrapper-1">
+            <div class="text-xs font-semibold text-indigo-600 uppercase">1. (rodzaj żeński)</div>
+            <div class="text-slate-800 font-medium">Jutro rano będę dokładnie powtarzać słownictwo.</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span>→ Jutro rano</span>
+              <span class="gap-input">
+                <input type="text" id="ex2-input-1" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm min-w-[200px]" placeholder="będę powtarzała" />
+              </span>
+              <span>słownictwo.</span>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-4 bg-slate-50 rounded-xl space-y-2 border border-slate-100" id="ex2-wrapper-2">
+            <div class="text-xs font-semibold text-indigo-600 uppercase">2. (rodzaj męskoosobowy)</div>
+            <div class="text-slate-800 font-medium">Oni będą jutro pisali raport.</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span>→ Oni</span>
+              <span class="gap-input">
+                <input type="text" id="ex2-input-2" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm min-w-[200px]" placeholder="będą pisać" />
+              </span>
+              <span>jutro raport.</span>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-4 bg-slate-50 rounded-xl space-y-2 border border-slate-100" id="ex2-wrapper-3">
+            <div class="text-xs font-semibold text-indigo-600 uppercase">3. (rodzaj męski)</div>
+            <div class="text-slate-800 font-medium">Nie będę dzisiaj długo pracował nad tym tekstem.</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span>→ Nie</span>
+              <span class="gap-input">
+                <input type="text" id="ex2-input-3" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm min-w-[200px]" placeholder="będę pracować" />
+              </span>
+              <span>dzisiaj długo nad tym tekstem.</span>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="p-4 bg-slate-50 rounded-xl space-y-2 border border-slate-100" id="ex2-wrapper-4">
+            <div class="text-xs font-semibold text-indigo-600 uppercase">4. (rodzaj niemęskoosobowy)</div>
+            <div class="text-slate-800 font-medium">Dzieci będą wieczorem oglądały bajki.</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span>→ Dzieci</span>
+              <span class="gap-input">
+                <input type="text" id="ex2-input-4" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm min-w-[200px]" placeholder="będą oglądać" />
+              </span>
+              <span>wieczorem bajki.</span>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="p-4 bg-slate-50 rounded-xl space-y-2 border border-slate-100" id="ex2-wrapper-5">
+            <div class="text-xs font-semibold text-indigo-600 uppercase">5. (rodzaj żeński)</div>
+            <div class="text-slate-800 font-medium">Czy będziesz jutro siedziała w biurze?</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span>→ Czy</span>
+              <span class="gap-input">
+                <input type="text" id="ex2-input-5" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm min-w-[200px]" placeholder="będziesz siedzieć" />
+              </span>
+              <span>jutro w biurze?</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ZADANIE 3 (TEKST Z LUKAMI) -->
+    <div id="tab-content-ex3" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+          <div>
+            <h3 class="text-xl font-bold text-slate-800">Zadanie 3. Tekst z lukami: Plany na najbliższy tydzień</h3>
+            <p class="text-xs text-slate-500 mt-1">Uzupełnij luki w tekście odpowiednimi formami czasu przyszłego (złożonym lub prostym).</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">10 punktów</span>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+          <p class="text-slate-800 leading-relaxed sm:leading-loose text-base sm:text-lg">
+            W przyszłym tygodniu mam sporo planów. W poniedziałek rano na pewno 
+            <span class="gap-input" id="ex3-wrap-1">
+              <input type="text" id="ex3-input-1" placeholder="1. wstać (ja, r.ż.)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[140px]" />
+            </span> 
+            wcześnie, żeby zdążyć przed korkami. Przez całe przedpołudnie 
+            <span class="gap-input" id="ex3-wrap-2">
+              <input type="text" id="ex3-input-2" placeholder="2. pracować (ja, r.ż.)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[170px]" />
+            </span> 
+            nad nowym zestawieniem, a po południu 
+            <span class="gap-input" id="ex3-wrap-3">
+              <input type="text" id="ex3-input-3" placeholder="3. napisać (ja)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[130px]" />
+            </span> 
+            krótkie podsumowanie dla klienta. We wtorek wieczorem mój brat 
+            <span class="gap-input" id="ex3-wrap-4">
+              <input type="text" id="ex3-input-4" placeholder="4. przyjechać (on)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[140px]" />
+            </span> 
+            do miasta i razem 
+            <span class="gap-input" id="ex3-wrap-5">
+              <input type="text" id="ex3-input-5" placeholder="5. zjeść (my)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[120px]" />
+            </span> 
+            kolację na mieście. Wiem, że w środę nie 
+            <span class="gap-input" id="ex3-wrap-6">
+              <input type="text" id="ex3-input-6" placeholder="6. mieć (ja)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[140px]" />
+            </span> 
+            dużo wolnego czasu, ponieważ po południu 
+            <span class="gap-input" id="ex3-wrap-7">
+              <input type="text" id="ex3-input-7" placeholder="7. uczyć się (ja, r.ż.)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[180px]" />
+            </span> 
+            do testu. W piątek koledzy z zespołu 
+            <span class="gap-input" id="ex3-wrap-8">
+              <input type="text" id="ex3-input-8" placeholder="8. skończyć (oni)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[140px]" />
+            </span> 
+            już wszystkie zadania, więc w weekend wreszcie 
+            <span class="gap-input" id="ex3-wrap-9">
+              <input type="text" id="ex3-input-9" placeholder="9. odpoczywać (my, r.niem.)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[190px]" />
+            </span> 
+            bez wyrzutów sumienia. Mam nadzieję, że wszystko 
+            <span class="gap-input" id="ex3-wrap-10">
+              <input type="text" id="ex3-input-10" placeholder="10. udać się (ono)" class="px-2 py-1 text-center bg-white border-b-2 border-slate-300 text-sm font-semibold min-w-[130px]" />
+            </span> 
+            zgodnie z planem!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ZADANIE 4 (MINI-PISANIE) -->
+    <div id="tab-content-ex4" class="tab-content hidden">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-xl font-bold text-slate-800">Zadanie 4. Krótka wypowiedź: Plany na weekend</h3>
+          <p class="text-xs text-slate-500 mt-1">Napisz 2–3 zdania o swoich planach. Wykorzystaj co najmniej jedną formę <b>czasu przyszłego złożonego</b> i jedną formę <b>czasu przyszłego prostego</b>.</p>
+        </div>
+
+        <div class="space-y-4">
+          <textarea id="writing-area" rows="4" class="w-full p-4 rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500 text-slate-800 text-sm sm:text-base leading-relaxed" placeholder="Np. W sobotę rano będę odpoczywać po całym tygodniu. Po południu spotkam się ze znajomymi i zrobimy zakupy..."></textarea>
+          
+          <div id="writing-checklist" class="flex flex-wrap gap-3 text-xs">
+            <span id="check-zlozony" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-medium transition">
+              ⚪ Czas przyszły złożony (np. będę... / będziemy...)
+            </span>
+            <span id="check-prosty" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-medium transition">
+              ⚪ Czas przyszły prosty (np. zrobię, spotkam się, pojedziemy)
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Correct answers matrix
+    const answersEx1 = {
+      1: "będę chodzić",
+      2: "przeczytam",
+      3: "zacznie się",
+      4: "będziemy przygotowywać",
+      5: "wrócisz",
+      6: "nie będę mieć"
+    };
+
+    const answersEx2 = {
+      1: ["będę powtarzała"],
+      2: ["będą pisać"],
+      3: ["będę pracować"],
+      4: ["będą oglądać"],
+      5: ["będziesz siedzieć"]
+    };
+
+    const answersEx3 = {
+      1: ["wstanę"],
+      2: ["będę pracować", "będę pracowała"],
+      3: ["napiszę"],
+      4: ["przyjedzie"],
+      5: ["zjemy"],
+      6: ["będę mieć", "nie będę mieć"],
+      7: ["będę się uczyć", "będę uczyć się", "będę się uczyła", "będę uczyła się"],
+      8: ["skończą"],
+      9: ["będziemy odpoczywały", "będziemy odpoczywać"],
+      10: ["uda się"]
+    };
+
+    let activeTab = "rule";
+
+    // Tab Navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-slate-500');
+        });
+        e.target.classList.add('tab-active');
+        e.target.classList.remove('text-slate-500');
+
+        activeTab = e.target.dataset.tab;
+
+        document.querySelectorAll('.tab-content').forEach(content => {
+          content.classList.add('hidden');
+        });
+        document.getElementById(`tab-content-${activeTab}`).classList.remove('hidden');
+      });
+    });
+
+    // Normalize input text
+    function norm(str) {
+      if (!str) return '';
+      return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Real-time & full checking function
+    function checkAll() {
+      let totalPoints = 0;
+
+      // Check Ex 1
+      for (let i = 1; i <= 6; i++) {
+        const select = document.getElementById(`ex1-select-${i}`);
+        const val = select.value;
+        if (val === answersEx1[i]) {
+          select.classList.remove('is-incorrect');
+          select.classList.add('is-correct');
+          totalPoints++;
+        } else if (val !== "") {
+          select.classList.remove('is-correct');
+          select.classList.add('is-incorrect');
+        } else {
+          select.classList.remove('is-correct', 'is-incorrect');
+        }
+      }
+
+      // Check Ex 2
+      for (let i = 1; i <= 5; i++) {
+        const input = document.getElementById(`ex2-input-${i}`);
+        const val = norm(input.value);
+        const validList = answersEx2[i].map(norm);
+        if (validList.includes(val)) {
+          input.classList.remove('is-incorrect');
+          input.classList.add('is-correct');
+          totalPoints++;
+        } else if (val !== "") {
+          input.classList.remove('is-correct');
+          input.classList.add('is-incorrect');
+        } else {
+          input.classList.remove('is-correct', 'is-incorrect');
+        }
+      }
+
+      // Check Ex 3
+      for (let i = 1; i <= 10; i++) {
+        const input = document.getElementById(`ex3-input-${i}`);
+        const val = norm(input.value);
+        const validList = answersEx3[i].map(norm);
+        if (validList.includes(val)) {
+          input.classList.remove('is-incorrect');
+          input.classList.add('is-correct');
+          totalPoints++;
+        } else if (val !== "") {
+          input.classList.remove('is-correct');
+          input.classList.add('is-incorrect');
+        } else {
+          input.classList.remove('is-correct', 'is-incorrect');
+        }
+      }
+
+      // Update counters
+      document.getElementById('score-counter').textContent = totalPoints;
+
+      // Check Ex 4 Writing analysis
+      checkWriting();
+    }
+
+    // Auto-detect future verbs in Ex 4
+    function checkWriting() {
+      const text = norm(document.getElementById('writing-area').value);
+      const zlozonyTag = document.getElementById('check-zlozony');
+      const prostyTag = document.getElementById('check-prosty');
+
+      const zlozonyReg = /(będę|będziesz|będzie|będziemy|będziecie|będą)/i;
+      const prostyReg = /(zrobię|zrobimy|zrobisz|zrobi|zrobią|przeczytam|napiszę|wstanę|zje|zjemy|spotkam|spotkamy|pojadę|pojedziemy|wrócę|kupię|zobaczymy)/i;
+
+      if (zlozonyReg.test(text)) {
+        zlozonyTag.className = "px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-medium border border-emerald-300";
+        zlozonyTag.textContent = "🟢 Czas przyszły złożony wykryty!";
+      } else {
+        zlozonyTag.className = "px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-medium";
+        zlozonyTag.textContent = "⚪ Czas przyszły złożony (np. będę... / będziemy...)";
+      }
+
+      if (prostyReg.test(text)) {
+        prostyTag.className = "px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-medium border border-emerald-300";
+        prostyTag.textContent = "🟢 Czas przyszły prosty wykryty!";
+      } else {
+        prostyTag.className = "px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-medium";
+        prostyTag.textContent = "⚪ Czas przyszły prosty (np. zrobię, spotkam się, pojedziemy)";
+      }
+    }
+
+    // Reset All inputs
+    function resetAll() {
+      document.querySelectorAll('select').forEach(s => {
+        s.value = "";
+        s.classList.remove('is-correct', 'is-incorrect');
+      });
+      document.querySelectorAll('input[type="text"]').forEach(i => {
+        i.value = "";
+        i.classList.remove('is-correct', 'is-incorrect');
+      });
+      document.getElementById('writing-area').value = "";
+      checkWriting();
+      document.getElementById('score-counter').textContent = "0";
+    }
+
+    // Generate teacher summary for copy-pasting
+    function copyReport() {
+      checkAll();
+      const score = document.getElementById('score-counter').textContent;
+      const writingText = document.getElementById('writing-area').value || "(brak wypowiedzi)";
+
+      const report = 
+`--- RAPORT ZADANIA DOMOWEGO: CZAS PRZYSZŁY ---
+Wynik ćwiczeń testowych: ${score} / 21 punktów
+
+Krótka wypowiedź (Zadanie 4):
+"${writingText}"
+-----------------------------------------------`;
+
+      navigator.clipboard.writeText(report).then(() => {
+        alert("Raport został skopiowany do schowka! Możesz wysłać go swojemu nauczycielowi.");
+      }).catch(() => {
+        alert("Skopiowano raport:\n\n" + report);
+      });
+    }
+
+    // Listeners
+    document.querySelectorAll('select, input[type="text"]').forEach(el => {
+      el.addEventListener('input', checkAll);
+    });
+    document.getElementById('writing-area').addEventListener('input', checkWriting);
+    document.getElementById('check-all-btn').addEventListener('click', checkAll);
+    document.getElementById('reset-all-btn').addEventListener('click', resetAll);
+    document.getElementById('copy-report-btn').addEventListener('click', copyReport);
+
+    window.onload = checkAll;
+  </script>
+</body>
+</html>
