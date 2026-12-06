@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekcja interaktywna (A2 → B1): Koniugacja czasowników</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 940px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.3; }
+    h2 { margin: 0 0 10px; font-size: 1.22rem; color: var(--accent); line-height: 1.35; }
+    h3 { margin: 16px 0 8px; font-size: 1.04rem; line-height: 1.4; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    blockquote {
+      margin: 14px 0;
+      padding: 15px 18px;
+      border-left: 4px solid var(--accent);
+      background: #f8faff;
+      border-radius: 0 10px 10px 0;
+      font-size: 1rem;
+    }
+    .inline-story {
+      margin: 14px 0 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      background: #fafcff;
+      font-size: 1.02rem;
+      line-height: 1.95;
+    }
+    .inline-gap {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      vertical-align: baseline;
+      margin: 2px 3px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: #eef3fc;
+      border: 1px solid #c9d6ee;
+    }
+    .inline-gap.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .inline-gap.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .gap-num { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+    .gap-cue { font-size: 0.82rem; color: var(--muted); }
+    .inline-input {
+      width: 126px;
+      padding: 4px 8px;
+      border: 1px solid #9fb0c7;
+      border-radius: 6px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text);
+    }
+    .gap-mini-btn {
+      padding: 3px 7px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      background: #161d26;
+      color: #fff;
+    }
+    .gap-badge { font-size: 0.84rem; font-weight: 700; }
+    .inline-key {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e6b30;
+      margin-left: 2px;
+    }
+    body.show-keys .inline-key { display: inline; }
+    .inline-hints { margin-top: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+    .mini-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #fcfcfd; }
+    .rule-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.94rem; }
+    .rule-table th, .rule-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .rule-table th { background: #f8faff; color: var(--text); font-weight: 700; }
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
+    .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .q-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .q-status { font-size: 0.92rem; font-weight: 700; }
+    .q-prompt { font-weight: 500; margin-bottom: 10px; }
+    .q-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"]:not(.inline-input) { flex: 1 1 260px; padding: 9px 13px; border: 1px solid #b9c4d2; border-radius: 8px; font-size: 0.98rem; }
+    button { border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-dark { background: #161d26; color: #fff; }
+    .tf-btn.selected { background: var(--accent); color: #fff; }
+    .auto-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(198, 40, 40, 0.08);
+      border-left: 3px solid var(--err-bd);
+      color: #6f1616;
+      font-size: 0.92rem;
+    }
+    .auto-hint.visible { display: block; }
+    .q-meta { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, 0.14); font-size: 0.9rem; color: var(--muted); }
+    body.show-keys .q-meta { display: block; }
+    .dnd-sentence { font-size: 1.02rem; margin-bottom: 10px; }
+    .drop-slot {
+      display: inline-block;
+      min-width: 115px;
+      padding: 2px 10px;
+      margin: 0 4px;
+      border: 2px dashed var(--accent);
+      border-radius: 8px;
+      background: #f8faff;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+    }
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+    .drag-chip {
+      background: #eef2f7;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: grab;
+      user-select: none;
+    }
+    .drag-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .topics-list { margin: 8px 0 14px; padding-left: 20px; }
+    .topics-list li { margin-bottom: 8px; }
+    textarea { width: 100%; min-height: 110px; padding: 11px 13px; border: 1px solid #b9c4d2; border-radius: 8px; font-family: inherit; font-size: 0.98rem; }
+    .pic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+    .check-note { font-size: 0.92rem; color: var(--muted); }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 940px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Koniugacja czasowników w praktyce (A2 → egzamin B1)</h1>
+      <div class="meta-line">
+        <span class="pill">A2 → B1 • 90 min (1× w tygodniu)</span>
+        <span>Rozgrzewka (I grupa) • Reguła • Koniugacja • Drag &amp; Drop • Tekst (~150 słów) + Prawda/Fałsz</span>
+        <span>Wygenerowano: 2026-12-06 19:48</span>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze</button>
+        <button type="button" class="btn-soft" onclick="resetAll()">Wyczyść wszystko</button>
+      </div>
+    </div>
+
+    <section class="stage">
+      <h2>1. Rozgrzewka: powtórzenie I grupy koniugacji z domu</h2>
+      <p>Na początek spokojna rozgrzewka po pracy domowej z <strong>I grupy koniugacji (-ę / -esz)</strong> (np. <em>pisać, brać, iść, jechać</em>). Sprawdźmy, jak wchodzi w pamięć podstawa tematu i końcówki.</p>
+      
+            <div class="q-card" id="card_warmup_0">
+              <div class="q-top">
+                <span class="q-label">Zadanie 1</span>
+                <span class="q-status" id="st_warmup_0"></span>
+              </div>
+              <div class="q-prompt">1. [Dom — I grupa, ja] Zgodnie z zadaniem domowym: wstaw formę czasownika „pisać” dla „ja” (np. „Codziennie __________ krótką notatkę”).</div>
+              <div class="q-row">
+                <input type="text" id="in_warmup_0" placeholder="Wpisz formę z I grupy..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_warmup_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> 1-е лицо ед. ч. (&#x27;ja&#x27;) от &#x27;pisać&#x27; (I группа): чередование s → sz + окончание -ę → piszę.</div>
+                <div><strong>Klucz:</strong> piszę / pisze</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_warmup_1">
+              <div class="q-top">
+                <span class="q-label">Zadanie 2</span>
+                <span class="q-status" id="st_warmup_1"></span>
+              </div>
+              <div class="q-prompt">2. [Dom — I grupa, ty] Jak odmienisz „brać” dla formy „ty” (np. „Dlaczego __________ tak mało czasu na odpoczynek?”)?</div>
+              <div class="q-row">
+                <input type="text" id="in_warmup_1" placeholder="Wpisz formę z I grupy..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_warmup_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> В I группе перед -sz часто появляется -e- в основе: biorę → bierzesz.</div>
+                <div><strong>Klucz:</strong> bierzesz</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_warmup_2">
+              <div class="q-top">
+                <span class="q-label">Zadanie 3</span>
+                <span class="q-status" id="st_warmup_2"></span>
+              </div>
+              <div class="q-prompt">3. [Dom — I grupa, oni] Wstaw poprawną formę „iść” dla „oni” (np. „Wieczorem oni __________ na spacer”).</div>
+              <div class="q-row">
+                <input type="text" id="in_warmup_2" placeholder="Wpisz formę z I grupy..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_warmup_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Форма &#x27;oni&#x27; для &#x27;iść&#x27; (I группа): idą (в 1-м лице ед. ч. — idę).</div>
+                <div><strong>Klucz:</strong> idą / ida</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_warmup_3">
+              <div class="q-top">
+                <span class="q-label">Zadanie 4</span>
+                <span class="q-status" id="st_warmup_3"></span>
+              </div>
+              <div class="q-prompt">4. [Dom — I grupa, my] Jak brzmi „jechać” w formie „my” (np. „W sobotę my __________ pociągiem”)?</div>
+              <div class="q-row">
+                <input type="text" id="in_warmup_3" placeholder="Wpisz formę z I grupy..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_warmup_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Основа &#x27;jedz-&#x27; + окончание &#x27;-emy&#x27; для &#x27;my&#x27; → jedziemy.</div>
+                <div><strong>Klucz:</strong> jedziemy</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>2. Reguła: I grupa koniugacji i system form (A2 → B1)</h2>
+      <p>Na egzaminie B1 ważne jest pewne rozpoznawanie formy po osobie (<em>ja, ty, on/ona, my, wy, oni/one</em>) oraz uważność na zmiany w temacie w I grupie koniugacji.</p>
+      <blockquote>
+        „W domu <strong>piszę</strong> krótkie notatki, czasem <strong>biorę</strong> mniej spraw na raz, a na lekcję <strong>idę</strong> lub <strong>jadę</strong> spokojnie i bez pośpiechu.”
+      </blockquote>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h3>I grupa koniugacji (-ę / -esz) — główny punkt dzisiejszej lekcji</h3>
+          <p><strong>ja:</strong> -ę (<em>piszę, biorę, idę, jadę</em>)<br>
+          <strong>ty:</strong> -sz + samogłoska (<em>piszesz, bierzesz, idziesz, jedziesz</em>)<br>
+          <strong>on/ona/ono:</strong> -e (<em>pisze, bierze, idzie, jedzie</em>)<br>
+          <strong>my:</strong> -emy (<em>piszemy, bierzemy, idziemy, jedziemy</em>)<br>
+          <strong>wy:</strong> -ecie (<em>piszecie, bierzecie, idziecie, jedziecie</em>)<br>
+          <strong>oni/one:</strong> -ą (<em>piszą, biorą, idą, jadą</em>)</p>
+        </div>
+        <div class="mini-box">
+          <h3>Inne ważne czasowniki w praktyce A2 → B1</h3>
+          <p>• <strong>-ę / -isz (-ysz):</strong> <em>robić (robię, robisz, robią), mówić (mówię, mówisz, mówią)</em><br>
+          • <strong>-am / -asz:</strong> <em>powtarzać (powtarzam, powtarzasz, powtarzają), czytać</em><br>
+          • <strong>-m / -sz:</strong> <em>mieć (mam, masz, mają), wiedzieć (wiem, wiesz, wiedzą), rozumieć (rozumiem, rozumieją)</em></p>
+        </div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>Zasada / pułapka</th>
+            <th>Częsty błąd</th>
+            <th>Pewna forma</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I grupa: wymiany w temacie (<em>brać, iść, jechać</em>)</td>
+            <td>pomijanie <em>-e-</em> lub mieszanie <em>ja / ty / oni</em></td>
+            <td><em>biorę → <strong>bierzesz</strong>; idę → <strong>idziesz</strong> → <strong>idą</strong>; jadę → <strong>jedziesz</strong></em></td>
+          </tr>
+          <tr>
+            <td>3. osoba liczby mnogiej (<em>oni / one</em>)</td>
+            <td><em>„oni robzą” / „oni wiedzą”</em> z błędem odmiany</td>
+            <td><em>oni <strong>robią</strong>, oni <strong>wiedzą</strong>, oni <strong>rozumieją</strong></em></td>
+          </tr>
+          <tr>
+            <td>Łączenie z przeszłością i przyszłością na B1</td>
+            <td>mylenie osoby z rodzajem w czasie przeszłym</td>
+            <td><em>ja (kobieta) <strong>pracowałam</strong>; ja <strong>zrobię</strong></em></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="stage">
+      <h2>3. Ćwiczenie krok po kroku: dopasuj formę czasownika</h2>
+      <p>Wpisz właściwą formę w lukę. Jeśli pojawi się błąd, od razu zobaczysz spokojną podpowiedź.</p>
+      
+            <div class="q-card" id="card_conj_0">
+              <div class="q-top">
+                <span class="q-label">Zadanie 1</span>
+                <span class="q-status" id="st_conj_0"></span>
+              </div>
+              <div class="q-prompt">1. (Ja) Codziennie rano __________ (pisać — I grupa) krótkie notatki przed wyjściem z domu.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_0" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> 1-е лицо ед. ч. (&#x27;ja&#x27;) от &#x27;pisać&#x27; (I группа): piszę.</div>
+                <div><strong>Klucz:</strong> piszę / pisze</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_1">
+              <div class="q-top">
+                <span class="q-label">Zadanie 2</span>
+                <span class="q-status" id="st_conj_1"></span>
+              </div>
+              <div class="q-prompt">2. (Oni) Moi sąsiedzi bardzo dobrze __________ (rozumieć) po polsku i chętnie pomagają.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_1" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> 3-е лицо мн. ч. (&#x27;oni&#x27;) от &#x27;rozumieć&#x27; имеет форму на -eją → rozumieją.</div>
+                <div><strong>Klucz:</strong> rozumieją / rozumieja</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_2">
+              <div class="q-top">
+                <span class="q-label">Zadanie 3</span>
+                <span class="q-status" id="st_conj_2"></span>
+              </div>
+              <div class="q-prompt">3. (Ty — do kobiety) Dlaczego zawsze __________ (brać — I grupa) tak mało czasu na odpoczynek?</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_2" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> 2-е лицо ед. ч. (&#x27;ty&#x27;) от &#x27;brać&#x27; (I группа): bierzesz.</div>
+                <div><strong>Klucz:</strong> bierzesz</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_3">
+              <div class="q-top">
+                <span class="q-label">Zadanie 4</span>
+                <span class="q-status" id="st_conj_3"></span>
+              </div>
+              <div class="q-prompt">4. (My) Na każdych zajęciach powoli __________ (powtarzać) najważniejsze formy czasowników.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_3" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> 1-е лицо мн. ч. (&#x27;my&#x27;) от &#x27;powtarzać&#x27;: окончание -my → powtarzamy.</div>
+                <div><strong>Klucz:</strong> powtarzamy</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_4">
+              <div class="q-top">
+                <span class="q-label">Zadanie 5</span>
+                <span class="q-status" id="st_conj_4"></span>
+              </div>
+              <div class="q-prompt">5. (Ona) Pani Anna świetnie __________ (mówić) w dwóch językach obcych.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_4" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 4)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_4"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> 3-е лицо ед. ч. (&#x27;ona&#x27;) от &#x27;mówić&#x27;: mówi.</div>
+                <div><strong>Klucz:</strong> mówi / mowi</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_5">
+              <div class="q-top">
+                <span class="q-label">Zadanie 6</span>
+                <span class="q-status" id="st_conj_5"></span>
+              </div>
+              <div class="q-prompt">6. (Wy) Czy wy już __________ (wiedzieć), o której godzinie zaczyna się spotkanie?</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_5" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 5)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_5"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Для &#x27;wy&#x27; от глагола &#x27;wiedzieć&#x27; форма → wiecie.</div>
+                <div><strong>Klucz:</strong> wiecie</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_6">
+              <div class="q-top">
+                <span class="q-label">Zadanie 7</span>
+                <span class="q-status" id="st_conj_6"></span>
+              </div>
+              <div class="q-prompt">7. (Ja — kobieta, czas przeszły) W zeszłym tygodniu spokojnie __________ (pracować — r. żeński) w domu.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_6" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 6)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_6"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Прошедшее время, 1-е лицо ед. ч., род женский (&#x27;ja&#x27; — женщина) → pracowałam.</div>
+                <div><strong>Klucz:</strong> pracowałam / pracowalam</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_7">
+              <div class="q-top">
+                <span class="q-label">Zadanie 8</span>
+                <span class="q-status" id="st_conj_7"></span>
+              </div>
+              <div class="q-prompt">8. (Ja — przyszłość) W przyszłym tygodniu na pewno __________ (zrobić — dokonany) to zadanie bez pośpiechu.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_7" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 7)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_7"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Будущее время совершенного вида от &#x27;zrobić&#x27; для &#x27;ja&#x27; → zrobię.</div>
+                <div><strong>Klucz:</strong> zrobię / zrobie</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>4. Przeciąganie (Drag &amp; Drop): osoba i liczba</h2>
+      <p>Przeciągnij właściwą formę do zdania albo kliknij wybrane słowo.</p>
+      
+            <div class="q-card" id="card_dnd_0">
+              <div class="q-top">
+                <span class="q-label">Przeciągnij lub kliknij słowo • 1</span>
+                <span class="q-status" id="st_dnd_0"></span>
+              </div>
+              <div class="dnd-sentence">
+                <span>W każdy wtorek ja (mówi kobieta) </span>
+                <span class="drop-slot" id="slot_dnd_0" data-dnd="0">___</span>
+                <span> na lekcję języka polskiego.</span>
+              </div>
+              <div class="chip-bank" id="bank_dnd_0"><span class="drag-chip" draggable="true" data-dnd="0" data-val="chodzę">chodzę</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="chodzi">chodzi</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="chodzimy">chodzimy</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="chodzą">chodzą</span></div>
+              <div class="q-row" style="margin-top:8px;">
+                <button type="button" class="btn-dark" onclick="checkDnd(0)">Sprawdź</button>
+                <button type="button" class="btn-soft" onclick="clearDnd(0)">Wyczyść</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_dnd_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Подлежащее &#x27;ja&#x27; (1-е лицо ед. ч.) → chodzę.</div>
+                <div><strong>Klucz:</strong> chodzę</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_dnd_1">
+              <div class="q-top">
+                <span class="q-label">Przeciągnij lub kliknij słowo • 2</span>
+                <span class="q-status" id="st_dnd_1"></span>
+              </div>
+              <div class="dnd-sentence">
+                <span>Zwykle oni (sąsiedzi) </span>
+                <span class="drop-slot" id="slot_dnd_1" data-dnd="1">___</span>
+                <span> zakupy na lokalnym targu rano.</span>
+              </div>
+              <div class="chip-bank" id="bank_dnd_1"><span class="drag-chip" draggable="true" data-dnd="1" data-val="robią">robią</span>
+<span class="drag-chip" draggable="true" data-dnd="1" data-val="robi">robi</span>
+<span class="drag-chip" draggable="true" data-dnd="1" data-val="robimy">robimy</span>
+<span class="drag-chip" draggable="true" data-dnd="1" data-val="robisz">robisz</span></div>
+              <div class="q-row" style="margin-top:8px;">
+                <button type="button" class="btn-dark" onclick="checkDnd(1)">Sprawdź</button>
+                <button type="button" class="btn-soft" onclick="clearDnd(1)">Wyczyść</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_dnd_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Подлежащее &#x27;oni&#x27; (3-е лицо мн. ч.) → robią.</div>
+                <div><strong>Klucz:</strong> robią</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_dnd_2">
+              <div class="q-top">
+                <span class="q-label">Przeciągnij lub kliknij słowo • 3</span>
+                <span class="q-status" id="st_dnd_2"></span>
+              </div>
+              <div class="dnd-sentence">
+                <span>Kiedy my (grupa mieszana) </span>
+                <span class="drop-slot" id="slot_dnd_2" data-dnd="2">___</span>
+                <span> nowe słowa, zapisujemy je w zeszycie.</span>
+              </div>
+              <div class="chip-bank" id="bank_dnd_2"><span class="drag-chip" draggable="true" data-dnd="2" data-val="poznajemy">poznajemy</span>
+<span class="drag-chip" draggable="true" data-dnd="2" data-val="poznaję">poznaję</span>
+<span class="drag-chip" draggable="true" data-dnd="2" data-val="poznają">poznają</span>
+<span class="drag-chip" draggable="true" data-dnd="2" data-val="poznajesz">poznajesz</span></div>
+              <div class="q-row" style="margin-top:8px;">
+                <button type="button" class="btn-dark" onclick="checkDnd(2)">Sprawdź</button>
+                <button type="button" class="btn-soft" onclick="clearDnd(2)">Wyczyść</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_dnd_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Подлежащее &#x27;my&#x27; (1-е лицо мн. ч.) → poznajemy.</div>
+                <div><strong>Klucz:</strong> poznajemy</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_dnd_3">
+              <div class="q-top">
+                <span class="q-label">Przeciągnij lub kliknij słowo • 4</span>
+                <span class="q-status" id="st_dnd_3"></span>
+              </div>
+              <div class="dnd-sentence">
+                <span>Czy ty </span>
+                <span class="drop-slot" id="slot_dnd_3" data-dnd="3">___</span>
+                <span> gdzie znajduje się urząd miasta?</span>
+              </div>
+              <div class="chip-bank" id="bank_dnd_3"><span class="drag-chip" draggable="true" data-dnd="3" data-val="wiesz">wiesz</span>
+<span class="drag-chip" draggable="true" data-dnd="3" data-val="wie">wie</span>
+<span class="drag-chip" draggable="true" data-dnd="3" data-val="wiemy">wiemy</span>
+<span class="drag-chip" draggable="true" data-dnd="3" data-val="wiedzą">wiedzą</span></div>
+              <div class="q-row" style="margin-top:8px;">
+                <button type="button" class="btn-dark" onclick="checkDnd(3)">Sprawdź</button>
+                <button type="button" class="btn-soft" onclick="clearDnd(3)">Wyczyść</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_dnd_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Подлежащее &#x27;ty&#x27; (2-е лицо ед. ч.) от &#x27;wiedzieć&#x27; → wiesz.</div>
+                <div><strong>Klucz:</strong> wiesz</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>5. Tekst (~150 słów) w stylu B1: wpisz formy bezpośrednio w tekście</h2>
+      <p>Czytaj tekst po kolei i wpisuj brakujące formy od razu w okienka [1]–[8]. Możesz sprawdzić pojedynczą lukę przyciskiem „OK” albo kliknąć „Sprawdź tekst”.</p>
+      <div class="inline-story">„Pani Halina co tydzień <span class="inline-gap" id="gap_cloze_0"><span class="gap-num">[1]</span><span class="gap-cue">(chodzić — ona)</span><input type="text" class="inline-input" id="in_cloze_0" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 0)">OK</button><span class="gap-badge" id="badge_cloze_0"></span><span class="inline-key">→ chodzi</span></span> na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1. Na początku nie wszystko od razu <span class="inline-gap" id="gap_cloze_1"><span class="gap-num">[2]</span><span class="gap-cue">(rozumieć — ona)</span><input type="text" class="inline-input" id="in_cloze_1" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 1)">OK</button><span class="gap-badge" id="badge_cloze_1"></span><span class="inline-key">→ rozumie</span></span>, ale nie poddaje się i działa spokojnie. W domu codziennie <span class="inline-gap" id="gap_cloze_2"><span class="gap-num">[3]</span><span class="gap-cue">(powtarzać — ona)</span><input type="text" class="inline-input" id="in_cloze_2" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 2)">OK</button><span class="gap-badge" id="badge_cloze_2"></span><span class="inline-key">→ powtarza</span></span> słownictwo i czyta krótkie teksty na głos. Kiedy spotyka inne osoby na kursie, razem <span class="inline-gap" id="gap_cloze_3"><span class="gap-num">[4]</span><span class="gap-cue">(rozmawiać — oni/one)</span><input type="text" class="inline-input" id="in_cloze_3" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 3)">OK</button><span class="gap-badge" id="badge_cloze_3"></span><span class="inline-key">→ rozmawiają</span></span> o codziennych sprawach. Nauczycielka zawsze <span class="inline-gap" id="gap_cloze_4"><span class="gap-num">[5]</span><span class="gap-cue">(tłumaczyć — ona)</span><input type="text" class="inline-input" id="in_cloze_4" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 4)">OK</button><span class="gap-badge" id="badge_cloze_4"></span><span class="inline-key">→ tłumaczy</span></span> trudniejsze zasady krok po kroku i podaje jasne przykłady. Dzięki temu Halina już teraz <span class="inline-gap" id="gap_cloze_5"><span class="gap-num">[6]</span><span class="gap-cue">(widzieć — ona)</span><input type="text" class="inline-input" id="in_cloze_5" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 5)">OK</button><span class="gap-badge" id="badge_cloze_5"></span><span class="inline-key">→ widzi</span></span>, że robi stały postęp. W zeszłym miesiącu <span class="inline-gap" id="gap_cloze_6"><span class="gap-num">[7]</span><span class="gap-cue">(wyjechać — r. żeński)</span><input type="text" class="inline-input" id="in_cloze_6" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 6)">OK</button><span class="gap-badge" id="badge_cloze_6"></span><span class="inline-key">→ wyjechała</span></span> na krótki wyjazd i bez problemu zamówiła kawę po polsku. Wie, że jeśli będzie ćwiczyć regularnie, wkrótce <span class="inline-gap" id="gap_cloze_7"><span class="gap-num">[8]</span><span class="gap-cue">(zdać — dokonany, ona)</span><input type="text" class="inline-input" id="in_cloze_7" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 7)">OK</button><span class="gap-badge" id="badge_cloze_7"></span><span class="inline-key">→ zda</span></span> egzamin na poziomie B1.”</div>
+      <div class="q-row">
+        <button type="button" class="btn-dark" onclick="checkAllCloze()">Sprawdź tekst</button>
+      </div>
+      <div class="inline-hints" id="inlineHintsBox">
+        <div class="auto-hint" id="auto_hint_cloze_0"></div><div class="q-meta"><strong>Luka [1]:</strong> 3-е лицо ед. ч. (&#x27;Pani Halina&#x27;, ona), регулярное действие (&#x27;co tydzień&#x27;) → chodzi. (<strong>Klucz:</strong> chodzi)</div>
+<div class="auto-hint" id="auto_hint_cloze_1"></div><div class="q-meta"><strong>Luka [2]:</strong> 3-е лицо ед. ч. (&#x27;ona&#x27;) от &#x27;rozumieć&#x27; → rozumie. (<strong>Klucz:</strong> rozumie)</div>
+<div class="auto-hint" id="auto_hint_cloze_2"></div><div class="q-meta"><strong>Luka [3]:</strong> 3-е лицо ед. ч. (&#x27;ona&#x27;) от &#x27;powtarzać&#x27; → powtarza. (<strong>Klucz:</strong> powtarza)</div>
+<div class="auto-hint" id="auto_hint_cloze_3"></div><div class="q-meta"><strong>Luka [4]:</strong> 3-е лицо мн. ч. (&#x27;oni/one&#x27;) от &#x27;rozmawiać&#x27; → rozmawiają. (<strong>Klucz:</strong> rozmawiają / rozmawiaja)</div>
+<div class="auto-hint" id="auto_hint_cloze_4"></div><div class="q-meta"><strong>Luka [5]:</strong> 3-е лицо ед. ч. (&#x27;nauczycielka&#x27;, ona) от &#x27;tłumaczyć&#x27; → tłumaczy. (<strong>Klucz:</strong> tłumaczy / tlumaczy)</div>
+<div class="auto-hint" id="auto_hint_cloze_5"></div><div class="q-meta"><strong>Luka [6]:</strong> 3-е лицо ед. ч. (&#x27;Halina&#x27;, ona) от &#x27;widzieć&#x27; → widzi. (<strong>Klucz:</strong> widzi)</div>
+<div class="auto-hint" id="auto_hint_cloze_6"></div><div class="q-meta"><strong>Luka [7]:</strong> Прошедшее время, род женский (&#x27;Halina&#x27;, ona), завершённый факт → wyjechała. (<strong>Klucz:</strong> wyjechała / wyjechala)</div>
+<div class="auto-hint" id="auto_hint_cloze_7"></div><div class="q-meta"><strong>Luka [8]:</strong> Будущее время совершенного вида от &#x27;zdać&#x27; для &#x27;ona&#x27; → zda. (<strong>Klucz:</strong> zda)</div>
+      </div>
+
+      <h3>5B. Prawda czy Fałsz?</h3>
+      
+            <div class="q-card" id="card_tf_0">
+              <div class="q-top">
+                <span class="q-label">Prawda / Fałsz • 1</span>
+                <span class="q-status" id="st_tf_0"></span>
+              </div>
+              <div class="q-prompt">1. Pani Halina chodzi na zajęcia co tydzień i przygotowuje się do egzaminu B1.</div>
+              <div class="q-row">
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_0_Prawda" onclick="selectTf(0, 'Prawda')">Prawda</button>
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_0_Fałsz" onclick="selectTf(0, 'Fałsz')">Fałsz</button>
+                <button type="button" class="btn-dark" onclick="checkTf(0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tf_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> В первом предложении прямо сказано: &#x27;Pani Halina co tydzień chodzi na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1&#x27;.</div>
+                <div><strong>Klucz:</strong> Prawda</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tf_1">
+              <div class="q-top">
+                <span class="q-label">Prawda / Fałsz • 2</span>
+                <span class="q-status" id="st_tf_1"></span>
+              </div>
+              <div class="q-prompt">2. Halina zrezygnowała z nauki, bo od razu wszystko rozumiała.</div>
+              <div class="q-row">
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_1_Prawda" onclick="selectTf(1, 'Prawda')">Prawda</button>
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_1_Fałsz" onclick="selectTf(1, 'Fałsz')">Fałsz</button>
+                <button type="button" class="btn-dark" onclick="checkTf(1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tf_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Неверно: сначала она не всё понимала сразу, но не сдаётся и продолжает заниматься (&#x27;nie wszystko od razu rozumie, ale nie poddaje się&#x27;).</div>
+                <div><strong>Klucz:</strong> Fałsz</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tf_2">
+              <div class="q-top">
+                <span class="q-label">Prawda / Fałsz • 3</span>
+                <span class="q-status" id="st_tf_2"></span>
+              </div>
+              <div class="q-prompt">3. W domu Halina codziennie powtarza słownictwo i czyta krótkie teksty na głos.</div>
+              <div class="q-row">
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_2_Prawda" onclick="selectTf(2, 'Prawda')">Prawda</button>
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_2_Fałsz" onclick="selectTf(2, 'Fałsz')">Fałsz</button>
+                <button type="button" class="btn-dark" onclick="checkTf(2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tf_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Да: &#x27;W domu codziennie powtarza słownictwo i czyta krótkie teksty na głos&#x27;.</div>
+                <div><strong>Klucz:</strong> Prawda</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tf_3">
+              <div class="q-top">
+                <span class="q-label">Prawda / Fałsz • 4</span>
+                <span class="q-status" id="st_tf_3"></span>
+              </div>
+              <div class="q-prompt">4. Podczas zeszłomiesięcznego wyjazdu Halina w ogóle nie mówiła po polsku.</div>
+              <div class="q-row">
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_3_Prawda" onclick="selectTf(3, 'Prawda')">Prawda</button>
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_3_Fałsz" onclick="selectTf(3, 'Fałsz')">Fałsz</button>
+                <button type="button" class="btn-dark" onclick="checkTf(3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tf_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Неверно: она без проблем заказала кофе по-польски (&#x27;bez problemu zamówiła kawę po polsku&#x27;).</div>
+                <div><strong>Klucz:</strong> Fałsz</div>
+              </div>
+            </div>
+            
+      <h3>5C. Pytania do tekstu</h3>
+      
+            <div class="q-card" id="card_tq_0">
+              <div class="q-top">
+                <span class="q-label">Zadanie 1</span>
+                <span class="q-status" id="st_tq_0"></span>
+              </div>
+              <div class="q-prompt">1. Dlaczego pani Halina chodzi na zajęcia językowe?</div>
+              <div class="q-row">
+                <input type="text" id="in_tq_0" placeholder="Wpisz krótką odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('tq', 0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tq_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Она готовится к экзамену уровня B1 (&#x27;przygotowuje się do egzaminu B1&#x27;).</div>
+                <div><strong>Klucz:</strong> egzamin / egzaminu / b1</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tq_1">
+              <div class="q-top">
+                <span class="q-label">Zadanie 2</span>
+                <span class="q-status" id="st_tq_1"></span>
+              </div>
+              <div class="q-prompt">2. Co Halina robi codziennie w domu?</div>
+              <div class="q-row">
+                <input type="text" id="in_tq_1" placeholder="Wpisz krótką odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('tq', 1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tq_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Она повторяет слова и читает короткие тексты вслух (&#x27;powtarza słownictwo i czyta krótkie teksty na głos&#x27;).</div>
+                <div><strong>Klucz:</strong> powtarza / słownictwo / czyta</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tq_2">
+              <div class="q-top">
+                <span class="q-label">Zadanie 3</span>
+                <span class="q-status" id="st_tq_2"></span>
+              </div>
+              <div class="q-prompt">3. Co pomoże jej wkrótce zdać egzamin na poziomie B1?</div>
+              <div class="q-row">
+                <input type="text" id="in_tq_2" placeholder="Wpisz krótką odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('tq', 2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tq_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Регулярная практика (&#x27;jeśli będzie ćwiczyć regularnie&#x27;).</div>
+                <div><strong>Klucz:</strong> ćwiczyć / regularnie / cwiczyc</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>6. Mówienie i pisanie (format B1) + plan nauki raz w tygodniu</h2>
+      <ul class="topics-list">
+        <li>1. [Temat w stylu B1 — nauka i codzienne nawyki] Jak wygląda Twój typowy dzień lub tydzień nauki? Co pomaga Ci najlepiej zapamiętywać nowe formy?</li>
+<li>2. [Temat w stylu B1 — ważne decyzje i plany] Opowiedz o jednej rzeczy, którą w tym roku już udało się zrobić, i o jednym planie na najbliższe miesiące.</li>
+<li>3. [Temat w stylu B1 — codzienne sytuacje w mieście/urzędzie] Jakie sytuacje w życiu codziennym po polsku sprawiają Ci najwięcej pewności, a w których wolisz mieć pod ręką gotowe zwroty?</li>
+      </ul>
+      <textarea id="txt_speaking" placeholder="Napisz 4–6 zdań po polsku (np. o swoim rytmie nauki, codziennych sprawach i planach na egzamin B1)..."></textarea>
+      <div class="pic-actions">
+        <button type="button" class="btn-soft" onclick="checkSpeakingNote()">Sprawdź formy w wypowiedzi</button>
+        <span class="check-note" id="fb_speaking"></span>
+      </div>
+      <h3 style="margin-top:16px;">Wskazówki metodyczne: nauka 1× w tygodniu (90 min)</h3>
+      <ul>
+        <li><strong>Ритм 90 минут раз в неделю (без перегрузки):</strong> Делите занятие на короткие отрезки по 15–20 минут с небольшой паузой: разогрев по домашнему заданию → правило → тренировка форм → связный текст → живая речь. Лучше закрепить базовые глаголы до уверенного узнавания, чем пытаться заучить всё за один вечер.</li>
+<li><strong>Опора на I группу и окончания (A2 → B1):</strong> Всегда проверяйте связку: кто действует (<em>ja, ty, on/ona, my, wy, oni/one</em>) → какое окончание (<em>-ę/-m, -sz, —, -my, -cie, -ą/-ją</em>) → не изменилась ли гласная или согласная в основе (<em>biorę, bierzesz, piszę, piszesz, idą</em>).</li>
+<li><strong>План повторения между уроками (5–10 минут в день):</strong> Между встречами раз в неделю достаточно проговорить вслух 3–4 коротких предложения о своём дне и перечитать текст из урока. На экзамене B1 ценится ясная, правильная грамматика в простых и сложных бытовых фразах.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <strong id="scoreBox">Wynik: 0 / 0</strong>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"warmup": [{"prompt": "1. [Dom — I grupa, ja] Zgodnie z zadaniem domowym: wstaw formę czasownika „pisać” dla „ja” (np. „Codziennie __________ krótką notatkę”).", "answers": ["piszę", "pisze"], "hint": "1-е лицо ед. ч. ('ja') от 'pisać' (I группа): чередование s → sz + окончание -ę → piszę."}, {"prompt": "2. [Dom — I grupa, ty] Jak odmienisz „brać” dla formy „ty” (np. „Dlaczego __________ tak mało czasu na odpoczynek?”)?", "answers": ["bierzesz"], "hint": "В I группе перед -sz часто появляется -e- в основе: biorę → bierzesz."}, {"prompt": "3. [Dom — I grupa, oni] Wstaw poprawną formę „iść” dla „oni” (np. „Wieczorem oni __________ na spacer”).", "answers": ["idą", "ida"], "hint": "Форма 'oni' для 'iść' (I группа): idą (в 1-м лице ед. ч. — idę)."}, {"prompt": "4. [Dom — I grupa, my] Jak brzmi „jechać” w formie „my” (np. „W sobotę my __________ pociągiem”)?", "answers": ["jedziemy"], "hint": "Основа 'jedz-' + окончание '-emy' для 'my' → jedziemy."}], "conj": [{"prompt": "1. (Ja) Codziennie rano __________ (pisać — I grupa) krótkie notatki przed wyjściem z domu.", "answers": ["piszę", "pisze"], "hint": "1-е лицо ед. ч. ('ja') от 'pisać' (I группа): piszę."}, {"prompt": "2. (Oni) Moi sąsiedzi bardzo dobrze __________ (rozumieć) po polsku i chętnie pomagają.", "answers": ["rozumieją", "rozumieja"], "hint": "3-е лицо мн. ч. ('oni') от 'rozumieć' имеет форму на -eją → rozumieją."}, {"prompt": "3. (Ty — do kobiety) Dlaczego zawsze __________ (brać — I grupa) tak mało czasu na odpoczynek?", "answers": ["bierzesz"], "hint": "2-е лицо ед. ч. ('ty') от 'brać' (I группа): bierzesz."}, {"prompt": "4. (My) Na każdych zajęciach powoli __________ (powtarzać) najważniejsze formy czasowników.", "answers": ["powtarzamy"], "hint": "1-е лицо мн. ч. ('my') от 'powtarzać': окончание -my → powtarzamy."}, {"prompt": "5. (Ona) Pani Anna świetnie __________ (mówić) w dwóch językach obcych.", "answers": ["mówi", "mowi"], "hint": "3-е лицо ед. ч. ('ona') от 'mówić': mówi."}, {"prompt": "6. (Wy) Czy wy już __________ (wiedzieć), o której godzinie zaczyna się spotkanie?", "answers": ["wiecie"], "hint": "Для 'wy' от глагола 'wiedzieć' форма → wiecie."}, {"prompt": "7. (Ja — kobieta, czas przeszły) W zeszłym tygodniu spokojnie __________ (pracować — r. żeński) w domu.", "answers": ["pracowałam", "pracowalam"], "hint": "Прошедшее время, 1-е лицо ед. ч., род женский ('ja' — женщина) → pracowałam."}, {"prompt": "8. (Ja — przyszłość) W przyszłym tygodniu na pewno __________ (zrobić — dokonany) to zadanie bez pośpiechu.", "answers": ["zrobię", "zrobie"], "hint": "Будущее время совершенного вида от 'zrobić' для 'ja' → zrobię."}], "dnd": [{"id": "dnd1", "before": "W każdy wtorek ja (mówi kobieta) ", "after": " na lekcję języka polskiego.", "options": ["chodzę", "chodzi", "chodzimy", "chodzą"], "answers": ["chodzę"], "hint": "Подлежащее 'ja' (1-е лицо ед. ч.) → chodzę."}, {"id": "dnd2", "before": "Zwykle oni (sąsiedzi) ", "after": " zakupy na lokalnym targu rano.", "options": ["robią", "robi", "robimy", "robisz"], "answers": ["robią"], "hint": "Подлежащее 'oni' (3-е лицо мн. ч.) → robią."}, {"id": "dnd3", "before": "Kiedy my (grupa mieszana) ", "after": " nowe słowa, zapisujemy je w zeszycie.", "options": ["poznajemy", "poznaję", "poznają", "poznajesz"], "answers": ["poznajemy"], "hint": "Подлежащее 'my' (1-е лицо мн. ч.) → poznajemy."}, {"id": "dnd4", "before": "Czy ty ", "after": " gdzie znajduje się urząd miasta?", "options": ["wiesz", "wie", "wiemy", "wiedzą"], "answers": ["wiesz"], "hint": "Подлежащее 'ty' (2-е лицо ед. ч.) от 'wiedzieć' → wiesz."}], "cloze": [{"num": 1, "cue": "chodzić — ona", "answers": ["chodzi"], "hint": "3-е лицо ед. ч. ('Pani Halina', ona), регулярное действие ('co tydzień') → chodzi."}, {"num": 2, "cue": "rozumieć — ona", "answers": ["rozumie"], "hint": "3-е лицо ед. ч. ('ona') от 'rozumieć' → rozumie."}, {"num": 3, "cue": "powtarzać — ona", "answers": ["powtarza"], "hint": "3-е лицо ед. ч. ('ona') от 'powtarzać' → powtarza."}, {"num": 4, "cue": "rozmawiać — oni/one", "answers": ["rozmawiają", "rozmawiaja"], "hint": "3-е лицо мн. ч. ('oni/one') от 'rozmawiać' → rozmawiają."}, {"num": 5, "cue": "tłumaczyć — ona", "answers": ["tłumaczy", "tlumaczy"], "hint": "3-е лицо ед. ч. ('nauczycielka', ona) от 'tłumaczyć' → tłumaczy."}, {"num": 6, "cue": "widzieć — ona", "answers": ["widzi"], "hint": "3-е лицо ед. ч. ('Halina', ona) от 'widzieć' → widzi."}, {"num": 7, "cue": "wyjechać — r. żeński", "answers": ["wyjechała", "wyjechala"], "hint": "Прошедшее время, род женский ('Halina', ona), завершённый факт → wyjechała."}, {"num": 8, "cue": "zdać — dokonany, ona", "answers": ["zda"], "hint": "Будущее время совершенного вида от 'zdać' для 'ona' → zda."}], "tf": [{"statement": "1. Pani Halina chodzi na zajęcia co tydzień i przygotowuje się do egzaminu B1.", "correct": "Prawda", "hint": "В первом предложении прямо сказано: 'Pani Halina co tydzień chodzi na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1'."}, {"statement": "2. Halina zrezygnowała z nauki, bo od razu wszystko rozumiała.", "correct": "Fałsz", "hint": "Неверно: сначала она не всё понимала сразу, но не сдаётся и продолжает заниматься ('nie wszystko od razu rozumie, ale nie poddaje się')."}, {"statement": "3. W domu Halina codziennie powtarza słownictwo i czyta krótkie teksty na głos.", "correct": "Prawda", "hint": "Да: 'W domu codziennie powtarza słownictwo i czyta krótkie teksty na głos'."}, {"statement": "4. Podczas zeszłomiesięcznego wyjazdu Halina w ogóle nie mówiła po polsku.", "correct": "Fałsz", "hint": "Неверно: она без проблем заказала кофе по-польски ('bez problemu zamówiła kawę po polsku')."}], "tq": [{"prompt": "1. Dlaczego pani Halina chodzi na zajęcia językowe?", "answers": ["egzamin", "egzaminu", "b1", "przygotowuje"], "hint": "Она готовится к экзамену уровня B1 ('przygotowuje się do egzaminu B1')."}, {"prompt": "2. Co Halina robi codziennie w domu?", "answers": ["powtarza", "słownictwo", "czyta", "teksty", "slownictwo"], "hint": "Она повторяет слова и читает короткие тексты вслух ('powtarza słownictwo i czyta krótkie teksty na głos')."}, {"prompt": "3. Co pomoże jej wkrótce zdać egzamin na poziomie B1?", "answers": ["ćwiczyć", "regularnie", "cwiczyc", "ćwiczenia", "nauka"], "hint": "Регулярная практика ('jeśli będzie ćwiczyć regularnie')."}]};
+    const STORAGE_KEY = "koniugacja_a2_b1_lesson_v3";
+    const dndState = DATA.dnd.map(() => "");
+    const tfState = DATA.tf.map(() => "");
+
+    function norm(s) {
+      return (s || "")
+        .toLowerCase()
+        .replace(/[.,!?;:()„”"']/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function showAutoHint(qid, isOk, hintText) {
+      const box = document.getElementById("auto_hint_" + qid);
+      if (!box) return;
+      if (isOk) {
+        box.classList.remove("visible");
+        box.textContent = "";
+      } else {
+        box.classList.add("visible");
+        box.innerHTML = "<strong>Podpowiedź przy błędzie:</strong> " + hintText;
+      }
+    }
+
+    function isTextAnswerOk(item, rawInput) {
+      const val = norm(rawInput);
+      if (!val) return false;
+      const allowed = (item.answers || []).map(norm);
+      if (allowed.includes(val)) return true;
+      return allowed.some((ans) => ans.length >= 4 && val.includes(ans));
+    }
+
+    function checkInputItem(group, idx) {
+      const item = DATA[group][idx];
+      const qid = group + "_" + idx;
+      const inp = document.getElementById("in_" + qid);
+      const ok = isTextAnswerOk(item, inp.value);
+
+      if (group === "cloze") {
+        const wrap = document.getElementById("gap_" + qid);
+        const badge = document.getElementById("badge_" + qid);
+        wrap.classList.remove("ok", "err");
+        if (ok) {
+          wrap.classList.add("ok");
+          badge.textContent = "✓";
+          badge.style.color = "#1e6b30";
+        } else {
+          wrap.classList.add("err");
+          badge.textContent = "✕";
+          badge.style.color = "#b71c1c";
+        }
+      } else {
+        const card = document.getElementById("card_" + qid);
+        const st = document.getElementById("st_" + qid);
+        card.classList.remove("ok", "err");
+        if (ok) {
+          card.classList.add("ok");
+          st.textContent = "✓ Dobrze";
+          st.style.color = "#1e6b30";
+        } else {
+          card.classList.add("err");
+          st.textContent = "✕ Błąd";
+          st.style.color = "#b71c1c";
+        }
+      }
+
+      showAutoHint(qid, ok, item.hint);
+      saveAll();
+      updateScore();
+    }
+
+    function checkAllCloze() {
+      DATA.cloze.forEach((_, i) => checkInputItem("cloze", i));
+    }
+
+    function pickChip(idx, val) {
+      setDndValue(idx, val);
+    }
+
+    function setDndValue(idx, val) {
+      dndState[idx] = val;
+      const slot = document.getElementById("slot_dnd_" + idx);
+      slot.textContent = val || "___";
+      const bank = document.getElementById("bank_dnd_" + idx);
+      bank.querySelectorAll(".drag-chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.val === val);
+      });
+      saveAll();
+    }
+
+    function clearDnd(idx) {
+      setDndValue(idx, "");
+      document.getElementById("card_dnd_" + idx).classList.remove("ok", "err");
+      document.getElementById("st_dnd_" + idx).textContent = "";
+      showAutoHint("dnd_" + idx, true, "");
+      updateScore();
+    }
+
+    function checkDnd(idx) {
+      const item = DATA.dnd[idx];
+      const val = norm(dndState[idx]);
+      const card = document.getElementById("card_dnd_" + idx);
+      const st = document.getElementById("st_dnd_" + idx);
+      const ok = val.length > 0 && item.answers.map(norm).includes(val);
+
+      card.classList.remove("ok", "err");
+      if (ok) {
+        card.classList.add("ok");
+        st.textContent = "✓ Dobrze";
+        st.style.color = "#1e6b30";
+      } else {
+        card.classList.add("err");
+        st.textContent = "✕ Błąd";
+        st.style.color = "#b71c1c";
+      }
+      showAutoHint("dnd_" + idx, ok, item.hint);
+      saveAll();
+      updateScore();
+    }
+
+    function selectTf(idx, choice) {
+      tfState[idx] = choice;
+      ["Prawda", "Fałsz"].forEach((opt) => {
+        const btn = document.getElementById("btn_tf_" + idx + "_" + opt);
+        if (btn) btn.classList.toggle("selected", opt === choice);
+      });
+      saveAll();
+    }
+
+    function checkTf(idx) {
+      const item = DATA.tf[idx];
+      const chosen = tfState[idx];
+      const card = document.getElementById("card_tf_" + idx);
+      const st = document.getElementById("st_tf_" + idx);
+      const ok = chosen === item.correct;
+
+      card.classList.remove("ok", "err");
+      if (ok) {
+        card.classList.add("ok");
+        st.textContent = "✓ Dobrze";
+        st.style.color = "#1e6b30";
+      } else {
+        card.classList.add("err");
+        st.textContent = "✕ Błąd";
+        st.style.color = "#b71c1c";
+      }
+      showAutoHint("tf_" + idx, ok, item.hint);
+      saveAll();
+      updateScore();
+    }
+
+    function checkAll() {
+      ["warmup", "conj", "cloze", "tq"].forEach((grp) => {
+        DATA[grp].forEach((_, i) => checkInputItem(grp, i));
+      });
+      DATA.dnd.forEach((_, i) => checkDnd(i));
+      DATA.tf.forEach((_, i) => checkTf(i));
+    }
+
+    function updateScore() {
+      let ok = 0;
+      let total = 0;
+      ["warmup", "conj", "cloze", "tq"].forEach((grp) => {
+        DATA[grp].forEach((it, i) => {
+          total += 1;
+          if (isTextAnswerOk(it, document.getElementById("in_" + grp + "_" + i).value)) ok += 1;
+        });
+      });
+      DATA.dnd.forEach((it, i) => {
+        total += 1;
+        if (norm(dndState[i]).length > 0 && it.answers.map(norm).includes(norm(dndState[i]))) ok += 1;
+      });
+      DATA.tf.forEach((it, i) => {
+        total += 1;
+        if (tfState[i] === it.correct) ok += 1;
+      });
+      document.getElementById("scoreBox").textContent = "Wynik: " + ok + " / " + total;
+    }
+
+    function checkSpeakingNote() {
+      const raw = document.getElementById("txt_speaking").value || "";
+      const words = norm(raw).split(" ").filter(Boolean);
+      const pluralEndings = words.filter((w) => /(emy|ecie|ają|ją|amy|acie)$/.test(w) && w.length >= 4);
+      const pastOrFuture = words.filter((w) =>
+        /(łem|łam|łeś|łaś|liśmy|łyśmy|li|ły)$/.test(w) && w.length >= 4 ||
+        ["będę", "będziesz", "będzie", "będziemy", "będą", "zrobię", "zdam"].includes(w)
+      );
+      const sentences = raw.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).length;
+      document.getElementById("fb_speaking").textContent =
+        "Zdań: " + sentences +
+        " • Formy z końcówkami mnogimi/osobowymi: " + pluralEndings.length +
+        " • Formy przeszłe/przyszłe: " + pastOrFuture.length;
+      saveAll();
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function saveAll() {
+      const state = {
+        warmup: DATA.warmup.map((_, i) => document.getElementById("in_warmup_" + i).value),
+        conj: DATA.conj.map((_, i) => document.getElementById("in_conj_" + i).value),
+        dnd: [...dndState],
+        cloze: DATA.cloze.map((_, i) => document.getElementById("in_cloze_" + i).value),
+        tf: [...tfState],
+        tq: DATA.tq.map((_, i) => document.getElementById("in_tq_" + i).value),
+        speaking: document.getElementById("txt_speaking").value,
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadAll() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        ["warmup", "conj", "cloze", "tq"].forEach((grp) => {
+          (st[grp] || []).forEach((v, i) => {
+            const el = document.getElementById("in_" + grp + "_" + i);
+            if (el) el.value = v;
+          });
+        });
+        (st.dnd || []).forEach((v, i) => { if (v) setDndValue(i, v); });
+        (st.tf || []).forEach((v, i) => { if (v) selectTf(i, v); });
+        if (st.speaking) document.getElementById("txt_speaking").value = st.speaking;
+      } catch (e) {}
+    }
+
+    function resetAll() {
+      ["warmup", "conj", "tq"].forEach((grp) => {
+        DATA[grp].forEach((_, i) => {
+          document.getElementById("in_" + grp + "_" + i).value = "";
+          document.getElementById("st_" + grp + "_" + i).textContent = "";
+          document.getElementById("card_" + grp + "_" + i).classList.remove("ok", "err");
+          showAutoHint(grp + "_" + i, true, "");
+        });
+      });
+      DATA.cloze.forEach((_, i) => {
+        const qid = "cloze_" + i;
+        document.getElementById("in_" + qid).value = "";
+        document.getElementById("badge_" + qid).textContent = "";
+        document.getElementById("gap_" + qid).classList.remove("ok", "err");
+        showAutoHint(qid, true, "");
+      });
+      DATA.dnd.forEach((_, i) => clearDnd(i));
+      DATA.tf.forEach((_, i) => {
+        tfState[i] = "";
+        ["Prawda", "Fałsz"].forEach((opt) => {
+          const btn = document.getElementById("btn_tf_" + i + "_" + opt);
+          if (btn) btn.classList.remove("selected");
+        });
+        document.getElementById("st_tf_" + i).textContent = "";
+        document.getElementById("card_tf_" + i).classList.remove("ok", "err");
+        showAutoHint("tf_" + i, true, "");
+      });
+      document.getElementById("txt_speaking").value = "";
+      document.getElementById("fb_speaking").textContent = "";
+      saveAll();
+      updateScore();
+    }
+
+    document.querySelectorAll(".drag-chip").forEach((chip) => {
+      const idx = Number(chip.dataset.dnd);
+      const val = chip.dataset.val || "";
+      chip.addEventListener("click", () => pickChip(idx, val));
+      chip.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", val);
+      });
+    });
+
+    document.querySelectorAll(".drop-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.dnd);
+      slot.addEventListener("dragover", (e) => e.preventDefault());
+      slot.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const val = e.dataTransfer.getData("text/plain");
+        if (val) setDndValue(idx, val);
+      });
+    });
+
+    ["warmup", "conj", "cloze", "tq"].forEach((grp) => {
+      DATA[grp].forEach((_, i) => {
+        const el = document.getElementById("in_" + grp + "_" + i);
+        el.addEventListener("input", saveAll);
+        el.addEventListener("keydown", (e) => { if (e.key === "Enter") checkInputItem(grp, i); });
+      });
+    });
+    document.getElementById("txt_speaking").addEventListener("input", saveAll);
+
+    loadAll();
+    updateScore();
+</script>
+</body>
+</html>
