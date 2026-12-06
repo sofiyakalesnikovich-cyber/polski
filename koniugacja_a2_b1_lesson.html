@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lekcja interaktywna (A2 → B1): Koniugacja czasowników</title>
+  <title>Lekcja interaktywna (A2 → B1): Wszystkie koniugacje czasowników</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -43,11 +43,11 @@
     .top-btns { display: flex; flex-wrap: wrap; gap: 10px; }
     blockquote {
       margin: 14px 0;
-      padding: 15px 18px;
+      padding: 13px 16px;
       border-left: 4px solid var(--accent);
       background: #f8faff;
       border-radius: 0 10px 10px 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
     .inline-story {
       margin: 14px 0 16px;
@@ -102,10 +102,11 @@
     }
     body.show-keys .inline-key { display: inline; }
     .inline-hints { margin-top: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
-    .mini-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #fcfcfd; }
-    .rule-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.94rem; }
-    .rule-table th, .rule-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 10px; }
+    .mini-box { border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; background: #fcfcfd; font-size: 0.94rem; }
+    .mini-box p { margin: 0; }
+    .rule-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    .rule-table th, .rule-table td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
     .rule-table th { background: #f8faff; color: var(--text); font-weight: 700; }
     .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
     .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
@@ -159,7 +160,7 @@
       user-select: none;
     }
     .drag-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .topics-list { margin: 8px 0 14px; padding-left: 20px; }
+    .topics-list { margin: 8px 0 0; padding-left: 20px; }
     .topics-list li { margin-bottom: 8px; }
     textarea { width: 100%; min-height: 110px; padding: 11px 13px; border: 1px solid #b9c4d2; border-radius: 8px; font-family: inherit; font-size: 0.98rem; }
     .pic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
@@ -175,11 +176,11 @@
 <body>
   <div class="wrap">
     <div class="hero">
-      <h1>Koniugacja czasowników w praktyce (A2 → egzamin B1)</h1>
+      <h1>Koniugacja czasowników w praktyce (A2 → egzamin B1): I–IV sprz.</h1>
       <div class="meta-line">
-        <span class="pill">A2 → B1 • 90 min (1× w tygodniu)</span>
-        <span>Rozgrzewka (I grupa) • Reguła • Koniugacja • Drag &amp; Drop • Tekst (~150 słów) + Prawda/Fałsz</span>
-        <span>Wygenerowano: 2026-12-06 19:48</span>
+        <span class="pill">A2 → B1 • Wszystkie koniugacje (I–IV)</span>
+        <span>Rozgrzewka • Reguła (I, II, III, IV) • Koniugacja • Drag &amp; Drop • Tekst w lukach</span>
+        <span>Wygenerowano: 2026-12-06 20:00</span>
       </div>
       <div class="top-btns">
         <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze</button>
@@ -188,22 +189,22 @@
     </div>
 
     <section class="stage">
-      <h2>1. Rozgrzewka: powtórzenie I grupy koniugacji z domu</h2>
-      <p>Na początek spokojna rozgrzewka po pracy domowej z <strong>I grupy koniugacji (-ę / -esz)</strong> (np. <em>pisać, brać, iść, jechać</em>). Sprawdźmy, jak wchodzi w pamięć podstawa tematu i końcówki.</p>
+      <h2>1. Rozgrzewka: różne koniugacje w działaniu</h2>
+      <p>Sprawdźmy na start formy z czterech koniugacji (<strong>I, II, III i IV</strong>).</p>
       
             <div class="q-card" id="card_warmup_0">
               <div class="q-top">
                 <span class="q-label">Zadanie 1</span>
                 <span class="q-status" id="st_warmup_0"></span>
               </div>
-              <div class="q-prompt">1. [Dom — I grupa, ja] Zgodnie z zadaniem domowym: wstaw formę czasownika „pisać” dla „ja” (np. „Codziennie __________ krótką notatkę”).</div>
+              <div class="q-prompt">1. [I sprz., ja] Wstaw formę „pisać” dla „ja” (np. „Codziennie __________ krótką notatkę”).</div>
               <div class="q-row">
-                <input type="text" id="in_warmup_0" placeholder="Wpisz formę z I grupy..." autocomplete="off" />
+                <input type="text" id="in_warmup_0" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 0)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_warmup_0"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> 1-е лицо ед. ч. (&#x27;ja&#x27;) от &#x27;pisać&#x27; (I группа): чередование s → sz + окончание -ę → piszę.</div>
+                <div><strong>Podpowiedź:</strong> I спряжение (-ę / -esz): ja → piszę (s → sz + -ę).</div>
                 <div><strong>Klucz:</strong> piszę / pisze</div>
               </div>
             </div>
@@ -214,15 +215,15 @@
                 <span class="q-label">Zadanie 2</span>
                 <span class="q-status" id="st_warmup_1"></span>
               </div>
-              <div class="q-prompt">2. [Dom — I grupa, ty] Jak odmienisz „brać” dla formy „ty” (np. „Dlaczego __________ tak mało czasu na odpoczynek?”)?</div>
+              <div class="q-prompt">2. [II sprz., ona] Jak brzmi „mówić” dla „ona” (np. „Ona płynnie __________ po polsku”)?</div>
               <div class="q-row">
-                <input type="text" id="in_warmup_1" placeholder="Wpisz formę z I grupy..." autocomplete="off" />
+                <input type="text" id="in_warmup_1" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 1)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_warmup_1"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> В I группе перед -sz часто появляется -e- в основе: biorę → bierzesz.</div>
-                <div><strong>Klucz:</strong> bierzesz</div>
+                <div><strong>Podpowiedź:</strong> II спряжение (-ę / -isz): ona → mówi (основа mów- + -i).</div>
+                <div><strong>Klucz:</strong> mówi / mowi</div>
               </div>
             </div>
             
@@ -232,15 +233,15 @@
                 <span class="q-label">Zadanie 3</span>
                 <span class="q-status" id="st_warmup_2"></span>
               </div>
-              <div class="q-prompt">3. [Dom — I grupa, oni] Wstaw poprawną formę „iść” dla „oni” (np. „Wieczorem oni __________ na spacer”).</div>
+              <div class="q-prompt">3. [III sprz., my] Wstaw formę „czytać” dla „my” (np. „Wieczorem my __________ razem artykuł”).</div>
               <div class="q-row">
-                <input type="text" id="in_warmup_2" placeholder="Wpisz formę z I grupy..." autocomplete="off" />
+                <input type="text" id="in_warmup_2" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 2)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_warmup_2"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Форма &#x27;oni&#x27; для &#x27;iść&#x27; (I группа): idą (в 1-м лице ед. ч. — idę).</div>
-                <div><strong>Klucz:</strong> idą / ida</div>
+                <div><strong>Podpowiedź:</strong> III спряжение (-am / -asz): my → czytamy (основа czyta- + -my).</div>
+                <div><strong>Klucz:</strong> czytamy</div>
               </div>
             </div>
             
@@ -250,89 +251,109 @@
                 <span class="q-label">Zadanie 4</span>
                 <span class="q-status" id="st_warmup_3"></span>
               </div>
-              <div class="q-prompt">4. [Dom — I grupa, my] Jak brzmi „jechać” w formie „my” (np. „W sobotę my __________ pociągiem”)?</div>
+              <div class="q-prompt">4. [IV sprz., oni] Jak odmienisz „umieć” dla „oni” (np. „Oni już dobrze __________ pływać”)?</div>
               <div class="q-row">
-                <input type="text" id="in_warmup_3" placeholder="Wpisz formę z I grupy..." autocomplete="off" />
+                <input type="text" id="in_warmup_3" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 3)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_warmup_3"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Основа &#x27;jedz-&#x27; + окончание &#x27;-emy&#x27; для &#x27;my&#x27; → jedziemy.</div>
-                <div><strong>Klucz:</strong> jedziemy</div>
+                <div><strong>Podpowiedź:</strong> IV спряжение (-em / -esz): oni/one → umieją (umiem, umiesz, umieją).</div>
+                <div><strong>Klucz:</strong> umieją / umieja</div>
               </div>
             </div>
             
     </section>
 
     <section class="stage">
-      <h2>2. Reguła: I grupa koniugacji i system form (A2 → B1)</h2>
-      <p>Na egzaminie B1 ważne jest pewne rozpoznawanie formy po osobie (<em>ja, ty, on/ona, my, wy, oni/one</em>) oraz uważność na zmiany w temacie w I grupie koniugacji.</p>
+      <h2>2. Reguła: system czterech koniugacji (A2 → B1)</h2>
       <blockquote>
-        „W domu <strong>piszę</strong> krótkie notatki, czasem <strong>biorę</strong> mniej spraw na raz, a na lekcję <strong>idę</strong> lub <strong>jadę</strong> spokojnie i bez pośpiechu.”
+        „<strong>Piszę</strong> notatki (I), <strong>mówię</strong> po polsku (II), <strong>powtarzam</strong> słowa (III) i dobrze <strong>rozumiem</strong> nowe zasady (IV).”
       </blockquote>
       <div class="grid-2">
         <div class="mini-box">
-          <h3>I grupa koniugacji (-ę / -esz) — główny punkt dzisiejszej lekcji</h3>
-          <p><strong>ja:</strong> -ę (<em>piszę, biorę, idę, jadę</em>)<br>
-          <strong>ty:</strong> -sz + samogłoska (<em>piszesz, bierzesz, idziesz, jedziesz</em>)<br>
-          <strong>on/ona/ono:</strong> -e (<em>pisze, bierze, idzie, jedzie</em>)<br>
-          <strong>my:</strong> -emy (<em>piszemy, bierzemy, idziemy, jedziemy</em>)<br>
-          <strong>wy:</strong> -ecie (<em>piszecie, bierzecie, idziecie, jedziecie</em>)<br>
-          <strong>oni/one:</strong> -ą (<em>piszą, biorą, idą, jadą</em>)</p>
+          <h3>I koniugacja: -ę / -esz</h3>
+          <p><strong>ja:</strong> -ę (<em>piszę, idę, biorę</em>)<br>
+          <strong>ty:</strong> -esz / -sz (<em>piszesz, idziesz, bierzesz</em>)<br>
+          <strong>on/ona/ono:</strong> -e (<em>pisze, idzie, bierze</em>)<br>
+          <strong>my:</strong> -emy (<em>piszemy, idziemy, bierzemy</em>)<br>
+          <strong>wy:</strong> -ecie (<em>piszecie, idziecie, bierzecie</em>)<br>
+          <strong>oni/one:</strong> -ą (<em>piszą, idą, biorą</em>)</p>
         </div>
         <div class="mini-box">
-          <h3>Inne ważne czasowniki w praktyce A2 → B1</h3>
-          <p>• <strong>-ę / -isz (-ysz):</strong> <em>robić (robię, robisz, robią), mówić (mówię, mówisz, mówią)</em><br>
-          • <strong>-am / -asz:</strong> <em>powtarzać (powtarzam, powtarzasz, powtarzają), czytać</em><br>
-          • <strong>-m / -sz:</strong> <em>mieć (mam, masz, mają), wiedzieć (wiem, wiesz, wiedzą), rozumieć (rozumiem, rozumieją)</em></p>
+          <h3>II koniugacja: -ę / -isz (-ysz)</h3>
+          <p><strong>ja:</strong> -ę (<em>robię, mówię, chodzę</em>)<br>
+          <strong>ty:</strong> -isz / -ysz (<em>robisz, mówisz, chodzisz</em>)<br>
+          <strong>on/ona/ono:</strong> -i / -y (<em>robi, mówi, chodzi</em>)<br>
+          <strong>my:</strong> -imy / -ymy (<em>robimy, mówimy, chodzimy</em>)<br>
+          <strong>wy:</strong> -icie / -ycie (<em>robicie, mówicie, chodzicie</em>)<br>
+          <strong>oni/one:</strong> -ą (<em>robią, mówią, chodzą</em>)</p>
+        </div>
+        <div class="mini-box">
+          <h3>III koniugacja: -am / -asz</h3>
+          <p><strong>ja:</strong> -am (<em>czytam, powtarzam, rozmawiam</em>)<br>
+          <strong>ty:</strong> -asz (<em>czytasz, powtarzasz, rozmawiasz</em>)<br>
+          <strong>on/ona/ono:</strong> -a (<em>czyta, powtarza, rozmawia</em>)<br>
+          <strong>my:</strong> -amy (<em>czytamy, powtarzamy, rozmawiamy</em>)<br>
+          <strong>wy:</strong> -acie (<em>czytacie, powtarzacie, rozmawiacie</em>)<br>
+          <strong>oni/one:</strong> -ają (<em>czytają, powtarzają, rozmawiają</em>)</p>
+        </div>
+        <div class="mini-box">
+          <h3>IV koniugacja: -em / -esz</h3>
+          <p><strong>ja:</strong> -em (<em>wiem, rozumiem, umiem, jem</em>)<br>
+          <strong>ty:</strong> -esz (<em>wiesz, rozumiesz, umiesz, jesz</em>)<br>
+          <strong>on/ona/ono:</strong> -e (<em>wie, rozumie, umie, je</em>)<br>
+          <strong>my:</strong> -emy (<em>wiemy, rozumiemy, umiemy, jemy</em>)<br>
+          <strong>wy:</strong> -ecie (<em>wiecie, rozumiecie, umiecie, jecie</em>)<br>
+          <strong>oni/one:</strong> -eją / -edzą (<em>wiedzą, rozumieją, umieją, jedzą</em>)</p>
         </div>
       </div>
 
       <table class="rule-table">
         <thead>
           <tr>
-            <th>Zasada / pułapka</th>
+            <th>Koniugacja / różnica</th>
             <th>Częsty błąd</th>
             <th>Pewna forma</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>I grupa: wymiany w temacie (<em>brać, iść, jechać</em>)</td>
-            <td>pomijanie <em>-e-</em> lub mieszanie <em>ja / ty / oni</em></td>
-            <td><em>biorę → <strong>bierzesz</strong>; idę → <strong>idziesz</strong> → <strong>idą</strong>; jadę → <strong>jedziesz</strong></em></td>
+            <td>I (-ę / -esz) vs II (-ę / -isz)</td>
+            <td>mylenie <em>piszesz / widzisz</em> lub <em>idą / chodzą</em></td>
+            <td>I: <em>piszę, piszesz, piszą</em>; II: <em>widzę, widzisz, widzą</em></td>
           </tr>
           <tr>
-            <td>3. osoba liczby mnogiej (<em>oni / one</em>)</td>
-            <td><em>„oni robzą” / „oni wiedzą”</em> z błędem odmiany</td>
-            <td><em>oni <strong>robią</strong>, oni <strong>wiedzą</strong>, oni <strong>rozumieją</strong></em></td>
+            <td>III (-am / -asz)</td>
+            <td>dodawanie <em>-e-</em> jak w I grupie (<em>„czytemy”</em>)</td>
+            <td><em>czytam, czytasz, czytamy, czytają</em></td>
           </tr>
           <tr>
-            <td>Łączenie z przeszłością i przyszłością na B1</td>
-            <td>mylenie osoby z rodzajem w czasie przeszłym</td>
-            <td><em>ja (kobieta) <strong>pracowałam</strong>; ja <strong>zrobię</strong></em></td>
+            <td>IV (-em / -esz) — <em>wiedzieć, rozumieć, umieć</em></td>
+            <td><em>„oni rozumią” / „oni wieją”</em></td>
+            <td><em>oni <strong>rozumieją</strong>, <strong>umieją</strong>, <strong>wiedzą</strong></em></td>
           </tr>
         </tbody>
       </table>
     </section>
 
     <section class="stage">
-      <h2>3. Ćwiczenie krok po kroku: dopasuj formę czasownika</h2>
-      <p>Wpisz właściwą formę w lukę. Jeśli pojawi się błąd, od razu zobaczysz spokojną podpowiedź.</p>
+      <h2>3. Ćwiczenie krok po kroku: dopasuj formę z właściwej koniugacji</h2>
+      <p>Wpisz formę odpowiednią dla osoby i koniugacji wskazanej przy zdaniu.</p>
       
             <div class="q-card" id="card_conj_0">
               <div class="q-top">
                 <span class="q-label">Zadanie 1</span>
                 <span class="q-status" id="st_conj_0"></span>
               </div>
-              <div class="q-prompt">1. (Ja) Codziennie rano __________ (pisać — I grupa) krótkie notatki przed wyjściem z domu.</div>
+              <div class="q-prompt">1. [I sprz. — ja] Codziennie rano __________ (pisać) krótkie notatki przed wyjściem z domu.</div>
               <div class="q-row">
                 <input type="text" id="in_conj_0" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('conj', 0)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_conj_0"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> 1-е лицо ед. ч. (&#x27;ja&#x27;) от &#x27;pisać&#x27; (I группа): piszę.</div>
+                <div><strong>Podpowiedź:</strong> I спряжение (-ę / -esz), форма &#x27;ja&#x27; → piszę.</div>
                 <div><strong>Klucz:</strong> piszę / pisze</div>
               </div>
             </div>
@@ -343,15 +364,15 @@
                 <span class="q-label">Zadanie 2</span>
                 <span class="q-status" id="st_conj_1"></span>
               </div>
-              <div class="q-prompt">2. (Oni) Moi sąsiedzi bardzo dobrze __________ (rozumieć) po polsku i chętnie pomagają.</div>
+              <div class="q-prompt">2. [II sprz. — ona] Pani Anna świetnie __________ (mówić) w dwóch językach obcych.</div>
               <div class="q-row">
                 <input type="text" id="in_conj_1" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('conj', 1)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_conj_1"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> 3-е лицо мн. ч. (&#x27;oni&#x27;) от &#x27;rozumieć&#x27; имеет форму на -eją → rozumieją.</div>
-                <div><strong>Klucz:</strong> rozumieją / rozumieja</div>
+                <div><strong>Podpowiedź:</strong> II спряжение (-ę / -isz), форма &#x27;ona&#x27; → mówi.</div>
+                <div><strong>Klucz:</strong> mówi / mowi</div>
               </div>
             </div>
             
@@ -361,15 +382,15 @@
                 <span class="q-label">Zadanie 3</span>
                 <span class="q-status" id="st_conj_2"></span>
               </div>
-              <div class="q-prompt">3. (Ty — do kobiety) Dlaczego zawsze __________ (brać — I grupa) tak mało czasu na odpoczynek?</div>
+              <div class="q-prompt">3. [III sprz. — my] Na każdych zajęciach powoli __________ (powtarzać) najważniejsze formy.</div>
               <div class="q-row">
                 <input type="text" id="in_conj_2" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('conj', 2)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_conj_2"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> 2-е лицо ед. ч. (&#x27;ty&#x27;) от &#x27;brać&#x27; (I группа): bierzesz.</div>
-                <div><strong>Klucz:</strong> bierzesz</div>
+                <div><strong>Podpowiedź:</strong> III спряжение (-am / -asz), форма &#x27;my&#x27; → powtarzamy.</div>
+                <div><strong>Klucz:</strong> powtarzamy</div>
               </div>
             </div>
             
@@ -379,15 +400,15 @@
                 <span class="q-label">Zadanie 4</span>
                 <span class="q-status" id="st_conj_3"></span>
               </div>
-              <div class="q-prompt">4. (My) Na każdych zajęciach powoli __________ (powtarzać) najważniejsze formy czasowników.</div>
+              <div class="q-prompt">4. [IV sprz. — oni] Moi sąsiedzi bardzo dobrze __________ (rozumieć) po polsku i chętnie pomagają.</div>
               <div class="q-row">
                 <input type="text" id="in_conj_3" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('conj', 3)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_conj_3"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> 1-е лицо мн. ч. (&#x27;my&#x27;) от &#x27;powtarzać&#x27;: окончание -my → powtarzamy.</div>
-                <div><strong>Klucz:</strong> powtarzamy</div>
+                <div><strong>Podpowiedź:</strong> IV спряжение (-em / -esz), форма &#x27;oni&#x27; → rozumieją.</div>
+                <div><strong>Klucz:</strong> rozumieją / rozumieja</div>
               </div>
             </div>
             
@@ -397,15 +418,15 @@
                 <span class="q-label">Zadanie 5</span>
                 <span class="q-status" id="st_conj_4"></span>
               </div>
-              <div class="q-prompt">5. (Ona) Pani Anna świetnie __________ (mówić) w dwóch językach obcych.</div>
+              <div class="q-prompt">5. [I sprz. — ty, kobieta] Dlaczego zawsze __________ (brać) tak mało czasu na odpoczynek?</div>
               <div class="q-row">
                 <input type="text" id="in_conj_4" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('conj', 4)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_conj_4"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> 3-е лицо ед. ч. (&#x27;ona&#x27;) от &#x27;mówić&#x27;: mówi.</div>
-                <div><strong>Klucz:</strong> mówi / mowi</div>
+                <div><strong>Podpowiedź:</strong> I спряжение (-ę / -esz), форма &#x27;ty&#x27; → bierzesz.</div>
+                <div><strong>Klucz:</strong> bierzesz</div>
               </div>
             </div>
             
@@ -415,15 +436,15 @@
                 <span class="q-label">Zadanie 6</span>
                 <span class="q-status" id="st_conj_5"></span>
               </div>
-              <div class="q-prompt">6. (Wy) Czy wy już __________ (wiedzieć), o której godzinie zaczyna się spotkanie?</div>
+              <div class="q-prompt">6. [II sprz. — ty] Czy ty już __________ (widzieć) nowy plan zajęć na ten semestr?</div>
               <div class="q-row">
                 <input type="text" id="in_conj_5" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('conj', 5)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_conj_5"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Для &#x27;wy&#x27; от глагола &#x27;wiedzieć&#x27; форма → wiecie.</div>
-                <div><strong>Klucz:</strong> wiecie</div>
+                <div><strong>Podpowiedź:</strong> II спряжение (-ę / -isz), форма &#x27;ty&#x27; → widzisz.</div>
+                <div><strong>Klucz:</strong> widzisz</div>
               </div>
             </div>
             
@@ -433,15 +454,15 @@
                 <span class="q-label">Zadanie 7</span>
                 <span class="q-status" id="st_conj_6"></span>
               </div>
-              <div class="q-prompt">7. (Ja — kobieta, czas przeszły) W zeszłym tygodniu spokojnie __________ (pracować — r. żeński) w domu.</div>
+              <div class="q-prompt">7. [III sprz. — wy] Kiedy __________ (rozmawiać) po polsku, starajcie się mówić pełnymi zdaniami.</div>
               <div class="q-row">
                 <input type="text" id="in_conj_6" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('conj', 6)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_conj_6"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Прошедшее время, 1-е лицо ед. ч., род женский (&#x27;ja&#x27; — женщина) → pracowałam.</div>
-                <div><strong>Klucz:</strong> pracowałam / pracowalam</div>
+                <div><strong>Podpowiedź:</strong> III спряжение (-am / -asz), форма &#x27;wy&#x27; → rozmawiacie.</div>
+                <div><strong>Klucz:</strong> rozmawiacie</div>
               </div>
             </div>
             
@@ -451,22 +472,22 @@
                 <span class="q-label">Zadanie 8</span>
                 <span class="q-status" id="st_conj_7"></span>
               </div>
-              <div class="q-prompt">8. (Ja — przyszłość) W przyszłym tygodniu na pewno __________ (zrobić — dokonany) to zadanie bez pośpiechu.</div>
+              <div class="q-prompt">8. [IV sprz. — wy] Czy wy już __________ (wiedzieć), o której godzinie zaczyna się egzamin?</div>
               <div class="q-row">
                 <input type="text" id="in_conj_7" placeholder="Wpisz formę czasownika..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('conj', 7)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_conj_7"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Будущее время совершенного вида от &#x27;zrobić&#x27; для &#x27;ja&#x27; → zrobię.</div>
-                <div><strong>Klucz:</strong> zrobię / zrobie</div>
+                <div><strong>Podpowiedź:</strong> IV спряжение (-em / -esz), форма &#x27;wy&#x27; → wiecie.</div>
+                <div><strong>Klucz:</strong> wiecie</div>
               </div>
             </div>
             
     </section>
 
     <section class="stage">
-      <h2>4. Przeciąganie (Drag &amp; Drop): osoba i liczba</h2>
+      <h2>4. Przeciąganie (Drag &amp; Drop): osoba, liczba i koniugacja</h2>
       <p>Przeciągnij właściwą formę do zdania albo kliknij wybrane słowo.</p>
       
             <div class="q-card" id="card_dnd_0">
@@ -475,22 +496,22 @@
                 <span class="q-status" id="st_dnd_0"></span>
               </div>
               <div class="dnd-sentence">
-                <span>W każdy wtorek ja (mówi kobieta) </span>
+                <span>W każdy wtorek ja [I sprz., kobieta] </span>
                 <span class="drop-slot" id="slot_dnd_0" data-dnd="0">___</span>
                 <span> na lekcję języka polskiego.</span>
               </div>
-              <div class="chip-bank" id="bank_dnd_0"><span class="drag-chip" draggable="true" data-dnd="0" data-val="chodzę">chodzę</span>
-<span class="drag-chip" draggable="true" data-dnd="0" data-val="chodzi">chodzi</span>
-<span class="drag-chip" draggable="true" data-dnd="0" data-val="chodzimy">chodzimy</span>
-<span class="drag-chip" draggable="true" data-dnd="0" data-val="chodzą">chodzą</span></div>
+              <div class="chip-bank" id="bank_dnd_0"><span class="drag-chip" draggable="true" data-dnd="0" data-val="idę">idę</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="idzie">idzie</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="idziemy">idziemy</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="idą">idą</span></div>
               <div class="q-row" style="margin-top:8px;">
                 <button type="button" class="btn-dark" onclick="checkDnd(0)">Sprawdź</button>
                 <button type="button" class="btn-soft" onclick="clearDnd(0)">Wyczyść</button>
               </div>
               <div class="auto-hint" id="auto_hint_dnd_0"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Подлежащее &#x27;ja&#x27; (1-е лицо ед. ч.) → chodzę.</div>
-                <div><strong>Klucz:</strong> chodzę</div>
+                <div><strong>Podpowiedź:</strong> I спряжение (-ę / -esz), подлежащее &#x27;ja&#x27; → idę.</div>
+                <div><strong>Klucz:</strong> idę</div>
               </div>
             </div>
             
@@ -501,7 +522,7 @@
                 <span class="q-status" id="st_dnd_1"></span>
               </div>
               <div class="dnd-sentence">
-                <span>Zwykle oni (sąsiedzi) </span>
+                <span>Zwykle oni [II sprz.] </span>
                 <span class="drop-slot" id="slot_dnd_1" data-dnd="1">___</span>
                 <span> zakupy na lokalnym targu rano.</span>
               </div>
@@ -515,7 +536,7 @@
               </div>
               <div class="auto-hint" id="auto_hint_dnd_1"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Подлежащее &#x27;oni&#x27; (3-е лицо мн. ч.) → robią.</div>
+                <div><strong>Podpowiedź:</strong> II спряжение (-ę / -isz), подлежащее &#x27;oni&#x27; → robią.</div>
                 <div><strong>Klucz:</strong> robią</div>
               </div>
             </div>
@@ -527,7 +548,7 @@
                 <span class="q-status" id="st_dnd_2"></span>
               </div>
               <div class="dnd-sentence">
-                <span>Kiedy my (grupa mieszana) </span>
+                <span>Kiedy my [III sprz., grupa mieszana] </span>
                 <span class="drop-slot" id="slot_dnd_2" data-dnd="2">___</span>
                 <span> nowe słowa, zapisujemy je w zeszycie.</span>
               </div>
@@ -541,7 +562,7 @@
               </div>
               <div class="auto-hint" id="auto_hint_dnd_2"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Подлежащее &#x27;my&#x27; (1-е лицо мн. ч.) → poznajemy.</div>
+                <div><strong>Podpowiedź:</strong> III спряжение (-am / -asz), подлежащее &#x27;my&#x27; → poznajemy.</div>
                 <div><strong>Klucz:</strong> poznajemy</div>
               </div>
             </div>
@@ -553,7 +574,7 @@
                 <span class="q-status" id="st_dnd_3"></span>
               </div>
               <div class="dnd-sentence">
-                <span>Czy ty </span>
+                <span>Czy ty [IV sprz.] </span>
                 <span class="drop-slot" id="slot_dnd_3" data-dnd="3">___</span>
                 <span> gdzie znajduje się urząd miasta?</span>
               </div>
@@ -567,7 +588,7 @@
               </div>
               <div class="auto-hint" id="auto_hint_dnd_3"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Подлежащее &#x27;ty&#x27; (2-е лицо ед. ч.) от &#x27;wiedzieć&#x27; → wiesz.</div>
+                <div><strong>Podpowiedź:</strong> IV спряжение (-em / -esz), подлежащее &#x27;ty&#x27; → wiesz.</div>
                 <div><strong>Klucz:</strong> wiesz</div>
               </div>
             </div>
@@ -576,20 +597,20 @@
 
     <section class="stage">
       <h2>5. Tekst (~150 słów) w stylu B1: wpisz formy bezpośrednio w tekście</h2>
-      <p>Czytaj tekst po kolei i wpisuj brakujące formy od razu w okienka [1]–[8]. Możesz sprawdzić pojedynczą lukę przyciskiem „OK” albo kliknąć „Sprawdź tekst”.</p>
-      <div class="inline-story">„Pani Halina co tydzień <span class="inline-gap" id="gap_cloze_0"><span class="gap-num">[1]</span><span class="gap-cue">(chodzić — ona)</span><input type="text" class="inline-input" id="in_cloze_0" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 0)">OK</button><span class="gap-badge" id="badge_cloze_0"></span><span class="inline-key">→ chodzi</span></span> na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1. Na początku nie wszystko od razu <span class="inline-gap" id="gap_cloze_1"><span class="gap-num">[2]</span><span class="gap-cue">(rozumieć — ona)</span><input type="text" class="inline-input" id="in_cloze_1" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 1)">OK</button><span class="gap-badge" id="badge_cloze_1"></span><span class="inline-key">→ rozumie</span></span>, ale nie poddaje się i działa spokojnie. W domu codziennie <span class="inline-gap" id="gap_cloze_2"><span class="gap-num">[3]</span><span class="gap-cue">(powtarzać — ona)</span><input type="text" class="inline-input" id="in_cloze_2" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 2)">OK</button><span class="gap-badge" id="badge_cloze_2"></span><span class="inline-key">→ powtarza</span></span> słownictwo i czyta krótkie teksty na głos. Kiedy spotyka inne osoby na kursie, razem <span class="inline-gap" id="gap_cloze_3"><span class="gap-num">[4]</span><span class="gap-cue">(rozmawiać — oni/one)</span><input type="text" class="inline-input" id="in_cloze_3" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 3)">OK</button><span class="gap-badge" id="badge_cloze_3"></span><span class="inline-key">→ rozmawiają</span></span> o codziennych sprawach. Nauczycielka zawsze <span class="inline-gap" id="gap_cloze_4"><span class="gap-num">[5]</span><span class="gap-cue">(tłumaczyć — ona)</span><input type="text" class="inline-input" id="in_cloze_4" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 4)">OK</button><span class="gap-badge" id="badge_cloze_4"></span><span class="inline-key">→ tłumaczy</span></span> trudniejsze zasady krok po kroku i podaje jasne przykłady. Dzięki temu Halina już teraz <span class="inline-gap" id="gap_cloze_5"><span class="gap-num">[6]</span><span class="gap-cue">(widzieć — ona)</span><input type="text" class="inline-input" id="in_cloze_5" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 5)">OK</button><span class="gap-badge" id="badge_cloze_5"></span><span class="inline-key">→ widzi</span></span>, że robi stały postęp. W zeszłym miesiącu <span class="inline-gap" id="gap_cloze_6"><span class="gap-num">[7]</span><span class="gap-cue">(wyjechać — r. żeński)</span><input type="text" class="inline-input" id="in_cloze_6" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 6)">OK</button><span class="gap-badge" id="badge_cloze_6"></span><span class="inline-key">→ wyjechała</span></span> na krótki wyjazd i bez problemu zamówiła kawę po polsku. Wie, że jeśli będzie ćwiczyć regularnie, wkrótce <span class="inline-gap" id="gap_cloze_7"><span class="gap-num">[8]</span><span class="gap-cue">(zdać — dokonany, ona)</span><input type="text" class="inline-input" id="in_cloze_7" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 7)">OK</button><span class="gap-badge" id="badge_cloze_7"></span><span class="inline-key">→ zda</span></span> egzamin na poziomie B1.”</div>
+      <p>Czytaj tekst po kolei i wpisuj brakujące formy (I–IV koniugacja) od razu w okienka [1]–[8]. Możesz sprawdzić pojedynczą lukę przyciskiem „OK” albo kliknąć „Sprawdź tekst”.</p>
+      <div class="inline-story">„Pani Halina co tydzień <span class="inline-gap" id="gap_cloze_0"><span class="gap-num">[1]</span><span class="gap-cue">(II sprz., chodzić — ona)</span><input type="text" class="inline-input" id="in_cloze_0" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 0)">OK</button><span class="gap-badge" id="badge_cloze_0"></span><span class="inline-key">→ chodzi</span></span> na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1. Na początku nie wszystko od razu <span class="inline-gap" id="gap_cloze_1"><span class="gap-num">[2]</span><span class="gap-cue">(IV sprz., rozumieć — ona)</span><input type="text" class="inline-input" id="in_cloze_1" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 1)">OK</button><span class="gap-badge" id="badge_cloze_1"></span><span class="inline-key">→ rozumie</span></span>, ale nie poddaje się i działa spokojnie. W domu codziennie <span class="inline-gap" id="gap_cloze_2"><span class="gap-num">[3]</span><span class="gap-cue">(III sprz., powtarzać — ona)</span><input type="text" class="inline-input" id="in_cloze_2" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 2)">OK</button><span class="gap-badge" id="badge_cloze_2"></span><span class="inline-key">→ powtarza</span></span> słownictwo i czyta krótkie teksty na głos. Kiedy spotyka inne osoby na kursie, razem <span class="inline-gap" id="gap_cloze_3"><span class="gap-num">[4]</span><span class="gap-cue">(III sprz., rozmawiać — oni/one)</span><input type="text" class="inline-input" id="in_cloze_3" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 3)">OK</button><span class="gap-badge" id="badge_cloze_3"></span><span class="inline-key">→ rozmawiają</span></span> o codziennych sprawach. Nauczycielka zawsze <span class="inline-gap" id="gap_cloze_4"><span class="gap-num">[5]</span><span class="gap-cue">(II sprz., tłumaczyć — ona)</span><input type="text" class="inline-input" id="in_cloze_4" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 4)">OK</button><span class="gap-badge" id="badge_cloze_4"></span><span class="inline-key">→ tłumaczy</span></span> trudniejsze zasady krok po kroku i podaje jasne przykłady. W zeszycie Halina często <span class="inline-gap" id="gap_cloze_5"><span class="gap-num">[6]</span><span class="gap-cue">(I sprz., pisać — ona)</span><input type="text" class="inline-input" id="in_cloze_5" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 5)">OK</button><span class="gap-badge" id="badge_cloze_5"></span><span class="inline-key">→ pisze</span></span> krótkie notatki, a w zeszłym miesiącu <span class="inline-gap" id="gap_cloze_6"><span class="gap-num">[7]</span><span class="gap-cue">(I sprz., jechać — r. żeński, czas przeszły)</span><input type="text" class="inline-input" id="in_cloze_6" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 6)">OK</button><span class="gap-badge" id="badge_cloze_6"></span><span class="inline-key">→ jechała</span></span> na krótki wyjazd. Wie, że jeśli będzie ćwiczyć regularnie, wkrótce swobodnie <span class="inline-gap" id="gap_cloze_7"><span class="gap-num">[8]</span><span class="gap-cue">(IV sprz., umieć — ona (wkrótce))</span><input type="text" class="inline-input" id="in_cloze_7" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 7)">OK</button><span class="gap-badge" id="badge_cloze_7"></span><span class="inline-key">→ umie</span></span> porozmawiać po polsku w różnych sytuacjach.”</div>
       <div class="q-row">
         <button type="button" class="btn-dark" onclick="checkAllCloze()">Sprawdź tekst</button>
       </div>
       <div class="inline-hints" id="inlineHintsBox">
-        <div class="auto-hint" id="auto_hint_cloze_0"></div><div class="q-meta"><strong>Luka [1]:</strong> 3-е лицо ед. ч. (&#x27;Pani Halina&#x27;, ona), регулярное действие (&#x27;co tydzień&#x27;) → chodzi. (<strong>Klucz:</strong> chodzi)</div>
-<div class="auto-hint" id="auto_hint_cloze_1"></div><div class="q-meta"><strong>Luka [2]:</strong> 3-е лицо ед. ч. (&#x27;ona&#x27;) от &#x27;rozumieć&#x27; → rozumie. (<strong>Klucz:</strong> rozumie)</div>
-<div class="auto-hint" id="auto_hint_cloze_2"></div><div class="q-meta"><strong>Luka [3]:</strong> 3-е лицо ед. ч. (&#x27;ona&#x27;) от &#x27;powtarzać&#x27; → powtarza. (<strong>Klucz:</strong> powtarza)</div>
-<div class="auto-hint" id="auto_hint_cloze_3"></div><div class="q-meta"><strong>Luka [4]:</strong> 3-е лицо мн. ч. (&#x27;oni/one&#x27;) от &#x27;rozmawiać&#x27; → rozmawiają. (<strong>Klucz:</strong> rozmawiają / rozmawiaja)</div>
-<div class="auto-hint" id="auto_hint_cloze_4"></div><div class="q-meta"><strong>Luka [5]:</strong> 3-е лицо ед. ч. (&#x27;nauczycielka&#x27;, ona) от &#x27;tłumaczyć&#x27; → tłumaczy. (<strong>Klucz:</strong> tłumaczy / tlumaczy)</div>
-<div class="auto-hint" id="auto_hint_cloze_5"></div><div class="q-meta"><strong>Luka [6]:</strong> 3-е лицо ед. ч. (&#x27;Halina&#x27;, ona) от &#x27;widzieć&#x27; → widzi. (<strong>Klucz:</strong> widzi)</div>
-<div class="auto-hint" id="auto_hint_cloze_6"></div><div class="q-meta"><strong>Luka [7]:</strong> Прошедшее время, род женский (&#x27;Halina&#x27;, ona), завершённый факт → wyjechała. (<strong>Klucz:</strong> wyjechała / wyjechala)</div>
-<div class="auto-hint" id="auto_hint_cloze_7"></div><div class="q-meta"><strong>Luka [8]:</strong> Будущее время совершенного вида от &#x27;zdać&#x27; для &#x27;ona&#x27; → zda. (<strong>Klucz:</strong> zda)</div>
+        <div class="auto-hint" id="auto_hint_cloze_0"></div><div class="q-meta"><strong>Luka [1]:</strong> II спряжение (-ę / -isz), &#x27;ona&#x27; → chodzi. (<strong>Klucz:</strong> chodzi)</div>
+<div class="auto-hint" id="auto_hint_cloze_1"></div><div class="q-meta"><strong>Luka [2]:</strong> IV спряжение (-em / -esz), &#x27;ona&#x27; → rozumie. (<strong>Klucz:</strong> rozumie)</div>
+<div class="auto-hint" id="auto_hint_cloze_2"></div><div class="q-meta"><strong>Luka [3]:</strong> III спряжение (-am / -asz), &#x27;ona&#x27; → powtarza. (<strong>Klucz:</strong> powtarza)</div>
+<div class="auto-hint" id="auto_hint_cloze_3"></div><div class="q-meta"><strong>Luka [4]:</strong> III спряжение (-am / -asz), &#x27;oni/one&#x27; → rozmawiają. (<strong>Klucz:</strong> rozmawiają / rozmawiaja)</div>
+<div class="auto-hint" id="auto_hint_cloze_4"></div><div class="q-meta"><strong>Luka [5]:</strong> II спряжение (-ę / -isz), &#x27;ona&#x27; → tłumaczy. (<strong>Klucz:</strong> tłumaczy / tlumaczy)</div>
+<div class="auto-hint" id="auto_hint_cloze_5"></div><div class="q-meta"><strong>Luka [6]:</strong> I спряжение (-ę / -esz), &#x27;ona&#x27; → pisze. (<strong>Klucz:</strong> pisze)</div>
+<div class="auto-hint" id="auto_hint_cloze_6"></div><div class="q-meta"><strong>Luka [7]:</strong> I спряжение (-ę / -esz), прошедшее время, род женский (&#x27;ona&#x27;) → jechała. (<strong>Klucz:</strong> jechała / jechala)</div>
+<div class="auto-hint" id="auto_hint_cloze_7"></div><div class="q-meta"><strong>Luka [8]:</strong> IV спряжение (-em / -esz), &#x27;ona&#x27; → umie. (<strong>Klucz:</strong> umie)</div>
       </div>
 
       <h3>5B. Prawda czy Fałsz?</h3>
@@ -607,7 +628,7 @@
               </div>
               <div class="auto-hint" id="auto_hint_tf_0"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> В первом предложении прямо сказано: &#x27;Pani Halina co tydzień chodzi na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1&#x27;.</div>
+                <div><strong>Podpowiedź:</strong> В начале текста прямо сказано: &#x27;Pani Halina co tydzień chodzi na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1&#x27;.</div>
                 <div><strong>Klucz:</strong> Prawda</div>
               </div>
             </div>
@@ -701,7 +722,7 @@
               </div>
               <div class="auto-hint" id="auto_hint_tq_1"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Она повторяет слова и читает короткие тексты вслух (&#x27;powtarza słownictwo i czyta krótkie teksty na głos&#x27;).</div>
+                <div><strong>Podpowiedź:</strong> Она повторяет слова, читает тексты вслух и делает заметки.</div>
                 <div><strong>Klucz:</strong> powtarza / słownictwo / czyta</div>
               </div>
             </div>
@@ -712,14 +733,14 @@
                 <span class="q-label">Zadanie 3</span>
                 <span class="q-status" id="st_tq_2"></span>
               </div>
-              <div class="q-prompt">3. Co pomoże jej wkrótce zdać egzamin na poziomie B1?</div>
+              <div class="q-prompt">3. Co pomaga jej robić stały postęp?</div>
               <div class="q-row">
                 <input type="text" id="in_tq_2" placeholder="Wpisz krótką odpowiedź..." autocomplete="off" />
                 <button type="button" class="btn-dark" onclick="checkInputItem('tq', 2)">Sprawdź</button>
               </div>
               <div class="auto-hint" id="auto_hint_tq_2"></div>
               <div class="q-meta">
-                <div><strong>Podpowiedź:</strong> Регулярная практика (&#x27;jeśli będzie ćwiczyć regularnie&#x27;).</div>
+                <div><strong>Podpowiedź:</strong> Помощь преподавательницы и регулярная практика.</div>
                 <div><strong>Klucz:</strong> ćwiczyć / regularnie / cwiczyc</div>
               </div>
             </div>
@@ -727,7 +748,7 @@
     </section>
 
     <section class="stage">
-      <h2>6. Mówienie i pisanie (format B1) + plan nauki raz w tygodniu</h2>
+      <h2>6. Mówienie i pisanie (format B1)</h2>
       <ul class="topics-list">
         <li>1. [Temat w stylu B1 — nauka i codzienne nawyki] Jak wygląda Twój typowy dzień lub tydzień nauki? Co pomaga Ci najlepiej zapamiętywać nowe formy?</li>
 <li>2. [Temat w stylu B1 — ważne decyzje i plany] Opowiedz o jednej rzeczy, którą w tym roku już udało się zrobić, i o jednym planie na najbliższe miesiące.</li>
@@ -738,12 +759,6 @@
         <button type="button" class="btn-soft" onclick="checkSpeakingNote()">Sprawdź formy w wypowiedzi</button>
         <span class="check-note" id="fb_speaking"></span>
       </div>
-      <h3 style="margin-top:16px;">Wskazówki metodyczne: nauka 1× w tygodniu (90 min)</h3>
-      <ul>
-        <li><strong>Ритм 90 минут раз в неделю (без перегрузки):</strong> Делите занятие на короткие отрезки по 15–20 минут с небольшой паузой: разогрев по домашнему заданию → правило → тренировка форм → связный текст → живая речь. Лучше закрепить базовые глаголы до уверенного узнавания, чем пытаться заучить всё за один вечер.</li>
-<li><strong>Опора на I группу и окончания (A2 → B1):</strong> Всегда проверяйте связку: кто действует (<em>ja, ty, on/ona, my, wy, oni/one</em>) → какое окончание (<em>-ę/-m, -sz, —, -my, -cie, -ą/-ją</em>) → не изменилась ли гласная или согласная в основе (<em>biorę, bierzesz, piszę, piszesz, idą</em>).</li>
-<li><strong>План повторения между уроками (5–10 минут в день):</strong> Между встречами раз в неделю достаточно проговорить вслух 3–4 коротких предложения о своём дне и перечитать текст из урока. На экзамене B1 ценится ясная, правильная грамматика в простых и сложных бытовых фразах.</li>
-      </ul>
     </section>
   </div>
 
@@ -755,8 +770,8 @@
   </div>
 
   <script>
-    const DATA = {"warmup": [{"prompt": "1. [Dom — I grupa, ja] Zgodnie z zadaniem domowym: wstaw formę czasownika „pisać” dla „ja” (np. „Codziennie __________ krótką notatkę”).", "answers": ["piszę", "pisze"], "hint": "1-е лицо ед. ч. ('ja') от 'pisać' (I группа): чередование s → sz + окончание -ę → piszę."}, {"prompt": "2. [Dom — I grupa, ty] Jak odmienisz „brać” dla formy „ty” (np. „Dlaczego __________ tak mało czasu na odpoczynek?”)?", "answers": ["bierzesz"], "hint": "В I группе перед -sz часто появляется -e- в основе: biorę → bierzesz."}, {"prompt": "3. [Dom — I grupa, oni] Wstaw poprawną formę „iść” dla „oni” (np. „Wieczorem oni __________ na spacer”).", "answers": ["idą", "ida"], "hint": "Форма 'oni' для 'iść' (I группа): idą (в 1-м лице ед. ч. — idę)."}, {"prompt": "4. [Dom — I grupa, my] Jak brzmi „jechać” w formie „my” (np. „W sobotę my __________ pociągiem”)?", "answers": ["jedziemy"], "hint": "Основа 'jedz-' + окончание '-emy' для 'my' → jedziemy."}], "conj": [{"prompt": "1. (Ja) Codziennie rano __________ (pisać — I grupa) krótkie notatki przed wyjściem z domu.", "answers": ["piszę", "pisze"], "hint": "1-е лицо ед. ч. ('ja') от 'pisać' (I группа): piszę."}, {"prompt": "2. (Oni) Moi sąsiedzi bardzo dobrze __________ (rozumieć) po polsku i chętnie pomagają.", "answers": ["rozumieją", "rozumieja"], "hint": "3-е лицо мн. ч. ('oni') от 'rozumieć' имеет форму на -eją → rozumieją."}, {"prompt": "3. (Ty — do kobiety) Dlaczego zawsze __________ (brać — I grupa) tak mało czasu na odpoczynek?", "answers": ["bierzesz"], "hint": "2-е лицо ед. ч. ('ty') от 'brać' (I группа): bierzesz."}, {"prompt": "4. (My) Na każdych zajęciach powoli __________ (powtarzać) najważniejsze formy czasowników.", "answers": ["powtarzamy"], "hint": "1-е лицо мн. ч. ('my') от 'powtarzać': окончание -my → powtarzamy."}, {"prompt": "5. (Ona) Pani Anna świetnie __________ (mówić) w dwóch językach obcych.", "answers": ["mówi", "mowi"], "hint": "3-е лицо ед. ч. ('ona') от 'mówić': mówi."}, {"prompt": "6. (Wy) Czy wy już __________ (wiedzieć), o której godzinie zaczyna się spotkanie?", "answers": ["wiecie"], "hint": "Для 'wy' от глагола 'wiedzieć' форма → wiecie."}, {"prompt": "7. (Ja — kobieta, czas przeszły) W zeszłym tygodniu spokojnie __________ (pracować — r. żeński) w domu.", "answers": ["pracowałam", "pracowalam"], "hint": "Прошедшее время, 1-е лицо ед. ч., род женский ('ja' — женщина) → pracowałam."}, {"prompt": "8. (Ja — przyszłość) W przyszłym tygodniu na pewno __________ (zrobić — dokonany) to zadanie bez pośpiechu.", "answers": ["zrobię", "zrobie"], "hint": "Будущее время совершенного вида от 'zrobić' для 'ja' → zrobię."}], "dnd": [{"id": "dnd1", "before": "W każdy wtorek ja (mówi kobieta) ", "after": " na lekcję języka polskiego.", "options": ["chodzę", "chodzi", "chodzimy", "chodzą"], "answers": ["chodzę"], "hint": "Подлежащее 'ja' (1-е лицо ед. ч.) → chodzę."}, {"id": "dnd2", "before": "Zwykle oni (sąsiedzi) ", "after": " zakupy na lokalnym targu rano.", "options": ["robią", "robi", "robimy", "robisz"], "answers": ["robią"], "hint": "Подлежащее 'oni' (3-е лицо мн. ч.) → robią."}, {"id": "dnd3", "before": "Kiedy my (grupa mieszana) ", "after": " nowe słowa, zapisujemy je w zeszycie.", "options": ["poznajemy", "poznaję", "poznają", "poznajesz"], "answers": ["poznajemy"], "hint": "Подлежащее 'my' (1-е лицо мн. ч.) → poznajemy."}, {"id": "dnd4", "before": "Czy ty ", "after": " gdzie znajduje się urząd miasta?", "options": ["wiesz", "wie", "wiemy", "wiedzą"], "answers": ["wiesz"], "hint": "Подлежащее 'ty' (2-е лицо ед. ч.) от 'wiedzieć' → wiesz."}], "cloze": [{"num": 1, "cue": "chodzić — ona", "answers": ["chodzi"], "hint": "3-е лицо ед. ч. ('Pani Halina', ona), регулярное действие ('co tydzień') → chodzi."}, {"num": 2, "cue": "rozumieć — ona", "answers": ["rozumie"], "hint": "3-е лицо ед. ч. ('ona') от 'rozumieć' → rozumie."}, {"num": 3, "cue": "powtarzać — ona", "answers": ["powtarza"], "hint": "3-е лицо ед. ч. ('ona') от 'powtarzać' → powtarza."}, {"num": 4, "cue": "rozmawiać — oni/one", "answers": ["rozmawiają", "rozmawiaja"], "hint": "3-е лицо мн. ч. ('oni/one') от 'rozmawiać' → rozmawiają."}, {"num": 5, "cue": "tłumaczyć — ona", "answers": ["tłumaczy", "tlumaczy"], "hint": "3-е лицо ед. ч. ('nauczycielka', ona) от 'tłumaczyć' → tłumaczy."}, {"num": 6, "cue": "widzieć — ona", "answers": ["widzi"], "hint": "3-е лицо ед. ч. ('Halina', ona) от 'widzieć' → widzi."}, {"num": 7, "cue": "wyjechać — r. żeński", "answers": ["wyjechała", "wyjechala"], "hint": "Прошедшее время, род женский ('Halina', ona), завершённый факт → wyjechała."}, {"num": 8, "cue": "zdać — dokonany, ona", "answers": ["zda"], "hint": "Будущее время совершенного вида от 'zdać' для 'ona' → zda."}], "tf": [{"statement": "1. Pani Halina chodzi na zajęcia co tydzień i przygotowuje się do egzaminu B1.", "correct": "Prawda", "hint": "В первом предложении прямо сказано: 'Pani Halina co tydzień chodzi na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1'."}, {"statement": "2. Halina zrezygnowała z nauki, bo od razu wszystko rozumiała.", "correct": "Fałsz", "hint": "Неверно: сначала она не всё понимала сразу, но не сдаётся и продолжает заниматься ('nie wszystko od razu rozumie, ale nie poddaje się')."}, {"statement": "3. W domu Halina codziennie powtarza słownictwo i czyta krótkie teksty na głos.", "correct": "Prawda", "hint": "Да: 'W domu codziennie powtarza słownictwo i czyta krótkie teksty na głos'."}, {"statement": "4. Podczas zeszłomiesięcznego wyjazdu Halina w ogóle nie mówiła po polsku.", "correct": "Fałsz", "hint": "Неверно: она без проблем заказала кофе по-польски ('bez problemu zamówiła kawę po polsku')."}], "tq": [{"prompt": "1. Dlaczego pani Halina chodzi na zajęcia językowe?", "answers": ["egzamin", "egzaminu", "b1", "przygotowuje"], "hint": "Она готовится к экзамену уровня B1 ('przygotowuje się do egzaminu B1')."}, {"prompt": "2. Co Halina robi codziennie w domu?", "answers": ["powtarza", "słownictwo", "czyta", "teksty", "slownictwo"], "hint": "Она повторяет слова и читает короткие тексты вслух ('powtarza słownictwo i czyta krótkie teksty na głos')."}, {"prompt": "3. Co pomoże jej wkrótce zdać egzamin na poziomie B1?", "answers": ["ćwiczyć", "regularnie", "cwiczyc", "ćwiczenia", "nauka"], "hint": "Регулярная практика ('jeśli będzie ćwiczyć regularnie')."}]};
-    const STORAGE_KEY = "koniugacja_a2_b1_lesson_v3";
+    const DATA = {"warmup": [{"prompt": "1. [I sprz., ja] Wstaw formę „pisać” dla „ja” (np. „Codziennie __________ krótką notatkę”).", "answers": ["piszę", "pisze"], "hint": "I спряжение (-ę / -esz): ja → piszę (s → sz + -ę)."}, {"prompt": "2. [II sprz., ona] Jak brzmi „mówić” dla „ona” (np. „Ona płynnie __________ po polsku”)?", "answers": ["mówi", "mowi"], "hint": "II спряжение (-ę / -isz): ona → mówi (основа mów- + -i)."}, {"prompt": "3. [III sprz., my] Wstaw formę „czytać” dla „my” (np. „Wieczorem my __________ razem artykuł”).", "answers": ["czytamy"], "hint": "III спряжение (-am / -asz): my → czytamy (основа czyta- + -my)."}, {"prompt": "4. [IV sprz., oni] Jak odmienisz „umieć” dla „oni” (np. „Oni już dobrze __________ pływać”)?", "answers": ["umieją", "umieja"], "hint": "IV спряжение (-em / -esz): oni/one → umieją (umiem, umiesz, umieją)."}], "conj": [{"prompt": "1. [I sprz. — ja] Codziennie rano __________ (pisać) krótkie notatki przed wyjściem z domu.", "answers": ["piszę", "pisze"], "hint": "I спряжение (-ę / -esz), форма 'ja' → piszę."}, {"prompt": "2. [II sprz. — ona] Pani Anna świetnie __________ (mówić) w dwóch językach obcych.", "answers": ["mówi", "mowi"], "hint": "II спряжение (-ę / -isz), форма 'ona' → mówi."}, {"prompt": "3. [III sprz. — my] Na każdych zajęciach powoli __________ (powtarzać) najważniejsze formy.", "answers": ["powtarzamy"], "hint": "III спряжение (-am / -asz), форма 'my' → powtarzamy."}, {"prompt": "4. [IV sprz. — oni] Moi sąsiedzi bardzo dobrze __________ (rozumieć) po polsku i chętnie pomagają.", "answers": ["rozumieją", "rozumieja"], "hint": "IV спряжение (-em / -esz), форма 'oni' → rozumieją."}, {"prompt": "5. [I sprz. — ty, kobieta] Dlaczego zawsze __________ (brać) tak mało czasu na odpoczynek?", "answers": ["bierzesz"], "hint": "I спряжение (-ę / -esz), форма 'ty' → bierzesz."}, {"prompt": "6. [II sprz. — ty] Czy ty już __________ (widzieć) nowy plan zajęć na ten semestr?", "answers": ["widzisz"], "hint": "II спряжение (-ę / -isz), форма 'ty' → widzisz."}, {"prompt": "7. [III sprz. — wy] Kiedy __________ (rozmawiać) po polsku, starajcie się mówić pełnymi zdaniami.", "answers": ["rozmawiacie"], "hint": "III спряжение (-am / -asz), форма 'wy' → rozmawiacie."}, {"prompt": "8. [IV sprz. — wy] Czy wy już __________ (wiedzieć), o której godzinie zaczyna się egzamin?", "answers": ["wiecie"], "hint": "IV спряжение (-em / -esz), форма 'wy' → wiecie."}], "dnd": [{"id": "dnd1", "before": "W każdy wtorek ja [I sprz., kobieta] ", "after": " na lekcję języka polskiego.", "options": ["idę", "idzie", "idziemy", "idą"], "answers": ["idę"], "hint": "I спряжение (-ę / -esz), подлежащее 'ja' → idę."}, {"id": "dnd2", "before": "Zwykle oni [II sprz.] ", "after": " zakupy na lokalnym targu rano.", "options": ["robią", "robi", "robimy", "robisz"], "answers": ["robią"], "hint": "II спряжение (-ę / -isz), подлежащее 'oni' → robią."}, {"id": "dnd3", "before": "Kiedy my [III sprz., grupa mieszana] ", "after": " nowe słowa, zapisujemy je w zeszycie.", "options": ["poznajemy", "poznaję", "poznają", "poznajesz"], "answers": ["poznajemy"], "hint": "III спряжение (-am / -asz), подлежащее 'my' → poznajemy."}, {"id": "dnd4", "before": "Czy ty [IV sprz.] ", "after": " gdzie znajduje się urząd miasta?", "options": ["wiesz", "wie", "wiemy", "wiedzą"], "answers": ["wiesz"], "hint": "IV спряжение (-em / -esz), подлежащее 'ty' → wiesz."}], "cloze": [{"num": 1, "cue": "II sprz., chodzić — ona", "answers": ["chodzi"], "hint": "II спряжение (-ę / -isz), 'ona' → chodzi."}, {"num": 2, "cue": "IV sprz., rozumieć — ona", "answers": ["rozumie"], "hint": "IV спряжение (-em / -esz), 'ona' → rozumie."}, {"num": 3, "cue": "III sprz., powtarzać — ona", "answers": ["powtarza"], "hint": "III спряжение (-am / -asz), 'ona' → powtarza."}, {"num": 4, "cue": "III sprz., rozmawiać — oni/one", "answers": ["rozmawiają", "rozmawiaja"], "hint": "III спряжение (-am / -asz), 'oni/one' → rozmawiają."}, {"num": 5, "cue": "II sprz., tłumaczyć — ona", "answers": ["tłumaczy", "tlumaczy"], "hint": "II спряжение (-ę / -isz), 'ona' → tłumaczy."}, {"num": 6, "cue": "I sprz., pisać — ona", "answers": ["pisze"], "hint": "I спряжение (-ę / -esz), 'ona' → pisze."}, {"num": 7, "cue": "I sprz., jechać — r. żeński, czas przeszły", "answers": ["jechała", "jechala"], "hint": "I спряжение (-ę / -esz), прошедшее время, род женский ('ona') → jechała."}, {"num": 8, "cue": "IV sprz., umieć — ona (wkrótce)", "answers": ["umie"], "hint": "IV спряжение (-em / -esz), 'ona' → umie."}], "tf": [{"statement": "1. Pani Halina chodzi na zajęcia co tydzień i przygotowuje się do egzaminu B1.", "correct": "Prawda", "hint": "В начале текста прямо сказано: 'Pani Halina co tydzień chodzi na zajęcia językowe, ponieważ przygotowuje się do egzaminu B1'."}, {"statement": "2. Halina zrezygnowała z nauki, bo od razu wszystko rozumiała.", "correct": "Fałsz", "hint": "Неверно: сначала она не всё понимала сразу, но не сдаётся и продолжает заниматься ('nie wszystko od razu rozumie, ale nie poddaje się')."}, {"statement": "3. W domu Halina codziennie powtarza słownictwo i czyta krótkie teksty na głos.", "correct": "Prawda", "hint": "Да: 'W domu codziennie powtarza słownictwo i czyta krótkie teksty na głos'."}, {"statement": "4. Podczas zeszłomiesięcznego wyjazdu Halina w ogóle nie mówiła po polsku.", "correct": "Fałsz", "hint": "Неверно: она без проблем заказала кофе по-польски ('bez problemu zamówiła kawę po polsku')."}], "tq": [{"prompt": "1. Dlaczego pani Halina chodzi na zajęcia językowe?", "answers": ["egzamin", "egzaminu", "b1", "przygotowuje"], "hint": "Она готовится к экзамену уровня B1 ('przygotowuje się do egzaminu B1')."}, {"prompt": "2. Co Halina robi codziennie w domu?", "answers": ["powtarza", "słownictwo", "czyta", "teksty", "slownictwo", "notatki"], "hint": "Она повторяет слова, читает тексты вслух и делает заметки."}, {"prompt": "3. Co pomaga jej robić stały postęp?", "answers": ["ćwiczyć", "regularnie", "cwiczyc", "ćwiczenia", "nauczycielka", "praktyka"], "hint": "Помощь преподавательницы и регулярная практика."}]};
+    const STORAGE_KEY = "koniugacja_a2_b1_lesson_v5";
     const dndState = DATA.dnd.map(() => "");
     const tfState = DATA.tf.map(() => "");
 
