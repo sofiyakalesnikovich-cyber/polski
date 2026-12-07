@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zadanie domowe (3 × ~20 min): Biernik, koniugacje i „Rutyna + Zakupy”</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+      --note-bg: #f8faff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 960px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.58rem; line-height: 1.3; }
+    h2 { margin: 0 0 10px; font-size: 1.22rem; color: var(--accent); line-height: 1.35; }
+    h3 { margin: 16px 0 8px; font-size: 1.04rem; line-height: 1.4; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    blockquote {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--note-bg);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.97rem;
+    }
+    .rule-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+    .rule-table th, .rule-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .rule-table th { background: #f8faff; font-weight: 700; }
+    .trap-box {
+      border: 1px solid #f0c987;
+      border-left: 4px solid #d97706;
+      background: #fffbeb;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0 14px;
+      font-size: 0.94rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 10px; }
+    .mini-box { border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; background: #fcfcfd; font-size: 0.94rem; }
+    .mini-box p { margin: 0; }
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
+    .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .q-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .q-status { font-size: 0.92rem; font-weight: 700; }
+    .q-prompt { font-weight: 500; margin-bottom: 10px; }
+    .inline-sentence { font-size: 1.01rem; line-height: 2.1; margin-bottom: 10px; }
+    .slot-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: top;
+      margin: 0 3px 4px;
+    }
+    .slot-cue {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+    .slot-inp {
+      width: 175px;
+      padding: 4px 8px;
+      border: 1px solid #9fb0c7;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .q-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"]:not(.slot-inp) { flex: 1 1 240px; padding: 9px 13px; border: 1px solid #b9c4d2; border-radius: 8px; font-size: 0.98rem; }
+    button { border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-dark { background: #161d26; color: #fff; }
+    .auto-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(198, 40, 40, 0.08);
+      border-left: 3px solid var(--err-bd);
+      color: #6f1616;
+      font-size: 0.92rem;
+    }
+    .auto-hint.visible { display: block; }
+    .q-meta { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, 0.14); font-size: 0.9rem; color: var(--muted); }
+    body.show-keys .q-meta { display: block; }
+    .six-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; }
+    .six-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #fafbfe; }
+    .six-item label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .six-item input { width: 100%; padding: 8px 10px; border: 1px solid #b9c4d2; border-radius: 8px; font-size: 0.95rem; }
+    textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: 11px 13px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      margin-top: 8px;
+    }
+    .checklist { list-style: none; padding: 0; margin: 12px 0; }
+    .checklist li { margin-bottom: 7px; font-size: 0.94rem; }
+    .checklist label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+    .sample-box {
+      display: none;
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+    body.show-keys .sample-box, .sample-box.open { display: block; }
+    .pic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+    .check-note { font-size: 0.92rem; color: var(--muted); }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 960px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>🏠 Домашнее задание: Biernik, спряжения и лексика «Рутина + Покупки»</h1>
+      <div class="meta-line">
+        <span class="pill">3 подхода × ~20 мин</span>
+        <span>Biernik (kogo? co?) • 4 koniugacje • „Rutyna + Zakupy” • SMS (50–70 słów)</span>
+        <span>Wygenerowano: 2026-12-07 09:24</span>
+      </div>
+      <p style="margin:0 0 12px;"><strong>Цель недели:</strong> самостоятельно разобраться с базой Biernik (kogo? co?), удержать формы спряжений из прошлого урока и соединить лексику рутины с новой темой покупок — чтобы на следующем занятии сразу перейти к практике.</p>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze i wzory</button>
+        <button type="button" class="btn-soft" onclick="resetAll()">Wyczyść wszystko</button>
+      </div>
+    </div>
+
+    <section class="stage">
+      <h2>Подход 1 (~20 мин). Самостоятельный разбор Biernik (Винительный падеж)</h2>
+      <p><strong>Как работает Biernik (вопросы kogo? co? — кого? что?):</strong> Biernik отвечает за прямой объект действия — то, на что направлено действие глагола (<em>kupuję co?, biorę co?, widzę kogo/co?, mam co?</em>).</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>Род и число (в Biernik)</th>
+            <th>Правило изменения</th>
+            <th>Примеры</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Женский род (-a)</strong></td>
+            <td>Окончание <em>-a</em> меняется на <em>-ę</em> (в прилагательном в ед. ч. <em>-a → -ą</em>)</td>
+            <td><em>karta → kartę, promocja → promocję, paczka → paczkę, nowa lista → nową listę</em></td>
+          </tr>
+          <tr>
+            <td><strong>Женский род (на согласную)</strong></td>
+            <td>Форма не меняется</td>
+            <td><em>rzecz → rzecz, noc → noc, twarz → twarz</em></td>
+          </tr>
+          <tr>
+            <td><strong>Мужской род неодушевлённый</strong></td>
+            <td>Форма не меняется (как в Mianowniku)</td>
+            <td><em>paragon → paragon, bilet → bilet, telefon → telefon, raport → raport</em></td>
+          </tr>
+          <tr>
+            <td><strong>Мужской род одушевлённый (ед. ч.)</strong></td>
+            <td>В существительном часто добавляется <em>-a</em> (в прилагательном <em>-y/-i → -ego</em>)</td>
+            <td><em>lekarz → lekarza, kolega → kolegę, klient → klienta, pies → psa</em></td>
+          </tr>
+          <tr>
+            <td><strong>Средний род (-o, -e, -ę)</strong></td>
+            <td>Форма не меняется</td>
+            <td><em>mleko → mleko, pieczywo → pieczywo, mieszkanie → mieszkanie</em></td>
+          </tr>
+          <tr>
+            <td><strong>Множественное число (немужсколичный род)</strong></td>
+            <td>Форма не меняется</td>
+            <td><em>rzeczy → rzeczy, klucze → klucze, dokumenty → dokumenty, zakupy → zakupy</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="trap-box">
+        <strong>Важная ловушка:</strong> после отрицания (<em>nie mam, nie kupuję, nie biorę</em>) в польском языке вместо Biernik обычно появляется Dopełniacz (<em>nie mam czasu, nie biorę paragonu</em>). В этом задании бери утвердительные фразы (<em>mam, biorę, kupuję, widzę, piszę</em>).
+      </div>
+
+      <h3>Задание 1А. Поставь слова из подсказок над полями в форму Biernik (kogo? co?) и прочитай фразы вслух (ударение на предпоследний слог):</h3>
+      
+            <div class="q-card" id="card_b_0">
+              <div class="q-top">
+                <span class="q-label">Fraza 1</span>
+                <span class="q-status" id="st_b_0"></span>
+              </div>
+              <div class="inline-sentence">Zawsze mam przy sobie <span class="slot-wrap"><span class="slot-cue">(karta płatnicza → Biernik)</span><input type="text" class="slot-inp" id="in_b_0_1" placeholder="Biernik..." autocomplete="off" /></span> i <span class="slot-wrap"><span class="slot-cue">(telefon → Biernik)</span><input type="text" class="slot-inp" id="in_b_0_2" placeholder="Biernik..." autocomplete="off" /></span>.</div>
+              <div class="q-row">
+                <button type="button" class="btn-dark" onclick="checkBItem(0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_b_0"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> Żeński (-a → -ę): karta płatnicza → kartę płatniczą. Męski nieżywotny (forma jak w Mianowniku): telefon.</div>
+                <div><strong>Klucz:</strong> kartę płatniczą / telefon</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_b_1">
+              <div class="q-top">
+                <span class="q-label">Fraza 2</span>
+                <span class="q-status" id="st_b_1"></span>
+              </div>
+              <div class="inline-sentence">Przy kasie samoobsługowej biorę <span class="slot-wrap"><span class="slot-cue">(paragon → Biernik)</span><input type="text" class="slot-inp" id="in_b_1_1" placeholder="Biernik..." autocomplete="off" /></span> i <span class="slot-wrap"><span class="slot-cue">(reklamówka → Biernik)</span><input type="text" class="slot-inp" id="in_b_1_2" placeholder="Biernik..." autocomplete="off" /></span>.</div>
+              <div class="q-row">
+                <button type="button" class="btn-dark" onclick="checkBItem(1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_b_1"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> Męski nieżywotny (bez zmiany): paragon. Żeński (-a → -ę): reklamówka → reklamówkę.</div>
+                <div><strong>Klucz:</strong> paragon / reklamówkę</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_b_2">
+              <div class="q-top">
+                <span class="q-label">Fraza 3</span>
+                <span class="q-status" id="st_b_2"></span>
+              </div>
+              <div class="inline-sentence">Po południu piszę <span class="slot-wrap"><span class="slot-cue">(krótka wiadomość → Biernik)</span><input type="text" class="slot-inp" id="in_b_2_1" placeholder="Biernik..." autocomplete="off" /></span> do kolegi.</div>
+              <div class="q-row">
+                <button type="button" class="btn-dark" onclick="checkBItem(2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_b_2"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> Żeński: przymiotnik -a → -ą (krótką), rzeczownik na spółgłoskę bez zmiany (wiadomość).</div>
+                <div><strong>Klucz:</strong> krótką wiadomość</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_b_3">
+              <div class="q-top">
+                <span class="q-label">Fraza 4</span>
+                <span class="q-status" id="st_b_3"></span>
+              </div>
+              <div class="inline-sentence">W sklepie często widzę <span class="slot-wrap"><span class="slot-cue">(znajomy → Biernik)</span><input type="text" class="slot-inp" id="in_b_3_1" placeholder="Biernik..." autocomplete="off" /></span> albo <span class="slot-wrap"><span class="slot-cue">(sąsiad → Biernik)</span><input type="text" class="slot-inp" id="in_b_3_2" placeholder="Biernik..." autocomplete="off" /></span>.</div>
+              <div class="q-row">
+                <button type="button" class="btn-dark" onclick="checkBItem(3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_b_3"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> Męski osobowy/żywotny (forma dopełnieniowa/biernikowa): znajomy → znajomego. Męski osobowy/żywotny (+a): sąsiad → sąsiada.</div>
+                <div><strong>Klucz:</strong> znajomego / sąsiada</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_b_4">
+              <div class="q-top">
+                <span class="q-label">Fraza 5</span>
+                <span class="q-status" id="st_b_4"></span>
+              </div>
+              <div class="inline-sentence">Wieczorem kupuję <span class="slot-wrap"><span class="slot-cue">(świeże pieczywo → Biernik)</span><input type="text" class="slot-inp" id="in_b_4_1" placeholder="Biernik..." autocomplete="off" /></span> i <span class="slot-wrap"><span class="slot-cue">(mleko → Biernik)</span><input type="text" class="slot-inp" id="in_b_4_2" placeholder="Biernik..." autocomplete="off" /></span>.</div>
+              <div class="q-row">
+                <button type="button" class="btn-dark" onclick="checkBItem(4)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_b_4"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> Nijaki (-o): forma bez zmiany → świeże pieczywo. Nijaki (-o): mleko bez zmiany.</div>
+                <div><strong>Klucz:</strong> świeże pieczywo / mleko</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>Подход 2 (~20 мин). Повторение спряжений + «старая» и «новая» лексика</h2>
+      <p><strong>Вспомни 4 спряжения и частые формы из прошлого урока:</strong></p>
+      <div class="grid-2">
+        <div class="mini-box">
+          <p>• <strong>I (-ę / -esz):</strong> <em>brać</em> (biorę, bierzesz, biorą), <em>iść</em> (idę, idziesz, idzie), <em>jechać</em> (jadę, jedziesz, jedzie), <em>pisać</em> (piszę, piszesz), <em>móc</em> (mogę, możesz)<br>
+          • <strong>II (-ę / -isz/-ysz):</strong> <em>robić</em> (robię, robisz, robią), <em>płacić</em> (płacę, płacisz, płaci)</p>
+        </div>
+        <div class="mini-box">
+          <p>• <strong>III (-am / -asz):</strong> <em>sprzątać</em> (sprzątam, sprzątasz), <em>wracać</em> (wracam, wracasz), <em>śniadać</em> (śniadam, śniadasz)<br>
+          • <strong>IV (-em / -esz + jeść):</strong> <em>rozumieć</em> (rozumiem, rozumieją), <em>wiedzieć</em> (wiem, wiesz), <em>jeść</em> (jem, jesz, jedzą)</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="mini-box">
+          <h3>Лексика: «Старая» (рутина и ритм дня)</h3>
+          <p><em>w ciągu dnia, mieć pod ręką, przydawać się, mniej więcej, przespać noc</em></p>
+        </div>
+        <div class="mini-box">
+          <h3>Лексика: «Новая» (покупки и быт)</h3>
+          <p><em>kasa samoobsługowa, płacić Blikiem / kartą, brać paragon / reklamówkę, korzystać z promocji, odebrać paczkę z Paczkomatu</em></p>
+        </div>
+      </div>
+
+      <h3>Быстрый чек форм спряжений перед написанием предложений</h3>
+      
+            <div class="q-card" id="card_conj_0">
+              <div class="q-top">
+                <span class="q-label">Forma 1</span>
+                <span class="q-status" id="st_conj_0"></span>
+              </div>
+              <div class="q-prompt">1. [I sprz. — ja, brać] Zwykle __________ paragon i paczkę, żeby mieć wszystko pod ręką.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_0" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkConjItem(0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_0"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> I koniugacja: brać → ja biorę (ty bierzesz, oni biorą).</div>
+                <div><strong>Klucz:</strong> biorę</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_1">
+              <div class="q-top">
+                <span class="q-label">Forma 2</span>
+                <span class="q-status" id="st_conj_1"></span>
+              </div>
+              <div class="q-prompt">2. [II sprz. — oni, płacić] W tym sklepie klienci często __________ Blikiem albo kartą.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_1" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkConjItem(1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_1"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> II koniugacja: płacić → oni płacą (ja płacę, ty płacisz).</div>
+                <div><strong>Klucz:</strong> płacą</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_2">
+              <div class="q-top">
+                <span class="q-label">Forma 3</span>
+                <span class="q-status" id="st_conj_2"></span>
+              </div>
+              <div class="q-prompt">3. [III sprz. — ja, sprzątać] W ciągu dnia __________ mieszkanie i robię porządki.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_2" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkConjItem(2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_2"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> III koniugacja (-am / -asz): sprzątać → ja sprzątam.</div>
+                <div><strong>Klucz:</strong> sprzątam</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_3">
+              <div class="q-top">
+                <span class="q-label">Forma 4</span>
+                <span class="q-status" id="st_conj_3"></span>
+              </div>
+              <div class="q-prompt">4. [IV sprz. / wyjątek — oni, jeść] Kiedy jesteśmy w mieście, często __________ lunch albo obiad.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_3" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkConjItem(3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_3"></div>
+              <div class="q-meta">
+                <div><strong>Wyjaśnienie:</strong> Czasownik nieregularny/szczególny jeść: ja jem, ty jesz, on je, oni jedzą.</div>
+                <div><strong>Klucz:</strong> jedzą</div>
+              </div>
+            </div>
+            
+
+      <h3>Задание 2А. Напиши 6 предложений о своём дне, объединяя любой глагол из спряжений выше, 1 выражение о рутине и 1 выражение о покупках/делах (и проверь Biernik у дополнений).</h3>
+      <blockquote>
+        <strong>Пример:</strong> W ciągu dnia często robię małe zakupy, płacę Blikiem i biorę paragon, żeby mieć wszystko pod kontrolą.
+      </blockquote>
+      <div class="six-grid" id="sixGrid"></div>
+      <div class="pic-actions">
+        <button type="button" class="btn-soft" onclick="checkSixSentences()">Проверить 6 предложений</button>
+        <span class="check-note" id="fb_six"></span>
+      </div>
+    </section>
+
+    <section class="stage">
+      <h2>Подход 3 (~20 мин). Черновик сообщения к уроку + самопроверка (50–70 слов)</h2>
+      <p><strong>Ситуация:</strong> ты пишешь короткое сообщение знакомому/коллеге: говоришь, что сейчас делаешь/куда идёшь (спряжение + слово о рутине), пишешь, что покупаешь/берёшь (проверяешь Biernik), и уточняешь время встречи (<em>mniej więcej</em>).</p>
+
+      <textarea id="txt_msg" placeholder="Napisz krótką wiadomość po polsku (50–70 słów)..."></textarea>
+      <div class="pic-actions">
+        <button type="button" class="btn-dark" onclick="checkMessageDraft()">Проверить объём (50–70 слов)</button>
+        <button type="button" class="btn-soft" onclick="toggleSample()">Показать пример сообщения</button>
+        <span class="check-note" id="fb_msg"></span>
+      </div>
+
+      <h3>Чек-лист перед отправкой (отметь галочками):</h3>
+      <ul class="checklist" id="chkList"></ul>
+
+      <div class="sample-box" id="sampleBox">
+        <strong>Пример сообщения:</strong><br>
+        Cześć! W ciągu dnia właśnie robię szybkie zakupy przy kasie samoobsługowej i płacę Blikiem. Biorę paragon oraz świeże pieczywo i mleko, bo wszystko może się przydać. Spotkajmy się mniej więcej o 18:30 pod stacją — pasuje Ci?
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <strong id="scoreBox">Wynik: 0 / 0</strong>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"biernik": [{"num": 1, "before": "Zawsze mam przy sobie ", "after1": " i ", "after2": ".", "g1": {"source_word": "karta płatnicza", "answers": ["kartę płatniczą", "karte platnicza", "kartę", "karte"], "hint": "Żeński (-a → -ę): karta płatnicza → kartę płatniczą."}, "g2": {"source_word": "telefon", "answers": ["telefon"], "hint": "Męski nieżywotny (forma jak w Mianowniku): telefon."}}, {"num": 2, "before": "Przy kasie samoobsługowej biorę ", "after1": " i ", "after2": ".", "g1": {"source_word": "paragon", "answers": ["paragon"], "hint": "Męski nieżywotny (bez zmiany): paragon."}, "g2": {"source_word": "reklamówka", "answers": ["reklamówkę", "reklamowke", "reklamówka", "reklamowka"], "hint": "Żeński (-a → -ę): reklamówka → reklamówkę."}}, {"num": 3, "before": "Po południu piszę ", "after1": " do kolegi.", "after2": "", "g1": {"source_word": "krótka wiadomość", "answers": ["krótką wiadomość", "krotka wiadomosc", "wiadomość", "wiadomosc"], "hint": "Żeński: przymiotnik -a → -ą (krótką), rzeczownik na spółgłoskę bez zmiany (wiadomość)."}, "g2": null}, {"num": 4, "before": "W sklepie często widzę ", "after1": " albo ", "after2": ".", "g1": {"source_word": "znajomy", "answers": ["znajomego", "znajomy"], "hint": "Męski osobowy/żywotny (forma dopełnieniowa/biernikowa): znajomy → znajomego."}, "g2": {"source_word": "sąsiad", "answers": ["sąsiada", "sasiada"], "hint": "Męski osobowy/żywotny (+a): sąsiad → sąsiada."}}, {"num": 5, "before": "Wieczorem kupuję ", "after1": " i ", "after2": ".", "g1": {"source_word": "świeże pieczywo", "answers": ["świeże pieczywo", "swieze pieczywo", "pieczywo"], "hint": "Nijaki (-o): forma bez zmiany → świeże pieczywo."}, "g2": {"source_word": "mleko", "answers": ["mleko"], "hint": "Nijaki (-o): mleko bez zmiany."}}], "conj": [{"prompt": "1. [I sprz. — ja, brać] Zwykle __________ paragon i paczkę, żeby mieć wszystko pod ręką.", "answers": ["biorę", "biore"], "hint": "I koniugacja: brać → ja biorę (ty bierzesz, oni biorą)."}, {"prompt": "2. [II sprz. — oni, płacić] W tym sklepie klienci często __________ Blikiem albo kartą.", "answers": ["płacą", "placa"], "hint": "II koniugacja: płacić → oni płacą (ja płacę, ty płacisz)."}, {"prompt": "3. [III sprz. — ja, sprzątać] W ciągu dnia __________ mieszkanie i robię porządki.", "answers": ["sprzątam", "sprzatam"], "hint": "III koniugacja (-am / -asz): sprzątać → ja sprzątam."}, {"prompt": "4. [IV sprz. / wyjątek — oni, jeść] Kiedy jesteśmy w mieście, często __________ lunch albo obiad.", "answers": ["jedzą", "jedza"], "hint": "Czasownik nieregularny/szczególny jeść: ja jem, ty jesz, on je, oni jedzą."}]};
+    const CHECKLIST = ["Я проверила Biernik (kogo? co?) в словах, к которым относится действие (kartę, paragon, paczkę, mleko).", "Я правильно поставила окончания глаголов в настоящем времени (особенно ja → -ę / -m и oni/one → -ą).", "Я не использовала «белорусские кальки» на польский лад (czek вместо paragon, pakiet вместо reklamówka).", "Я проговорила текст вслух, следя за ударением на предпоследний слог."];
+    const STORAGE_KEY = "domowe_biernik_koniugacje_rutyna_zakupy_v3";
+    const sixVals = ["", "", "", "", "", ""];
+
+    function norm(s) {
+      return (s || "")
+        .toLowerCase()
+        .replace(/[.,!?;:()„”"'—–-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function matchList(raw, answers) {
+      const val = norm(raw);
+      if (!val) return false;
+      return (answers || []).some((a) => norm(a) === val);
+    }
+
+    function showAutoHint(qid, isOk, hintText) {
+      const box = document.getElementById("auto_hint_" + qid);
+      if (!box) return;
+      if (isOk) {
+        box.classList.remove("visible");
+        box.textContent = "";
+      } else {
+        box.classList.add("visible");
+        box.innerHTML = "<strong>Podpowiedź:</strong> " + hintText;
+      }
+    }
+
+    function checkBItem(idx) {
+      const item = DATA.biernik[idx];
+      const qid = "b_" + idx;
+      const v1 = document.getElementById("in_" + qid + "_1").value;
+      const ok1 = matchList(v1, item.g1.answers);
+      let ok2 = true;
+      let v2 = "";
+      if (item.g2) {
+        v2 = document.getElementById("in_" + qid + "_2").value;
+        ok2 = matchList(v2, item.g2.answers);
+      }
+      const ok = ok1 && ok2;
+      const card = document.getElementById("card_" + qid);
+      const st = document.getElementById("st_" + qid);
+      card.classList.remove("ok", "err");
+      if (ok) {
+        card.classList.add("ok");
+        st.textContent = "✓ Dobrze";
+        st.style.color = "#1e6b30";
+        showAutoHint(qid, true, "");
+      } else {
+        card.classList.add("err");
+        st.textContent = "✕ Błąd";
+        st.style.color = "#b71c1c";
+        const hints = [];
+        if (!ok1) hints.push(item.g1.hint);
+        if (item.g2 && !ok2) hints.push(item.g2.hint);
+        showAutoHint(qid, false, hints.join(" "));
+      }
+      saveAll();
+      updateScore();
+    }
+
+    function checkConjItem(idx) {
+      const item = DATA.conj[idx];
+      const qid = "conj_" + idx;
+      const ok = matchList(document.getElementById("in_" + qid).value, item.answers);
+      const card = document.getElementById("card_" + qid);
+      const st = document.getElementById("st_" + qid);
+      card.classList.remove("ok", "err");
+      if (ok) {
+        card.classList.add("ok");
+        st.textContent = "✓ Dobrze";
+        st.style.color = "#1e6b30";
+      } else {
+        card.classList.add("err");
+        st.textContent = "✕ Błąd";
+        st.style.color = "#b71c1c";
+      }
+      showAutoHint(qid, ok, item.hint);
+      saveAll();
+      updateScore();
+    }
+
+    function renderSixGrid() {
+      const g = document.getElementById("sixGrid");
+      g.innerHTML = sixVals.map((val, i) => `
+        <div class="six-item">
+          <label for="six_${i}">Zdanie ${i + 1}</label>
+          <input type="text" id="six_${i}" value="${val.replace(/"/g, "&quot;")}" placeholder="Wpisz zdanie o dniu, rutynie i zakupach..." />
+        </div>
+      `).join("");
+      sixVals.forEach((_, i) => {
+        document.getElementById("six_" + i).addEventListener("input", (e) => {
+          sixVals[i] = e.target.value;
+          saveAll();
+        });
+      });
+    }
+
+    function checkSixSentences() {
+      const filled = sixVals.map((s) => s.trim()).filter(Boolean);
+      const totalWords = norm(filled.join(" ")).split(" ").filter(Boolean).length;
+      document.getElementById("fb_six").textContent =
+        "Zapełniono zdań: " + filled.length + " / 6 • Łącznie słów: " + totalWords;
+      saveAll();
+    }
+
+    function renderChecklist() {
+      document.getElementById("chkList").innerHTML = CHECKLIST.map((txt, idx) => `
+        <li><label><input type="checkbox" class="hw-chk" data-idx="${idx}" /> ${txt}</label></li>
+      `).join("");
+      document.querySelectorAll(".hw-chk").forEach((c) => c.addEventListener("change", saveAll));
+    }
+
+    function checkMessageDraft() {
+      const raw = document.getElementById("txt_msg").value || "";
+      const words = norm(raw).split(" ").filter(Boolean);
+      const n = words.length;
+      let status = "менее 50 слов (цель: 50–70 слов)";
+      if (n >= 50 && n <= 70) status = "в норме (50–70 слов)";
+      else if (n > 70) status = "больше 70 слов — стоит сократить";
+      document.getElementById("fb_msg").textContent = "Слов: " + n + " (" + status + ").";
+      saveAll();
+    }
+
+    function toggleSample() {
+      document.getElementById("sampleBox").classList.toggle("open");
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function checkAll() {
+      DATA.biernik.forEach((_, i) => checkBItem(i));
+      DATA.conj.forEach((_, i) => checkConjItem(i));
+      checkSixSentences();
+      checkMessageDraft();
+    }
+
+    function updateScore() {
+      let ok = 0;
+      let total = 0;
+      DATA.biernik.forEach((it, i) => {
+        total += 1;
+        const v1 = document.getElementById("in_b_" + i + "_1").value;
+        const ok1 = matchList(v1, it.g1.answers);
+        let ok2 = true;
+        if (it.g2) {
+          const v2 = document.getElementById("in_b_" + i + "_2").value;
+          ok2 = matchList(v2, it.g2.answers);
+        }
+        if (ok1 && ok2) ok += 1;
+      });
+      DATA.conj.forEach((it, i) => {
+        total += 1;
+        if (matchList(document.getElementById("in_conj_" + i).value, it.answers)) ok += 1;
+      });
+      document.getElementById("scoreBox").textContent = "Wynik: " + ok + " / " + total;
+    }
+
+    function saveAll() {
+      const state = {
+        biernik: DATA.biernik.map((it, i) => ({
+          g1: document.getElementById("in_b_" + i + "_1").value,
+          g2: it.g2 ? document.getElementById("in_b_" + i + "_2").value : "",
+        })),
+        conj: DATA.conj.map((_, i) => document.getElementById("in_conj_" + i).value),
+        six: [...sixVals],
+        msg: document.getElementById("txt_msg").value,
+        checks: Array.from(document.querySelectorAll(".hw-chk")).map((c) => c.checked),
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadAll() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        (st.biernik || []).forEach((obj, i) => {
+          if (!obj) return;
+          const e1 = document.getElementById("in_b_" + i + "_1");
+          if (e1 && obj.g1) e1.value = obj.g1;
+          const e2 = document.getElementById("in_b_" + i + "_2");
+          if (e2 && obj.g2) e2.value = obj.g2;
+        });
+        (st.conj || []).forEach((v, i) => {
+          const el = document.getElementById("in_conj_" + i);
+          if (el && v) el.value = v;
+        });
+        if (Array.isArray(st.six)) {
+          st.six.forEach((v, i) => {
+            if (i < sixVals.length) sixVals[i] = v || "";
+          });
+          renderSixGrid();
+        }
+        if (st.msg) document.getElementById("txt_msg").value = st.msg;
+        if (Array.isArray(st.checks)) {
+          document.querySelectorAll(".hw-chk").forEach((c, idx) => {
+            c.checked = Boolean(st.checks[idx]);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function resetAll() {
+      DATA.biernik.forEach((it, i) => {
+        document.getElementById("in_b_" + i + "_1").value = "";
+        if (it.g2) document.getElementById("in_b_" + i + "_2").value = "";
+        document.getElementById("st_b_" + i).textContent = "";
+        document.getElementById("card_b_" + i).classList.remove("ok", "err");
+        showAutoHint("b_" + i, true, "");
+      });
+      DATA.conj.forEach((_, i) => {
+        document.getElementById("in_conj_" + i).value = "";
+        document.getElementById("st_conj_" + i).textContent = "";
+        document.getElementById("card_conj_" + i).classList.remove("ok", "err");
+        showAutoHint("conj_" + i, true, "");
+      });
+      for (let i = 0; i < sixVals.length; i += 1) sixVals[i] = "";
+      renderSixGrid();
+      document.getElementById("fb_six").textContent = "";
+      document.getElementById("txt_msg").value = "";
+      document.getElementById("fb_msg").textContent = "";
+      document.querySelectorAll(".hw-chk").forEach((c) => { c.checked = false; });
+      saveAll();
+      updateScore();
+    }
+
+    renderSixGrid();
+    renderChecklist();
+    loadAll();
+    updateScore();
+</script>
+</body>
+</html>

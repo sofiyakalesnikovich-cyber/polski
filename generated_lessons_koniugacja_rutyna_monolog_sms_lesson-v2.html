@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekcja (90 min): Rutyna, Koniugacje (I–IV + wyjątki), Monolog i SMS B1</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+      --note-bg: #f8faff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 960px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.3; }
+    h2 { margin: 0 0 10px; font-size: 1.22rem; color: var(--accent); line-height: 1.35; }
+    h3 { margin: 16px 0 8px; font-size: 1.04rem; line-height: 1.4; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    blockquote {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--note-bg);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.98rem;
+    }
+    .timing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .timing-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafbfe;
+      font-size: 0.88rem;
+    }
+    .timing-badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+    .inline-story {
+      margin: 14px 0 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      background: #fafcff;
+      font-size: 1.02rem;
+      line-height: 1.95;
+    }
+    .inline-gap {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      vertical-align: baseline;
+      margin: 2px 3px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: #eef3fc;
+      border: 1px solid #c9d6ee;
+    }
+    .inline-gap.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .inline-gap.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .gap-num { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+    .gap-cue { font-size: 0.82rem; color: var(--muted); }
+    .inline-input {
+      width: 126px;
+      padding: 4px 8px;
+      border: 1px solid #9fb0c7;
+      border-radius: 6px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text);
+    }
+    .gap-mini-btn {
+      padding: 3px 7px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      background: #161d26;
+      color: #fff;
+    }
+    .gap-badge { font-size: 0.84rem; font-weight: 700; }
+    .inline-key {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e6b30;
+      margin-left: 2px;
+    }
+    body.show-keys .inline-key { display: inline; }
+    .inline-hints { margin-top: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 10px; }
+    .mini-box { border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; background: #fcfcfd; font-size: 0.94rem; }
+    .mini-box p { margin: 0; }
+    .memo-card {
+      border: 1px solid #c9d6ee;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 15px 18px;
+      background: var(--note-bg);
+      margin: 12px 0 14px;
+    }
+    .memo-title { font-weight: 700; color: var(--accent); font-size: 1.02rem; margin-bottom: 8px; }
+    .memo-item { margin-bottom: 8px; font-size: 0.94rem; }
+    .memo-item:last-child { margin-bottom: 0; }
+    .rule-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    .rule-table th, .rule-table td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+    .rule-table th { background: #f8faff; color: var(--text); font-weight: 700; }
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
+    .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .q-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .q-status { font-size: 0.92rem; font-weight: 700; }
+    .q-prompt { font-weight: 500; margin-bottom: 10px; }
+    .q-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"]:not(.inline-input) { flex: 1 1 260px; padding: 9px 13px; border: 1px solid #b9c4d2; border-radius: 8px; font-size: 0.98rem; }
+    button { border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-dark { background: #161d26; color: #fff; }
+    .btn-xs { padding: 4px 9px; font-size: 0.78rem; border-radius: 6px; }
+    .tf-btn.selected { background: var(--accent); color: #fff; }
+    .auto-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(198, 40, 40, 0.08);
+      border-left: 3px solid var(--err-bd);
+      color: #6f1616;
+      font-size: 0.92rem;
+    }
+    .auto-hint.visible { display: block; }
+    .q-meta { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, 0.14); font-size: 0.9rem; color: var(--muted); }
+    body.show-keys .q-meta { display: block; }
+    .dnd-sentence { font-size: 1.02rem; margin-bottom: 10px; }
+    .drop-slot {
+      display: inline-block;
+      min-width: 115px;
+      padding: 2px 10px;
+      margin: 0 4px;
+      border: 2px dashed var(--accent);
+      border-radius: 8px;
+      background: #f8faff;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+    }
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+    .drag-chip {
+      background: #eef2f7;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: grab;
+      user-select: none;
+    }
+    .drag-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .speech-board {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #fafbfe;
+      margin: 12px 0 14px;
+    }
+    .speech-word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .conn-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: #ffffff;
+      border: 1px solid #b9c8e4;
+      border-radius: 10px;
+      padding: 7px 12px;
+      cursor: grab;
+      user-select: grab;
+      font-size: 0.9rem;
+      box-shadow: 0 1px 2px rgba(22, 29, 38, 0.04);
+    }
+    .conn-chip strong { color: var(--text); font-size: 0.92rem; }
+    .conn-chip span { color: var(--muted); font-size: 0.78rem; }
+    .conn-chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .conn-chip.selected strong, .conn-chip.selected span { color: #fff; }
+    .speech-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .speech-zone {
+      border: 2px dashed #9fb4dc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .speech-zone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .speech-zone-head {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .speech-zone-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .dropped-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 44px;
+      margin-bottom: 8px;
+    }
+    .dropped-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid #b6cbf5;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .dropped-tag button {
+      background: transparent;
+      color: var(--accent);
+      padding: 0 2px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .zone-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fafbfe;
+    }
+    .step-title { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .step-sub { font-size: 0.92rem; color: var(--muted); margin-bottom: 6px; }
+    .step-starters { font-size: 0.9rem; color: var(--accent); background: var(--accent-bg); padding: 7px 11px; border-radius: 8px; }
+    .topics-list { margin: 8px 0 12px; padding-left: 20px; }
+    .topics-list li { margin-bottom: 6px; }
+    .checklist { list-style: none; padding: 0; margin: 10px 0 12px; }
+    .checklist li { margin-bottom: 6px; font-size: 0.93rem; }
+    .checklist label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+    .sample-box {
+      display: none;
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    body.show-keys .sample-box, .sample-box.open { display: block; }
+    textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: 11px 13px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+    }
+    .pic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+    .check-note { font-size: 0.92rem; color: var(--muted); }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 960px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Rutyna i życie w Polsce: Koniugacje (I–IV + wyjątki), Monolog i SMS B1</h1>
+      <div class="meta-line">
+        <span class="pill">A2 → B1 • Lekcja 90 min</span>
+        <span>4 koniugacje + częste wyjątki • Monolog (10 zdań) • SMS B1</span>
+        <span>Wygenerowano: 2026-12-07 08:37</span>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze i wzory</button>
+        <button type="button" class="btn-soft" onclick="resetAll()">Wyczyść wszystko</button>
+      </div>
+      <div class="timing-grid"><div class="timing-card"><span class="timing-badge">0–15 мин</span><div>Разминка + правило 4 спряжений + частые исключения и чередования (jechać, jeść, brać, iść, móc).</div></div>
+<div class="timing-card"><span class="timing-badge">15–40 мин</span><div>Спряжения в действии, Drag &amp; Drop, мини-тренажёр исключений и текст о повседневной рутине.</div></div>
+<div class="timing-card"><span class="timing-badge">40–65 мин</span><div>Активное поле связок (Początek / Środek / Koniec) + устный монолог из 10 домашних фраз с таймингом.</div></div>
+<div class="timing-card"><span class="timing-badge">65–90 мин</span><div>Памятка по SMS B1, черновик (60–90 слов), чек-лист самопроверки и быстрый разбор ошибок.</div></div></div>
+    </div>
+
+    <section class="stage">
+      <h2>1. Rozgrzewka: codzienna rutyna, płatności i ruch</h2>
+      <p>Sprawdźmy na start formy z czterech koniugacji oraz częste czasowniki z codziennej rutyny.</p>
+      
+            <div class="q-card" id="card_warmup_0">
+              <div class="q-top">
+                <span class="q-label">Zadanie 1</span>
+                <span class="q-status" id="st_warmup_0"></span>
+              </div>
+              <div class="q-prompt">1. [I sprz. — ja] Wstaw formę „jechać” (np. „Codziennie rano __________ tramwajem do centrum”).</div>
+              <div class="q-row">
+                <input type="text" id="in_warmup_0" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_warmup_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> I спряжение с чередованием: jechać → ja jadę (ty jedziesz, on/ona jedzie, oni jadą).</div>
+                <div><strong>Klucz:</strong> jadę / jade</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_warmup_1">
+              <div class="q-top">
+                <span class="q-label">Zadanie 2</span>
+                <span class="q-status" id="st_warmup_1"></span>
+              </div>
+              <div class="q-prompt">2. [II sprz. — ona] Jak brzmi „płacić” (np. „Ona zwykle __________ kartą albo Blikiem w sklepie”)?</div>
+              <div class="q-row">
+                <input type="text" id="in_warmup_1" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_warmup_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> II спряжение: płacić → on/ona płaci (ja płacę, oni płacą).</div>
+                <div><strong>Klucz:</strong> płaci / placi</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_warmup_2">
+              <div class="q-top">
+                <span class="q-label">Zadanie 3</span>
+                <span class="q-status" id="st_warmup_2"></span>
+              </div>
+              <div class="q-prompt">3. [III sprz. — my] Wstaw formę „sprzątać” (np. „W sobotę my __________ kuchnię i robimy porządki”).</div>
+              <div class="q-row">
+                <input type="text" id="in_warmup_2" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_warmup_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> III спряжение (-am / -asz): my → sprzątamy.</div>
+                <div><strong>Klucz:</strong> sprzątamy / sprzatamy</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_warmup_3">
+              <div class="q-top">
+                <span class="q-label">Zadanie 4</span>
+                <span class="q-status" id="st_warmup_3"></span>
+              </div>
+              <div class="q-prompt">4. [IV sprz. / wyjątek — oni] Jak odmienisz „jeść” (np. „Oni często __________ lunch na mieście w przerwie”)?</div>
+              <div class="q-row">
+                <input type="text" id="in_warmup_3" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_warmup_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> IV спряжение / особый глагол jeść: ja jem, ty jesz, on/ona je, my jemy, wy jecie, oni/one jedzą.</div>
+                <div><strong>Klucz:</strong> jedzą / jedza</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>2. Słowniczek &amp; Reguła: 4 koniugacje, częste wyjątki i rutyna B1</h2>
+      <blockquote>
+        „Zwykle wstaję o 7:00, jadę tramwajem, robię zakupy, płacę Blikiem i biorę paragon, a wieczorem mogę odpocząć.”
+      </blockquote>
+
+      <table class="rule-table" style="margin-bottom:14px;">
+        <thead>
+          <tr>
+            <th>Koniugacja / Grupa</th>
+            <th>Kluczowe czasowniki (Rutyna i życie codzienne)</th>
+            <th>Przykłady form i wymian</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>I (-ę / -esz)</strong></td>
+            <td><em>wstawać, pisać (listę), brać (paragon), jechać, iść, móc</em></td>
+            <td><em>wstaję, bierzesz / biorą, jadę / jedzie, idę / idzie, mogę / możemy</em></td>
+          </tr>
+          <tr>
+            <td><strong>II (-ę / -isz/-ysz)</strong></td>
+            <td><em>robić (zakupy), płacić (Blikiem/kartą), chodzić, mówić</em></td>
+            <td><em>robię, robimy, płaci, płacą, mówi</em></td>
+          </tr>
+          <tr>
+            <td><strong>III (-am / -asz)</strong></td>
+            <td><em>sprzątać, wracać, śniadać, czytać, rozmawiać</em></td>
+            <td><em>sprzątam, sprzątamy, wraca, śniadacie</em></td>
+          </tr>
+          <tr>
+            <td><strong>IV (-em / -esz) + jeść</strong></td>
+            <td><em>rozumieć, wiedzieć, umieć + jeść (śniadanie/obiad/lunch)</em></td>
+            <td><em>rozumiem, rozumieją, wiecie, wiesz; jem, je, jedzą</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <h3>Słownictwo: Zakupy i płatności (B1)</h3>
+          <p>• <strong>kasa samoobsługowa</strong> — касса самообслуживания<br>
+          • <strong>płacić Blikiem / kartą / gotówką</strong> — платить Бликом / картой / наличными<br>
+          • <strong>brać paragon / reklamówkę</strong> — брать чек / пакет<br>
+          • <strong>korzystać z promocji / aplikacji</strong> — пользоваться скидками / приложением</p>
+        </div>
+        <div class="mini-box">
+          <h3>Słownictwo: Droga, dom i czas (B1)</h3>
+          <p>• <strong>jechać tramwajem / autobusem</strong> vs <strong>iść pieszo</strong> — ехать на транспорте vs идти пешком<br>
+          • <strong>odebrać paczkę z Paczkomatu</strong> — забрать посылку из пачкомата<br>
+          • <strong>sprzątać mieszkanie / robić obiad</strong> — убирать квартиру / готовить обед<br>
+          • <strong>mieć słaby zasięg / nie móc odebrać</strong> — иметь слабую связь / не мочь ответить</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <h2>3. Ćwiczenie krok po kroku: koniugacje I–IV w codziennej rutynie</h2>
+      <p>Wpisz właściwą formę w lukę (zwróć uwagę na koniugację, osobę, liczbę i wymiany w temacie).</p>
+      
+            <div class="q-card" id="card_conj_0">
+              <div class="q-top">
+                <span class="q-label">Zadanie 1</span>
+                <span class="q-status" id="st_conj_0"></span>
+              </div>
+              <div class="q-prompt">1. [I sprz. — ja] Codziennie rano __________ (wstawać) o 7:00, robię kawę i sprawdzam plan dnia.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_0" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> I спряжение: wstawać → ja wstaję (ty wstajesz, on wstaje).</div>
+                <div><strong>Klucz:</strong> wstaję / wstaje</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_1">
+              <div class="q-top">
+                <span class="q-label">Zadanie 2</span>
+                <span class="q-status" id="st_conj_1"></span>
+              </div>
+              <div class="q-prompt">2. [I sprz. — ty] Jak często __________ (brać) paragon i reklamówkę przy kasie samoobsługowej?</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_1" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> I спряжение с чередованием a ↔ e: brać → ja biorę, ty bierzesz, on bierze.</div>
+                <div><strong>Klucz:</strong> bierzesz</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_2">
+              <div class="q-top">
+                <span class="q-label">Zadanie 3</span>
+                <span class="q-status" id="st_conj_2"></span>
+              </div>
+              <div class="q-prompt">3. [I sprz. — ona] Kiedy pada deszcz, ona __________ (iść) na przystanek szybciej niż zwykle.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_2" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> I спряжение с чередованием d ↔ dź/dzi: iść → ja idę, ty idziesz, ona idzie, oni idą.</div>
+                <div><strong>Klucz:</strong> idzie</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_3">
+              <div class="q-top">
+                <span class="q-label">Zadanie 4</span>
+                <span class="q-status" id="st_conj_3"></span>
+              </div>
+              <div class="q-prompt">4. [II sprz. — ja] Zwykle __________ (robić) większe zakupy spożywcze raz w tygodniu i korzystam z promocji.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_3" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> II спряжение: robić → ja robię (ty robisz, oni robią).</div>
+                <div><strong>Klucz:</strong> robię / robie</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_4">
+              <div class="q-top">
+                <span class="q-label">Zadanie 5</span>
+                <span class="q-status" id="st_conj_4"></span>
+              </div>
+              <div class="q-prompt">5. [III sprz. — my] Po pracy my często __________ (wracać) do domu i __________ (gotować / III sprz.: rozmawiać) przy kolacji. Wpisz formę „wracać”:</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_4" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 4)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_4"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> III спряжение (-am / -asz): wracać → my wracamy.</div>
+                <div><strong>Klucz:</strong> wracamy</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_5">
+              <div class="q-top">
+                <span class="q-label">Zadanie 6</span>
+                <span class="q-status" id="st_conj_5"></span>
+              </div>
+              <div class="q-prompt">6. [III sprz. — wy] Czy wy zawsze __________ (śniadać) przed wyjściem z domu, czy raczej pijecie tylko kawę?</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_5" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 5)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_5"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> III спряжение: śniadać → wy śniadacie.</div>
+                <div><strong>Klucz:</strong> śniadacie / sniadacie</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_6">
+              <div class="q-top">
+                <span class="q-label">Zadanie 7</span>
+                <span class="q-status" id="st_conj_6"></span>
+              </div>
+              <div class="q-prompt">7. [I sprz. / modalny — ja] Wieczorem nie __________ (móc) już robić zakupów, bo sklep jest zamknięty.</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_6" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 6)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_6"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> I спряжение с чередованием g ↔ ż: móc → ja mogę, ty możesz, on może, oni mogą.</div>
+                <div><strong>Klucz:</strong> mogę / moge</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_conj_7">
+              <div class="q-top">
+                <span class="q-label">Zadanie 8</span>
+                <span class="q-status" id="st_conj_7"></span>
+              </div>
+              <div class="q-prompt">8. [IV sprz. — oni] Oni dobrze __________ (rozumieć) zasady płatności i __________ (wiedzieć), jak odebrać paczkę. Wpisz formę „rozumieć”:</div>
+              <div class="q-row">
+                <input type="text" id="in_conj_7" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('conj', 7)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_conj_7"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> IV спряжение (-em / -esz): rozumieć → oni/one rozumieją (ja rozumiem, wy rozumiecie).</div>
+                <div><strong>Klucz:</strong> rozumieją / rozumieja</div>
+              </div>
+            </div>
+            
+
+      <h3>3B. Trener częstych wyjątków i wymian (jechać, jeść, brać, iść, móc)</h3>
+      <p>Krótki blok na formy, które najczęściej pojawiają się w żywej mowie i na egzaminie B1.</p>
+      
+            <div class="q-card" id="card_exc_0">
+              <div class="q-top">
+                <span class="q-label">Zadanie 1</span>
+                <span class="q-status" id="st_exc_0"></span>
+              </div>
+              <div class="q-prompt">1. [jechać — ty] Dokąd __________ (jechać) dzisiaj po południu — do centrum czy na uczelnię?</div>
+              <div class="q-row">
+                <input type="text" id="in_exc_0" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('exc', 0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_exc_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> jechać: ja jadę, ty jedziesz, on jedzie, oni jadą (e в основе в 2–3 л. ед. ч. и 1–2 л. мн. ч.).</div>
+                <div><strong>Klucz:</strong> jedziesz</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_exc_1">
+              <div class="q-top">
+                <span class="q-label">Zadanie 2</span>
+                <span class="q-status" id="st_exc_1"></span>
+              </div>
+              <div class="q-prompt">2. [jeść — ja] Rano nie mam apetytu i rzadko __________ (jeść) duże śniadanie.</div>
+              <div class="q-row">
+                <input type="text" id="in_exc_1" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('exc', 1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_exc_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> jeść: ja jem, ty jesz, on/ona je, my jemy, wy jecie, oni jedzą.</div>
+                <div><strong>Klucz:</strong> jem</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_exc_2">
+              <div class="q-top">
+                <span class="q-label">Zadanie 3</span>
+                <span class="q-status" id="st_exc_2"></span>
+              </div>
+              <div class="q-prompt">3. [brać — oni] Wielu klientów w tym sklepie nie __________ (brać) papierowego paragonu, tylko aplikację.</div>
+              <div class="q-row">
+                <input type="text" id="in_exc_2" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('exc', 2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_exc_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> brać: ja biorę, ty bierzesz, on bierze, oni/one biorą.</div>
+                <div><strong>Klucz:</strong> biorą / biora</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_exc_3">
+              <div class="q-top">
+                <span class="q-label">Zadanie 4</span>
+                <span class="q-status" id="st_exc_3"></span>
+              </div>
+              <div class="q-prompt">4. [iść — ja] Kiedy mam blisko, __________ (iść) pieszo zamiast czekać na autobus.</div>
+              <div class="q-row">
+                <input type="text" id="in_exc_3" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('exc', 3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_exc_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> iść: ja idę, ty idziesz, on idzie, oni idą.</div>
+                <div><strong>Klucz:</strong> idę / ide</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_exc_4">
+              <div class="q-top">
+                <span class="q-label">Zadanie 5</span>
+                <span class="q-status" id="st_exc_4"></span>
+              </div>
+              <div class="q-prompt">5. [móc — my] Jutro rano __________ (móc) wyjść wcześniej, jeśli zdążymy zrobić wszystkie sprawy.</div>
+              <div class="q-row">
+                <input type="text" id="in_exc_4" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('exc', 4)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_exc_4"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> móc: ja mogę, ty możesz, on może, my możemy, wy możecie, oni mogą.</div>
+                <div><strong>Klucz:</strong> możemy / mozemy</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>4. Przeciąganie (Drag &amp; Drop): życiowe sytuacje w Polsce</h2>
+      <p>Przeciągnij właściwą formę do zdania albo kliknij wybrane słowo.</p>
+      
+            <div class="q-card" id="card_dnd_0">
+              <div class="q-top">
+                <span class="q-label">Przeciągnij lub kliknij słowo • 1</span>
+                <span class="q-status" id="st_dnd_0"></span>
+              </div>
+              <div class="dnd-sentence">
+                <span>W każdy poniedziałek ja (kobieta) </span>
+                <span class="drop-slot" id="slot_dnd_0" data-dnd="0">___</span>
+                <span> tramwajem do centrum i po drodze kupuję świeże pieczywo.</span>
+              </div>
+              <div class="chip-bank" id="bank_dnd_0"><span class="drag-chip" draggable="true" data-dnd="0" data-val="jadę">jadę</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="jedzie">jedzie</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="jedziemy">jedziemy</span>
+<span class="drag-chip" draggable="true" data-dnd="0" data-val="idę">idę</span></div>
+              <div class="q-row" style="margin-top:8px;">
+                <button type="button" class="btn-dark" onclick="checkDnd(0)">Sprawdź</button>
+                <button type="button" class="btn-soft" onclick="clearDnd(0)">Wyczyść</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_dnd_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Транспорт → jechać: ja jadę (iść — идти пешком).</div>
+                <div><strong>Klucz:</strong> jadę</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_dnd_1">
+              <div class="q-top">
+                <span class="q-label">Przeciągnij lub kliknij słowo • 2</span>
+                <span class="q-status" id="st_dnd_1"></span>
+              </div>
+              <div class="dnd-sentence">
+                <span>Zwykle moi znajomi </span>
+                <span class="drop-slot" id="slot_dnd_1" data-dnd="1">___</span>
+                <span> obiad w małym bistro tuż obok pracy.</span>
+              </div>
+              <div class="chip-bank" id="bank_dnd_1"><span class="drag-chip" draggable="true" data-dnd="1" data-val="jedzą">jedzą</span>
+<span class="drag-chip" draggable="true" data-dnd="1" data-val="je">je</span>
+<span class="drag-chip" draggable="true" data-dnd="1" data-val="jemy">jemy</span>
+<span class="drag-chip" draggable="true" data-dnd="1" data-val="jesz">jesz</span></div>
+              <div class="q-row" style="margin-top:8px;">
+                <button type="button" class="btn-dark" onclick="checkDnd(1)">Sprawdź</button>
+                <button type="button" class="btn-soft" onclick="clearDnd(1)">Wyczyść</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_dnd_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Подлежащее moi znajomi (oni) → jeść: oni jedzą.</div>
+                <div><strong>Klucz:</strong> jedzą</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_dnd_2">
+              <div class="q-top">
+                <span class="q-label">Przeciągnij lub kliknij słowo • 3</span>
+                <span class="q-status" id="st_dnd_2"></span>
+              </div>
+              <div class="dnd-sentence">
+                <span>Kiedy my z rodziną </span>
+                <span class="drop-slot" id="slot_dnd_2" data-dnd="2">___</span>
+                <span> zakupy, zawsze sprawdzamy promocje i płacimy Blikiem.</span>
+              </div>
+              <div class="chip-bank" id="bank_dnd_2"><span class="drag-chip" draggable="true" data-dnd="2" data-val="robimy">robimy</span>
+<span class="drag-chip" draggable="true" data-dnd="2" data-val="robię">robię</span>
+<span class="drag-chip" draggable="true" data-dnd="2" data-val="robią">robią</span>
+<span class="drag-chip" draggable="true" data-dnd="2" data-val="robisz">robisz</span></div>
+              <div class="q-row" style="margin-top:8px;">
+                <button type="button" class="btn-dark" onclick="checkDnd(2)">Sprawdź</button>
+                <button type="button" class="btn-soft" onclick="clearDnd(2)">Wyczyść</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_dnd_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> II спряжение, my → robimy.</div>
+                <div><strong>Klucz:</strong> robimy</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_dnd_3">
+              <div class="q-top">
+                <span class="q-label">Przeciągnij lub kliknij słowo • 4</span>
+                <span class="q-status" id="st_dnd_3"></span>
+              </div>
+              <div class="dnd-sentence">
+                <span>Czy ty </span>
+                <span class="drop-slot" id="slot_dnd_3" data-dnd="3">___</span>
+                <span> jak szybko odebrać paczkę z Paczkomatu i zapłacić kartą?</span>
+              </div>
+              <div class="chip-bank" id="bank_dnd_3"><span class="drag-chip" draggable="true" data-dnd="3" data-val="wiesz">wiesz</span>
+<span class="drag-chip" draggable="true" data-dnd="3" data-val="wie">wie</span>
+<span class="drag-chip" draggable="true" data-dnd="3" data-val="wiemy">wiemy</span>
+<span class="drag-chip" draggable="true" data-dnd="3" data-val="wiedzą">wiedzą</span></div>
+              <div class="q-row" style="margin-top:8px;">
+                <button type="button" class="btn-dark" onclick="checkDnd(3)">Sprawdź</button>
+                <button type="button" class="btn-soft" onclick="clearDnd(3)">Wyczyść</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_dnd_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> IV спряжение, ty → wiedzieć: ty wiesz (oni wiedzą).</div>
+                <div><strong>Klucz:</strong> wiesz</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>5. Tekst: Typowy dzień Marty (~160 słów)</h2>
+      <p>Przeczytaj tekst o codziennym dniu Marty i uzupełnij luki [1]–[8].</p>
+      <div class="inline-story">„Marta mieszka w Polsce. Co rano <span class="inline-gap" id="gap_cloze_0"><span class="gap-num">[1]</span><span class="gap-cue">(I sprz., wstawać — ona)</span><input type="text" class="inline-input" id="in_cloze_0" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 0)">OK</button><span class="gap-badge" id="badge_cloze_0"></span><span class="inline-key">→ wstaje</span></span> o 7:00 i od razu <span class="inline-gap" id="gap_cloze_1"><span class="gap-num">[2]</span><span class="gap-cue">(jeść — ona)</span><input type="text" class="inline-input" id="in_cloze_1" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 1)">OK</button><span class="gap-badge" id="badge_cloze_1"></span><span class="inline-key">→ je</span></span> śniadanie. O 8:15 <span class="inline-gap" id="gap_cloze_2"><span class="gap-num">[3]</span><span class="gap-cue">(jechać — ona)</span><input type="text" class="inline-input" id="in_cloze_2" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 2)">OK</button><span class="gap-badge" id="badge_cloze_2"></span><span class="inline-key">→ jedzie</span></span> tramwajem do pracy. Po drodze wstępuje do sklepu i <span class="inline-gap" id="gap_cloze_3"><span class="gap-num">[4]</span><span class="gap-cue">(II sprz., robić — ona)</span><input type="text" class="inline-input" id="in_cloze_3" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 3)">OK</button><span class="gap-badge" id="badge_cloze_3"></span><span class="inline-key">→ robi</span></span> zakupy. Przy kasie samoobsługowej zawsze <span class="inline-gap" id="gap_cloze_4"><span class="gap-num">[5]</span><span class="gap-cue">(II sprz., płacić — ona)</span><input type="text" class="inline-input" id="in_cloze_4" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 4)">OK</button><span class="gap-badge" id="badge_cloze_4"></span><span class="inline-key">→ płaci</span></span> Blikiem oraz <span class="inline-gap" id="gap_cloze_5"><span class="gap-num">[6]</span><span class="gap-cue">(I sprz., brać — ona)</span><input type="text" class="inline-input" id="in_cloze_5" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 5)">OK</button><span class="gap-badge" id="badge_cloze_5"></span><span class="inline-key">→ bierze</span></span> paragon. Po pracy Marta <span class="inline-gap" id="gap_cloze_6"><span class="gap-num">[7]</span><span class="gap-cue">(III sprz., wracać — ona)</span><input type="text" class="inline-input" id="in_cloze_6" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 6)">OK</button><span class="gap-badge" id="badge_cloze_6"></span><span class="inline-key">→ wraca</span></span> do domu, sprząta mieszkanie, robi obiad i wieczorem <span class="inline-gap" id="gap_cloze_7"><span class="gap-num">[8]</span><span class="gap-cue">(móc — ona)</span><input type="text" class="inline-input" id="in_cloze_7" placeholder="forma..." autocomplete="off" /><button type="button" class="gap-mini-btn" onclick="checkInputItem('cloze', 7)">OK</button><span class="gap-badge" id="badge_cloze_7"></span><span class="inline-key">→ może</span></span> spokojnie odpocząć.”</div>
+      <div class="q-row">
+        <button type="button" class="btn-dark" onclick="checkAllCloze()">Sprawdź tekst</button>
+      </div>
+      <div class="inline-hints" id="inlineHintsBox">
+        <div class="auto-hint" id="auto_hint_cloze_0"></div><div class="q-meta"><strong>Luka [1]:</strong> I спряжение: wstaje. (<strong>Klucz:</strong> wstaje)</div>
+<div class="auto-hint" id="auto_hint_cloze_1"></div><div class="q-meta"><strong>Luka [2]:</strong> Особый глагол jeść: ona je. (<strong>Klucz:</strong> je)</div>
+<div class="auto-hint" id="auto_hint_cloze_2"></div><div class="q-meta"><strong>Luka [3]:</strong> I спряжение с чередованием: jedzie. (<strong>Klucz:</strong> jedzie)</div>
+<div class="auto-hint" id="auto_hint_cloze_3"></div><div class="q-meta"><strong>Luka [4]:</strong> II спряжение: robi zakupy. (<strong>Klucz:</strong> robi)</div>
+<div class="auto-hint" id="auto_hint_cloze_4"></div><div class="q-meta"><strong>Luka [5]:</strong> II спряжение: płaci Blikiem. (<strong>Klucz:</strong> płaci / placi)</div>
+<div class="auto-hint" id="auto_hint_cloze_5"></div><div class="q-meta"><strong>Luka [6]:</strong> I спряжение с чередованием: bierze paragon. (<strong>Klucz:</strong> bierze)</div>
+<div class="auto-hint" id="auto_hint_cloze_6"></div><div class="q-meta"><strong>Luka [7]:</strong> III спряжение: wraca do domu. (<strong>Klucz:</strong> wraca)</div>
+<div class="auto-hint" id="auto_hint_cloze_7"></div><div class="q-meta"><strong>Luka [8]:</strong> I спряжение с чередованием: może odpocząć. (<strong>Klucz:</strong> może / moze)</div>
+      </div>
+
+      <h3>5B. Prawda czy Fałsz?</h3>
+      
+            <div class="q-card" id="card_tf_0">
+              <div class="q-top">
+                <span class="q-label">Prawda / Fałsz • 1</span>
+                <span class="q-status" id="st_tf_0"></span>
+              </div>
+              <div class="q-prompt">1. Marta wstaje wcześnie rano i je śniadanie przed wyjściem z domu.</div>
+              <div class="q-row">
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_0_Prawda" onclick="selectTf(0, 'Prawda')">Prawda</button>
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_0_Fałsz" onclick="selectTf(0, 'Fałsz')">Fałsz</button>
+                <button type="button" class="btn-dark" onclick="checkTf(0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tf_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> В тексте: Marta wstaje o 7:00 i je śniadanie.</div>
+                <div><strong>Klucz:</strong> Prawda</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tf_1">
+              <div class="q-top">
+                <span class="q-label">Prawda / Fałsz • 2</span>
+                <span class="q-status" id="st_tf_1"></span>
+              </div>
+              <div class="q-prompt">2. Przy kasie samoobsługowej Marta zawsze płaci gotówką i nie bierze paragonu.</div>
+              <div class="q-row">
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_1_Prawda" onclick="selectTf(1, 'Prawda')">Prawda</button>
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_1_Fałsz" onclick="selectTf(1, 'Fałsz')">Fałsz</button>
+                <button type="button" class="btn-dark" onclick="checkTf(1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tf_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Неверно: płaci Blikiem i bierze paragon.</div>
+                <div><strong>Klucz:</strong> Fałsz</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tf_2">
+              <div class="q-top">
+                <span class="q-label">Prawda / Fałsz • 3</span>
+                <span class="q-status" id="st_tf_2"></span>
+              </div>
+              <div class="q-prompt">3. Po powrocie do domu Marta sprząta, robi obiad i wieczorem może spokojnie odpocząć.</div>
+              <div class="q-row">
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_2_Prawda" onclick="selectTf(2, 'Prawda')">Prawda</button>
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_2_Fałsz" onclick="selectTf(2, 'Fałsz')">Fałsz</button>
+                <button type="button" class="btn-dark" onclick="checkTf(2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tf_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Да: sprząta, robi obiad i wieczorem może spokojnie odpocząć.</div>
+                <div><strong>Klucz:</strong> Prawda</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tf_3">
+              <div class="q-top">
+                <span class="q-label">Prawda / Fałsz • 4</span>
+                <span class="q-status" id="st_tf_3"></span>
+              </div>
+              <div class="q-prompt">4. Marta zawsze idzie do pracy pieszo, nawet gdy jest daleko.</div>
+              <div class="q-row">
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_3_Prawda" onclick="selectTf(3, 'Prawda')">Prawda</button>
+                <button type="button" class="btn-soft tf-btn" id="btn_tf_3_Fałsz" onclick="selectTf(3, 'Fałsz')">Fałsz</button>
+                <button type="button" class="btn-dark" onclick="checkTf(3)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tf_3"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Неверно: jedzie tramwajem.</div>
+                <div><strong>Klucz:</strong> Fałsz</div>
+              </div>
+            </div>
+            
+      <h3>5C. Pytania do tekstu</h3>
+      
+            <div class="q-card" id="card_tq_0">
+              <div class="q-top">
+                <span class="q-label">Zadanie 1</span>
+                <span class="q-status" id="st_tq_0"></span>
+              </div>
+              <div class="q-prompt">1. Czym Marta jeździ do pracy?</div>
+              <div class="q-row">
+                <input type="text" id="in_tq_0" placeholder="Wpisz krótką odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('tq', 0)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tq_0"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Она едет на транспорте (jedzie tramwajem).</div>
+                <div><strong>Klucz:</strong> tramwajem / autobusem / komunikacją</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tq_1">
+              <div class="q-top">
+                <span class="q-label">Zadanie 2</span>
+                <span class="q-status" id="st_tq_1"></span>
+              </div>
+              <div class="q-prompt">2. Jak Marta płaci w sklepie i co bierze po zakupach?</div>
+              <div class="q-row">
+                <input type="text" id="in_tq_1" placeholder="Wpisz krótką odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('tq', 1)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tq_1"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Платит Blikiem и берёт paragon.</div>
+                <div><strong>Klucz:</strong> blikiem / paragon / blik</div>
+              </div>
+            </div>
+            
+
+            <div class="q-card" id="card_tq_2">
+              <div class="q-top">
+                <span class="q-label">Zadanie 3</span>
+                <span class="q-status" id="st_tq_2"></span>
+              </div>
+              <div class="q-prompt">3. Co Marta robi po powrocie do domu i kiedy może odpocząć?</div>
+              <div class="q-row">
+                <input type="text" id="in_tq_2" placeholder="Wpisz krótką odpowiedź..." autocomplete="off" />
+                <button type="button" class="btn-dark" onclick="checkInputItem('tq', 2)">Sprawdź</button>
+              </div>
+              <div class="auto-hint" id="auto_hint_tq_2"></div>
+              <div class="q-meta">
+                <div><strong>Podpowiedź:</strong> Убирает, готовит obiad и wieczorem może odpocząć.</div>
+                <div><strong>Klucz:</strong> sprząta / obiad / wieczorem</div>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="stage">
+      <h2>6. Produkcja ustna (Monolog): Twój dzień i rutyna na bazie 10 zdań domowych</h2>
+      <p><strong>Cel:</strong> przejść od 10 przygotowanych w domu zdań do płynnego, logicznego monologu na B1 — z naturalnymi łącznikami, przykładami i bez „czytania z kartki”.</p>
+
+      <div class="memo-card"><div class="memo-title">Памятка: Устная часть (Монолог B1) и работа с 10 фразами</div><div class="memo-item"><strong>1. Каркас монолога на B1:</strong> Вступление (тема + общий взгляд) → Основная часть (рутина, дела/покупки, причины и детали) → Вывод (итог, оценка или важность для вас).</div>
+<div class="memo-item"><strong>2. Как превратить 10 домашних фраз в живую речь на B1:</strong> Не читайте 10 предложений по порядку «как список». Склейте их в 3 смысловых блока (утро → город и покупки → вечер и итог) с помощью связок najpierw, następnie, dlatego, ponieważ, podsumowując.</div>
+<div class="memo-item"><strong>3. Ключевые критерии на экзамене B1:</strong> Полное раскрытие всех пунктов задания, логичность и связность речи, точная лексика по теме и правильные формы глаголов (окончания лиц, чередования в основе и виды/времена).</div></div>
+
+      <div class="speech-board">
+        <h3>Aktywne pole: słowa i zwroty do mówienia na B1 (przeciągnij lub kliknij i wstaw w część mowy)</h3>
+        <p class="step-sub">Przeciągnij wybrany zwrot do pola <strong>Początek</strong>, <strong>Środek</strong> lub <strong>Koniec</strong> (albo kliknij zwrot, a potem kliknij wybrane pole), aby naocznie ułożyć szkielet wypowiedzi.</p>
+        <div class="speech-word-bank" id="connectorBank"></div>
+        <div class="speech-zones">
+          <div class="speech-zone" id="zone_start" data-zone="start">
+            <div>
+              <div class="speech-zone-head">Początek wypowiedzi (Wstęp)</div>
+              <div class="speech-zone-sub">Otwarcie tematu i ogólny obraz rutyny</div>
+              <div class="dropped-list" id="list_start"></div>
+            </div>
+            <div class="zone-actions">
+              <button type="button" class="btn-soft btn-xs" onclick="addSelectedToZone('start')">+ Wstaw wybrany</button>
+              <button type="button" class="btn-soft btn-xs" onclick="clearZone('start')">Wyczyść</button>
+            </div>
+          </div>
+          <div class="speech-zone" id="zone_mid" data-zone="mid">
+            <div>
+              <div class="speech-zone-head">Środek wypowiedzi (Rozwinięcie)</div>
+              <div class="speech-zone-sub">Kolejność działań, zakupy, płatności, przyczyny</div>
+              <div class="dropped-list" id="list_mid"></div>
+            </div>
+            <div class="zone-actions">
+              <button type="button" class="btn-soft btn-xs" onclick="addSelectedToZone('mid')">+ Wstaw wybrany</button>
+              <button type="button" class="btn-soft btn-xs" onclick="clearZone('mid')">Wyczyść</button>
+            </div>
+          </div>
+          <div class="speech-zone" id="zone_end" data-zone="end">
+            <div>
+              <div class="speech-zone-head">Koniec wypowiedzi (Podsumowanie)</div>
+              <div class="speech-zone-sub">Wniosek, ocena lub ważny powód</div>
+              <div class="dropped-list" id="list_end"></div>
+            </div>
+            <div class="zone-actions">
+              <button type="button" class="btn-soft btn-xs" onclick="addSelectedToZone('end')">+ Wstaw wybrany</button>
+              <button type="button" class="btn-soft btn-xs" onclick="clearZone('end')">Wyczyść</button>
+            </div>
+          </div>
+        </div>
+        <div class="pic-actions">
+          <button type="button" class="btn-primary" onclick="insertConnectorsIntoDraft()">Wstaw ułożone zwroty do szkicu</button>
+          <span class="check-note" id="fb_connectors"></span>
+        </div>
+      </div>
+
+      <div id="monologueSteps"></div>
+      <label for="txt_monologue" class="q-prompt" style="display:block; margin-top:10px;">Notatnik / szkic monologu (10 zdań lub punktory do mówienia na głos):</label>
+      <textarea id="txt_monologue" placeholder="Wpisz swoje 10 zdań o dniu i rutynie (poranek, zakupy, płatności, popołudnie, wieczór) i przećwicz ich płynne powiedzenie na głos..."></textarea>
+      <div class="pic-actions">
+        <button type="button" class="btn-soft" onclick="analyzeMonologue()">Sprawdź strukturę monologu</button>
+        <span class="check-note" id="fb_monologue"></span>
+      </div>
+    </section>
+
+    <section class="stage">
+      <h2>7. Część pisemna w stylu egzaminu B1: wiadomość SMS</h2>
+      <div class="memo-card"><div class="memo-title">Памятка: Письменная часть B1 (SMS / короткое сообщение)</div><div class="memo-item"><strong>1. Формат, тон и объём:</strong> Живой, естественный стиль короткого сообщения знакомому или коллеге (около 60–90 слов): приветствие в начале, чёткие ответы по пунктам задания и вежливое завершение или вопрос в конце.</div>
+<div class="memo-item"><strong>2. Обязательные пункты задания:</strong> Каждый пункт из условия должен быть закрыт конкретным фактом: во сколько начинается день и утренняя рутина, покупки/способ оплаты (Blik, карта, касса самообслуживания, paragon) и причина задержки/план на вечер.</div>
+<div class="memo-item"><strong>3. Экспресс-проверка (30 секунд):</strong> Проверьте личные окончания глаголов (wstaję, jadę, robię, płacę, biorę, wracam, rozumiem), связки времени и причины (ponieważ, dlatego, wieczorem) и объём текста.</div></div>
+      <p><strong>Sytuacja:</strong> Twój znajomy / Twoja znajoma z Polski pisze SMS z pytaniem, jak wygląda Twój typowy dzień (rutyna, zakupy, płacenie i wieczór) oraz dlaczego dziś trochę się spóźnisz lub nie możesz od razu odebrać telefonu.</p>
+      <ul class="topics-list">
+        <li>napisz, o której zaczynasz dzień i co robisz rano (np. wstaję, jem śniadanie, jadę / idę);</li>
+<li>wspomnij o zakupach lub sposobie płatności (np. sklep, kasa samoobsługowa, Blik / karta / paragon);</li>
+<li>wyjaśnij krótko, co robisz teraz / wieczorem i dlaczego odpisujesz dopiero teraz (np. brak zasięgu, droga, obowiązki);</li>
+<li>użyj naturalnego stylu SMS-owego (zwrot na start i pożegnanie, ok. 60–90 słów).</li>
+      </ul>
+      <textarea id="txt_sms" placeholder="Napisz wiadomość SMS po polsku (ok. 60–90 słów)..."></textarea>
+      <div class="pic-actions">
+        <button type="button" class="btn-dark" onclick="checkSmsDraft()">Sprawdź długość i formę SMS-a</button>
+        <button type="button" class="btn-soft" onclick="toggleSmsSample()">Pokaż przykładowy SMS B1</button>
+        <span class="check-note" id="fb_sms"></span>
+      </div>
+      <ul class="checklist" id="smsChecklist"></ul>
+      <div class="sample-box" id="smsSampleBox">
+        <strong>Przykładowy SMS (poziom B1):</strong><br>
+        Cześć! Przepraszam, że odpisuję dopiero teraz, ale rano miałam słaby zasięg i nie mogłam odebrać. Zwykle wstaję o 7:00, jem szybkie śniadanie i jadę tramwajem. Po południu robię zakupy — przy kasie samoobsługowej płacę Blikiem i biorę paragon. Dziś jeszcze sprzątam mieszkanie i robię obiad, dlatego zadzwonię dopiero wieczorem. Daj znać, czy pasuje Ci około 19:30!
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <strong id="scoreBox">Wynik: 0 / 0</strong>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"warmup": [{"prompt": "1. [I sprz. — ja] Wstaw formę „jechać” (np. „Codziennie rano __________ tramwajem do centrum”).", "answers": ["jadę", "jade"], "hint": "I спряжение с чередованием: jechać → ja jadę (ty jedziesz, on/ona jedzie, oni jadą)."}, {"prompt": "2. [II sprz. — ona] Jak brzmi „płacić” (np. „Ona zwykle __________ kartą albo Blikiem w sklepie”)?", "answers": ["płaci", "placi"], "hint": "II спряжение: płacić → on/ona płaci (ja płacę, oni płacą)."}, {"prompt": "3. [III sprz. — my] Wstaw formę „sprzątać” (np. „W sobotę my __________ kuchnię i robimy porządki”).", "answers": ["sprzątamy", "sprzatamy"], "hint": "III спряжение (-am / -asz): my → sprzątamy."}, {"prompt": "4. [IV sprz. / wyjątek — oni] Jak odmienisz „jeść” (np. „Oni często __________ lunch na mieście w przerwie”)?", "answers": ["jedzą", "jedza"], "hint": "IV спряжение / особый глагол jeść: ja jem, ty jesz, on/ona je, my jemy, wy jecie, oni/one jedzą."}], "conj": [{"prompt": "1. [I sprz. — ja] Codziennie rano __________ (wstawać) o 7:00, robię kawę i sprawdzam plan dnia.", "answers": ["wstaję", "wstaje"], "hint": "I спряжение: wstawać → ja wstaję (ty wstajesz, on wstaje)."}, {"prompt": "2. [I sprz. — ty] Jak często __________ (brać) paragon i reklamówkę przy kasie samoobsługowej?", "answers": ["bierzesz"], "hint": "I спряжение с чередованием a ↔ e: brać → ja biorę, ty bierzesz, on bierze."}, {"prompt": "3. [I sprz. — ona] Kiedy pada deszcz, ona __________ (iść) na przystanek szybciej niż zwykle.", "answers": ["idzie"], "hint": "I спряжение с чередованием d ↔ dź/dzi: iść → ja idę, ty idziesz, ona idzie, oni idą."}, {"prompt": "4. [II sprz. — ja] Zwykle __________ (robić) większe zakupy spożywcze raz w tygodniu i korzystam z promocji.", "answers": ["robię", "robie"], "hint": "II спряжение: robić → ja robię (ty robisz, oni robią)."}, {"prompt": "5. [III sprz. — my] Po pracy my często __________ (wracać) do domu i __________ (gotować / III sprz.: rozmawiać) przy kolacji. Wpisz formę „wracać”:", "answers": ["wracamy"], "hint": "III спряжение (-am / -asz): wracać → my wracamy."}, {"prompt": "6. [III sprz. — wy] Czy wy zawsze __________ (śniadać) przed wyjściem z domu, czy raczej pijecie tylko kawę?", "answers": ["śniadacie", "sniadacie"], "hint": "III спряжение: śniadać → wy śniadacie."}, {"prompt": "7. [I sprz. / modalny — ja] Wieczorem nie __________ (móc) już robić zakupów, bo sklep jest zamknięty.", "answers": ["mogę", "moge"], "hint": "I спряжение с чередованием g ↔ ż: móc → ja mogę, ty możesz, on może, oni mogą."}, {"prompt": "8. [IV sprz. — oni] Oni dobrze __________ (rozumieć) zasady płatności i __________ (wiedzieć), jak odebrać paczkę. Wpisz formę „rozumieć”:", "answers": ["rozumieją", "rozumieja"], "hint": "IV спряжение (-em / -esz): rozumieć → oni/one rozumieją (ja rozumiem, wy rozumiecie)."}], "exc": [{"prompt": "1. [jechać — ty] Dokąd __________ (jechać) dzisiaj po południu — do centrum czy na uczelnię?", "answers": ["jedziesz"], "hint": "jechać: ja jadę, ty jedziesz, on jedzie, oni jadą (e в основе в 2–3 л. ед. ч. и 1–2 л. мн. ч.)."}, {"prompt": "2. [jeść — ja] Rano nie mam apetytu i rzadko __________ (jeść) duże śniadanie.", "answers": ["jem"], "hint": "jeść: ja jem, ty jesz, on/ona je, my jemy, wy jecie, oni jedzą."}, {"prompt": "3. [brać — oni] Wielu klientów w tym sklepie nie __________ (brać) papierowego paragonu, tylko aplikację.", "answers": ["biorą", "biora"], "hint": "brać: ja biorę, ty bierzesz, on bierze, oni/one biorą."}, {"prompt": "4. [iść — ja] Kiedy mam blisko, __________ (iść) pieszo zamiast czekać na autobus.", "answers": ["idę", "ide"], "hint": "iść: ja idę, ty idziesz, on idzie, oni idą."}, {"prompt": "5. [móc — my] Jutro rano __________ (móc) wyjść wcześniej, jeśli zdążymy zrobić wszystkie sprawy.", "answers": ["możemy", "mozemy"], "hint": "móc: ja mogę, ty możesz, on może, my możemy, wy możecie, oni mogą."}], "dnd": [{"id": "dnd1", "before": "W każdy poniedziałek ja (kobieta) ", "after": " tramwajem do centrum i po drodze kupuję świeże pieczywo.", "options": ["jadę", "jedzie", "jedziemy", "idę"], "answers": ["jadę"], "hint": "Транспорт → jechać: ja jadę (iść — идти пешком)."}, {"id": "dnd2", "before": "Zwykle moi znajomi ", "after": " obiad w małym bistro tuż obok pracy.", "options": ["jedzą", "je", "jemy", "jesz"], "answers": ["jedzą"], "hint": "Подлежащее moi znajomi (oni) → jeść: oni jedzą."}, {"id": "dnd3", "before": "Kiedy my z rodziną ", "after": " zakupy, zawsze sprawdzamy promocje i płacimy Blikiem.", "options": ["robimy", "robię", "robią", "robisz"], "answers": ["robimy"], "hint": "II спряжение, my → robimy."}, {"id": "dnd4", "before": "Czy ty ", "after": " jak szybko odebrać paczkę z Paczkomatu i zapłacić kartą?", "options": ["wiesz", "wie", "wiemy", "wiedzą"], "answers": ["wiesz"], "hint": "IV спряжение, ty → wiedzieć: ty wiesz (oni wiedzą)."}], "cloze": [{"num": 1, "cue": "I sprz., wstawać — ona", "answers": ["wstaje"], "hint": "I спряжение: wstaje."}, {"num": 2, "cue": "jeść — ona", "answers": ["je"], "hint": "Особый глагол jeść: ona je."}, {"num": 3, "cue": "jechać — ona", "answers": ["jedzie"], "hint": "I спряжение с чередованием: jedzie."}, {"num": 4, "cue": "II sprz., robić — ona", "answers": ["robi"], "hint": "II спряжение: robi zakupy."}, {"num": 5, "cue": "II sprz., płacić — ona", "answers": ["płaci", "placi"], "hint": "II спряжение: płaci Blikiem."}, {"num": 6, "cue": "I sprz., brać — ona", "answers": ["bierze"], "hint": "I спряжение с чередованием: bierze paragon."}, {"num": 7, "cue": "III sprz., wracać — ona", "answers": ["wraca"], "hint": "III спряжение: wraca do domu."}, {"num": 8, "cue": "móc — ona", "answers": ["może", "moze"], "hint": "I спряжение с чередованием: może odpocząć."}], "tf": [{"statement": "1. Marta wstaje wcześnie rano i je śniadanie przed wyjściem z domu.", "correct": "Prawda", "hint": "В тексте: Marta wstaje o 7:00 i je śniadanie."}, {"statement": "2. Przy kasie samoobsługowej Marta zawsze płaci gotówką i nie bierze paragonu.", "correct": "Fałsz", "hint": "Неверно: płaci Blikiem i bierze paragon."}, {"statement": "3. Po powrocie do domu Marta sprząta, robi obiad i wieczorem może spokojnie odpocząć.", "correct": "Prawda", "hint": "Да: sprząta, robi obiad i wieczorem może spokojnie odpocząć."}, {"statement": "4. Marta zawsze idzie do pracy pieszo, nawet gdy jest daleko.", "correct": "Fałsz", "hint": "Неверно: jedzie tramwajem."}], "tq": [{"prompt": "1. Czym Marta jeździ do pracy?", "answers": ["tramwajem", "autobusem", "komunikacją", "jedzie"], "hint": "Она едет на транспорте (jedzie tramwajem)."}, {"prompt": "2. Jak Marta płaci w sklepie i co bierze po zakupach?", "answers": ["blikiem", "paragon", "blik", "paragonem"], "hint": "Платит Blikiem и берёт paragon."}, {"prompt": "3. Co Marta robi po powrocie do domu i kiedy może odpocząć?", "answers": ["sprząta", "obiad", "wieczorem", "sprzata", "odpocząć"], "hint": "Убирает, готовит obiad и wieczorem może odpocząć."}]};
+    const MONOLOGUE_STEPS = [{"step": "1. Poranek i start dnia (zdania 1–3)", "guide": "O której wstajesz, co robisz najpierw (kawa, prysznic, śniadanie) i jak wychodzisz albo jedziesz do miasta?", "starters": "Na początek powiem, że zwykle wstaję o... Najpierw... Potem jem śniadanie i jadę/idę..."}, {"step": "2. Miasto, zakupy i płatności (zdania 4–7)", "guide": "Gdzie robisz zakupy, co bierzesz (paragon, reklamówka, produkty), jak płacisz (Blik, karta) i dlaczego tak robisz?", "starters": "Następnie robię zakupy w... Przy kasie samoobsługowej płacę... i biorę paragon, ponieważ..."}, {"step": "3. Popołudnie, dom i podsumowanie (zdania 8–10)", "guide": "Kiedy wracasz, co sprzątasz/gotujesz, kiedy możesz odpocząć i jaki wniosek wyciągasz z codziennej rutyny?", "starters": "Po południu wracam do domu... Sprzątam i robię obiad... Podsumowując, dzięki rutynie..."}];
+    const SPEAKING_CONNECTORS = [{"word": "Na początek chciałabym/chciałbym powiedzieć...", "ru": "Для начала я хотел(а) бы сказать...", "zone": "start"}, {"word": "Zacznę od tego, że...", "ru": "Начну с того, что...", "zone": "start"}, {"word": "W moim codziennym życiu najważniejsze jest...", "ru": "В моей повседневной жизни важнее всего...", "zone": "start"}, {"word": "Najpierw...", "ru": "Сначала...", "zone": "mid"}, {"word": "Następnie / Potem...", "ru": "Затем / Потом...", "zone": "mid"}, {"word": "Ponadto / Oprócz tego...", "ru": "Кроме того / Помимо этого...", "zone": "mid"}, {"word": "Dlatego właśnie...", "ru": "Именно поэтому...", "zone": "mid"}, {"word": "Ponieważ na co dzień...", "ru": "Поскольку в повседневной жизни...", "zone": "mid"}, {"word": "Podsumowując...", "ru": "Подводя итог...", "zone": "end"}, {"word": "Ogólnie rzecz biorąc...", "ru": "В целом / Вообще говоря...", "zone": "end"}, {"word": "Dla mnie to bardzo ważne, ponieważ...", "ru": "Для меня это очень важно, потому что...", "zone": "end"}];
+    const SMS_CHECKLIST = ["Mam wszystkie 3 punkty z polecenia (poranek/rutyna, zakupy/płatność, powód opóźnienia/wieczór).", "Objętość mieści się w okolicach 60–90 słów.", "Poprawnie odmieniam czasowniki oraz częste formy (np. wstaję, jadę, robię, płacę, biorę, wracam).", "Wiadomość jest spójna i ma naturalny styl SMS-a."];
+    const STORAGE_KEY = "koniugacja_rutyna_monolog_sms_b1_v3";
+    const dndState = DATA.dnd.map(() => "");
+    const tfState = DATA.tf.map(() => "");
+    let selectedConnectorWord = "";
+    const speechZones = { start: [], mid: [], end: [] };
+
+    function norm(s) {
+      return (s || "")
+        .toLowerCase()
+        .replace(/[.,!?;:()„”"'—–-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function showAutoHint(qid, isOk, hintText) {
+      const box = document.getElementById("auto_hint_" + qid);
+      if (!box) return;
+      if (isOk) {
+        box.classList.remove("visible");
+        box.textContent = "";
+      } else {
+        box.classList.add("visible");
+        box.innerHTML = "<strong>Podpowiedź przy błędzie:</strong> " + hintText;
+      }
+    }
+
+    function isTextAnswerOk(item, rawInput) {
+      const val = norm(rawInput);
+      if (!val) return false;
+      const allowed = (item.answers || []).map(norm);
+      if (allowed.includes(val)) return true;
+      return allowed.some((ans) => ans.length >= 4 && val.includes(ans));
+    }
+
+    function checkInputItem(group, idx) {
+      const item = DATA[group][idx];
+      const qid = group + "_" + idx;
+      const inp = document.getElementById("in_" + qid);
+      const ok = isTextAnswerOk(item, inp.value);
+
+      if (group === "cloze") {
+        const wrap = document.getElementById("gap_" + qid);
+        const badge = document.getElementById("badge_" + qid);
+        wrap.classList.remove("ok", "err");
+        if (ok) {
+          wrap.classList.add("ok");
+          badge.textContent = "✓";
+          badge.style.color = "#1e6b30";
+        } else {
+          wrap.classList.add("err");
+          badge.textContent = "✕";
+          badge.style.color = "#b71c1c";
+        }
+      } else {
+        const card = document.getElementById("card_" + qid);
+        const st = document.getElementById("st_" + qid);
+        card.classList.remove("ok", "err");
+        if (ok) {
+          card.classList.add("ok");
+          st.textContent = "✓ Dobrze";
+          st.style.color = "#1e6b30";
+        } else {
+          card.classList.add("err");
+          st.textContent = "✕ Błąd";
+          st.style.color = "#b71c1c";
+        }
+      }
+
+      showAutoHint(qid, ok, item.hint);
+      saveAll();
+      updateScore();
+    }
+
+    function checkAllCloze() {
+      DATA.cloze.forEach((_, i) => checkInputItem("cloze", i));
+    }
+
+    function pickChip(idx, val) {
+      setDndValue(idx, val);
+    }
+
+    function setDndValue(idx, val) {
+      dndState[idx] = val;
+      const slot = document.getElementById("slot_dnd_" + idx);
+      slot.textContent = val || "___";
+      const bank = document.getElementById("bank_dnd_" + idx);
+      bank.querySelectorAll(".drag-chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.val === val);
+      });
+      saveAll();
+    }
+
+    function clearDnd(idx) {
+      setDndValue(idx, "");
+      document.getElementById("card_dnd_" + idx).classList.remove("ok", "err");
+      document.getElementById("st_dnd_" + idx).textContent = "";
+      showAutoHint("dnd_" + idx, true, "");
+      updateScore();
+    }
+
+    function checkDnd(idx) {
+      const item = DATA.dnd[idx];
+      const val = norm(dndState[idx]);
+      const card = document.getElementById("card_dnd_" + idx);
+      const st = document.getElementById("st_dnd_" + idx);
+      const ok = val.length > 0 && item.answers.map(norm).includes(val);
+
+      card.classList.remove("ok", "err");
+      if (ok) {
+        card.classList.add("ok");
+        st.textContent = "✓ Dobrze";
+        st.style.color = "#1e6b30";
+      } else {
+        card.classList.add("err");
+        st.textContent = "✕ Błąd";
+        st.style.color = "#b71c1c";
+      }
+      showAutoHint("dnd_" + idx, ok, item.hint);
+      saveAll();
+      updateScore();
+    }
+
+    function selectTf(idx, choice) {
+      tfState[idx] = choice;
+      ["Prawda", "Fałsz"].forEach((opt) => {
+        const btn = document.getElementById("btn_tf_" + idx + "_" + opt);
+        if (btn) btn.classList.toggle("selected", opt === choice);
+      });
+      saveAll();
+    }
+
+    function checkTf(idx) {
+      const item = DATA.tf[idx];
+      const chosen = tfState[idx];
+      const card = document.getElementById("card_tf_" + idx);
+      const st = document.getElementById("st_tf_" + idx);
+      const ok = chosen === item.correct;
+
+      card.classList.remove("ok", "err");
+      if (ok) {
+        card.classList.add("ok");
+        st.textContent = "✓ Dobrze";
+        st.style.color = "#1e6b30";
+      } else {
+        card.classList.add("err");
+        st.textContent = "✕ Błąd";
+        st.style.color = "#b71c1c";
+      }
+      showAutoHint("tf_" + idx, ok, item.hint);
+      saveAll();
+      updateScore();
+    }
+
+    function checkAll() {
+      ["warmup", "conj", "exc", "cloze", "tq"].forEach((grp) => {
+        DATA[grp].forEach((_, i) => checkInputItem(grp, i));
+      });
+      DATA.dnd.forEach((_, i) => checkDnd(i));
+      DATA.tf.forEach((_, i) => checkTf(i));
+    }
+
+    function updateScore() {
+      let ok = 0;
+      let total = 0;
+      ["warmup", "conj", "exc", "cloze", "tq"].forEach((grp) => {
+        DATA[grp].forEach((it, i) => {
+          total += 1;
+          if (isTextAnswerOk(it, document.getElementById("in_" + grp + "_" + i).value)) ok += 1;
+        });
+      });
+      DATA.dnd.forEach((it, i) => {
+        total += 1;
+        if (norm(dndState[i]).length > 0 && it.answers.map(norm).includes(norm(dndState[i]))) ok += 1;
+      });
+      DATA.tf.forEach((it, i) => {
+        total += 1;
+        if (tfState[i] === it.correct) ok += 1;
+      });
+      document.getElementById("scoreBox").textContent = "Wynik: " + ok + " / " + total;
+    }
+
+    function renderConnectorBank() {
+      const bank = document.getElementById("connectorBank");
+      bank.innerHTML = SPEAKING_CONNECTORS.map((c, idx) => `
+        <div class="conn-chip ${selectedConnectorWord === c.word ? "selected" : ""}" draggable="true" data-conn-idx="${idx}">
+          <strong>${c.word}</strong>
+          <span>${c.ru}</span>
+        </div>
+      `).join("");
+
+      bank.querySelectorAll(".conn-chip").forEach((el) => {
+        const idx = Number(el.dataset.connIdx);
+        const phrase = SPEAKING_CONNECTORS[idx].word;
+        el.addEventListener("click", () => {
+          selectedConnectorWord = selectedConnectorWord === phrase ? "" : phrase;
+          renderConnectorBank();
+        });
+        el.addEventListener("dragstart", (e) => {
+          selectedConnectorWord = phrase;
+          e.dataTransfer.setData("text/plain", phrase);
+          renderConnectorBank();
+        });
+      });
+    }
+
+    function renderSpeechZones() {
+      ["start", "mid", "end"].forEach((zone) => {
+        const listEl = document.getElementById("list_" + zone);
+        const items = speechZones[zone] || [];
+        if (!items.length) {
+          listEl.innerHTML = '<span style="color:var(--muted);font-size:0.84rem;">Przeciągnij zwrot tutaj lub kliknij „+ Wstaw wybrany”.</span>';
+          return;
+        }
+        listEl.innerHTML = items.map((phrase, idx) => `
+          <span class="dropped-tag">
+            <span>${phrase}</span>
+            <button type="button" title="Usuń" onclick="removeFromZone('${zone}', ${idx})">✕</button>
+          </span>
+        `).join("");
+      });
+    }
+
+    function addPhraseToZone(zone, phrase) {
+      if (!phrase || !speechZones[zone]) return;
+      if (!speechZones[zone].includes(phrase)) {
+        speechZones[zone].push(phrase);
+      }
+      renderSpeechZones();
+      saveAll();
+    }
+
+    function addSelectedToZone(zone) {
+      if (!selectedConnectorWord) {
+        document.getElementById("fb_connectors").textContent = "Najpierw kliknij lub przeciągnij zwrot z listy powyżej.";
+        return;
+      }
+      addPhraseToZone(zone, selectedConnectorWord);
+      document.getElementById("fb_connectors").textContent = "Dodano: " + selectedConnectorWord;
+    }
+
+    function removeFromZone(zone, idx) {
+      speechZones[zone].splice(idx, 1);
+      renderSpeechZones();
+      saveAll();
+    }
+
+    function clearZone(zone) {
+      speechZones[zone] = [];
+      renderSpeechZones();
+      saveAll();
+    }
+
+    function insertConnectorsIntoDraft() {
+      const ta = document.getElementById("txt_monologue");
+      const blocks = [];
+      if (speechZones.start.length) blocks.push("POCZĄTEK: " + speechZones.start.join(" | "));
+      if (speechZones.mid.length) blocks.push("ŚRODEK: " + speechZones.mid.join(" | "));
+      if (speechZones.end.length) blocks.push("KONIEC: " + speechZones.end.join(" | "));
+      if (!blocks.length) {
+        document.getElementById("fb_connectors").textContent = "Najpierw umieść zwroty w polach Początek / Środek / Koniec.";
+        return;
+      }
+      const prefix = ta.value.trim() ? ta.value.trim() + "\n\n" : "";
+      ta.value = prefix + blocks.join("\n");
+      document.getElementById("fb_connectors").textContent = "Wstawiono zwroty do szkicu monologu.";
+      saveAll();
+    }
+
+    function initSpeechDropZones() {
+      ["start", "mid", "end"].forEach((zone) => {
+        const box = document.getElementById("zone_" + zone);
+        box.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          box.classList.add("drag-over");
+        });
+        box.addEventListener("dragleave", () => {
+          box.classList.remove("drag-over");
+        });
+        box.addEventListener("drop", (e) => {
+          e.preventDefault();
+          box.classList.remove("drag-over");
+          const phrase = e.dataTransfer.getData("text/plain") || selectedConnectorWord;
+          if (phrase) {
+            addPhraseToZone(zone, phrase);
+            document.getElementById("fb_connectors").textContent = "Dodano: " + phrase;
+          }
+        });
+      });
+    }
+
+    function renderMonologueSteps() {
+      document.getElementById("monologueSteps").innerHTML = MONOLOGUE_STEPS.map((s) => `
+        <div class="step-card">
+          <div class="step-title">${s.step}</div>
+          <div class="step-sub">${s.guide}</div>
+          <div class="step-starters"><strong>Pomocne początki:</strong> ${s.starters}</div>
+        </div>
+      `).join("");
+    }
+
+    function analyzeMonologue() {
+      const raw = document.getElementById("txt_monologue").value || "";
+      const sentences = raw.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
+      const words = norm(raw).split(" ").filter(Boolean);
+      const verbForms = words.filter((w) => /(em|esz|ę|isz|ysz|am|asz|emy|ecie|ają|ją|amy|acie|jem|jesz|jedzą|idę|idzie|mogę|możemy|biorę|bierzesz|biorą)$/.test(w) && w.length >= 3);
+      const zonesUsed = ["start", "mid", "end"].filter((z) => (speechZones[z] || []).length > 0).length;
+      document.getElementById("fb_monologue").textContent =
+        "Zdań: " + sentences.length + " / 10 • Słów: " + words.length + " • Form czasownikowych: " + verbForms.length + " • Części z łącznikami: " + zonesUsed + " / 3";
+      saveAll();
+    }
+
+    function renderSmsChecklist() {
+      document.getElementById("smsChecklist").innerHTML = SMS_CHECKLIST.map((label, idx) => `
+        <li><label><input type="checkbox" class="sms-chk" data-idx="${idx}" /> ${label}</label></li>
+      `).join("");
+      document.querySelectorAll(".sms-chk").forEach((c) => {
+        c.addEventListener("change", saveAll);
+      });
+    }
+
+    function checkSmsDraft() {
+      const raw = document.getElementById("txt_sms").value || "";
+      const words = norm(raw).split(" ").filter(Boolean);
+      const count = words.length;
+      let status = "za krótki (cel: ok. 60–90 słów)";
+      if (count >= 60 && count <= 90) status = "w normie B1 (60–90 słów)";
+      else if (count > 90) status = "powyżej 90 słów — warto skrócić";
+      document.getElementById("fb_sms").textContent = "Słów: " + count + " (" + status + ").";
+      saveAll();
+    }
+
+    function toggleSmsSample() {
+      document.getElementById("smsSampleBox").classList.toggle("open");
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function saveAll() {
+      const smsChecks = Array.from(document.querySelectorAll(".sms-chk")).map((c) => c.checked);
+      const state = {
+        warmup: DATA.warmup.map((_, i) => document.getElementById("in_warmup_" + i).value),
+        conj: DATA.conj.map((_, i) => document.getElementById("in_conj_" + i).value),
+        exc: DATA.exc.map((_, i) => document.getElementById("in_exc_" + i).value),
+        dnd: [...dndState],
+        cloze: DATA.cloze.map((_, i) => document.getElementById("in_cloze_" + i).value),
+        tf: [...tfState],
+        tq: DATA.tq.map((_, i) => document.getElementById("in_tq_" + i).value),
+        monologue: document.getElementById("txt_monologue").value,
+        speechZones: {
+          start: [...speechZones.start],
+          mid: [...speechZones.mid],
+          end: [...speechZones.end],
+        },
+        sms: document.getElementById("txt_sms").value,
+        smsChecks,
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadAll() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        ["warmup", "conj", "exc", "cloze", "tq"].forEach((grp) => {
+          (st[grp] || []).forEach((v, i) => {
+            const el = document.getElementById("in_" + grp + "_" + i);
+            if (el) el.value = v;
+          });
+        });
+        (st.dnd || []).forEach((v, i) => { if (v) setDndValue(i, v); });
+        (st.tf || []).forEach((v, i) => { if (v) selectTf(i, v); });
+        if (st.monologue) document.getElementById("txt_monologue").value = st.monologue;
+        if (st.speechZones) {
+          ["start", "mid", "end"].forEach((z) => {
+            if (Array.isArray(st.speechZones[z])) speechZones[z] = [...st.speechZones[z]];
+          });
+          renderSpeechZones();
+        }
+        if (st.sms) document.getElementById("txt_sms").value = st.sms;
+        if (Array.isArray(st.smsChecks)) {
+          document.querySelectorAll(".sms-chk").forEach((c, idx) => {
+            c.checked = Boolean(st.smsChecks[idx]);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function resetAll() {
+      ["warmup", "conj", "exc", "tq"].forEach((grp) => {
+        DATA[grp].forEach((_, i) => {
+          document.getElementById("in_" + grp + "_" + i).value = "";
+          document.getElementById("st_" + grp + "_" + i).textContent = "";
+          document.getElementById("card_" + grp + "_" + i).classList.remove("ok", "err");
+          showAutoHint(grp + "_" + i, true, "");
+        });
+      });
+      DATA.cloze.forEach((_, i) => {
+        const qid = "cloze_" + i;
+        document.getElementById("in_" + qid).value = "";
+        document.getElementById("badge_" + qid).textContent = "";
+        document.getElementById("gap_" + qid).classList.remove("ok", "err");
+        showAutoHint(qid, true, "");
+      });
+      DATA.dnd.forEach((_, i) => clearDnd(i));
+      DATA.tf.forEach((_, i) => {
+        tfState[i] = "";
+        ["Prawda", "Fałsz"].forEach((opt) => {
+          const btn = document.getElementById("btn_tf_" + i + "_" + opt);
+          if (btn) btn.classList.remove("selected");
+        });
+        document.getElementById("st_tf_" + i).textContent = "";
+        document.getElementById("card_tf_" + i).classList.remove("ok", "err");
+        showAutoHint("tf_" + i, true, "");
+      });
+      speechZones.start = [];
+      speechZones.mid = [];
+      speechZones.end = [];
+      selectedConnectorWord = "";
+      renderConnectorBank();
+      renderSpeechZones();
+      document.getElementById("fb_connectors").textContent = "";
+      document.getElementById("txt_monologue").value = "";
+      document.getElementById("fb_monologue").textContent = "";
+      document.getElementById("txt_sms").value = "";
+      document.getElementById("fb_sms").textContent = "";
+      document.querySelectorAll(".sms-chk").forEach((c) => { c.checked = false; });
+      saveAll();
+      updateScore();
+    }
+
+    document.querySelectorAll(".drag-chip").forEach((chip) => {
+      const idx = Number(chip.dataset.dnd);
+      const val = chip.dataset.val || "";
+      chip.addEventListener("click", () => pickChip(idx, val));
+      chip.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", val);
+      });
+    });
+
+    document.querySelectorAll(".drop-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.dnd);
+      slot.addEventListener("dragover", (e) => e.preventDefault());
+      slot.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const val = e.dataTransfer.getData("text/plain");
+        if (val) setDndValue(idx, val);
+      });
+    });
+
+    ["warmup", "conj", "exc", "cloze", "tq"].forEach((grp) => {
+      DATA[grp].forEach((_, i) => {
+        const el = document.getElementById("in_" + grp + "_" + i);
+        el.addEventListener("input", saveAll);
+        el.addEventListener("keydown", (e) => { if (e.key === "Enter") checkInputItem(grp, i); });
+      });
+    });
+    document.getElementById("txt_monologue").addEventListener("input", saveAll);
+    document.getElementById("txt_sms").addEventListener("input", saveAll);
+
+    renderConnectorBank();
+    renderSpeechZones();
+    initSpeechDropZones();
+    renderMonologueSteps();
+    renderSmsChecklist();
+    loadAll();
+    updateScore();
+</script>
+</body>
+</html>
