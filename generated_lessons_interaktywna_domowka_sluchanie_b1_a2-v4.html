@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interaktywna praca domowa: Słuchanie (format B1, pytania A2)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+      --note-bg: #f8faff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 960px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.54rem; line-height: 1.3; }
+    h2 { margin: 0 0 10px; font-size: 1.22rem; color: var(--accent); line-height: 1.35; }
+    h3 { margin: 18px 0 10px; font-size: 1.04rem; line-height: 1.4; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .video-box {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+    .video-box a { color: var(--accent); font-weight: 600; word-break: break-all; }
+    .launch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .launch-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+    .launch-card-title { font-weight: 700; margin-bottom: 4px; font-size: 0.96rem; }
+    .launch-card-sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
+    .launch-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-link-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #e8edf4;
+      color: var(--text);
+    }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-dark { background: #161d26; color: #fff; }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .q-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .q-status { font-size: 0.92rem; font-weight: 700; }
+    .q-prompt { font-weight: 600; margin-bottom: 10px; }
+    .opts { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .opt-lbl {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 11px;
+      border: 1px solid #d5dde8;
+      border-radius: 8px;
+      background: #fafbfe;
+      cursor: pointer;
+      font-size: 0.96rem;
+    }
+    .opt-lbl:hover { border-color: var(--accent); }
+    .tf-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .tf-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1px solid #b9c4d2;
+      background: #f8faff;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .tf-btn.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .auto-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(198, 40, 40, 0.08);
+      border-left: 3px solid var(--err-bd);
+      color: #6f1616;
+      font-size: 0.92rem;
+    }
+    .auto-hint.visible { display: block; }
+    .q-meta {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.14);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    body.show-keys .q-meta { display: block; }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 13px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+    .sample-box {
+      display: none;
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    body.show-keys .sample-box, .sample-box.open { display: block; }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 960px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>🎧 Интерактивное домашнее задание: Słuchanie (формат B1, формулировки A2)</h1>
+      <div class="meta-line">
+        <span class="pill">2 фрагмента</span>
+        <span>A / B / C • Prawda / Fałsz • Krótka odpowiedź</span>
+        <span>Wygenerowano: 2026-12-07 09:56</span>
+      </div>
+      <div class="video-box">
+        <strong>Видео:</strong> Jak NIE UTKWIĆ W RUTYNIE po uszy? 🤨 | Simply podcast with Annie #24<br>
+        <strong>Основная ссылка:</strong> <a href="https://www.youtube.com/watch?v=Ydh9EfJc-Xk" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Ydh9EfJc-Xk</a><br>
+        <strong>Как работать:</strong> встроенный `iframe`-плеер убран полностью, поэтому ошибки встраивания `Error 153` не будет. Открой нужный фрагмент на YouTube в отдельной вкладке или окне — задания на этой странице сохраняются автоматически.
+
+        <div class="launch-grid">
+          <div class="launch-card">
+            <div class="launch-card-title">Часть 1: 03:07 – 10:25</div>
+            <div class="launch-card-sub">Рутина, страх нового и бег</div>
+            <div class="launch-actions">
+              <a class="btn-link" href="https://www.youtube.com/watch?v=Ydh9EfJc-Xk&amp;t=187s" target="_blank" rel="noopener noreferrer">▶ Открыть с 03:07</a>
+              <button type="button" class="btn-soft" onclick="openSideWindow(187)">🗗 В боковом окне</button>
+            </div>
+          </div>
+          <div class="launch-card">
+            <div class="launch-card-title">Часть 2: 21:55 – 34:45</div>
+            <div class="launch-card-sub">Советы, как не застрять в рутине</div>
+            <div class="launch-actions">
+              <a class="btn-link" href="https://www.youtube.com/watch?v=Ydh9EfJc-Xk&amp;t=1315s" target="_blank" rel="noopener noreferrer">▶ Открыть с 21:55</a>
+              <button type="button" class="btn-soft" onclick="openSideWindow(1315)">🗗 В боковом окне</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze</button>
+        <button type="button" class="btn-soft" onclick="resetAll()">Wyczyść wszystko</button>
+      </div>
+    </div>
+
+    <section class="stage"><h2>Часть 1. Рутина, страх нового и бег (03:07 – 10:25)</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"><a class="btn-link" href="https://www.youtube.com/watch?v=Ydh9EfJc-Xk&amp;t=187s" target="_blank" rel="noopener noreferrer">▶ Открыть фрагмент на YouTube</a><button type="button" class="btn-soft" onclick="openSideWindow(187)">🗗 Открыть в боковом окне</button></div><h3>1. Wybierz poprawną odpowiedź (A, B lub C)</h3><div class="q-card" id="card_mcq_p1_0"><div class="q-top"><span class="q-label">Pytanie 1</span><span class="q-status" id="st_mcq_p1_0"></span></div><div class="q-prompt">Co autorka robi wieczorem jako część swojej rutyny?</div><div class="opts"><label class="opt-lbl"><input type="radio" name="mcq_p1_0" value="A" onchange="selectMcq('p1', 0, 'A')" /><span><strong>A)</strong> Czyta książkę.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p1_0" value="B" onchange="selectMcq('p1', 0, 'B')" /><span><strong>B)</strong> Ogląda film.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p1_0" value="C" onchange="selectMcq('p1', 0, 'C')" /><span><strong>C)</strong> Sprząta kuchnię.</span></label></div><button type="button" class="btn-dark" onclick="checkMcqItem('p1', 0, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_mcq_p1_0"></div><div class="q-meta"><strong>Klucz:</strong> A</div></div><div class="q-card" id="card_mcq_p1_1"><div class="q-top"><span class="q-label">Pytanie 2</span><span class="q-status" id="st_mcq_p1_1"></span></div><div class="q-prompt">Co czuje autorka, kiedy ma zrobić coś nowego?</div><div class="opts"><label class="opt-lbl"><input type="radio" name="mcq_p1_1" value="A" onchange="selectMcq('p1', 1, 'A')" /><span><strong>A)</strong> Od razu jest spokojna i pewna siebie.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p1_1" value="B" onchange="selectMcq('p1', 1, 'B')" /><span><strong>B)</strong> Czuje strach i ma wątpliwości.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p1_1" value="C" onchange="selectMcq('p1', 1, 'C')" /><span><strong>C)</strong> W ogóle nie chce zmieniać planów.</span></label></div><button type="button" class="btn-dark" onclick="checkMcqItem('p1', 1, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_mcq_p1_1"></div><div class="q-meta"><strong>Klucz:</strong> B</div></div><div class="q-card" id="card_mcq_p1_2"><div class="q-top"><span class="q-label">Pytanie 3</span><span class="q-status" id="st_mcq_p1_2"></span></div><div class="q-prompt">Jak często autorka teraz biega?</div><div class="opts"><label class="opt-lbl"><input type="radio" name="mcq_p1_2" value="A" onchange="selectMcq('p1', 2, 'A')" /><span><strong>A)</strong> Codziennie po 5 km.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p1_2" value="B" onchange="selectMcq('p1', 2, 'B')" /><span><strong>B)</strong> Raz w tygodniu po 15 km.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p1_2" value="C" onchange="selectMcq('p1', 2, 'C')" /><span><strong>C)</strong> Dwa razy w tygodniu po 10 km.</span></label></div><button type="button" class="btn-dark" onclick="checkMcqItem('p1', 2, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_mcq_p1_2"></div><div class="q-meta"><strong>Klucz:</strong> C</div></div><div class="q-card" id="card_mcq_p1_3"><div class="q-top"><span class="q-label">Pytanie 4</span><span class="q-status" id="st_mcq_p1_3"></span></div><div class="q-prompt">Co jest dla niej trudne podczas biegania?</div><div class="opts"><label class="opt-lbl"><input type="radio" name="mcq_p1_3" value="A" onchange="selectMcq('p1', 3, 'A')" /><span><strong>A)</strong> Wyjście na trening, gdy wieje wiatr i pada deszcz.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p1_3" value="B" onchange="selectMcq('p1', 3, 'B')" /><span><strong>B)</strong> Bieganie rano przed pracą.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p1_3" value="C" onchange="selectMcq('p1', 3, 'C')" /><span><strong>C)</strong> Bieganie w parku w ciepły dzień.</span></label></div><button type="button" class="btn-dark" onclick="checkMcqItem('p1', 3, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_mcq_p1_3"></div><div class="q-meta"><strong>Klucz:</strong> A</div></div><h3>2. Prawda (P) czy Fałsz (F)?</h3><div class="q-card" id="card_tf_p1_0"><div class="q-top"><span class="q-label">Zdanie 1</span><span class="q-status" id="st_tf_p1_0"></span></div><div class="q-prompt">Autorka mówi, że kiedy długo analizuje pomysł, łatwiej jest jej zacząć działać.</div><div class="tf-row"><button type="button" class="tf-btn" id="tf_p1_0_P" onclick="selectTf('p1', 0, 'P')">Prawda (P)</button><button type="button" class="tf-btn" id="tf_p1_0_F" onclick="selectTf('p1', 0, 'F')">Fałsz (F)</button></div><button type="button" class="btn-dark" onclick="checkTfItem('p1', 0, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_tf_p1_0"></div><div class="q-meta"><strong>Klucz:</strong> F</div></div><div class="q-card" id="card_tf_p1_1"><div class="q-top"><span class="q-label">Zdanie 2</span><span class="q-status" id="st_tf_p1_1"></span></div><div class="q-prompt">Autorka przygotowuje się do półmaratonów.</div><div class="tf-row"><button type="button" class="tf-btn" id="tf_p1_1_P" onclick="selectTf('p1', 1, 'P')">Prawda (P)</button><button type="button" class="tf-btn" id="tf_p1_1_F" onclick="selectTf('p1', 1, 'F')">Fałsz (F)</button></div><button type="button" class="btn-dark" onclick="checkTfItem('p1', 1, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_tf_p1_1"></div><div class="q-meta"><strong>Klucz:</strong> P</div></div><div class="q-card" id="card_tf_p1_2"><div class="q-top"><span class="q-label">Zdanie 3</span><span class="q-status" id="st_tf_p1_2"></span></div><div class="q-prompt">Kiedy jest zła pogoda, autorka zawsze rezygnuje z biegania i zostaje w domu.</div><div class="tf-row"><button type="button" class="tf-btn" id="tf_p1_2_P" onclick="selectTf('p1', 2, 'P')">Prawda (P)</button><button type="button" class="tf-btn" id="tf_p1_2_F" onclick="selectTf('p1', 2, 'F')">Fałsz (F)</button></div><button type="button" class="btn-dark" onclick="checkTfItem('p1', 2, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_tf_p1_2"></div><div class="q-meta"><strong>Klucz:</strong> F</div></div><h3>3. Krótka odpowiedź</h3><div class="q-card"><div class="q-top"><span class="q-label">Krótka odpowiedź</span></div><div class="q-prompt">Co robisz, gdy masz trudny dzień albo nie chce Ci się wyjść z domu? (1–2 proste zdania po polsku)</div><textarea id="open_p1" placeholder="Wpisz 1–2 proste zdania po polsku..."></textarea><button type="button" class="btn-soft" onclick="toggleSample('sample_p1')">Pokaż przykładową odpowiedź</button><div class="sample-box" id="sample_p1"><strong>Przykładowa odpowiedź:</strong> Kiedy mam trudny dzień i nie chce mi się wyjść z domu, robię herbatę i odpoczywam. Czasem wychodzę na krótki spacer, żeby zmienić nastrój.</div></div></section><section class="stage"><h2>Часть 2. Советы, как не застрять в рутине (21:55 – 34:45)</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"><a class="btn-link" href="https://www.youtube.com/watch?v=Ydh9EfJc-Xk&amp;t=1315s" target="_blank" rel="noopener noreferrer">▶ Открыть фрагмент на YouTube</a><button type="button" class="btn-soft" onclick="openSideWindow(1315)">🗗 Открыть в боковом окне</button></div><h3>1. Wybierz poprawną odpowiedź (A, B lub C)</h3><div class="q-card" id="card_mcq_p2_0"><div class="q-top"><span class="q-label">Pytanie 1</span><span class="q-status" id="st_mcq_p2_0"></span></div><div class="q-prompt">Jaką pierwszą radę daje autorka?</div><div class="opts"><label class="opt-lbl"><input type="radio" name="mcq_p2_0" value="A" onchange="selectMcq('p2', 0, 'A')" /><span><strong>A)</strong> Robić wyzwania i próbować trudniejszych rzeczy.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p2_0" value="B" onchange="selectMcq('p2', 0, 'B')" /><span><strong>B)</strong> Zawsze robić tylko to, co już dobrze znamy.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p2_0" value="C" onchange="selectMcq('p2', 0, 'C')" /><span><strong>C)</strong> Nie planować niczego w kalendarzu.</span></label></div><button type="button" class="btn-dark" onclick="checkMcqItem('p2', 0, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_mcq_p2_0"></div><div class="q-meta"><strong>Klucz:</strong> A</div></div><div class="q-card" id="card_mcq_p2_1"><div class="q-top"><span class="q-label">Pytanie 2</span><span class="q-status" id="st_mcq_p2_1"></span></div><div class="q-prompt">Czego autorka nie lubi robić, ale czasem się zmusza w basenie?</div><div class="opts"><label class="opt-lbl"><input type="radio" name="mcq_p2_1" value="A" onchange="selectMcq('p2', 1, 'A')" /><span><strong>A)</strong> Skakać do wody.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p2_1" value="B" onchange="selectMcq('p2', 1, 'B')" /><span><strong>B)</strong> Pływać.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p2_1" value="C" onchange="selectMcq('p2', 1, 'C')" /><span><strong>C)</strong> Nurkować.</span></label></div><button type="button" class="btn-dark" onclick="checkMcqItem('p2', 1, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_mcq_p2_1"></div><div class="q-meta"><strong>Klucz:</strong> B</div></div><div class="q-card" id="card_mcq_p2_2"><div class="q-top"><span class="q-label">Pytanie 3</span><span class="q-status" id="st_mcq_p2_2"></span></div><div class="q-prompt">Jaki przykład z restauracji podaje autorka?</div><div class="opts"><label class="opt-lbl"><input type="radio" name="mcq_p2_2" value="A" onchange="selectMcq('p2', 2, 'A')" /><span><strong>A)</strong> Zawsze zamawiała zupę pomidorową.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p2_2" value="B" onchange="selectMcq('p2', 2, 'B')" /><span><strong>B)</strong> Bała się zamówić innego naleśnika niż zwykle.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p2_2" value="C" onchange="selectMcq('p2', 2, 'C')" /><span><strong>C)</strong> Nie lubiła chodzić do restauracji.</span></label></div><button type="button" class="btn-dark" onclick="checkMcqItem('p2', 2, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_mcq_p2_2"></div><div class="q-meta"><strong>Klucz:</strong> B</div></div><div class="q-card" id="card_mcq_p2_3"><div class="q-top"><span class="q-label">Pytanie 4</span><span class="q-status" id="st_mcq_p2_3"></span></div><div class="q-prompt">Co autorka robi podczas długich niedzielnych spacerów?</div><div class="opts"><label class="opt-lbl"><input type="radio" name="mcq_p2_3" value="A" onchange="selectMcq('p2', 3, 'A')" /><span><strong>A)</strong> Rozmawia przez telefon z rodziną.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p2_3" value="B" onchange="selectMcq('p2', 3, 'B')" /><span><strong>B)</strong> Słucha podcastów albo muzyki.</span></label><label class="opt-lbl"><input type="radio" name="mcq_p2_3" value="C" onchange="selectMcq('p2', 3, 'C')" /><span><strong>C)</strong> Robi zakupy spożywcze.</span></label></div><button type="button" class="btn-dark" onclick="checkMcqItem('p2', 3, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_mcq_p2_3"></div><div class="q-meta"><strong>Klucz:</strong> B</div></div><h3>2. Prawda (P) czy Fałsz (F)?</h3><div class="q-card" id="card_tf_p2_0"><div class="q-top"><span class="q-label">Zdanie 1</span><span class="q-status" id="st_tf_p2_0"></span></div><div class="q-prompt">Autorka uważa, że warto czasem spróbować czegoś nowego, nawet jeśli na końcu nie wyjdzie.</div><div class="tf-row"><button type="button" class="tf-btn" id="tf_p2_0_P" onclick="selectTf('p2', 0, 'P')">Prawda (P)</button><button type="button" class="tf-btn" id="tf_p2_0_F" onclick="selectTf('p2', 0, 'F')">Fałsz (F)</button></div><button type="button" class="btn-dark" onclick="checkTfItem('p2', 0, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_tf_p2_0"></div><div class="q-meta"><strong>Klucz:</strong> P</div></div><div class="q-card" id="card_tf_p2_1"><div class="q-top"><span class="q-label">Zdanie 2</span><span class="q-status" id="st_tf_p2_1"></span></div><div class="q-prompt">Autorka mówi, że nigdy nie lubiła spontanicznych sytuacji.</div><div class="tf-row"><button type="button" class="tf-btn" id="tf_p2_1_P" onclick="selectTf('p2', 1, 'P')">Prawda (P)</button><button type="button" class="tf-btn" id="tf_p2_1_F" onclick="selectTf('p2', 1, 'F')">Fałsz (F)</button></div><button type="button" class="btn-dark" onclick="checkTfItem('p2', 1, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_tf_p2_1"></div><div class="q-meta"><strong>Klucz:</strong> F</div></div><div class="q-card" id="card_tf_p2_2"><div class="q-top"><span class="q-label">Zdanie 3</span><span class="q-status" id="st_tf_p2_2"></span></div><div class="q-prompt">Według autorki rozmowa z innymi ludźmi pomaga szybciej podjąć decyzję.</div><div class="tf-row"><button type="button" class="tf-btn" id="tf_p2_2_P" onclick="selectTf('p2', 2, 'P')">Prawda (P)</button><button type="button" class="tf-btn" id="tf_p2_2_F" onclick="selectTf('p2', 2, 'F')">Fałsz (F)</button></div><button type="button" class="btn-dark" onclick="checkTfItem('p2', 2, true); updateScore();">Sprawdź</button><div class="auto-hint" id="hint_tf_p2_2"></div><div class="q-meta"><strong>Klucz:</strong> P</div></div><h3>3. Krótka odpowiedź</h3><div class="q-card"><div class="q-top"><span class="q-label">Krótka odpowiedź</span></div><div class="q-prompt">Jaki jeden nowy nawyk albo małą zmianę chcesz spróbować w tym tygodniu? (1–2 proste zdania po polsku)</div><textarea id="open_p2" placeholder="Wpisz 1–2 proste zdania po polsku..."></textarea><button type="button" class="btn-soft" onclick="toggleSample('sample_p2')">Pokaż przykładową odpowiedź</button><div class="sample-box" id="sample_p2"><strong>Przykładowa odpowiedź:</strong> W tym tygodniu chcę spróbować chodzić spać pół godziny wcześniej. To mała zmiana, ale pomoże mi lepiej odpocząć.</div></div></section>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <strong id="scoreBox">Wynik: 0 / 0</strong>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie</button>
+    </div>
+  </div>
+
+  <script>
+    const VIDEO_WATCH_URL = "https://www.youtube.com/watch?v=Ydh9EfJc-Xk";
+    const DATA = {"part1": {"title": "Часть 1. Рутина, страх нового и бег (03:07 – 10:25)", "startSec": 187, "endSec": 625, "mcq": [{"num": 1, "q": "Co autorka robi wieczorem jako część swojej rutyny?", "options": {"A": "Czyta książkę.", "B": "Ogląda film.", "C": "Sprząta kuchnię."}, "ans": "A", "hint": "В начале фрагмента она упоминает вечерний ритуал с книгой (wieczorny rytuał z książką)."}, {"num": 2, "q": "Co czuje autorka, kiedy ma zrobić coś nowego?", "options": {"A": "Od razu jest spokojna i pewna siebie.", "B": "Czuje strach i ma wątpliwości.", "C": "W ogóle nie chce zmieniać planów."}, "ans": "B", "hint": "Она говорит о страхе / тревоге (strach, lęk) и мыслях о том, справится ли (czy ja na pewno dam radę)."}, {"num": 3, "q": "Jak często autorka teraz biega?", "options": {"A": "Codziennie po 5 km.", "B": "Raz w tygodniu po 15 km.", "C": "Dwa razy w tygodniu po 10 km."}, "ans": "C", "hint": "Вспомни цифры в рассказе про бег: dwa razy w tygodniu po 10 km."}, {"num": 4, "q": "Co jest dla niej trudne podczas biegania?", "options": {"A": "Wyjście na trening, gdy wieje wiatr i pada deszcz.", "B": "Bieganie rano przed pracą.", "C": "Bieganie w parku w ciepły dzień."}, "ans": "A", "hint": "Самый сложный вызов — выйти на пробежку, когда дует ветер и идёт дождь (kiedy wieje, kiedy pada)."}], "tf": [{"num": 1, "stmt": "Autorka mówi, że kiedy długo analizuje pomysł, łatwiej jest jej zacząć działać.", "ans": "F", "hint": "Наоборот: чем дольше анализируешь, тем хуже идёт действие и больше негативных мыслей."}, {"num": 2, "stmt": "Autorka przygotowuje się do półmaratonów.", "ans": "P", "hint": "Она говорит, что этих пробежек хватает для подготовки к полумарафону (półmaraton)."}, {"num": 3, "stmt": "Kiedy jest zła pogoda, autorka zawsze rezygnuje z biegania i zostaje w domu.", "ans": "F", "hint": "Она часто заставляет себя выйти и пробежать даже в плохую погоду."}], "openPrompt": "Co robisz, gdy masz trudny dzień albo nie chce Ci się wyjść z domu? (1–2 proste zdania po polsku)", "openSample": "Kiedy mam trudny dzień i nie chce mi się wyjść z domu, robię herbatę i odpoczywam. Czasem wychodzę na krótki spacer, żeby zmienić nastrój."}, "part2": {"title": "Часть 2. Советы, как не застрять в рутине (21:55 – 34:45)", "startSec": 1315, "endSec": 2085, "mcq": [{"num": 1, "q": "Jaką pierwszą radę daje autorka?", "options": {"A": "Robić wyzwania i próbować trudniejszych rzeczy.", "B": "Zawsze robić tylko to, co już dobrze znamy.", "C": "Nie planować niczego w kalendarzu."}, "ans": "A", "hint": "Первый совет — периодически бросать себя в новые вызовы и менять привычные действия."}, {"num": 2, "q": "Czego autorka nie lubi robić, ale czasem się zmusza w basenie?", "options": {"A": "Skakać do wody.", "B": "Pływać.", "C": "Nurkować."}, "ans": "B", "hint": "Она признаётся, что не слишком любит плавать (nie lubię pływać), но проплывает несколько бассейнов после сауны."}, {"num": 3, "q": "Jaki przykład z restauracji podaje autorka?", "options": {"A": "Zawsze zamawiała zupę pomidorową.", "B": "Bała się zamówić innego naleśnika niż zwykle.", "C": "Nie lubiła chodzić do restauracji."}, "ans": "B", "hint": "Пример про ресторан Manekin: боялась заказать другого блина (innego naleśnika) вместо привычного."}, {"num": 4, "q": "Co autorka robi podczas długich niedzielnych spacerów?", "options": {"A": "Rozmawia przez telefon z rodziną.", "B": "Słucha podcastów albo muzyki.", "C": "Robi zakupy spożywcze."}, "ans": "B", "hint": "Во время прогулок она слушает подкасты или музыку (słuchanie podcastów czy muzyki)."}], "tf": [{"num": 1, "stmt": "Autorka uważa, że warto czasem spróbować czegoś nowego, nawet jeśli na końcu nie wyjdzie.", "ans": "P", "hint": "Даже если что-то не получится или не подойдёт, опыт всё равно открывает новые идеи и выводит из зоны комфорта."}, {"num": 2, "stmt": "Autorka mówi, że nigdy nie lubiła spontanicznych sytuacji.", "ans": "F", "hint": "Она говорит, что всегда любила спонтанность (zawsze lubiłam spontany), просто в рутине про неё забыла."}, {"num": 3, "stmt": "Według autorki rozmowa z innymi ludźmi pomaga szybciej podjąć decyzję.", "ans": "P", "hint": "Она отмечает, что разговор и поддержка других людей часто помогают быстрее решиться на действие."}], "openPrompt": "Jaki jeden nowy nawyk albo małą zmianę chcesz spróbować w tym tygodniu? (1–2 proste zdania po polsku)", "openSample": "W tym tygodniu chcę spróbować chodzić spać pół godziny wcześniej. To mała zmiana, ale pomoże mi lepiej odpocząć."}};
+    const STORAGE_KEY = "interaktywna_domowka_sluchanie_b1_a2_v4";
+    const state = {
+      mcq: { p1: {}, p2: {} },
+      tf: { p1: {}, p2: {} },
+      open: { p1: "", p2: "" }
+    };
+
+    function openSideWindow(startSec) {
+      const url = VIDEO_WATCH_URL + "&t=" + startSec + "s";
+      const w = Math.max(480, Math.floor(window.screen.availWidth * 0.45));
+      const h = Math.max(360, Math.floor(window.screen.availHeight * 0.8));
+      const left = Math.max(0, window.screen.availWidth - w);
+      window.open(
+        url,
+        "yt_homework_player",
+        `width=${w},height=${h},left=${left},top=20,resizable=yes,scrollbars=yes`
+      );
+    }
+
+    function selectMcq(partKey, idx, letter) {
+      state.mcq[partKey][idx] = letter;
+      saveState();
+    }
+
+    function selectTf(partKey, idx, val) {
+      state.tf[partKey][idx] = val;
+      const bP = document.getElementById("tf_" + partKey + "_" + idx + "_P");
+      const bF = document.getElementById("tf_" + partKey + "_" + idx + "_F");
+      if (bP) bP.classList.toggle("selected", val === "P");
+      if (bF) bF.classList.toggle("selected", val === "F");
+      saveState();
+    }
+
+    function showHint(cardId, hintId, isOk, hintText) {
+      const box = document.getElementById(hintId);
+      if (!box) return;
+      if (isOk) {
+        box.classList.remove("visible");
+        box.textContent = "";
+      } else {
+        box.classList.add("visible");
+        box.innerHTML = "<strong>Podpowiedź:</strong> " + hintText;
+      }
+    }
+
+    function checkMcqItem(partKey, idx, showFeedback = true) {
+      const item = DATA[partKey].mcq[idx];
+      const chosen = state.mcq[partKey][idx] || "";
+      const card = document.getElementById("card_mcq_" + partKey + "_" + idx);
+      const st = document.getElementById("st_mcq_" + partKey + "_" + idx);
+      const hintId = "hint_mcq_" + partKey + "_" + idx;
+      const isOk = chosen === item.ans;
+      if (showFeedback) {
+        card.classList.remove("ok", "err");
+        if (isOk) {
+          card.classList.add("ok");
+          st.textContent = "✓ Dobrze";
+          st.style.color = "#1e6b30";
+          showHint(card.id, hintId, true, "");
+        } else {
+          card.classList.add("err");
+          st.textContent = "✕ Błąd";
+          st.style.color = "#b71c1c";
+          showHint(card.id, hintId, false, item.hint);
+        }
+      }
+      return isOk;
+    }
+
+    function checkTfItem(partKey, idx, showFeedback = true) {
+      const item = DATA[partKey].tf[idx];
+      const chosen = state.tf[partKey][idx] || "";
+      const card = document.getElementById("card_tf_" + partKey + "_" + idx);
+      const st = document.getElementById("st_tf_" + partKey + "_" + idx);
+      const hintId = "hint_tf_" + partKey + "_" + idx;
+      const isOk = chosen === item.ans;
+      if (showFeedback) {
+        card.classList.remove("ok", "err");
+        if (isOk) {
+          card.classList.add("ok");
+          st.textContent = "✓ Dobrze";
+          st.style.color = "#1e6b30";
+          showHint(card.id, hintId, true, "");
+        } else {
+          card.classList.add("err");
+          st.textContent = "✕ Błąd";
+          st.style.color = "#b71c1c";
+          showHint(card.id, hintId, false, item.hint);
+        }
+      }
+      return isOk;
+    }
+
+    function updateScore() {
+      let ok = 0;
+      let total = 0;
+      ["p1", "p2"].forEach((pk) => {
+        DATA[pk].mcq.forEach((it, i) => {
+          total += 1;
+          if ((state.mcq[pk][i] || "") === it.ans) ok += 1;
+        });
+        DATA[pk].tf.forEach((it, i) => {
+          total += 1;
+          if ((state.tf[pk][i] || "") === it.ans) ok += 1;
+        });
+      });
+      document.getElementById("scoreBox").textContent = "Wynik: " + ok + " / " + total;
+    }
+
+    function checkAll() {
+      ["p1", "p2"].forEach((pk) => {
+        DATA[pk].mcq.forEach((_, i) => checkMcqItem(pk, i, true));
+        DATA[pk].tf.forEach((_, i) => checkTfItem(pk, i, true));
+      });
+      saveState();
+      updateScore();
+    }
+
+    function toggleSample(id) {
+      document.getElementById(id).classList.toggle("open");
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function saveState() {
+      state.open.p1 = document.getElementById("open_p1").value;
+      state.open.p2 = document.getElementById("open_p2").value;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateScore();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.mcq) {
+          ["p1", "p2"].forEach((pk) => {
+            Object.entries(parsed.mcq[pk] || {}).forEach(([k, v]) => {
+              state.mcq[pk][k] = v;
+              const el = document.querySelector(`input[name="mcq_${pk}_${k}"][value="${v}"]`);
+              if (el) el.checked = true;
+            });
+          });
+        }
+        if (parsed.tf) {
+          ["p1", "p2"].forEach((pk) => {
+            Object.entries(parsed.tf[pk] || {}).forEach(([k, v]) => {
+              selectTf(pk, Number(k), v);
+            });
+          });
+        }
+        if (parsed.open) {
+          document.getElementById("open_p1").value = parsed.open.p1 || "";
+          document.getElementById("open_p2").value = parsed.open.p2 || "";
+        }
+      } catch (e) {}
+    }
+
+    function resetAll() {
+      ["p1", "p2"].forEach((pk) => {
+        state.mcq[pk] = {};
+        state.tf[pk] = {};
+        DATA[pk].mcq.forEach((_, i) => {
+          document.querySelectorAll(`input[name="mcq_${pk}_${i}"]`).forEach((inp) => { inp.checked = false; });
+          const card = document.getElementById("card_mcq_" + pk + "_" + i);
+          card.classList.remove("ok", "err");
+          document.getElementById("st_mcq_" + pk + "_" + i).textContent = "";
+          showHint(card.id, "hint_mcq_" + pk + "_" + i, true, "");
+        });
+        DATA[pk].tf.forEach((_, i) => {
+          ["P", "F"].forEach((ltr) => {
+            const btn = document.getElementById("tf_" + pk + "_" + i + "_" + ltr);
+            if (btn) btn.classList.remove("selected");
+          });
+          const card = document.getElementById("card_tf_" + pk + "_" + i);
+          card.classList.remove("ok", "err");
+          document.getElementById("st_tf_" + pk + "_" + i).textContent = "";
+          showHint(card.id, "hint_tf_" + pk + "_" + i, true, "");
+        });
+        document.getElementById("open_" + pk).value = "";
+        document.getElementById("sample_" + pk).classList.remove("open");
+      });
+      saveState();
+      updateScore();
+    }
+
+    document.getElementById("open_p1").addEventListener("input", saveState);
+    document.getElementById("open_p2").addEventListener("input", saveState);
+    loadState();
+    updateScore();
+</script>
+</body>
+</html>
