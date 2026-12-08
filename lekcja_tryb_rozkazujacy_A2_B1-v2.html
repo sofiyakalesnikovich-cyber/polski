@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekcja (60 min): Tryb Rozkazujący (A2+ / B1) — Praca, Edukacja i TELC</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+      --note-bg: #f8faff;
+      --warn-bg: #fff8e6;
+      --warn-bd: #b45309;
+      --purple-bg: #f3e8ff;
+      --purple-bd: #7e22ce;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 980px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.65rem; line-height: 1.3; color: #0f172a; }
+    h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--accent); line-height: 1.35; }
+    h3 { margin: 16px 0 8px; font-size: 1.05rem; line-height: 1.4; color: #1e293b; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .pill-purple { background: var(--purple-bg); color: var(--purple-bd); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    blockquote {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--note-bg);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.98rem;
+    }
+    .timing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .timing-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafbfe;
+      font-size: 0.88rem;
+    }
+    .timing-badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 10px; }
+    .mini-box { border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; background: #fcfcfd; font-size: 0.94rem; }
+    .mini-box p { margin: 0; }
+    
+    .rule-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    .rule-table th, .rule-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+    .rule-table th { background: #f8faff; color: var(--text); font-weight: 700; }
+    
+    .irregular-box {
+      margin: 16px 0;
+      padding: 16px 20px;
+      border: 1px solid var(--warn-bd);
+      border-left: 5px solid var(--warn-bd);
+      background: var(--warn-bg);
+      border-radius: 10px;
+    }
+    .irregular-box h3 { margin-top: 0; color: #92400e; display: flex; align-items: center; gap: 8px; }
+    .irregular-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .irregular-card {
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .irregular-card strong { color: #78350f; font-size: 0.96rem; }
+
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
+    .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .q-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .q-status { font-size: 0.92rem; font-weight: 700; }
+    .q-prompt { font-weight: 500; margin-bottom: 10px; }
+    .q-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"]:not(.inline-input) { flex: 1 1 260px; padding: 9px 13px; border: 1px solid #b9c4d2; border-radius: 8px; font-size: 0.98rem; }
+    button { border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-soft:hover { background: #dce4f0; }
+    .btn-dark { background: #161d26; color: #fff; }
+    .btn-dark:hover { background: #263342; }
+    .btn-purple { background: var(--purple-bd); color: #fff; }
+    .btn-purple:hover { background: #6b21a8; }
+    .btn-xs { padding: 4px 9px; font-size: 0.78rem; border-radius: 6px; }
+    
+    .auto-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(198, 40, 40, 0.08);
+      border-left: 3px solid var(--err-bd);
+      color: #6f1616;
+      font-size: 0.92rem;
+    }
+    .auto-hint.visible { display: block; }
+    .q-meta { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, 0.14); font-size: 0.9rem; color: var(--muted); }
+    body.show-keys .q-meta { display: block; }
+
+    /* SPEECH BOARD & DRAG/DROP */
+    .speech-board {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      background: #fafbfe;
+      margin: 14px 0 16px;
+    }
+    .speech-word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .conn-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: #ffffff;
+      border: 1px solid #b9c8e4;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: grab;
+      user-select: none;
+      font-size: 0.88rem;
+      box-shadow: 0 1px 2px rgba(22, 29, 38, 0.04);
+      transition: all 0.15s;
+    }
+    .conn-chip:hover { border-color: var(--accent); background: var(--accent-bg); }
+    .conn-chip strong { color: var(--text); font-size: 0.9rem; }
+    .conn-chip span { color: var(--muted); font-size: 0.76rem; }
+    .conn-chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .conn-chip.selected strong, .conn-chip.selected span { color: #fff; }
+    
+    .speech-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .speech-zone {
+      border: 2px dashed #9fb4dc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      min-height: 165px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .speech-zone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .speech-zone-head {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .speech-zone-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .dropped-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 48px;
+      margin-bottom: 8px;
+    }
+    .dropped-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid #b6cbf5;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .dropped-tag button {
+      background: transparent;
+      color: var(--accent);
+      padding: 0 2px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .zone-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+    /* ROLE-PLAY CARDS */
+    .role-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .role-header {
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .role-tag {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* FEEDBACK & REFLECTION PANELS */
+    .feedback-panel {
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--purple-bd);
+      background: #faf5ff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .feedback-panel h3 { color: var(--purple-bd); margin-top: 0; }
+    
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 11px 13px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
+    }
+
+    .quick-feedback-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .tag-btn {
+      background: #ffffff;
+      border: 1px solid #d8b4fe;
+      color: #6b21a8;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .tag-btn:hover { background: #f3e8ff; }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .reflection-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .reflection-card label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 980px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Tryb Rozkazujący (Imperative Mood) — Praca, Edukacja & TELC B1/B2</h1>
+      <div class="meta-line">
+        <span class="pill">A2+ → B1 • Lekcja 60 min</span>
+        <span class="pill-purple">TELC Speaking Focus</span>
+        <span>Formy: ty, my, wy • Niech + 3 os. • Proszę + bezokolicznik</span>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze odpowiedzi</button>
+        <button type="button" class="btn-soft" onclick="resetAll()">Wyczyść formularze</button>
+      </div>
+      <div class="timing-grid">
+        <div class="timing-card"><span class="timing-badge">0–5 min</span><div>Rozgrzewka leksykalna: praca, rekrutacja i obowiązki.</div></div>
+        <div class="timing-card"><span class="timing-badge">5–15 min</span><div>Gramatyka 5-10 min: Tabela trybu rozkazującego (ty, my, wy, wyjątki, proszę/niech).</div></div>
+        <div class="timing-card"><span class="timing-badge">15–30 min</span><div>Trening automatyzacji: Ćwiczenia luki (formy bezpośrednie i oficjalne).</div></div>
+        <div class="timing-card"><span class="timing-badge">30–55 min</span><div>Konwersacja TELC B1/B2 (Wspólne planowanie & Porada zawodowa) + Notatnik Trenera.</div></div>
+        <div class="timing-card"><span class="timing-badge">55–60 min</span><div>Podsumowanie i refleksja z uczniem po lekcji.</div></div>
+      </div>
+    </div>
+
+    <!-- 1. ROZGRZEWKA -->
+    <section class="stage">
+      <h2>1. Rozgrzewka: Polecenia w pracy i na uczelni (Warm-up)</h2>
+      <p>Sprawdźmy na start podstawowe czasowniki z obszaru rekrutacji, pracy i studiów w trybie rozkazującym.</p>
+
+      <div class="q-card" id="card_warmup_0">
+        <div class="q-top">
+          <span class="q-label">Zadanie 1</span>
+          <span class="q-status" id="st_warmup_0"></span>
+        </div>
+        <div class="q-prompt">1. [Forma ty] Szukasz nowej pracy? __________ (napisz) profesjonalne CV i wyślij je do rekrutera!</div>
+        <div class="q-row">
+          <input type="text" id="in_warmup_0" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_warmup_0"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> pisać -> ty piszesz -> odrzucamy -esz -> pisz! (napisz!)</div>
+          <div><strong>Klucz:</strong> napisz</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_warmup_1">
+        <div class="q-top">
+          <span class="q-label">Zadanie 2</span>
+          <span class="q-status" id="st_warmup_1"></span>
+        </div>
+        <div class="q-prompt">2. [Forma my] Mamy mało czasu do egzaminu. __________ (zrobić) krótki plan nauki na ten tydzień!</div>
+        <div class="q-row">
+          <input type="text" id="in_warmup_1" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_warmup_1"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> zrobić -> ty zrób! -> my zróbmy!</div>
+          <div><strong>Klucz:</strong> zróbmy / zrobmy</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_warmup_2">
+        <div class="q-top">
+          <span class="q-label">Zadanie 3</span>
+          <span class="q-status" id="st_warmup_2"></span>
+        </div>
+        <div class="q-prompt">3. [Forma oficjalna: Proszę] Rozmowa kwalifikacyjna: „Dzień dobry! Proszę __________ (usiąść) i opowiedzieć o swoim doświadczeniu.”</div>
+        <div class="q-row">
+          <input type="text" id="in_warmup_2" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('warmup', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_warmup_2"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> Po słowie PROSZĘ w formach oficjalnych używamy BEZOKOLICZNIKA!</div>
+          <div><strong>Klucz:</strong> usiąść / usiasc</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TEORIA I REGUŁY -->
+    <section class="stage">
+      <h2>2. Kompendium Gramatyczne: Tryb Rozkazujący w 5 minut</h2>
+      <blockquote>
+        „Niech Pan sprawdzi grafik, zróbmy przerwę na kawę, a ty napisz raport i wysłij go szefowi!”
+      </blockquote>
+
+      <h3>1) Tworzenie form bezpośrednich (ty, my, wy)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>Koniugacja / Typ</th>
+            <th>Forma cz. ter. (ty / oni)</th>
+            <th>Forma TY</th>
+            <th>Forma MY</th>
+            <th>Forma WY</th>
+            <th>Zasada i uwagi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>I i II Koniugacja</strong><br>(-ę, -esz / -ę, -isz)</td>
+            <td>ty pisz-esz<br>ty rob-isz</td>
+            <td><strong>pisz!</strong><br><strong>rób!</strong></td>
+            <td><strong>piszmy!</strong><br><strong>róbmy!</strong></td>
+            <td><strong>piszcie!</strong><br><strong>róbcie!</strong></td>
+            <td>Odrzucamy końcówkę <em>-esz / -isz</em> od formy 2 os. lp.</td>
+          </tr>
+          <tr>
+            <td><strong>Oboczność o → ó</strong></td>
+            <td>ty zrob-isz<br>ty pomog-iesz</td>
+            <td><strong>zrób!</strong><br><strong>pomóż!</strong></td>
+            <td><strong>zróbmy!</strong><br><strong>pomóżmy!</strong></td>
+            <td><strong>zróbcie!</strong><br><strong>pomóżcie!</strong></td>
+            <td>W Ostatniej sylabie litera <strong>o</strong> zmienia się w <strong>ó</strong>. (stój!, otwórz!).</td>
+          </tr>
+          <tr>
+            <td><strong>Zmiękczenia spóglłosek</strong></td>
+            <td>ty wstan-iesz<br>ty przynies-iesz</td>
+            <td><strong>wstań!</strong><br><strong>przynieś!</strong></td>
+            <td><strong>wstańmy!</strong><br><strong>przynieśmy!</strong></td>
+            <td><strong>wstańcie!</strong><br><strong>przynieście!</strong></td>
+            <td>Zmiękczenia: n→ń, s→ś, z→ź, c→ć, dz→dź (zanieś!, zawieź!, pójdź!).</td>
+          </tr>
+          <tr>
+            <td><strong>Zbieg spółgłosek (-ij / -yj)</strong></td>
+            <td>ty klikn-iesz<br>ty zaczn-iesz</td>
+            <td><strong>kliknij!</strong><br><strong>zacznij!</strong></td>
+            <td><strong>kliknijmy!</strong><br><strong>zacznijmy!</strong></td>
+            <td><strong>kliknijcie!</strong><br><strong>zacznijcie!</strong></td>
+            <td>Gdy temat kończy się na kilka spółgłosek, dodajemy <em>-ij / -yj</em> (śpij!, obejrzyj!).</td>
+          </tr>
+          <tr>
+            <td><strong>III i IV Koniugacja</strong><br>(-am, -asz / -em, -esz)</td>
+            <td>oni czyta-ją<br>oni zjedz-ą</td>
+            <td><strong>czytaj!</strong><br><strong>zjedz!</strong></td>
+            <td><strong>czytajmy!</strong><br><strong>zjedzmy!</strong></td>
+            <td><strong>czytajcie!</strong><br><strong>zjedzcie!</strong></td>
+            <td>Od formy 3 os. lm (oni) odrzucamy <em>-ją / -ą</em>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- WYJĄTKI -->
+      <div class="irregular-box">
+        <h3>⚠️ Zapamiętaj! Kluczowe wyjątki trybu rozkazującego</h3>
+        <p style="margin:4px 0 10px 0; font-size:0.92rem; color:#78350f;">Formy nieregularne, które trzeba znać na pamięć:</p>
+        <div class="irregular-grid">
+          <div class="irregular-card">
+            <strong>BYĆ</strong><br>
+            • ty <strong>bądź!</strong><br>
+            • my <strong>bądźmy!</strong> | wy <strong>bądźcie!</strong>
+          </div>
+          <div class="irregular-card">
+            <strong>WZIAĆ</strong><br>
+            • ty <strong>weź!</strong><br>
+            • my <strong>weźmy!</strong> | wy <strong>weźcie!</strong>
+          </div>
+          <div class="irregular-card">
+            <strong>MIEC</strong><br>
+            • ty <strong>miej!</strong><br>
+            • my <strong>miejmy!</strong> | wy <strong>miejcie!</strong>
+          </div>
+          <div class="irregular-card">
+            <strong>WIEDZIEĆ</strong><br>
+            • ty <strong>wiedz!</strong><br>
+            • my <strong>wiedzmy!</strong> | wy <strong>wiedzcie!</strong>
+          </div>
+          <div class="irregular-card">
+            <strong>ZROZUMIEĆ</strong><br>
+            • ty <strong>zrozum!</strong><br>
+            • my <strong>zrozummy!</strong> | wy <strong>zrozumcie!</strong>
+          </div>
+        </div>
+      </div>
+
+      <h3>2) Formy Oficjalne i Grzecznościowe: Proszę oraz Niech</h3>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h3>PROSZĘ + Bezokolicznik (Najczęstsze w pracy)</h3>
+          <p>Używane w bezpośrednim kontakcie z klientem, szefem lub kandydatem:<br>
+          • <em>Proszę usiąść.</em> (Пожалуйста, присыдьте)<br>
+          • <em>Proszę przesłać swoje CV na e-mail.</em><br>
+          • <em>Proszę nie spóźniać się na spotkania.</em></p>
+        </div>
+        <div class="mini-box">
+          <h3>NIECH + 3. osoba cz. teraźniejszego/przyszłego</h3>
+          <p>Oficjalne polecenie / prośba do osoby trzeciej lub Pana/Pani:<br>
+          • <strong>Pan / Pani:</strong> <em>Niech Pan napisze raport.</em> / <em>Niech Pani sprawdzi grafik.</em><br>
+          • <strong>Państwo / Oni:</strong> <em>Niech Państwo wejdą do gabinetu.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ĆWICZENIA INTERAKTYWNE -->
+    <section class="stage">
+      <h2>3A. Trening automatyzacji: Formy ty, my, wy (Praca i Edukacja)</h2>
+      <p>Wpisz odpowiednią formę trybu rozkazującego w lukę.</p>
+
+      <div class="q-card" id="card_conj_0">
+        <div class="q-top">
+          <span class="q-label">Zadanie 1</span>
+          <span class="q-status" id="st_conj_0"></span>
+        </div>
+        <div class="q-prompt">1. [ty — sprawdzić] Przed wysłaniem zgłoszenia dokładnie __________ swoje CV i list motywacyjny.</div>
+        <div class="q-row">
+          <input type="text" id="in_conj_0" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('conj', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_conj_0"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> sprawdzić -> sprawdź!</div>
+          <div><strong>Klucz:</strong> sprawdź / sprawdz</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_conj_1">
+        <div class="q-top">
+          <span class="q-label">Zadanie 2</span>
+          <span class="q-status" id="st_conj_1"></span>
+        </div>
+        <div class="q-prompt">2. [wy — pamiętać] Zostało mało czasu. Studentki, __________ o terminie oddania pracy licencjackiej!</div>
+        <div class="q-row">
+          <input type="text" id="in_conj_1" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('conj', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_conj_1"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> pamiętać -> pamiętaj! -> wy pamiętajcie!</div>
+          <div><strong>Klucz:</strong> pamiętajcie / pamietajcie</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_conj_2">
+        <div class="q-top">
+          <span class="q-label">Zadanie 3</span>
+          <span class="q-status" id="st_conj_2"></span>
+        </div>
+        <div class="q-prompt">3. [my — przygotować się] Zbliża się rozmowa kwalifikacyjna. __________ dobrze do pytań rekrutera!</div>
+        <div class="q-row">
+          <input type="text" id="in_conj_2" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('conj', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_conj_2"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> przygotować się -> przygotujmy się!</div>
+          <div><strong>Klucz:</strong> przygotujmy się / przygotujmy sie / przygotujmy</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_conj_3">
+        <div class="q-top">
+          <span class="q-label">Zadanie 4</span>
+          <span class="q-status" id="st_conj_3"></span>
+        </div>
+        <div class="q-prompt">4. [ty — nie / denerwować się] Przed występem lub egzaminem nie __________ się, dasz radę!</div>
+        <div class="q-row">
+          <input type="text" id="in_conj_3" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('conj', 3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_conj_3"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> denerwować się -> denerwuj się! -> nie denerwuj się!</div>
+          <div><strong>Klucz:</strong> denerwuj się / denerwuj sie / denerwuj</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_conj_4">
+        <div class="q-top">
+          <span class="q-label">Zadanie 5</span>
+          <span class="q-status" id="st_conj_4"></span>
+        </div>
+        <div class="q-prompt">5. [wy — przynieść] Na jutrzejsze szkolenie __________ swoje laptopy i dokumenty.</div>
+        <div class="q-row">
+          <input type="text" id="in_conj_4" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('conj', 4)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_conj_4"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> przynieść -> przynieś! -> wy przynieście!</div>
+          <div><strong>Klucz:</strong> przynieście / przyniescie</div>
+        </div>
+      </div>
+
+      <h2>3B. Formy Oficjalne & Wyjątki (Proszę, Niech, Wyjątki)</h2>
+
+      <div class="q-card" id="card_exc_0">
+        <div class="q-top">
+          <span class="q-label">Zadanie 1</span>
+          <span class="q-status" id="st_exc_0"></span>
+        </div>
+        <div class="q-prompt">1. [wyjątek: być — ty] __________ cierpliwy podczas poszukiwania nowej pracy!</div>
+        <div class="q-row">
+          <input type="text" id="in_exc_0" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('exc', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_exc_0"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> Wyjątek być -> bądź!</div>
+          <div><strong>Klucz:</strong> bądź / badz</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_exc_1">
+        <div class="q-top">
+          <span class="q-label">Zadanie 2</span>
+          <span class="q-status" id="st_exc_1"></span>
+        </div>
+        <div class="q-prompt">2. [wyjątek: wziąć — my] __________ pod uwagę wszystkie oferty pracy i wybierzmy najlepszą.</div>
+        <div class="q-row">
+          <input type="text" id="in_exc_1" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('exc', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_exc_1"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> Wyjątek wziąć -> weź! -> weźmy!</div>
+          <div><strong>Klucz:</strong> weźmy / wezmy</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_exc_2">
+        <div class="q-top">
+          <span class="q-label">Zadanie 3</span>
+          <span class="q-status" id="st_exc_2"></span>
+        </div>
+        <div class="q-prompt">3. [Niech + Pani] Niech Pani __________ (zobaczyć) ten projekt umowy rekrutacyjnej.</div>
+        <div class="q-row">
+          <input type="text" id="in_exc_2" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('exc', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_exc_2"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> Po NIECH dajemy 3 os. cz. ter./przyszł. -> Niech Pani zobaczy!</div>
+          <div><strong>Klucz:</strong> zobaczy</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="card_exc_3">
+        <div class="q-top">
+          <span class="q-label">Zadanie 4</span>
+          <span class="q-status" id="st_exc_3"></span>
+        </div>
+        <div class="q-prompt">4. [Proszę + bezokolicznik] Panie Janie, proszę nie __________ (spóźniać się) na jutrzejsze spotkanie z szefem.</div>
+        <div class="q-row">
+          <input type="text" id="in_exc_3" placeholder="Wpisz formę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkInputItem('exc', 3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_exc_3"></div>
+        <div class="q-meta">
+          <div><strong>Podpowiedź:</strong> Po PROSZĘ wstawiamy bezokolicznik! -> spóźniać się</div>
+          <div><strong>Klucz:</strong> spóźniać się / spozniac sie / spóźniać / spozniac</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MODUŁ MÓWIENIA TELC B1/B2 -->
+    <section class="stage">
+      <h2>4. Moduł Mówienia TELC B1/B2: Konwersacja & Role-Play</h2>
+      <p>Wykorzystaj aktywne słowa-klucze i zwroty łączące w poszczególnych fazach rozmowy ustnej egzaminu TELC.</p>
+
+      <div class="speech-board">
+        <h3>Aktywne pole zwrotów i słów-kluczy (Kliknij lub przeciągnij do strefy)</h3>
+        <div class="speech-word-bank" id="speechBank">
+          <div class="conn-chip" draggable="true" data-word="Zróbmy tak:" onclick="selectConn(this)"><strong>Zróbmy tak:</strong><span>Сделаем так:</span></div>
+          <div class="conn-chip" draggable="true" data-word="Najpierw sprawdźmy" onclick="selectConn(this)"><strong>Najpierw sprawdźmy</strong><span>Сначала проверим</span></div>
+          <div class="conn-chip" draggable="true" data-word="Proszę przygotować" onclick="selectConn(this)"><strong>Proszę przygotować</strong><span>Пожалуйста, подготовьте</span></div>
+          <div class="conn-chip" draggable="true" data-word="Niech Pan/Pani przełoży" onclick="selectConn(this)"><strong>Niech Pan/Pani przełoży</strong><span>Пусть Вы перенесёте</span></div>
+          <div class="conn-chip" draggable="true" data-word="Pamiętaj o deadline'ach!" onclick="selectConn(this)"><strong>Pamiętaj o deadline'ach!</strong><span>Помни о дедлайнах!</span></div>
+          <div class="conn-chip" draggable="true" data-word="Zadbajmy o język" onclick="selectConn(this)"><strong>Zadbajmy o język</strong><span>Позаботимся о языке</span></div>
+          <div class="conn-chip" draggable="true" data-word="Weźmy pod uwagę" onclick="selectConn(this)"><strong>Weźmy pod uwagę</strong><span>Возьмем во внимание</span></div>
+          <div class="conn-chip" draggable="true" data-word="Nie denerwuj się!" onclick="selectConn(this)"><strong>Nie denerwuj się!</strong><span>Не нервничай!</span></div>
+          <div class="conn-chip" draggable="true" data-word="Napiszmy e-mail" onclick="selectConn(this)"><strong>Napiszmy e-mail</strong><span>Напишем имейл</span></div>
+        </div>
+
+        <div class="speech-zones">
+          <div class="speech-zone" data-zone="plan" ondragover="allowDrop(event)" ondrop="dropConn(event, 'plan')">
+            <div>
+              <div class="speech-zone-head">1. Wspólne Planowanie (TELC Part 2)</div>
+              <div class="speech-zone-sub">Grafik, sesja na uczelni, praca</div>
+              <div class="dropped-list" id="zone_plan"></div>
+            </div>
+            <div class="zone-actions">
+              <button type="button" class="btn-soft btn-xs" onclick="placeSelected('plan')">+ Вставить</button>
+              <button type="button" class="btn-soft btn-xs" onclick="clearZone('plan')">Очистить</button>
+            </div>
+          </div>
+
+          <div class="speech-zone" data-zone="advice" ondragover="allowDrop(event)" ondrop="dropConn(event, 'advice')">
+            <div>
+              <div class="speech-zone-head">2. Porada Zawodowa (TELC Part 3)</div>
+              <div class="speech-zone-sub">Udzielanie rad koledze/kandydatowi</div>
+              <div class="dropped-list" id="zone_advice"></div>
+            </div>
+            <div class="zone-actions">
+              <button type="button" class="btn-soft btn-xs" onclick="placeSelected('advice')">+ Вставить</button>
+              <button type="button" class="btn-soft btn-xs" onclick="clearZone('advice')">Очистить</button>
+            </div>
+          </div>
+
+          <div class="speech-zone" data-zone="summary" ondragover="allowDrop(event)" ondrop="dropConn(event, 'summary')">
+            <div>
+              <div class="speech-zone-head">3. Podsumowanie & Zgoda</div>
+              <div class="speech-zone-sub">Kompromis i ustalenie planu</div>
+              <div class="dropped-list" id="zone_summary"></div>
+            </div>
+            <div class="zone-actions">
+              <button type="button" class="btn-soft btn-xs" onclick="placeSelected('summary')">+ Вставить</button>
+              <button type="button" class="btn-soft btn-xs" onclick="clearZone('summary')">Очистить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARTY ROLE-PLAY TELC -->
+      <h3>Scenariusze Konwersacyjne (Role-Play)</h3>
+
+      <div class="role-card">
+        <div class="role-header">
+          <span class="role-tag">Scenariusz 1 — TELC B1 Part 2</span>
+          <span>Wspólne planowanie grafiku przed sesją</span>
+        </div>
+        <p><strong>Kontekst:</strong> Pracujecie razem w firmie i jednocześnie studiujecie. Zbliża się egzamin. Zaplanujcie grafik pracy na ten tydzień, rozdzielcie zadania i ustalcie przerwę na naukę.</p>
+        <p><strong>Wymagane formy:</strong> Użyjcie co najmniej 3 form <em>my</em> (np. <em>zróbmy, sprawdźmy, napiszmy</em>) oraz form <em>ty</em>.</p>
+      </div>
+
+      <div class="role-card">
+        <div class="role-header">
+          <span class="role-tag">Scenariusz 2 — TELC B1/B2 Part 3</span>
+          <span>Porada zawodowa i rozmowa rekrutacyjna</span>
+        </div>
+        <p><strong>Kontekst:</strong> Student A boi się rozmowy kwalifikacyjnej o nową pracę. Student B (doradca / doświadczony kolega) daje mu 5 konkretnych rad z użyciem trybu rozkazującego.</p>
+        <p><strong>Wymagane formy:</strong> Formy <em>ty</em> (<em>napisz, przygotuj się, bądź</em>) oraz formy oficjalne (<em>Proszę się nie stresować, Niech Pan przygotuje...</em>).</p>
+      </div>
+
+      <!-- NOTATNIK TRENERA / PASEK FEEDBACKU -->
+      <div class="feedback-panel">
+        <h3>📝 Notatnik Trenera (Live Feedback podczas mówienia)</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">Zapisuj błędy, ładne zwroty i uwagi dotyczące płynności ucznia w trakcie konwersacji TELC:</p>
+        
+        <div class="quick-feedback-btns">
+          <button type="button" class="tag-btn" onclick="addNote('+ Świetna forma rozkazująca MY!')">+ Świetna forma MY</button>
+          <button type="button" class="tag-btn" onclick="addNote('+ Poprawne użycie PROSZĘ + bezokolicznik')">+ Proszę + bezokolicznik</button>
+          <button type="button" class="tag-btn" onclick="addNote('⚠️ Uwaga na oboczność o->ó (zrób, pomóż)')">⚠️ Oboczność o->ó</button>
+          <button type="button" class="tag-btn" onclick="addNote('⚠️ Pamiętaj o zmiękczeniach (wstań, przynieś)')">⚠️ Zmiękczenia (ń, ś, ź)</button>
+          <button type="button" class="tag-btn" onclick="addNote('💡 Łączniki TELC: Zróbmy tak / Najpierw')">💡 Łączniki TELC</button>
+        </div>
+
+        <textarea id="liveFeedbackArea" placeholder="Wpisz uwagi dla ucznia (np. Płynność super, uważaj na: 'robi!' -> 'rób!')..."></textarea>
+      </div>
+    </section>
+
+    <!-- 5. EWALUACJA I REFLEKSJA PO LEKCJI -->
+    <section class="stage">
+      <h2>5. Podsumowanie & Refleksja po lekcji (Student & Tutor Reflection)</h2>
+      <p>Wypełnijcie wspólnie krótką refleksję po zakończonym module mówienia i gramatyki.</p>
+
+      <div class="reflection-grid">
+        <div class="reflection-card">
+          <label>Co poszło dzisiaj świetnie? (Mocne strony)</label>
+          <textarea id="refl_good" placeholder="Np. Szybkie tworzenie form ty/my, pewność siebie w scence TELC..."></textarea>
+        </div>
+
+        <div class="reflection-card">
+          <label>Co wymaga jeszcze powtórzenia?</label>
+          <textarea id="refl_repeat" placeholder="Np. Wyjątki (bądź, weź), formy z NIECH Pan/Pani..."></textarea>
+        </div>
+
+        <div class="reflection-card">
+          <label>Praca domowa / Następne kroki</label>
+          <textarea id="refl_hw" placeholder="Np. Napisać 5 rad dla znajomego szukającego pracy z użyciem trybu rozkazującego..."></textarea>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- STICKY BAR -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div id="scoreSummary">Wynik ćwiczeń: 0 / 9</div>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie ćwiczenia</button>
+    </div>
+  </div>
+
+  <script>
+    const ANSWERS = {
+      warmup: [
+        ["napisz"],
+        ["zróbmy", "zrobmy"],
+        ["usiąść", "usiasc"]
+      ],
+      conj: [
+        ["sprawdź", "sprawdz"],
+        ["pamiętajcie", "pamietajcie"],
+        ["przygotujmy się", "przygotujmy sie", "przygotujmy"],
+        ["denerwuj się", "denerwuj sie", "denerwuj"],
+        ["przynieście", "przyniescie"]
+      ],
+      exc: [
+        ["bądź", "badz"],
+        ["weźmy", "wezmy"],
+        ["zobaczy"],
+        ["spóźniać się", "spozniac sie", "spóźniać", "spozniac"]
+      ]
+    };
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function checkInputItem(group, idx) {
+      const inp = document.getElementById(`in_${group}_${idx}`);
+      const card = document.getElementById(`card_${group}_${idx}`);
+      const st = document.getElementById(`st_${group}_${idx}`);
+      const hint = document.getElementById(`auto_hint_${group}_${idx}`);
+      const val = norm(inp.value);
+      const valid = ANSWERS[group][idx];
+
+      card.classList.remove("ok", "err");
+      hint.classList.remove("visible");
+      hint.textContent = "";
+
+      if (!val) {
+        st.textContent = "";
+        updateSummary();
+        return;
+      }
+
+      if (valid.includes(val)) {
+        card.classList.add("ok");
+        st.textContent = "✓";
+      } else {
+        card.classList.add("err");
+        st.textContent = "✗";
+        hint.textContent = `Sprawdź formę (np. ${valid[0]}).`;
+        hint.classList.add("visible");
+      }
+      updateSummary();
+    }
+
+    function checkAll() {
+      Object.keys(ANSWERS).forEach(g => {
+        ANSWERS[g].forEach((_, i) => checkInputItem(g, i));
+      });
+    }
+
+    function updateSummary() {
+      let ok = 0;
+      let total = 0;
+      Object.keys(ANSWERS).forEach(g => {
+        ANSWERS[g].forEach((_, i) => {
+          total++;
+          if (document.getElementById(`card_${g}_${i}`) && document.getElementById(`card_${g}_${i}`).classList.contains("ok")) ok++;
+        });
+      });
+      document.getElementById("scoreSummary").textContent = `Wynik ćwiczeń: ${ok} / ${total}`;
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function resetAll() {
+      document.querySelectorAll("input[type='text'], textarea").forEach(el => el.value = "");
+      document.querySelectorAll(".q-card").forEach(c => c.classList.remove("ok", "err"));
+      document.querySelectorAll(".q-status, .auto-hint").forEach(el => {
+        el.textContent = "";
+        el.classList.remove("visible");
+      });
+      ["plan", "advice", "summary"].forEach(clearZone);
+      updateSummary();
+    }
+
+    /* DRAG & DROP & CHIPS */
+    let selectedConn = null;
+    function selectConn(el) {
+      document.querySelectorAll(".conn-chip").forEach(c => c.classList.remove("selected"));
+      selectedConn = el.dataset.word;
+      el.classList.add("selected");
+    }
+    function allowDrop(ev) { ev.preventDefault(); }
+    function dropConn(ev, zone) {
+      ev.preventDefault();
+      const word = ev.dataTransfer.getData("text/plain") || selectedConn;
+      if (word) addTag(zone, word);
+    }
+    function placeSelected(zone) {
+      if (selectedConn) addTag(zone, selectedConn);
+    }
+    function addTag(zone, word) {
+      const list = document.getElementById(`zone_${zone}`);
+      const tag = document.createElement("span");
+      tag.className = "dropped-tag";
+      tag.innerHTML = `${word} <button type="button" onclick="this.parentElement.remove()">×</button>`;
+      list.appendChild(tag);
+    }
+    function clearZone(zone) {
+      document.getElementById(`zone_${zone}`).innerHTML = "";
+    }
+    document.querySelectorAll(".conn-chip").forEach(chip => {
+      chip.addEventListener("dragstart", ev => {
+        ev.dataTransfer.setData("text/plain", chip.dataset.word);
+      });
+    });
+
+    /* LIVE FEEDBACK HELPER */
+    function addNote(text) {
+      const area = document.getElementById("liveFeedbackArea");
+      if (area.value.trim() !== "") {
+        area.value += "\n" + text;
+      } else {
+        area.value = text;
+      }
+    }
+
+    updateSummary();
+  </script>
+</body>
+</html>
