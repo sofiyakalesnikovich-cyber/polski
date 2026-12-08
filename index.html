@@ -6,63 +6,199 @@
   <title>Język polski — уроки и тренажёры</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f3f5f9;
       --card: #ffffff;
-      --text: #161d26;
-      --muted: #566273;
-      --border: #dde3ec;
+      --text: #141b24;
+      --muted: #586577;
+      --border: #dfe5ee;
       --accent: #1d4ed8;
-      --accent-soft: #e8efff;
+      --accent-hover: #1e40af;
+      --accent-soft: #eaf0ff;
+      --type-soft: #f1f5f9;
+      --type-text: #334155;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Inter, Segoe UI, Arial, sans-serif;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .wrap {
-      max-width: 840px;
-      margin: 36px auto 64px;
-      padding: 0 16px;
+      max-width: 960px;
+      margin: 32px auto 64px;
+      padding: 0 18px;
     }
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 26px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    .sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin: 0;
+    }
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 280px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .sort-select {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .count-bar {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 14px;
     }
     .item {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .item:hover {
+      transform: translateY(-2px);
+      border-color: #bfd0ee;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .tag {
       display: inline-block;
+      background: var(--type-soft);
+      color: var(--type-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .level-pill {
+      display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
     }
-    .title { font-weight: 700; font-size: 1.05rem; margin: 0 0 6px; }
-    .desc { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .title {
+      font-weight: 700;
+      font-size: 1.06rem;
+      line-height: 1.35;
+      margin: 0 0 6px;
+      color: #0f172a;
+    }
+    .desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
     a.btn {
       display: inline-block;
       margin-top: auto;
@@ -73,9 +209,20 @@
       font-weight: 600;
       font-size: 0.9rem;
       padding: 9px 14px;
-      border-radius: 8px;
+      border-radius: 9px;
+      transition: background 0.15s;
     }
-    a.btn:hover { opacity: 0.92; }
+    a.btn:hover { background: var(--accent-hover); }
+    .empty-state {
+      display: none;
+      background: var(--card);
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -85,151 +232,299 @@
       <p class="sub">Интерактивные уроки, тренажёры и домашние задания с автопроверкой</p>
     </div>
 
-    <div class="grid">
-      <div class="item">
+    <div class="controls">
+      <div class="controls-top">
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Поиск по названию, теме или грамматике (например: aspekt, przyszły, TELC)..."
+            oninput="applyFilters()"
+          />
+        </div>
+        <div class="sort-wrap">
+          <label for="sortSelect">Сортировка:</label>
+          <select id="sortSelect" class="sort-select" onchange="applyFilters()">
+            <option value="default">По умолчанию</option>
+            <option value="level-asc">Уровень: от A2 к B2</option>
+            <option value="level-desc">Уровень: от B2 к A2</option>
+            <option value="title-asc">Название: А–Я / A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-row" id="levelFilters">
+        <span class="filter-label">Уровень:</span>
+        <button type="button" class="filter-btn active" data-level="all" onclick="setLevel('all', this)">Все</button>
+        <button type="button" class="filter-btn" data-level="A2" onclick="setLevel('A2', this)">A2</button>
+        <button type="button" class="filter-btn" data-level="A2+" onclick="setLevel('A2+', this)">A2+ / B1</button>
+        <button type="button" class="filter-btn" data-level="B1" onclick="setLevel('B1', this)">B1</button>
+        <button type="button" class="filter-btn" data-level="B2" onclick="setLevel('B2', this)">B1–B2 / TELC</button>
+      </div>
+
+      <div class="filter-row" id="typeFilters">
+        <span class="filter-label">Формат:</span>
+        <button type="button" class="filter-btn active" data-type="all" onclick="setType('all', this)">Все</button>
+        <button type="button" class="filter-btn" data-type="lesson" onclick="setType('lesson', this)">Уроки</button>
+        <button type="button" class="filter-btn" data-type="trainer" onclick="setType('trainer', this)">Тренажёры</button>
+        <button type="button" class="filter-btn" data-type="homework" onclick="setType('homework', this)">Домашние работы</button>
+      </div>
+    </div>
+
+    <div class="count-bar" id="countBar">Показано материалов: 16 из 16</div>
+
+    <div class="grid" id="materialsGrid">
+      <div class="item" data-level="B1" data-rank="3" data-title="Zdania złożone podrzędnie" data-type="lesson">
         <div>
-          <span class="tag">Урок • B1</span>
+          <div class="badges">
+            <span class="tag">Урок</span>
+            <span class="level-pill">B1</span>
+          </div>
           <h2 class="title">Zdania złożone podrzędnie</h2>
           <p class="desc">że, żeby, bo, ponieważ, kiedy, jeśli / jeśli... to — текст, задания и описание картинок.</p>
         </div>
         <a class="btn" href="zdania_zlozone_lesson.html">Открыть урок</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="A2+" data-rank="2" data-title="Stopniowanie przymiotników" data-type="trainer">
         <div>
-          <span class="tag">Тренажёр</span>
+          <div class="badges">
+            <span class="tag">Тренажёр</span>
+            <span class="level-pill">A2+</span>
+          </div>
           <h2 class="title">Stopniowanie przymiotników</h2>
           <p class="desc">Степени сравнения прилагательных, исключения и конструкция coraz.</p>
         </div>
         <a class="btn" href="stopniowanie_trainer.html">Открыть тренажёр</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="A2+" data-rank="2" data-title="Stopniowanie przysłówków" data-type="trainer">
         <div>
-          <span class="tag">Тренажёр</span>
+          <div class="badges">
+            <span class="tag">Тренажёр</span>
+            <span class="level-pill">A2+</span>
+          </div>
           <h2 class="title">Stopniowanie przysłówków</h2>
           <p class="desc">Степени сравнения наречий, bardziej/mniej и связные конструкции.</p>
         </div>
         <a class="btn" href="przyslowki_trainer.html">Открыть тренажёр</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="B2" data-rank="4" data-title="Czas przeszły" data-type="lesson">
         <div>
-          <span class="tag">Урок • A2+–B2</span>
+          <div class="badges">
+            <span class="tag">Урок</span>
+            <span class="level-pill">A2+–B2</span>
+          </div>
           <h2 class="title">Czas przeszły</h2>
           <p class="desc">Формы и аспект, Drag &amp; Drop, текст (~150 слов) с Prawda/Fałsz и модуль B2.</p>
         </div>
         <a class="btn" href="czas_przeszly_b2_lesson.html">Открыть урок</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="A2+" data-rank="2" data-title="Czas przeszły → Czas przyszły" data-type="homework">
         <div>
-          <span class="tag">Домашняя работа</span>
+          <div class="badges">
+            <span class="tag">Домашняя работа</span>
+            <span class="level-pill">A2+</span>
+          </div>
           <h2 class="title">Czas przeszły → Czas przyszły</h2>
           <p class="desc">Закрепление прошедшего времени, текст с заданиями и переход к будущему времени.</p>
         </div>
         <a class="btn" href="czas_przeszly_hw_czas_przyszly.html">Открыть домашку</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="A2" data-rank="1" data-title="Czas przyszły" data-type="lesson">
         <div>
-          <span class="tag">Урок • A2</span>
+          <div class="badges">
+            <span class="tag">Урок</span>
+            <span class="level-pill">A2</span>
+          </div>
           <h2 class="title">Czas przyszły</h2>
           <p class="desc">Правило, формы с będę и dokonany, Drag &amp; Drop, текст (~150 слов) и блок планов.</p>
         </div>
         <a class="btn" href="czas_przeszly_a2_lesson.html">Открыть урок</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="A2+" data-rank="2" data-title="5 tekstów: spójniki i żeby" data-type="homework">
         <div>
-          <span class="tag">Домашняя работа • A2+/B1</span>
+          <div class="badges">
+            <span class="tag">Домашняя работа</span>
+            <span class="level-pill">A2+/B1</span>
+          </div>
           <h2 class="title">5 tekstów: spójniki i żeby</h2>
           <p class="desc">5 связных текстов с автопроверкой на żebym / żeby..., jeśli... (to), ponieważ / bo, kiedy и że.</p>
         </div>
         <a class="btn" href="zadanie_domowe_j_zyk_polski.html">Открыть домашку</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="A2+" data-rank="2" data-title="Czas przyszły: złożony i prosty" data-type="homework">
         <div>
-          <span class="tag">Домашняя работа • A2+/B1</span>
+          <div class="badges">
+            <span class="tag">Домашняя работа</span>
+            <span class="level-pill">A2+/B1</span>
+          </div>
           <h2 class="title">Czas przyszły: złożony i prosty</h2>
           <p class="desc">Памятка с правилом, выбор аспекта, смена форм, текст о планах на неделю и отчёт для учителя.</p>
         </div>
         <a class="btn" href="zadanie_domowe_czas_przysz_y.html">Открыть домашку</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="B1" data-rank="3" data-title="Podróże, hotel i aspekt czasownika" data-type="lesson">
         <div>
-          <span class="tag">Урок • B1 • TELC</span>
+          <div class="badges">
+            <span class="tag">Урок • TELC</span>
+            <span class="level-pill">B1</span>
+          </div>
           <h2 class="title">Podróże, hotel i aspekt czasownika</h2>
           <p class="desc">Przygotowanie do telc B1 • 3 grupy aspektowe • Lekcja 60 minut</p>
         </div>
         <a class="btn" href="podr_e_i_aspekt_czasownika_b1_telc_1.html">Открыть урок</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="B2" data-rank="4" data-title="Aspekt czasownika (DK / NDK) — Czas przeszły i przyszły" data-type="trainer">
         <div>
-          <span class="tag">Тренажер • В1/В2 • TELC</span> 
-          <h2 class="title">Aspekt czasownika (DK / NDK) — Czas przeszły i przyszły</h2> 
+          <div class="badges">
+            <span class="tag">Тренажёр • TELC</span>
+            <span class="level-pill">B1/B2</span>
+          </div>
+          <h2 class="title">Aspekt czasownika (DK / NDK) — Czas przeszły i przyszły</h2>
           <p class="desc">Na motywach „Ten cały polski” (A. Głowa, K. Hołojda-Mikulska) • Вид глагола (СВ / НСВ) в прошедшем и будущем времени</p>
-           </div>
-        <a class="btn" href="aspekt_czasownika_telc_b1_b2.html">Открыть тренажер</a>
+        </div>
+        <a class="btn" href="aspekt_czasownika_telc_b1_b2.html">Открыть тренажёр</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="A2+" data-rank="2" data-title="Koniugacja czasowników w praktyce (A2 → egzamin B1)" data-type="lesson">
         <div>
-          <span class="tag">Урок • А2/В1 </span> 
-          <h2 class="title">Koniugacja  czasowników w praktyce (A2 → egzamin B1)</h2> 
-          <p class="desc">Rozgrzewka (I grupa) • Reguła • Koniugacja • Drag & Drop • Tekst (~150 słów) + Prawda/Fałsz</p>
-           </div>
+          <div class="badges">
+            <span class="tag">Урок</span>
+            <span class="level-pill">A2/B1</span>
+          </div>
+          <h2 class="title">Koniugacja czasowników w praktyce (A2 → egzamin B1)</h2>
+          <p class="desc">Rozgrzewka (I grupa) • Reguła • Koniugacja • Drag &amp; Drop • Tekst (~150 słów) + Prawda/Fałsz</p>
+        </div>
         <a class="btn" href="generated_lessons_koniugacja_rutyna_monolog_sms_lesson-v2.html">Открыть урок</a>
       </div>
 
-      <div class="item">
+      <div class="item" data-level="A2" data-rank="1" data-title="Koniugacja czasowników w praktyce (A2)" data-type="lesson">
         <div>
-          <span class="tag">Урок • А2 </span> 
-          <h2 class="title">Koniugacja  czasowników w praktyce (A2)</h2> 
-          <p class="desc">Rozgrzewka (I grupa) • Reguła • Koniugacja </p>
-           </div>
+          <div class="badges">
+            <span class="tag">Урок</span>
+            <span class="level-pill">A2</span>
+          </div>
+          <h2 class="title">Koniugacja czasowników w praktyce (A2)</h2>
+          <p class="desc">Rozgrzewka (I grupa) • Reguła • Koniugacja</p>
+        </div>
         <a class="btn" href="lekcja_90min_4_koniugacje-v5.html">Открыть урок</a>
       </div>
-      
-       <div class="item">
+
+      <div class="item" data-level="A2+" data-rank="2" data-title="Biernik, спряжения и лексика «Рутина + Покупки»" data-type="homework">
         <div>
-          <span class="tag">Домашняя работа • А2/В1 </span> 
-          <h2 class="title">Biernik, спряжения и лексика «Рутина + Покупки»</h2> 
+          <div class="badges">
+            <span class="tag">Домашняя работа</span>
+            <span class="level-pill">A2/B1</span>
+          </div>
+          <h2 class="title">Biernik, спряжения и лексика «Рутина + Покупки»</h2>
           <p class="desc">3 подхода × ~20 мин • Biernik (kogo? co?) • 4 koniugacje • „Rutyna + Zakupy” • SMS (50–70 słów)</p>
-           </div>
+        </div>
         <a class="btn" href="generated_lessons_domowe_biernik_koniugacje_rutyna_zakupy-v3.html">Открыть домашку</a>
       </div>
 
-       <div class="item">
+      <div class="item" data-level="A2+" data-rank="2" data-title="Интерактивное домашнее задание: Słuchanie (формат B1, формулировки A2)" data-type="homework">
         <div>
-          <span class="tag">Домашняя работа • А2/В1 • Аудирование </span> 
-          <h2 class="title">Интерактивное домашнее задание: Słuchanie (формат B1, формулировки A2)</h2> 
+          <div class="badges">
+            <span class="tag">Домашняя работа • Аудирование</span>
+            <span class="level-pill">A2/B1</span>
+          </div>
+          <h2 class="title">Интерактивное домашнее задание: Słuchanie (формат B1, формулировки A2)</h2>
           <p class="desc">2 фрагмента × A / B / C • Prawda / Fałsz • Krótka odpowiedź</p>
-           </div>
+        </div>
         <a class="btn" href="generated_lessons_interaktywna_domowka_sluchanie_b1_a2-v4.html">Открыть домашку</a>
       </div>
 
-       <div class="item">
+      <div class="item" data-level="A2" data-rank="1" data-title="Praca domowa — Powtórzenie 1" data-type="homework">
         <div>
-          <span class="tag">Домашняя работа • А2 • Повторение </span> 
-          <h2 class="title">Praca domowa — Powtórzenie 1</h2> 
+          <div class="badges">
+            <span class="tag">Домашняя работа • Повторение</span>
+            <span class="level-pill">A2</span>
+          </div>
+          <h2 class="title">Praca domowa — Powtórzenie 1</h2>
           <p class="desc">Czasowniki, wiek, mianownik, narzędnik, liczebniki (11–100), korekta błędów i tekst pisemny</p>
-           </div>
+        </div>
         <a class="btn" href="praca_domowa_powtorzenie_1.html">Открыть домашку</a>
       </div>
 
-       <div class="item">
+      <div class="item" data-level="B2" data-rank="4" data-title="Praca domowa (TELC B1–B2): Praca, Edukacja i Kariera" data-type="homework">
         <div>
-          <span class="tag">Домашняя работа • В1 • TELC </span> 
-          <h2 class="title">Praca domowa (TELC B1–B2)</h2> 
-          <p class="desc">: Praca, Edukacja i Kariera • Symulacja egzaminu TELC B1–B2 • Tryb rozkazujący + Czytanie + Słownictwo + Pisanie</p>
-           </div>
+          <div class="badges">
+            <span class="tag">Домашняя работа • TELC</span>
+            <span class="level-pill">B1–B2</span>
+          </div>
+          <h2 class="title">Praca domowa (TELC B1–B2): Praca, Edukacja i Kariera</h2>
+          <p class="desc">Tryb rozkazujący + Czytanie + Słownictwo + Pisanie (e-mail: praca, studia i plany)</p>
+        </div>
         <a class="btn" href="praca_domowa_telc_praca_i_studia-v4.html">Открыть домашку</a>
       </div>
     </div>
+
+    <div class="empty-state" id="emptyState">
+      По выбранному фильтру или поисковому запросу ничего не найдено. Попробуйте изменить запрос или нажать «Все».
+    </div>
   </div>
+
+  <script>
+    let currentLevel = "all";
+    let currentType = "all";
+
+    function setLevel(level, btn) {
+      currentLevel = level;
+      document.querySelectorAll("#levelFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      applyFilters();
+    }
+
+    function setType(type, btn) {
+      currentType = type;
+      document.querySelectorAll("#typeFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const sortMode = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("materialsGrid");
+      const items = Array.from(grid.querySelectorAll(".item"));
+
+      items.sort((a, b) => {
+        if (sortMode === "level-asc") {
+          return Number(a.dataset.rank) - Number(b.dataset.rank) || a.dataset.title.localeCompare(b.dataset.title, "pl");
+        }
+        if (sortMode === "level-desc") {
+          return Number(b.dataset.rank) - Number(a.dataset.rank) || a.dataset.title.localeCompare(b.dataset.title, "pl");
+        }
+        if (sortMode === "title-asc") {
+          return a.dataset.title.localeCompare(b.dataset.title, "pl");
+        }
+        return 0;
+      });
+
+      items.forEach(item => grid.appendChild(item));
+
+      let visibleCount = 0;
+      items.forEach(item => {
+        const levelMatch = currentLevel === "all" || item.dataset.level === currentLevel;
+        const typeMatch = currentType === "all" || item.dataset.type === currentType;
+        const textMatch = !q || item.textContent.toLowerCase().includes(q);
+        const show = levelMatch && typeMatch && textMatch;
+        item.style.display = show ? "flex" : "none";
+        if (show) visibleCount++;
+      });
+
+      document.getElementById("countBar").textContent = `Показано материалов: ${visibleCount} из ${items.length}`;
+      document.getElementById("emptyState").style.display = visibleCount === 0 ? "block" : "none";
+    }
+  </script>
 </body>
 </html>
