@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praca domowa (TELC B1–B2): Tryb Rozkazujący, Czytanie & Słownictwo (Praca i Studia)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+      --note-bg: #f8faff;
+      --purple-bg: #f3e8ff;
+      --purple-bd: #7e22ce;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 980px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.3; color: #0f172a; }
+    h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--accent); line-height: 1.35; }
+    h3 { margin: 16px 0 8px; font-size: 1.05rem; line-height: 1.4; color: #1e293b; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .pill-purple { background: var(--purple-bg); color: var(--purple-bd); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    button { border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-soft:hover { background: #dce4f0; }
+    .btn-dark { background: #161d26; color: #fff; }
+    .btn-dark:hover { background: #263342; }
+
+    /* DIALOGUE BOX */
+    .dialogue-box {
+      background: #fafbfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 12px;
+    }
+    .dialogue-line { margin-bottom: 12px; }
+    .speaker { font-weight: 700; color: #0f172a; }
+    .gap-wrap { display: inline-flex; align-items: center; gap: 4px; vertical-align: baseline; margin: 0 2px; }
+    .gap-num { font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+    .inline-gap {
+      width: 138px;
+      padding: 3px 7px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .inline-gap.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .inline-gap.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .key-tag {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ok-bd);
+      background: var(--ok-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    body.show-keys .key-tag { display: inline-block; }
+
+    /* FORUM CARDS */
+    .forum-q {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .forum-q.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .forum-q.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .forum-q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .forum-author { font-weight: 700; color: var(--accent); }
+    select {
+      padding: 7px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: #fff;
+      margin-top: 8px;
+    }
+    .forum-post {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      background: #fafbfe;
+      font-size: 0.94rem;
+    }
+    .post-letter {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 6px;
+      margin-right: 8px;
+      font-size: 0.86rem;
+    }
+
+    /* REGULAMIN & PRAWDA/FALSZ */
+    .regulamin-box {
+      background: #f8faff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 12px 0 16px;
+      font-size: 0.95rem;
+    }
+    .regulamin-box p { margin: 6px 0; }
+    .tf-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .tf-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .tf-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .tf-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+    .tf-para-input {
+      width: 170px;
+      padding: 6px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .tf-para-input.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .tf-para-input.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .para-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* VOCABULARY MEMORY TASK (ZADANIE 4) */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .vocab-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      background: #fafbfe;
+    }
+    .vocab-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .vocab-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .vocab-ru { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .vocab-input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 0.92rem;
+    }
+
+    /* WRITING TASK (ZADANIE 5) */
+    .task-prompt-box {
+      background: #f8faff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--purple-bd);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 12px 0 16px;
+      font-size: 0.95rem;
+    }
+    .task-prompt-box ul { margin: 8px 0; padding-left: 20px; }
+    .task-prompt-box li { margin-bottom: 6px; }
+    .vocab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+    .vocab-chip {
+      background: #eef2ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .email-textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: 14px 16px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      background: #fff;
+      resize: vertical;
+    }
+    .writing-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .sample-email-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-bd);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+    body.show-keys .sample-email-box { display: block; }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fafbfe;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 980px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Praca domowa (TELC B1–B2): Praca, Edukacja i Kariera</h1>
+      <div class="meta-line">
+        <span class="pill">Symulacja egzaminu TELC B1–B2</span>
+        <span class="pill-purple">Tryb rozkazujący + Czytanie + Słownictwo + Pisanie</span>
+      </div>
+      <p style="margin:0 0 12px; color:var(--muted); font-size:0.95rem;">
+        Pełna symulacja zadań egzaminacyjnych na poziomie TELC B1–B2 z wykorzystaniem słownictwa i kolokacji (<em>praca, edukacja, obowiązki, rekrutacja, grafik</em>) oraz dodatkowym zadaniem sprawdzającym zapamiętanie aktywnego słownictwa.
+      </p>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze odpowiedzi</button>
+        <button type="button" class="btn-soft" onclick="resetHomework()">Wyczyść wszystko</button>
+      </div>
+    </div>
+
+    <!-- ZADANIE 1: GRAMATYKA -->
+    <section class="stage">
+      <h2>Zadanie 1: Gramatyka (Koniugacja i Tryb Rozkazujący w dialogu)</h2>
+      <p>Przeczytaj poniższy dialog dotyczący szukania pracy i organizacji obowiązków na uczelni. Uzupełnij luki (1–28) odpowiednią formą czasownika podanego w nawiasie (użyj czasu teraźniejszego, przyszłego lub trybu rozkazującego w odpowiedniej osobie).</p>
+
+      <div class="dialogue-box" id="dialogueContainer">
+        <div class="dialogue-line">
+          <span class="speaker">Karolina:</span> — Słyszeliście? Nasz wydział ogłosił nowe staże! Może
+          <span class="gap-wrap"><em>wyślijmy</em><sup>0</sup></span>
+          aplikację do tej międzynarodowej firmy?
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Tomek:</span> — Świetny pomysł! Ja na pewno
+          <span class="gap-wrap"><span class="gap-num">1</span><input type="text" class="inline-gap" id="d_1" placeholder="(ja-szukać)" /><span class="key-tag">szukam</span></span>
+          pracy w marketingu, bo chcę zdobyć pierwsze doświadczenie zawodowe.
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Marta:</span> — To wy
+          <span class="gap-wrap"><span class="gap-num">2</span><input type="text" class="inline-gap" id="d_2" placeholder="(wy-pisać)" /><span class="key-tag">piszcie</span></span>
+          swoje CV, a ja zostanę w bibliotece. Muszę jeszcze opracować projekt na zajęcia.
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Karolina:</span> — Marta,
+          <span class="gap-wrap"><span class="gap-num">3</span><input type="text" class="inline-gap" id="d_3" placeholder="(ty-przestać)" /><span class="key-tag">przestań</span></span>
+          ciągle siedzieć nad książkami!
+          <span class="gap-wrap"><span class="gap-num">4</span><input type="text" class="inline-gap" id="d_4" placeholder="(ty-zrobić)" /><span class="key-tag">zrób</span></span>
+          sobie krótką przerwę,
+          <span class="gap-wrap"><span class="gap-num">5</span><input type="text" class="inline-gap" id="d_5" placeholder="(ty-odpocząć)" /><span class="key-tag">odpocznij</span></span>
+          trochę i
+          <span class="gap-wrap"><span class="gap-num">6</span><input type="text" class="inline-gap" id="d_6" placeholder="(ty-zobaczyć)" /><span class="key-tag">zobacz</span></span>,
+          jakie to proste!
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Tomek:</span> — Właśnie! Nie
+          <span class="gap-wrap"><span class="gap-num">7</span><input type="text" class="inline-gap" id="d_7" placeholder="(ty-być)" /><span class="key-tag">bądź</span></span>
+          taka spięta.
+          <span class="gap-wrap"><span class="gap-num">8</span><input type="text" class="inline-gap" id="d_8" placeholder="(ty-sprawdzić)" /><span class="key-tag">sprawdź</span></span>
+          ze mną harmonogram rekrutacji i
+          <span class="gap-wrap"><span class="gap-num">9</span><input type="text" class="inline-gap" id="d_9" placeholder="(ty-wziąć)" /><span class="key-tag">weź</span></span>
+          przykład z osób, które już pracują!
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Marta:</span> — Już nie
+          <span class="gap-wrap"><span class="gap-num">10</span><input type="text" class="inline-gap" id="d_10" placeholder="(wy-mówić)" /><span class="key-tag">mówcie</span></span>
+          mi, co mam robić! Chcę po prostu terminowo
+          <span class="gap-wrap"><span class="gap-num">11</span><input type="text" class="inline-gap" id="d_11" placeholder="(wykonać)" /><span class="key-tag">wykonać</span></span>
+          to zadanie i zdać zaliczenie. Ale faktem jest, że chętnie zmienię plan zajęć na jutro.
+          <span class="gap-wrap"><span class="gap-num">12</span><input type="text" class="inline-gap" id="d_12" placeholder="(my-usiąść)" /><span class="key-tag">usiądźmy</span></span>
+          więc razem przy kawie!
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Karolina:</span> — To
+          <span class="gap-wrap"><span class="gap-num">13</span><input type="text" class="inline-gap" id="d_13" placeholder="(my-otworzyć)" /><span class="key-tag">otwórzmy</span></span>
+          laptopy i
+          <span class="gap-wrap"><span class="gap-num">14</span><input type="text" class="inline-gap" id="d_14" placeholder="(my-przejrzeć)" /><span class="key-tag">przejrzyjmy</span></span>
+          oferty pracy. Wykształcenie wyższe lub średnie jest wymagane na tym stanowisku?
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Tomek:</span> — Zobaczmy... Przełożony
+          <span class="gap-wrap"><span class="gap-num">15</span><input type="text" class="inline-gap" id="d_15" placeholder="(on-wymagać)" /><span class="key-tag">wymaga</span></span>
+          wykształcenia średniego, ale studentom oferują elastyczny grafik pracy.
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Marta:</span> — I
+          <span class="gap-wrap"><span class="gap-num">16</span><input type="text" class="inline-gap" id="d_16" placeholder="(oni-nie-płacić)" /><span class="key-tag">nie płacą</span></span>
+          za nadgodziny?
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Karolina:</span> — Płacą! Dobrze, to
+          <span class="gap-wrap"><span class="gap-num">17</span><input type="text" class="inline-gap" id="d_17" placeholder="(my-uzupełnić)" /><span class="key-tag">uzupełnijmy</span></span>
+          formularz rekrutacyjny i
+          <span class="gap-wrap"><span class="gap-num">18</span><input type="text" class="inline-gap" id="d_18" placeholder="(my-sprawdzić)" /><span class="key-tag">sprawdźmy</span></span>
+          naszą pocztę e-mail, bo rekruter szybko odpowiada. Najpierw
+          <span class="gap-wrap"><span class="gap-num">19</span><input type="text" class="inline-gap" id="d_19" placeholder="(my-napisać)" /><span class="key-tag">napiszmy</span></span>
+          list motywacyjny, a potem
+          <span class="gap-wrap"><span class="gap-num">20</span><input type="text" class="inline-gap" id="d_20" placeholder="(my-wysłać)" /><span class="key-tag">wyślijmy</span></span>
+          komplet dokumentów.
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Marta:</span> — Nie
+          <span class="gap-wrap"><span class="gap-num">21</span><input type="text" class="inline-gap" id="d_21" placeholder="(wy-obrazić się)" /><span class="key-tag">obrażajcie się</span></span>,
+          ale muszę już iść na wykład. Przełożony mojej grupy naukowej czeka na raport.
+          <span class="gap-wrap"><span class="gap-num">22</span><input type="text" class="inline-gap" id="d_22" placeholder="(wy-przesłać)" /><span class="key-tag">prześlijcie</span></span>
+          mi SMS-em informacje o szczegółach oferty!
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Tomek:</span> — Dobrze, jeśli się śpiszisz, to
+          <span class="gap-wrap"><span class="gap-num">23</span><input type="text" class="inline-gap" id="d_23" placeholder="(ty-iść)" /><span class="key-tag">idź</span></span>,
+          a przygotowaniem dokumentów
+          <span class="gap-wrap"><span class="gap-num">24</span><input type="text" class="inline-gap" id="d_24" placeholder="(my-zająć się)" /><span class="key-tag">zajmiemy się</span></span>
+          my!
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Marta:</span> — Czyli kto?
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Tomek:</span> — No właśnie my!
+          <span class="gap-wrap"><span class="gap-num">25</span><input type="text" class="inline-gap" id="d_25" placeholder="(ty-biegnąć)" /><span class="key-tag">biegnij</span></span>
+          już na te swoje zajęcia i
+          <span class="gap-wrap"><span class="gap-num">26</span><input type="text" class="inline-gap" id="d_26" placeholder="(ty-pozwolić)" /><span class="key-tag">pozwól</span></span>
+          nam działać.
+        </div>
+
+        <div class="dialogue-line">
+          <span class="speaker">Karolina:</span> — A jutro nie
+          <span class="gap-wrap"><span class="gap-num">27</span><input type="text" class="inline-gap" id="d_27" placeholder="(ty-spóźnić się)" /><span class="key-tag">spóźnij się</span></span>
+          na spotkanie i pamiętaj, żeby zawsze
+          <span class="gap-wrap"><span class="gap-num">28</span><input type="text" class="inline-gap" id="d_28" placeholder="(dotrzymywać)" /><span class="key-tag">dotrzymywać</span></span>
+          terminów!
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-dark" onclick="checkDialogue()">Sprawdź Zadanie 1</button>
+      </div>
+    </section>
+
+    <!-- ZADANIE 2: ROZUMIENIE TEKSTU PISANEGO, CZĘŚĆ 2 -->
+    <section class="stage">
+      <h2>Zadanie 2: Rozumienie tekstu pisanego (TELC B1–B2, Część 2)</h2>
+      <p>Przeglądasz forum internetowe „Kariera, Studia i Praca”. Najpierw przeczytaj pytania z forum (28–32). Następnie przeczytaj wpisy na forum (a–h). Znajdź najlepszą odpowiedź na każde pytanie. Na jedno pytanie nie znajdziesz żadnej odpowiedzi — wybierz wtedy <strong>X</strong>.</p>
+
+      <h3>Pytania z forum (28–32):</h3>
+
+      <div class="forum-q" id="fq_28">
+        <div class="forum-q-head"><span class="forum-author">28. magda_studentka</span><span class="key-tag">Klucz: b</span></div>
+        <div>Cześć! Jestem na III roku studiów i powoli kończę licencjat. Nie mam jeszcze żadnego doświadczenia zawodowego, a chcę wysłać aplikację na staż do korporacji. Jak powinnam przygotować się do rozmowy kwalifikacyjnej, żeby rekruter wziął mnie na poważnie? Pomóżcie!</div>
+        <select id="sel_28">
+          <option value="">-- Wybierz odpowiedź (a–h lub X) --</option>
+          <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+          <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="X">X (brak odpowiedzi)</option>
+        </select>
+      </div>
+
+      <div class="forum-q" id="fq_29">
+        <div class="forum-q-head"><span class="forum-author">29. pracoholik_99</span><span class="key-tag">Klucz: c</span></div>
+        <div>Szukam pracy na pełen etat, ale studiuję zaocznie. Mój pracodawca ciągle każe mi brać nadgodziny, przez co nie dotrzymuję deadline’ów na uczelni i boję się, że nie zdam zaliczeń. Czy to normalne, że grafik pracy całkowicie uniemożliwia plan zajęć?</div>
+        <select id="sel_29">
+          <option value="">-- Wybierz odpowiedź (a–h lub X) --</option>
+          <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+          <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="X">X (brak odpowiedzi)</option>
+        </select>
+      </div>
+
+      <div class="forum-q" id="fq_30">
+        <div class="forum-q-head"><span class="forum-author">30. piotr_rekruter</span><span class="key-tag">Klucz: X</span></div>
+        <div>Pracuję na stanowisku specjalisty ds. rekrutacji. Zauważyłem, że młodzi kandydaci często zapominają regularnie sprawdzać pocztę e-mail i spóźniają się z podpisaniem umowy. Jak skutecznie nauczyć ich dyscypliny w komunikacji biznesowej?</div>
+        <select id="sel_30">
+          <option value="">-- Wybierz odpowiedź (a–h lub X) --</option>
+          <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+          <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="X">X (brak odpowiedzi)</option>
+        </select>
+      </div>
+
+      <div class="forum-q" id="fq_31">
+        <div class="forum-q-head"><span class="forum-author">31. studiuj_i_pracuj</span><span class="key-tag">Klucz: a</span></div>
+        <div>Bardzo chcę szybko znaleźć pierwszą pracę lub płatny staż w sektorze IT, ale mam dopiero wykształcenie średnie. Czy brak wykształcenia wyższego od razu skreśla moje CV u pracodawcy?</div>
+        <select id="sel_31">
+          <option value="">-- Wybierz odpowiedź (a–h lub X) --</option>
+          <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+          <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="X">X (brak odpowiedzi)</option>
+        </select>
+      </div>
+
+      <div class="forum-q" id="fq_32">
+        <div class="forum-q-head"><span class="forum-author">32. kasia_ambitna</span><span class="key-tag">Klucz: e</span></div>
+        <div>Cześć! Dostałam propozycję awansu na wyższe stanowisko, ale zakres obowiązków jest ogromny. Muszę wykonać skomplikowany projekt, zarządzać zespołem i stale kontrolować harmonogram. Jak połączyć tak dużą odpowiedzialność z odpoczynkiem i nie wypalić się zawodowo?</div>
+        <select id="sel_32">
+          <option value="">-- Wybierz odpowiedź (a–h lub X) --</option>
+          <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+          <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="X">X (brak odpowiedzi)</option>
+        </select>
+      </div>
+
+      <h3>Wpisy na forum dyskusyjnym (a–h):</h3>
+      <div class="forum-post"><span class="post-letter">a</span><strong>DoradcaKariery</strong>: Wykształcenie wyższe jest ważne, ale w wielu branżach kluczowe są umiejętności praktyczne i dobrze napisane CV. Jeżeli rzetelnie opiszesz swoje projekty studenckie i wykażesz chęć do nauki, pracodawca na pewno zwróci uwagę na Twoje zgłoszenie, nawet jeśli masz tylko wykształcenie średnie. Nie bój się wysyłać aplikacji!</div>
+      <div class="forum-post"><span class="post-letter">b</span><strong>Medyk_HR</strong>: Aby dobrze przygotować się do rozmowy kwalifikacyjnej, musisz dokładnie przeanalizować ogłoszenie o pracę. Przećwicz przed lustrem odpowiedź na pytanie o swoje mocne strony oraz dotychczasowe osiągnięcia. Pamiętaj też o profesjonalnym stroju i zadbaj o to, by bezstresowo odpocząć dzień przed rozmową.</div>
+      <div class="forum-post"><span class="post-letter">c</span><strong>PrawnikPracy</strong>: Zgodnie z prawem pracodawca musi szanować Twój wymiar czasu pracy. Jeśli nadgodziny sprawiają, że nie możesz wykonać zadań na uczelni ani zdać egzaminu, musisz porozmawiać z przełożonym i zmienić grafik pracy. Pamiętaj, że podpisując umowę, zgadzasz się na określone warunki, ale nikt nie może zmuszać Cię do pracy ponad siły.</div>
+      <div class="forum-post"><span class="post-letter">d</span><strong>Edukator_B2</strong>: Przygotowanie do matury i egzaminów wstępnych na studia wymaga dobrej organizacji czasu. Zrób precyzyjny plan zajęć, ustal priorytety i pamiętaj, by robić regularne przerwy podczas nauki. Bez odpoczynku Twój mózg nie zapamięta trudnych pojęć.</div>
+      <div class="forum-post"><span class="post-letter">e</span><strong>MenadżerProstychRozwiązań</strong>: Zarządzanie dużym projektem i zespołem wymaga umiejętności delegowania zadań. Nie rób wszystkiego sam! Ustal realny harmonogram, sprawdzaj postępy prac i szanuj czas wolny. Dobry przełożony to taki, który potrafi zadbać o własny odpoczynek i nie zabiera pracy do domu.</div>
+      <div class="forum-post"><span class="post-letter">f</span><strong>RekruterZPasją</strong>: Pisanie listu motywacyjnego to sztuka. Zamiast powielać schematy z Internetu, napisz krótko, dlaczego interesuje Cię konkretne stanowisko w naszej firmie. List powinien uzupełniać CV, a nie być jego dokładną kopią.</div>
+      <div class="forum-post"><span class="post-letter">g</span><strong>Krzysiek_Senior</strong>: Jeśli szukasz pracy bez doświadczenia, najlepszym krokiem jest płatny staż lub wolontariat. Wpisz w aplikację wszelkie aktywności studenckie i koła naukowe — dla rekrutera to sygnał, że jesteś osobą aktywną i zmotywowaną.</div>
+      <div class="forum-post"><span class="post-letter">h</span><strong>Specjalista_IT</strong>: W pracy zdalnej i hybrydowej kluczowa jest higiena cyfrowa. Sprawdzaj pocztę e-mail tylko w wyznaczonych godzinach, aby nie rozpraszać się podczas wykonywania głównych obowiązków. Jeśli dostaniesz umowę do podpisu, przeczytaj ją uważnie przed odesłaniem skanu.</div>
+
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-dark" onclick="checkForum()">Sprawdź Zadanie 2</button>
+      </div>
+    </section>
+
+    <!-- ZADANIE 3: ROZUMIENIE TEKSTU PISANEGO, CZĘŚĆ 4 -->
+    <section class="stage">
+      <h2>Zadanie 3: Rozumienie tekstu pisanego, część 4 (TELC B1–B2 — Prawda / Fałsz)</h2>
+      <p>Przeczytaj tekst i zdecyduj, czy zdania 39–41 są prawdziwe, czy fałszywe.</p>
+
+      <div class="regulamin-box">
+        <h3 style="margin-top:0;">Regulamin Programu Stażowego i Rekrutacji na Stanowiska Juniorskie</h3>
+        <p><strong>§ 1.</strong> Program rekrutacyjny jest kierowany do studentów studiów licencjackich i magisterskich oraz absolwentów posiadających co najmniej wykształcenie średnie.</p>
+        <p><strong>§ 2.</strong> Rekrutację prowadzi Dział HR we współpracy z opiekunem merytorycznym oraz przełożonym wybranego zespołu.</p>
+        <p><strong>§ 3.</strong> Celem programu jest umożliwienie kandydatom zdobycia pierwszego doświadczenia zawodowego, nauka dotrzymywania terminów oraz wdrożenie ich do bieżących obowiązków w firmie.</p>
+        <p><strong>§ 4.</strong> Kandydat powinien najpierw napisać aktualne CV oraz list motywacyjny, a następnie wysłać aplikację przez formularz online i regularnie sprawdzać pocztę e-mail.</p>
+        <p><strong>§ 5.</strong> Proces rekrutacyjny jest dwuetapowy. W I etapie rekruter ocenia nadesłane zgłoszenia i zaprasza wybranych kandydatów na rozmowę kwalifikacyjną, do której należy odpowiednio przygotować się merytorycznie.</p>
+        <p><strong>§ 6.</strong> W II etapie kandydaci mają wykonać praktyczne zadanie lub projekt próbny. Ostateczny harmonogram wdrożenia oraz grafik pracy ustalany jest indywidualnie z przełożonym przed podpisaniem umowy.</p>
+        <p><strong>§ 7.</strong> Stażyści i młodsi specjaliści pracują w elastycznym wymiarze godzin dostosowanym do planu zajęć na uczelni, jednak w wyjątkowych sytuacjach projektowych mogą zostać poproszeni o nadgodziny za dodatkowym wynagrodzeniem.</p>
+        <p><strong>§ 8.</strong> Po pomyślnym zakończeniu stażu i zdaniu wewnętrznego egzaminu końcowego uczestnik może otrzymać propozycję zatrudnienia na stałym stanowisku. W trakcie trwania programu każdemu przysługuje prawo do zaplanowanego odpoczynku i krótkiej przerwy w ciągu dnia pracy.</p>
+      </div>
+
+      <div class="tf-card" id="tf_39">
+        <div><strong>39.</strong> Ostateczną decyzję o przyjęciu do programu podejmuje wyłącznie rekruter bez udziału przełożonego. <span class="key-tag">FAŁSZ (§ 2)</span></div>
+        <div class="tf-btns">
+          <button type="button" class="btn-soft" onclick="setTF(39, 'prawda')">Prawda</button>
+          <button type="button" class="btn-soft" onclick="setTF(39, 'falsz')">Fałsz</button>
+          <input type="text" class="tf-para-input" id="para_39" placeholder="Paragraf" />
+          <span class="para-hint">Który §?</span>
+        </div>
+      </div>
+
+      <div class="tf-card" id="tf_40">
+        <div><strong>40.</strong> W trakcie trwania stażu praca w nadgodzinach jest w każdym przypadku bezpłatna i obowiązkowa codziennie. <span class="key-tag">FAŁSZ (§ 7)</span></div>
+        <div class="tf-btns">
+          <button type="button" class="btn-soft" onclick="setTF(40, 'prawda')">Prawda</button>
+          <button type="button" class="btn-soft" onclick="setTF(40, 'falsz')">Fałsz</button>
+          <input type="text" class="tf-para-input" id="para_40" placeholder="Paragraf" />
+          <span class="para-hint">Który §?</span>
+        </div>
+      </div>
+
+      <div class="tf-card" id="tf_41">
+        <div><strong>41.</strong> Aby przejść do kolejnego etapu po wysłaniu zgłoszenia, kandydat musi odbyć rozmowę kwalifikacyjną. <span class="key-tag">PRAWDA (§ 5)</span></div>
+        <div class="tf-btns">
+          <button type="button" class="btn-soft" onclick="setTF(41, 'prawda')">Prawda</button>
+          <button type="button" class="btn-soft" onclick="setTF(41, 'falsz')">Fałsz</button>
+          <input type="text" class="tf-para-input" id="para_41" placeholder="Paragraf" />
+          <span class="para-hint">Który §?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZADANIE 4: SŁOWNICTWO W PAMIĘCI (AUTORSKIE ZADANIE UCZNIA) -->
+    <section class="stage">
+      <h2>Zadanie 4: Twój słownik w pamięci — sprawdź, co zapamiętałeś/aś!</h2>
+      <p>Wpisz po polsku słowa lub kolokacje użyte w dzisiejszej pracy domowej na podstawie rosyjskiego tłumaczenia:</p>
+
+      <div class="vocab-grid">
+        <div class="vocab-card" id="vc_0">
+          <div class="vocab-ru">1. искать работу / стажировку</div>
+          <input type="text" class="vocab-input" id="v_0" placeholder="Wpisz wyrażenie..." />
+          <div class="key-tag">szukać pracy / stażu</div>
+        </div>
+        <div class="vocab-card" id="vc_1">
+          <div class="vocab-ru">2. отправить заявку</div>
+          <input type="text" class="vocab-input" id="v_1" placeholder="Wpisz wyrażenie..." />
+          <div class="key-tag">wysłać aplikację / zgłoszenie</div>
+        </div>
+        <div class="vocab-card" id="vc_2">
+          <div class="vocab-ru">3. подготовиться к собеседованию</div>
+          <input type="text" class="vocab-input" id="v_2" placeholder="Wpisz wyrażenie..." />
+          <div class="key-tag">przygotować się do rozmowy kwalifikacyjnej</div>
+        </div>
+        <div class="vocab-card" id="vc_3">
+          <div class="vocab-ru">4. подписать договор</div>
+          <input type="text" class="vocab-input" id="v_3" placeholder="Wpisz wyrażenie..." />
+          <div class="key-tag">podpisać umowę</div>
+        </div>
+        <div class="vocab-card" id="vc_4">
+          <div class="vocab-ru">5. соблюдать дедлайны</div>
+          <input type="text" class="vocab-input" id="v_4" placeholder="Wpisz wyrażenie..." />
+          <div class="key-tag">dotrzymywać terminów (deadline’ów)</div>
+        </div>
+        <div class="vocab-card" id="vc_5">
+          <div class="vocab-ru">6. рабочий график / расписание занятий</div>
+          <input type="text" class="vocab-input" id="v_5" placeholder="Wpisz wyrażenie..." />
+          <div class="key-tag">grafik pracy / plan zajęć</div>
+        </div>
+        <div class="vocab-card" id="vc_6">
+          <div class="vocab-ru">7. сверхурочные часы</div>
+          <input type="text" class="vocab-input" id="v_6" placeholder="Wpisz słowo..." />
+          <div class="key-tag">nadgodziny</div>
+        </div>
+        <div class="vocab-card" id="vc_7">
+          <div class="vocab-ru">8. высшее / среднее образование</div>
+          <input type="text" class="vocab-input" id="v_7" placeholder="Wpisz wyrażenie..." />
+          <div class="key-tag">wykształcenie wyższe / średnie</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-dark" onclick="checkVocab()">Sprawdź Zadanie 4</button>
+      </div>
+    </section>
+
+
+    <!-- ZADANIE 5: ZADANIE PISEMNE (E-MAIL) -->
+    <section class="stage">
+      <h2>Zadanie 5: Zadanie pisemne (TELC B1–B2 — E-mail: Praca, Studia i Plany)</h2>
+
+      <div class="task-prompt-box">
+        <p style="margin-top:0;"><strong>Treść zadania:</strong> Twój kuzyn / Twoja kuzynka z Polski przyjedzie odwiedzić Cię w przyszłym miesiącu i spędzi z Tobą tydzień. W tym samym czasie oboje szukacie stażu lub pracy, macie na głowie zaliczenia, projekty oraz napięty grafik. Napisz do niego / do niej e-mail.</p>
+        <p>W swoim e-mailu uwzględnij <strong>3 podane niżej punkty</strong> w kolejności, jaką uważasz za najlepszą. Nie zapomnij użyć odpowiednich zwrotów grzecznościowych na początku i na końcu e-maila. Pamiętaj, aby uwzględnić i rozwinąć każdy punkt:</p>
+        <ul>
+          <li><strong>Opisz trzy wspólne aktywności („atrakcje”)</strong> związane z pracą, nauką i regeneracją, które planujecie na ten tydzień.</li>
+          <li><strong>Przedstaw zalety swojej miejscowości</strong> z perspektywy studenta i młodego kandydata na rynku pracy (np. możliwości rozwoju, nauka, dojazdy, równowaga między obowiązkami a odpoczynkiem).</li>
+          <li><strong>Poproś o przywiezienie jakiejś rzeczy z Polski</strong> (przydatnej w nauce, pracy lub codziennym funkcjonowaniu) i uzasadnij, dlaczego wybrałeś / wybrałaś właśnie tę rzecz.</li>
+        </ul>
+        <p style="margin-bottom:0; color:var(--muted);"><em>Zalecana długość: ok. 150–200 słów.</em></p>
+      </div>
+
+      <div style="font-size:0.9rem; font-weight:600; color:#1e293b;">Wskazane słownictwo i kolokacje do wykorzystania:</div>
+      <div class="vocab-chips">
+        <span class="vocab-chip">szukać pracy / stażu</span>
+        <span class="vocab-chip">napisać CV / list motywacyjny</span>
+        <span class="vocab-chip">wysłać aplikację</span>
+        <span class="vocab-chip">rozmowa kwalifikacyjna</span>
+        <span class="vocab-chip">sprawdzić pocztę</span>
+        <span class="vocab-chip">podpisać umowę</span>
+        <span class="vocab-chip">wykonać zadanie / projekt</span>
+        <span class="vocab-chip">dotrzymywać terminów</span>
+        <span class="vocab-chip">zdać egzamin / zaliczenie</span>
+        <span class="vocab-chip">odpocząć / zrobić przerwę</span>
+        <span class="vocab-chip">grafik pracy / plan zajęć</span>
+        <span class="vocab-chip">nadgodziny</span>
+        <span class="vocab-chip">stanowisko</span>
+        <span class="vocab-chip">doświadczenie zawodowe</span>
+        <span class="vocab-chip">rekruter / pracodawca / przełożony</span>
+      </div>
+
+      <textarea class="email-textarea" id="emailDraft" oninput="updateWordCount()" placeholder="Temat: ...&#10;&#10;Cześć ...,&#10;&#10;Wpisz tutaj swój e-mail..."></textarea>
+
+      <div class="writing-meta">
+        <div id="wordCountDisplay">Liczba słów: 0 (zalecane: ok. 150–200 słów)</div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-soft" onclick="toggleSampleEmail()">Pokaż / ukryj przykładowy e-mail</button>
+        </div>
+      </div>
+
+      <div class="checklist-grid">
+        <label class="check-item"><input type="checkbox" /> Zwroty grzecznościowe (początek i koniec)</label>
+        <label class="check-item"><input type="checkbox" /> 3 wspólne aktywności (praca/nauka/odpoczynek)</label>
+        <label class="check-item"><input type="checkbox" /> Zalety miejscowości (studia i rynek pracy)</label>
+        <label class="check-item"><input type="checkbox" /> Prośba o rzecz z Polski + uzasadnienie</label>
+      </div>
+
+      <div class="sample-email-box" id="sampleEmailBox">
+        <div style="font-weight:700; color:var(--ok-bd); margin-bottom:8px;">Przykładowy e-mail (wzór):</div>
+        <p style="margin:0 0 8px;"><strong>Temat:</strong> Przyjazd w przyszłym miesiącu — praca, studia i nasze plany!</p>
+        <p style="margin:0 0 8px;">Cześć [Imię],</p>
+        <p style="margin:0 0 8px;">mam nadzieję, że u Ciebie wszystko w porządku i nie masz teraz zbyt wielu zaliczeń ani nadgodzin! Bardzo się cieszę, że w przyszłym miesiącu wpadniesz do mnie na cały tydzień.</p>
+        <p style="margin:0 0 8px;">Zacznę od tego, dlaczego to właśnie moje miasto świetnie sprawdza się dla osób, które łączą studia i szukanie pierwszej pracy. Mamy tu dobre uczelnie, wygodne miejsca do nauki i firmy, gdzie łatwo znaleźć staż lub juniorskie stanowisko z elastycznym grafikiem pracy dopasowanym do planu zajęć. Do tego łatwo tu dotrzeć na spotkanie z rekruterem i bez problemu zrobić przerwę na odpoczynek po ciężkim dniu.</p>
+        <p style="margin:0 0 8px;">Na ten tydzień zaplanowałam dla nas trzy główne aktywności: po pierwsze, razem sprawdzimy pocztę, dopracujemy CV i list motywacyjny oraz wyślemy aplikacje; po drugie, przećwiczymy rozmowę kwalifikacyjną i pomożemy sobie wykonać bieżące zadanie projektowe, żeby łatwiej dotrzymywać terminów; po trzecie, gdy uda się zamknąć sprawy na uczelni czy zdać zaliczenie, zrobimy sobie dzień pełnego odpoczynku bez nadgodzin.</p>
+        <p style="margin:0 0 8px;">Mam też małą prośbę: czy przywieziesz z Polski [np. solidny planner na semestr / polskie słodycze]? Wybrałam właśnie to, ponieważ pomoże mi lepiej kontrolować terminy i poprawi nastrój przy napiętym grafiku.</p>
+        <p style="margin:0 0 8px;">Daj znać, o której przyjeżdżasz, żebym dopasowała swój grafik. Do zobaczenia!</p>
+        <p style="margin:0;">Ściskam,<br/>[Twoje imię]</p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div id="hwScore">Wynik: 0 / 47</div>
+      <button type="button" class="btn-primary" onclick="checkAllHomework()">Sprawdź całą pracę domową</button>
+    </div>
+  </div>
+
+  <script>
+    const D_ANS = {
+      1: ["szukam"],
+      2: ["piszcie"],
+      3: ["przestań", "przestan"],
+      4: ["zrób", "zrob"],
+      5: ["odpocznij"],
+      6: ["zobacz"],
+      7: ["bądź", "badz"],
+      8: ["sprawdź", "sprawdz"],
+      9: ["weź", "wez"],
+      10: ["mówcie", "mowcie"],
+      11: ["wykonać", "wykonac"],
+      12: ["usiądźmy", "usiadzmy"],
+      13: ["otwórzmy", "otworzmy"],
+      14: ["przejrzyjmy"],
+      15: ["wymaga"],
+      16: ["nie płacą", "nie placa"],
+      17: ["uzupełnijmy", "uzupelnijmy"],
+      18: ["sprawdźmy", "sprawdzmy"],
+      19: ["napiszmy"],
+      20: ["wyślijmy", "wyslijmy"],
+      21: ["obrażajcie się", "obrazajcie sie", "obrażajcie"],
+      22: ["prześlijcie", "przeslijcie"],
+      23: ["idź", "idz"],
+      24: ["zajmiemy się", "zajmiemy sie", "zajmiemy"],
+      25: ["biegnij"],
+      26: ["pozwól", "pozwol"],
+      27: ["spóźnij się", "spoznij sie", "spóźnij"],
+      28: ["dotrzymywać"]
+    };
+
+    const F_ANS = { 28: "b", 29: "c", 30: "X", 31: "a", 32: "e" };
+    const TF_ANS = { 39: "falsz", 40: "falsz", 41: "prawda" };
+    const PARA_ANS = {
+      39: ["§ 2", "§2", "2", "paragraf 2", "§ 2."],
+      40: ["§ 7", "§7", "7", "paragraf 7", "§ 7."],
+      41: ["§ 5", "§5", "5", "paragraf 5", "§ 5."]
+    };
+    const tfChoice = {};
+
+    const V_ANS = [
+      ["szukać pracy", "szukac pracy", "szukać stażu", "szukać pracy / stażu"],
+      ["wysłać aplikację", "wyslac aplikacje", "wysłać zgłoszenie", "wyslac zgloszenie"],
+      ["przygotować się do rozmowy kwalifikacyjnej", "przygotowac sie do rozmowy kwalifikacyjnej"],
+      ["podpisać umowę", "podpisac umowe"],
+      ["dotrzymywać terminów", "dotrzymywac terminow", "dotrzymywać deadline’ów", "dotrzymywać deadline'ów"],
+      ["grafik pracy", "plan zajęć", "plan zajec"],
+      ["nadgodziny"],
+      ["wykształcenie wyższe", "wykształcenie średnie", "wyksztalcenie wyzsze", "wyksztalcenie srednie"]
+    ];
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function checkDialogue() {
+      let okCount = 0;
+      for (let i = 1; i <= 28; i++) {
+        const el = document.getElementById("d_" + i);
+        el.classList.remove("ok", "err");
+        const val = norm(el.value);
+        if (val && D_ANS[i].includes(val)) {
+          el.classList.add("ok");
+          okCount++;
+        } else if (val) {
+          el.classList.add("err");
+        }
+      }
+      updateTotalScore();
+      return okCount;
+    }
+
+    function checkForum() {
+      let okCount = 0;
+      Object.keys(F_ANS).forEach(k => {
+        const card = document.getElementById("fq_" + k);
+        const sel = document.getElementById("sel_" + k);
+        card.classList.remove("ok", "err");
+        if (sel.value) {
+          if (sel.value === F_ANS[k]) {
+            card.classList.add("ok");
+            okCount++;
+          } else {
+            card.classList.add("err");
+          }
+        }
+      });
+      updateTotalScore();
+      return okCount;
+    }
+
+    function checkPara(num) {
+      const inp = document.getElementById("para_" + num);
+      if (!inp) return false;
+      inp.classList.remove("ok", "err");
+      const val = norm(inp.value);
+      if (!val) return false;
+      if (PARA_ANS[num].includes(val)) {
+        inp.classList.add("ok");
+        return true;
+      } else {
+        inp.classList.add("err");
+        return false;
+      }
+    }
+
+    function setTF(num, val) {
+      tfChoice[num] = val;
+      const card = document.getElementById("tf_" + num);
+      card.classList.remove("ok", "err");
+      if (val === TF_ANS[num]) {
+        card.classList.add("ok");
+      } else {
+        card.classList.add("err");
+      }
+      checkPara(num);
+      updateTotalScore();
+    }
+
+    function checkVocab() {
+      let okCount = 0;
+      V_ANS.forEach((opts, idx) => {
+        const card = document.getElementById("vc_" + idx);
+        const inp = document.getElementById("v_" + idx);
+        card.classList.remove("ok", "err");
+        const val = norm(inp.value);
+        if (val) {
+          if (opts.some(o => val.includes(o.toLowerCase()) || o.toLowerCase().includes(val))) {
+            card.classList.add("ok");
+            okCount++;
+          } else {
+            card.classList.add("err");
+          }
+        }
+      });
+      updateTotalScore();
+      return okCount;
+    }
+
+    function updateTotalScore() {
+      let ok = 0;
+      for (let i = 1; i <= 28; i++) {
+        if (document.getElementById("d_" + i).classList.contains("ok")) ok++;
+      }
+      Object.keys(F_ANS).forEach(k => {
+        if (document.getElementById("fq_" + k).classList.contains("ok")) ok++;
+      });
+      Object.keys(TF_ANS).forEach(k => {
+        if (document.getElementById("tf_" + k).classList.contains("ok")) ok++;
+        if (document.getElementById("para_" + k) && document.getElementById("para_" + k).classList.contains("ok")) ok++;
+      });
+      V_ANS.forEach((_, idx) => {
+        if (document.getElementById("vc_" + idx).classList.contains("ok")) ok++;
+      });
+      document.getElementById("hwScore").textContent = `Wynik: ${ok} / 47`;
+    }
+
+    function checkAllHomework() {
+      checkDialogue();
+      checkForum();
+      Object.keys(TF_ANS).forEach(k => {
+        if (tfChoice[k]) {
+          setTF(k, tfChoice[k]);
+        } else {
+          checkPara(k);
+        }
+      });
+      checkVocab();
+      updateTotalScore();
+    }
+
+
+    function countWords(text) {
+      const cleaned = (text || "").trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateWordCount() {
+      const ta = document.getElementById("emailDraft");
+      const disp = document.getElementById("wordCountDisplay");
+      if (!ta || !disp) return;
+      const wc = countWords(ta.value);
+      let status = "";
+      if (wc > 0 && wc < 150) status = " — trochę za krótko (cel: ok. 150–200)";
+      else if (wc >= 150 && wc <= 200) status = " — idealnie w widełkach!";
+      else if (wc > 200) status = " — trochę powyżej zalecenia (cel: ok. 150–200)";
+      disp.textContent = `Liczba słów: ${wc}${status}`;
+    }
+
+    function toggleSampleEmail() {
+      const box = document.getElementById("sampleEmailBox");
+      if (!box) return;
+      const isShown = window.getComputedStyle(box).display !== "none";
+      box.style.display = isShown ? "none" : "block";
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function resetHomework() {
+      document.querySelectorAll("input[type='text']").forEach(i => { i.value = ""; i.classList.remove("ok", "err"); });
+      document.querySelectorAll("input[type='checkbox']").forEach(cb => cb.checked = false);
+      const ta = document.getElementById("emailDraft");
+      if (ta) { ta.value = ""; updateWordCount(); }
+      document.querySelectorAll("select").forEach(s => s.value = "");
+      document.querySelectorAll(".forum-q, .tf-card, .vocab-card").forEach(c => c.classList.remove("ok", "err"));
+      Object.keys(tfChoice).forEach(k => delete tfChoice[k]);
+      updateTotalScore();
+    }
+  </script>
+</body>
+</html>
