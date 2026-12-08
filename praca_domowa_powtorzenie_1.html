@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praca domowa — Powtórzenie 1 (Język polski)</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #1e2433;
+    --muted: #5c657d;
+    --accent: #2c5aa0;
+    --accent-dark: #1d3f73;
+    --accent-soft: #eaf0fa;
+    --ok: #1f7a4c;
+    --ok-bg: #e7f6ee;
+    --err: #b42318;
+    --err-bg: #fdeceb;
+    --border: #dde3ef;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 16px 64px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+  }
+
+  .hero p {
+    margin: 0;
+    opacity: 0.92;
+  }
+
+  .student-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .student-bar label {
+    font-weight: 600;
+  }
+
+  .student-bar input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    color: var(--accent-dark);
+  }
+
+  .hint {
+    color: var(--muted);
+    font-size: 0.94rem;
+    margin: 0 0 16px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  input[type="text"].ans,
+  select.ans {
+    padding: 6px 10px;
+    border: 1.5px solid #c6d0e3;
+    border-radius: 8px;
+    font-size: 0.98rem;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  input[type="text"].ans:focus,
+  select.ans:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .ans.ok {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  .ans.err {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+  }
+
+  .mark {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .mark.ok { color: var(--ok); }
+  .mark.err { color: var(--err); }
+
+  .sample {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border: 1.5px solid #c6d0e3;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn:hover { background: var(--accent-dark); }
+
+  .btn.secondary {
+    background: var(--ok);
+  }
+
+  .btn.secondary:hover {
+    background: #175d39;
+  }
+
+  .actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .report-box {
+    margin-top: 16px;
+    padding: 14px;
+    background: #f8f9fc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #1e2433;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Praca domowa — Powtórzenie 1</h1>
+    <p>Czasowniki, wiek, mianownik, narzędnik, liczebniki (11–100), korekta błędów i tekst pisemny</p>
+  </header>
+
+  <div class="student-bar">
+    <label for="studentName">Imię ucznia:</label>
+    <input type="text" id="studentName" placeholder="Np. Artur">
+  </div>
+
+  <!-- ZADANIE 1 -->
+  <section class="card" id="z1">
+    <h2>Zadanie 1. Czasowniki, dane osobowe i wiek</h2>
+    <p class="hint">Wpisz właściwą formę czasownika oraz dopasuj słowo <strong>rok / lata / lat</strong>.</p>
+
+    <div class="row">
+      1. Cześć! Mam na imię Artur. Mam
+      <input type="text" class="ans" data-ans="24" style="width:64px">
+      <input type="text" class="ans" data-ans="lata" style="width:84px"> (rok / lata / lat).
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      2. Pochodzę z Brześcia, ale teraz
+      <input type="text" class="ans" data-ans="mieszkam" style="width:115px"> (mieszkać) w Łodzi i
+      <input type="text" class="ans" data-ans="studiuję" style="width:115px"> (studiować).
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      3. Tomasz
+      <input type="text" class="ans" data-ans="pochodzi" style="width:110px"> (pochodzić) z Polski, ale
+      <input type="text" class="ans" data-ans="pracuje" style="width:110px"> (pracować) w Krakowie.
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      4. My dzisiaj
+      <input type="text" class="ans" data-ans="jesteśmy" style="width:115px"> (być) w domu, a oni
+      <input type="text" class="ans" data-ans="są" style="width:70px"> (być) w pracy.
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      5. Czy ty
+      <input type="text" class="ans" data-ans="rozumiesz" style="width:115px"> (rozumieć) pytanie i
+      <input type="text" class="ans" data-ans="znasz" style="width:90px"> (znać) odpowiedź?
+      <span class="mark"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="checkSection('z1')">Sprawdź zadanie 1</button>
+    </div>
+  </section>
+
+  <!-- ZADANIE 2 -->
+  <section class="card" id="z2">
+    <h2>Zadanie 2. Przedmioty, kolory i przymiotniki (Mianownik l. poj.)</h2>
+    <p class="hint">Wybierz zaimek <strong>ten / ta / to</strong> i wpisz poprawną formę przymiotnika.</p>
+
+    <div class="row">
+      1.
+      <select class="ans" data-ans="Ta">
+        <option value="">--</option>
+        <option value="Ten">Ten</option>
+        <option value="Ta">Ta</option>
+        <option value="To">To</option>
+      </select>
+      <input type="text" class="ans" data-ans="nowa" style="width:95px"> (nowy) książka jest bardzo
+      <input type="text" class="ans" data-ans="ciekawa" style="width:105px"> (ciekawy).
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      2.
+      <select class="ans" data-ans="Ten">
+        <option value="">--</option>
+        <option value="Ten">Ten</option>
+        <option value="Ta">Ta</option>
+        <option value="To">To</option>
+      </select>
+      <input type="text" class="ans" data-ans="czarny" style="width:95px"> (czarny) długopis jest
+      <input type="text" class="ans" data-ans="dobry" style="width:90px"> (dobry).
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      3.
+      <select class="ans" data-ans="To">
+        <option value="">--</option>
+        <option value="Ten">Ten</option>
+        <option value="Ta">Ta</option>
+        <option value="To">To</option>
+      </select>
+      <input type="text" class="ans" data-ans="małe" style="width:90px"> (mały) okno nie jest
+      <input type="text" class="ans" data-ans="brudne" style="width:95px"> (brudny), tylko
+      <input type="text" class="ans" data-ans="czyste" style="width:95px"> (czysty).
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      4. Czy
+      <select class="ans" data-ans="ten">
+        <option value="">--</option>
+        <option value="ten">ten</option>
+        <option value="ta">ta</option>
+        <option value="to">to</option>
+      </select>
+      stół jest
+      <input type="text" class="ans" data-ans="duży" style="width:90px"> (duży)? Nie, jest
+      <input type="text" class="ans" data-ans="mały" style="width:90px"> (mały).
+      <span class="mark"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="checkSection('z2')">Sprawdź zadanie 2</button>
+    </div>
+  </section>
+
+  <!-- ZADANIE 3 -->
+  <section class="card" id="z3">
+    <h2>Zadanie 3. Zawody i zainteresowania (Narzędnik l. poj.)</h2>
+    <p class="hint">Utwórz formę narzędnika (przymiotnik + rzeczownik).</p>
+
+    <div class="row">
+      1. Tomasz jest
+      <input type="text" class="ans" data-ans="dobrym menedżerem" style="width:200px"> (dobry menedżer).
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      2. Anna jest
+      <input type="text" class="ans" data-ans="znaną nauczycielką" style="width:205px"> (znana nauczycielka).
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      3. Interesuję się
+      <input type="text" class="ans" data-ans="klasyczną muzyką" style="width:195px"> (klasyczna muzyka) i
+      <input type="text" class="ans" data-ans="nowoczesnym sportem" style="width:210px"> (nowoczesny sport).
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      4. Czym interesuje się twój kolega? Interesuje się
+      <input type="text" class="ans" data-ans="fotografią" style="width:130px"> (fotografia) i
+      <input type="text" class="ans" data-ans="historią" style="width:120px"> (historia).
+      <span class="mark"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="checkSection('z3')">Sprawdź zadanie 3</button>
+    </div>
+  </section>
+
+  <!-- ZADANIE 4 -->
+  <section class="card" id="z4">
+    <h2>Zadanie 4. Liczebniki słownie (11–100)</h2>
+    <p class="hint">Zapisz liczby słownie po polsku.</p>
+
+    <div class="row">16 = <input type="text" class="ans" data-ans="szesnaście" style="width:170px"> <span class="mark"></span></div>
+    <div class="row">29 = <input type="text" class="ans" data-ans="dwadzieścia dziewięć" style="width:220px"> <span class="mark"></span></div>
+    <div class="row">44 = <input type="text" class="ans" data-ans="czterdzieści cztery" style="width:220px"> <span class="mark"></span></div>
+    <div class="row">68 = <input type="text" class="ans" data-ans="sześćdziesiąt osiem" style="width:220px"> <span class="mark"></span></div>
+    <div class="row">82 = <input type="text" class="ans" data-ans="osiemdziesiąt dwa" style="width:220px"> <span class="mark"></span></div>
+    <div class="row">100 = <input type="text" class="ans" data-ans="sto" style="width:120px"> <span class="mark"></span></div>
+
+    <div class="actions">
+      <button class="btn" onclick="checkSection('z4')">Sprawdź zadanie 4</button>
+    </div>
+  </section>
+
+  <!-- ZADANIE 5 -->
+  <section class="card" id="z5">
+    <h2>Zadanie 5. Znajdź i popraw błąd</h2>
+    <p class="hint">Wpisz poprawny fragment zamiast błędnego.</p>
+
+    <div class="row">
+      1. <em>Marek jest dobry lekarz.</em> → Marek jest
+      <input type="text" class="ans" data-ans="dobrym lekarzem" style="width:190px">.
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      2. <em>Mam dwadzieścia jeden lat.</em> → Mam dwadzieścia jeden
+      <input type="text" class="ans" data-ans="rok" style="width:80px">.
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      3. <em>To jest ten nowe okno.</em> → To jest
+      <input type="text" class="ans" data-ans="to nowe okno" style="width:160px">.
+      <span class="mark"></span>
+    </div>
+
+    <div class="row">
+      4. <em>Ona interesuje się z sportem.</em> → Ona interesuje się
+      <input type="text" class="ans" data-ans="sportem" style="width:120px">.
+      <span class="mark"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="checkSection('z5')">Sprawdź zadanie 5</button>
+    </div>
+  </section>
+
+  <!-- ZADANIE 6 -->
+  <section class="card" id="z6">
+    <h2>Zadanie 6. Tekst pisemny: O mnie i o moim znajomym</h2>
+    <p class="hint">Napisz 7–9 zdań o sobie i o koledze/znajomym: wiek, skąd pochodzicie, gdzie mieszkacie, zawody, zainteresowania i cechy (przymiotniki + narzędnik).</p>
+
+    <div class="sample">
+      Przykład: „Mam na imię Tomasz i mam 28 lat. Pochodzę z Polski, ale mieszkam w Krakowie. Jestem sympatycznym menedżerem i interesuję się sportem oraz fotografią. Mój kolega Marek ma 25 lat...”
+    </div>
+
+    <textarea id="essay" placeholder="Wpisz tutaj swój tekst po polsku..."></textarea>
+  </section>
+
+  <!-- RAPORT -->
+  <section class="card">
+    <h2>Podsumowanie pracy domowej</h2>
+    <p class="hint">Kliknij przycisk, aby sprawdzić wszystkie zadania i skopiować raport dla lektora.</p>
+    <button class="btn secondary" onclick="makeReport()">Sprawdź i skopiuj raport</button>
+    <div id="reportBox" class="report-box"></div>
+  </section>
+</div>
+
+<div id="toast" class="toast">Skopiowano raport do schowka</div>
+
+<script>
+  function norm(s) {
+    return s.trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function checkSection(id) {
+    const sec = document.getElementById(id);
+    const fields = sec.querySelectorAll(".ans");
+    let okCount = 0;
+
+    fields.forEach(el => {
+      const expected = el.dataset.ans.split("/").map(norm);
+      const actual = norm(el.value);
+      const mark = el.parentElement.querySelector(".mark");
+
+      el.classList.remove("ok", "err");
+      if (mark) {
+        mark.textContent = "";
+        mark.className = "mark";
+      }
+
+      if (!actual) return;
+
+      if (expected.includes(actual)) {
+        el.classList.add("ok");
+        okCount++;
+        if (mark) {
+          mark.textContent = "✓";
+          mark.classList.add("ok");
+        }
+      } else {
+        el.classList.add("err");
+        if (mark) {
+          mark.textContent = "✗ (" + el.dataset.ans + ")";
+          mark.classList.add("err");
+        }
+      }
+    });
+
+    return { ok: okCount, total: fields.length };
+  }
+
+  function makeReport() {
+    const name = document.getElementById("studentName").value.trim() || "Uczeń";
+    const ids = ["z1", "z2", "z3", "z4", "z5"];
+    const results = ids.map(checkSection);
+
+    const totalOk = results.reduce((acc, r) => acc + r.ok, 0);
+    const totalAll = results.reduce((acc, r) => acc + r.total, 0);
+    const pct = totalAll ? Math.round((totalOk / totalAll) * 100) : 0;
+    const essay = document.getElementById("essay").value.trim() || "(brak tekstu)";
+
+    const lines = [
+      "=== PRACA DOMOWA — POWTÓRZENIE 1 ===",
+      "Uczeń: " + name,
+      "Data: " + new Date().toLocaleDateString("pl-PL"),
+      "Wynik: " + totalOk + "/" + totalAll + " (" + pct + "%)",
+      "",
+      "- Zadanie 1: " + results[0].ok + "/" + results[0].total,
+      "- Zadanie 2: " + results[1].ok + "/" + results[1].total,
+      "- Zadanie 3: " + results[2].ok + "/" + results[2].total,
+      "- Zadanie 4: " + results[3].ok + "/" + results[3].total,
+      "- Zadanie 5: " + results[4].ok + "/" + results[4].total,
+      "",
+      "--- Tekst (Zadanie 6) ---",
+      essay
+    ].join("\n");
+
+    const box = document.getElementById("reportBox");
+    box.style.display = "block";
+    box.textContent = lines;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines).then(() => showToast("Skopiowano raport do schowka"));
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2500);
+  }
+</script>
+</body>
+</html>
