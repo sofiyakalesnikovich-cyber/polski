@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekcja interaktywna (A1): Bitwa morska v5.9 — rozgrzewka, gra i tekst z lukami</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --text: #141b24;
+      --muted: #586577;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eaf0ff;
+      --purple: #7e22ce;
+      --purple-soft: #f3e8ff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --hit-bg: #fef2f2;
+      --hit-bd: #dc2626;
+      --miss-bg: #f1f5f9;
+      --miss-bd: #64748b;
+      --ship-bg: #eff6ff;
+      --ship-bd: #2563eb;
+      --warn-bg: #fffbeb;
+      --warn-bd: #d97706;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 28px auto 96px;
+      padding: 0 18px;
+    }
+    .hero, .module {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.62rem;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.24rem;
+      color: var(--accent);
+      line-height: 1.35;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .badge-purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 14px;
+    }
+
+    /* NAV STEPPER */
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .step-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .step-btn:hover { background: #eef2f7; }
+    .step-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* CHEAT SHEET CARDS */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .rule-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafbfe;
+    }
+    .rule-title { font-weight: 700; color: #0f172a; margin-bottom: 4px; font-size: 0.96rem; }
+    .rule-ex { font-size: 0.88rem; color: var(--muted); }
+
+    /* BOARD SWITCHER TABS */
+    .board-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .board-tab-btn {
+      flex: 1 1 260px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .board-tab-btn:hover {
+      border-color: var(--accent);
+    }
+    .board-tab-btn.active-tab {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .tab-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #0f172a;
+      display: block;
+    }
+    .tab-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* SETUP / PLAY STATUS BANNER */
+    .mode-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+    }
+    .mode-banner.play-mode {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .mode-label {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #1e3a8a;
+    }
+    .mode-banner.play-mode .mode-label {
+      color: #065f46;
+    }
+
+    .validation-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: #78350f;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .validation-box.visible {
+      display: block;
+    }
+    .validation-box.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-bd);
+      color: #14532d;
+    }
+
+    /* GAME LAYOUT */
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .game-layout { grid-template-columns: 1fr; }
+    }
+
+    .board-wrap {
+      overflow-x: auto;
+    }
+    .board-grid {
+      display: grid;
+      grid-template-columns: 34px repeat(5, minmax(100px, 1fr));
+      gap: 6px;
+      min-width: 540px;
+    }
+    .axis-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .cell-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 7px;
+      min-height: 78px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .cell-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .cell-btn.active-cell {
+      outline: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .cell-btn.setup-ship {
+      background: var(--ship-bg);
+      border: 2px solid var(--ship-bd);
+    }
+    .cell-btn.state-hit {
+      background: var(--hit-bg);
+      border-color: var(--hit-bd);
+    }
+    .cell-btn.state-miss {
+      background: var(--miss-bg);
+      border-color: var(--miss-bd);
+    }
+    .cell-coord {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .cell-phrase {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .cell-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* ACTIVE TURN PANEL */
+    .turn-panel {
+      background: #fafbfe;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .selected-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .coord-pill {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .target-phrase {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 10px;
+    }
+    textarea.sentence-input {
+      width: 100%;
+      min-height: 74px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      resize: vertical;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-dark { background: #141b24; color: #fff; }
+    .btn-dark:hover { background: #263242; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-soft:hover { background: #dce4f0; }
+
+    .example-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-bd);
+      font-size: 0.9rem;
+    }
+    .example-box.visible { display: block; }
+
+    /* BONUS / NOTES */
+    .bonus-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      font-size: 0.86rem;
+      color: #78350f;
+    }
+
+    /* LOG LIST */
+    .log-list {
+      margin-top: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .log-entry {
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    /* STICKY FOOTER */
+    .sticky-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #141b24;
+      color: #fff;
+      padding: 12px 18px;
+      z-index: 30;
+    }
+    .sticky-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="badges">
+        <span class="badge">Lekcja interaktywna • Poziom A1</span>
+        <span class="badge-purple">v5.9 • Rozgrzewka + 2 plansze + tekst ~200 słów i pytania</span>
+      </div>
+      <h1>Bitwa morska (A1) — gra na dwie plansze</h1>
+      <p class="sub">
+        Każdy gracz ma własną planszę <strong>5×5 (A–E / 1–5)</strong> z innymi wyrażeniami. Najpierw w trybie <strong>„Ustaw swoje statki”</strong> zaznaczacie po <strong>9 pól</strong> na swojej planszy, sprawdzacie ustawienie przed startem, ukrywacie statki i strzelacie na zmianę, układając poprawne zdania po polsku.
+      </p>
+      <div class="stepper">
+        <button type="button" class="step-btn active" onclick="scrollToEl('secWarmup', this)">1. Rozgrzewka (gr. III, IV, wyjątki)</button>
+        <button type="button" class="step-btn" onclick="scrollToEl('sec1', this)">2. Zasady i ściągawka</button>
+        <button type="button" class="step-btn" onclick="scrollToEl('sec2', this)">3. Dwie plansze 5×5 i gra</button>
+        <button type="button" class="step-btn" onclick="scrollToEl('secText', this)">4. Tekst z lukami i pytania</button>
+        <button type="button" class="step-btn" onclick="scrollToEl('sec3', this)">5. Notatki</button>
+      </div>
+    </div>
+
+    <!-- WARM-UP GRAMMAR BLOCK -->
+    <section class="module" id="secWarmup">
+      <h2>Rozgrzewka gramatyczna: grupy III, IV i wyjątki</h2>
+      <p class="sub">
+        Krótki blok przed grą (ok. 5–8 minut). Wpisz poprawną formę czasownika w czasie teraźniejszym i kliknij <strong>„Sprawdź rozgrzewkę”</strong> lub <strong>„Pokaż odpowiedzi”</strong>.
+      </p>
+
+      <div class="rules-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <div class="rule-card">
+          <div class="rule-title">1. Grupa III (<em>-am, -asz</em>)</div>
+          <div class="rule-ex" style="margin-bottom:8px;">
+            a) Ona często <input id="wu1a" type="text" placeholder="czytać" style="width:105px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> książki wieczorem.<br/>
+            b) My zwykle <input id="wu1b" type="text" placeholder="spotykać się" style="width:125px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> z przyjaciółmi w piątek.<br/>
+            c) Ty długo <input id="wu1c" type="text" placeholder="rozmawiać" style="width:115px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> przez telefon?
+          </div>
+          <div id="wu1Res" style="font-size:0.84rem; font-weight:700;"></div>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-title">2. Grupa IV (<em>-em, -esz</em>)</div>
+          <div class="rule-ex" style="margin-bottom:8px;">
+            a) Ja już <input id="wu2a" type="text" placeholder="wiedzieć" style="width:100px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;">, o której jest pociąg.<br/>
+            b) Czy ty <input id="wu2b" type="text" placeholder="umieć" style="width:100px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> pływać albo jeździć na rowerze?<br/>
+            c) Oni dobrze <input id="wu2c" type="text" placeholder="rozumieć" style="width:110px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> po polsku.
+          </div>
+          <div id="wu2Res" style="font-size:0.84rem; font-weight:700;"></div>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-title">3. Wyjątki (<em>jeść, iść, jechać, brać</em>)</div>
+          <div class="rule-ex" style="margin-bottom:8px;">
+            a) Rano <input id="wu3a" type="text" placeholder="jeść" style="width:95px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> owsiankę, a dzieci <input id="wu3a2" type="text" placeholder="jeść (oni)" style="width:105px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> kanapki.<br/>
+            b) Teraz <input id="wu3b" type="text" placeholder="iść" style="width:95px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> do sklepu, a jutro <input id="wu3b2" type="text" placeholder="jechać (oni)" style="width:105px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> do Łodzi.<br/>
+            c) Zawsze <input id="wu3c" type="text" placeholder="brać" style="width:95px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"> ze sobą wodę i notatnik.
+          </div>
+          <div id="wu3Res" style="font-size:0.84rem; font-weight:700;"></div>
+        </div>
+      </div>
+
+      <div class="action-row" style="margin-top:12px;">
+        <button type="button" class="btn-primary" onclick="checkWarmup()">Sprawdź rozgrzewkę</button>
+        <button type="button" class="btn-soft" onclick="toggleWarmupKey()">Klucz odpowiedzi</button>
+      </div>
+      <div class="example-box" id="warmupKeyBox">
+        <strong>Klucz:</strong><br/>
+        1a) <em>czyta</em> • 1b) <em>spotykamy się</em> • 1c) <em>rozmawiasz</em><br/>
+        2a) <em>wiem</em> • 2b) <em>umiesz</em> • 2c) <em>rozumieją</em><br/>
+        3a) <em>jem</em>, <em>jedzą</em> • 3b) <em>idę</em>, <em>jadą</em> • 3c) <em>biorę</em>
+      </div>
+    </section>
+
+    <!-- SECTION 1: RULES & A1 CHEATSHEET -->
+    <section class="module" id="sec1">
+      <h2>Etap 1: Jak gramy na dwie plansze?</h2>
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:14px;">
+        <ol style="margin:0; padding-left:20px; color:var(--text);">
+          <li style="margin-bottom:6px;"><strong>Krok 1 — Ustaw swoje statki (każdy na swojej planszy):</strong> Wybierz zakładkę <strong>Plansza 1 (Gracz 1)</strong> lub <strong>Plansza 2 (Gracz 2)</strong>. Kliknij dowolne <strong>9 pól</strong> na planszy albo użyj przycisku <em>Losuj 9 pól</em>. Kliknij <strong>„Sprawdź ustawienie”</strong>, a następnie <strong>„Zacznij grę (ukryj statki)”</strong>.</li>
+          <li style="margin-bottom:6px;"><strong>Krok 2 — Strzał = poprawne zdanie po polsku:</strong> Gdy strzelasz w planszę przeciwnika, wybierasz współrzędną (np. <strong>C2</strong>) i układasz zdanie po polsku (możesz je wpisać w polu albo powiedzieć na głos). Strzał liczy się <strong>po poprawnym zdaniu</strong>.</li>
+          <li style="margin-bottom:6px;"><strong>Krok 3 — Trafienie albo pudło:</strong>
+            <ul style="margin:4px 0 0; padding-left:18px;">
+              <li><strong>🎯 Trafienie:</strong> Na polu był ukryty statek! Zdobywasz punkt i odpowiadasz na <strong>pytanie dodatkowe</strong>.</li>
+              <li><strong>💧 Pudło:</strong> Zdanie zaliczone, ale statek stoi gdzie indziej — ruch przechodzi dalej.</li>
+            </ul>
+          </li>
+          <li><strong>Wygrana:</strong> Wygrywa osoba, która jako pierwsza zatopi wszystkie <strong>9 pól ze statkami</strong> przeciwnika!</li>
+        </ol>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-title">Grupa III: <em>-am, -asz</em></div>
+          <div class="rule-ex"><em>czytam / czytasz, spotykam się / spotykasz się, rozmawiam / rozmawiasz, odwiedzam, mieszkam</em></div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-title">Grupa IV: <em>-em, -esz</em></div>
+          <div class="rule-ex"><em>wiem / wiesz, umiem / umiesz, rozumiem / rozumiesz</em></div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-title">Wyjątki i nieregularne (A1)</div>
+          <div class="rule-ex"><em>jem / jesz / jedzą; idę / idziesz / idą; jadę / jedziesz / jadą; biorę / bierzesz / biorą</em></div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-title">Przypadki i czas</div>
+          <div class="rule-ex"><em>z + Narzędnik; nie lubię / do + Dopełniacz; na + Biernik; o wpół do ósmej / za kwadrans dziewiąta</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TWO 5x5 BOARDS & TURN PANEL -->
+    <section class="module" id="sec2">
+      <h2>Etap 2: Wybierz planszę i graj</h2>
+
+      <!-- TABS FOR BOARD 1 AND BOARD 2 -->
+      <div class="board-tabs">
+        <button type="button" class="board-tab-btn active-tab" id="tabBoard1" onclick="switchBoard(1)">
+          <span class="tab-title">⚓ Plansza 1 — Gracz 1</span>
+          <span class="tab-meta" id="metaBoard1">Tryb: Ustaw statki (0 / 9) • Trafienia: 0 / 9</span>
+        </button>
+        <button type="button" class="board-tab-btn" id="tabBoard2" onclick="switchBoard(2)">
+          <span class="tab-title">🚢 Plansza 2 — Gracz 2</span>
+          <span class="tab-meta" id="metaBoard2">Tryb: Ustaw statki (0 / 9) • Trafienia: 0 / 9</span>
+        </button>
+      </div>
+
+      <!-- MODE & CONTROLS BAR -->
+      <div class="mode-banner" id="modeBanner">
+        <div class="mode-label" id="modeLabel">
+          Plansza 1 (Gracz 1) — Tryb ustawiania statków: kliknij 9 pól na planszy (wybrano: 0 / 9)
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn-soft" id="btnRandom" onclick="randomizeCurrentFleet()">Losuj 9 pól</button>
+          <button type="button" class="btn-soft" id="btnClearShips" onclick="clearCurrentFleet()">Wyczyść statki</button>
+          <button type="button" class="btn-dark" id="btnValidate" onclick="validateCurrentSetup(true)">Sprawdź ustawienie</button>
+          <button type="button" class="btn-primary" id="btnToggleMode" onclick="toggleBoardMode()">Zacznij grę (ukryj statki)</button>
+          <button type="button" class="btn-soft" onclick="resetCurrentBoard()">Resetuj planszę</button>
+        </div>
+      </div>
+
+      <div class="validation-box" id="validationBox"></div>
+
+      <div class="game-layout">
+        <div class="board-wrap">
+          <div class="board-grid" id="boardGrid"></div>
+        </div>
+
+        <div class="turn-panel">
+          <div class="selected-header">
+            <span class="coord-pill" id="activeCoord">Plansza 1 (Gracz 1) • Pole A1</span>
+            <span id="phaseBadge" style="font-size:0.82rem; color:var(--accent); font-weight:700;">Ustawianie floty</span>
+          </div>
+          <div class="target-phrase" id="activePhrase">wiem, że... (gr. IV)</div>
+
+          <div id="setupHintBox" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px; font-size:0.9rem; color:#1e3a8a; margin-bottom:10px;">
+            Klikaj dowolne komórki na planszy po lewej stronie, aby zaznaczyć swoje statki (dokładnie <strong>9 pól</strong>). Kliknij <strong>„Sprawdź ustawienie”</strong>, a potem <strong>„Zacznij grę (ukryj statki)”</strong>.
+          </div>
+
+          <div id="playControls" style="display:none;">
+            <label for="sentenceInput" style="font-size:0.86rem; font-weight:600; color:var(--muted);">Wpisz zdanie po polsku w polu tekstowym (albo wpisz krótko, że zdanie powiedziano na głos):</label>
+            <textarea
+              id="sentenceInput"
+              class="sentence-input"
+              placeholder="Wpisz zdanie po polsku w polu tekstowym (albo wpisz krótko, że zdanie powiedziano na głos)."
+            ></textarea>
+
+            <div class="action-row">
+              <button type="button" class="btn-success" onclick="fireAtSelected()">Oddaj strzał (zdanie OK)</button>
+              <button type="button" class="btn-primary" onclick="toggleExample()">Wzorcowe zdanie</button>
+            </div>
+          </div>
+
+          <div class="example-box" id="exampleBox">
+            <strong>Przykład:</strong> <span id="exampleText">Wiem, że jutro mamy lekcję po południu.</span>
+          </div>
+
+          <div class="bonus-box" id="bonusBox">
+            <strong>Pytanie dodatkowe:</strong> <span id="bonusText">Co już dobrze wiesz po polsku?</span>
+          </div>
+
+          <h3 style="margin:14px 0 6px; font-size:0.95rem;">Historia strzałów (aktywna plansza)</h3>
+          <div class="log-list" id="logList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAP-FILL TEXT (~200 WORDS) + QUESTIONS -->
+    <section class="module" id="secText">
+      <h2>Sprawdzian ogólny: tekst z lukami (ok. 200 słów) i pytania</h2>
+      <p class="sub">
+        Uzupełnij luki <strong>[1]–[12]</strong> poprawną formą czasownika lub rzeczownika w odpowiednim przypadku (Narzędnik, Dopełniacz, Biernik, Miejscownik). Na końcu odpowiedz na pytania.
+      </p>
+
+      <div id="gapProseBox" style="background:#fafbfe; border:1px solid var(--border); border-radius:14px; padding:18px 20px; font-size:0.98rem; line-height:1.8;">
+        <p style="margin-top:0;">
+          W każdy piątek Tomek wstaje o wpół do ósmej rano, ponieważ nie lubi się spieszyć i chętnie zaczyna dzień spokojnie w swoim jasnym mieszkaniu. Najpierw <input id="t_g1" type="text" placeholder="[1] jeść (ja)" style="width:92px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> ciepłe śniadanie z <input id="t_g2" type="text" placeholder="[2] ser i pomidory" style="width:155px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> oraz pije mocną czarną kawę z mlekiem. Nie pije <input id="t_g3" type="text" placeholder="[3] sok (Dop.)" style="width:92px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> ani słodkiej herbaty z białym cukrem. Dobrze <input id="t_g4" type="text" placeholder="[4] wiedzieć (ja)" style="width:92px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;">, że w piątek ma w biurze bardzo dużo ważnych obowiązków i krótkich spotkań, ale świetnie <input id="t_g5" type="text" placeholder="[5] umieć (on)" style="width:92px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> organizować swój czas pracy i bardzo szybko <input id="t_g6" type="text" placeholder="[6] rozumieć (on)" style="width:105px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> trudne polecenia.
+        </p>
+        <p>
+          Po południu Tomek bardzo często <input id="t_g7" type="text" placeholder="[7] spotykać się" style="width:130px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> z <input id="t_g8" type="text" placeholder="[8] koleżanka (Narz.)" style="width:125px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> w przytulnej małej kawiarni niedaleko centrum dużego miasta. Potem razem <input id="t_g9" type="text" placeholder="[9] iść (oni)" style="width:88px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> na krótki spacer przez zielony park albo do ulubionej księgarni, gdzie Tomek chętnie <input id="t_g10" type="text" placeholder="[10] brać (on)" style="width:92px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> ciekawe książki o dalekich podróżach i dawnej historii. W sobotę rano zazwyczaj <input id="t_g11" type="text" placeholder="[11] jechać (on)" style="width:92px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;"> szybkim pociągiem do swoich rodziców i odwiedza ich w <input id="t_g12" type="text" placeholder="[12] ich dom (Miejsc.)" style="width:125px; padding:2px 6px; border:1px solid #94a3b8; border-radius:6px; font-family:inherit;">. Wieczorem lubi posłuchać spokojnej muzyki, napić się ciepłej wody z cytryną i dobrze odpocząć przed kolejnym bardzo pracowitym tygodniem.
+        </p>
+      </div>
+
+      <div id="gapSummary" style="margin-top:12px; font-weight:700; font-size:0.92rem;"></div>
+
+      <div class="action-row" style="margin-top:10px;">
+        <button type="button" class="btn-primary" onclick="checkGapText()">Sprawdź luki</button>
+        <button type="button" class="btn-soft" onclick="toggleGapKey()">Pokaż klucz do luk</button>
+      </div>
+
+      <div class="example-box" id="gapKeyBox">
+        <strong>Klucz do luk [1]–[12]:</strong><br/>
+        [1] <em>jem</em> • [2] <em>serem i pomidorami</em> • [3] <em>soku</em> • [4] <em>wiem</em> • [5] <em>umie</em> • [6] <em>rozumie</em> • [7] <em>spotyka się</em> • [8] <em>koleżanką</em> • [9] <em>idą</em> • [10] <em>bierze</em> • [11] <em>jedzie</em> • [12] <em>ich domu</em>
+      </div>
+
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+        <h3 style="margin:0 0 8px; font-size:1.08rem; color:#0f172a;">Pytania do tekstu</h3>
+        <ol style="margin:0 0 12px; padding-left:20px;">
+          <li style="margin-bottom:6px;">O której godzinie Tomek wstaje w piątek i czego nie pije na śniadanie?</li>
+          <li style="margin-bottom:6px;">Z kim Tomek spotyka się po południu i co lubi robić w księgarni?</li>
+          <li style="margin-bottom:6px;">Dokąd jedzie w sobotę rano i czym podróżuje?</li>
+          <li>A ty? O której godzinie wstajesz w dni robocze i z kim lubisz spędzać wolny czas?</li>
+        </ol>
+        <button type="button" class="btn-soft" onclick="toggleTextQuestionsKey()">Pokaż przykładowe odpowiedzi do pytań</button>
+        <div class="example-box" id="textQuestionsKeyBox">
+          <strong>Przykładowe odpowiedzi:</strong><br/>
+          1. Wstaje o wpół do ósmej i nie pije soku ani herbaty z cukrem.<br/>
+          2. Spotyka się z koleżanką w kawiarni, a w księgarni chętnie bierze nowe książki.<br/>
+          3. W sobotę rano jedzie do rodziców i podróżuje pociągiem.<br/>
+          4. Odpowiedź własna (np. <em>Wstaję o siódmej i często spotykam się z przyjaciółmi.</em>).
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NOTES -->
+    <section class="module" id="sec3">
+      <h2>Etap 3: Notatki i poprawki gramatyczne po lekcji</h2>
+      <p class="sub">
+        Zapisz nowe słowa lub trudniejsze końcówki przypadków, które pojawiły się podczas gry na obu planszach.
+      </p>
+      <textarea
+        class="sentence-input"
+        placeholder="Np. z moim szwagrem (Narzędnik), nie lubię grzybów (Dopełniacz), o wpół do ósmej..."
+      ></textarea>
+    </section>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div id="statsBar">Gracz 1: 0/9 trafień | Gracz 2: 0/9 trafień</div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-soft" onclick="switchBoard(1)">Gracz 1</button>
+        <button type="button" class="btn-soft" onclick="switchBoard(2)">Gracz 2</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLS = ["A", "B", "C", "D", "E"];
+    const ROWS = ["1", "2", "3", "4", "5"];
+    const MAX_SHIPS = 9;
+
+    const CELLS_BOARD_1 = [
+      { coord: "A1", phrase: "wiem, że... (gr. IV)", example: "Wiem, że jutro mamy lekcję po południu.", bonus: "Co już dobrze wiesz po polsku?" },
+      { coord: "B1", phrase: "nie lubię + [Dopełniacz]", example: "Nie lubię grzybów i nie jem mięsa.", bonus: "A czego jeszcze nie lubisz?" },
+      { coord: "C1", phrase: "o wpół do ósmej", example: "Wstaję o wpół do ósmej w dni robocze.", bonus: "O której godzinie zaczynasz pracę lub naukę?" },
+      { coord: "D1", phrase: "spotykam się z... (gr. III)", example: "Często spotykam się z moim szwagrem i z przyjaciółką.", bonus: "Z kim spotykasz się w weekendy?" },
+      { coord: "E1", phrase: "idę do... (wyjątek)", example: "Po południu idę do sklepu, a oni idą do domu.", bonus: "Dokąd teraz idziesz?" },
+
+      { coord: "A2", phrase: "odwiedzam... (gr. III)", example: "W weekendy odwiedzam teściów i czytam książki.", bonus: "Jak często odwiedzasz rodzinę?" },
+      { coord: "B2", phrase: "jem + [Biernik] (wyjątek)", example: "Zwykle jem śniadanie o ósmej, a oni jedzą później.", bonus: "Co lubisz jeść na śniadanie?" },
+      { coord: "C2", phrase: "umiem + [bezokolicznik] (gr. IV)", example: "Umiem już trochę mówić po polsku i umiem gotować.", bonus: "Co już umiesz robić po polsku?" },
+      { coord: "D2", phrase: "mój / twój / nasze", example: "To jest mój laptop, twoja książka i nasze mieszkanie.", bonus: "Powiedz zdanie z „nasze” albo „twoja”." },
+      { coord: "E2", phrase: "nigdy nie...", example: "Nigdy nie piję kawy późno w nocy.", bonus: "Czego nigdy nie robisz rano?" },
+
+      { coord: "A3", phrase: "iść do + [Dopełniacz]", example: "Po południu idę do restauracji albo do teatru.", bonus: "Dokąd idziesz po lekcjach lub pracy?" },
+      { coord: "B3", phrase: "biorę... (wyjątek)", example: "Rano biorę prysznic i biorę torbę na uczelnię.", bonus: "Co zawsze bierzesz ze sobą?" },
+      { coord: "C3", phrase: "rozumiem / rozumiesz (gr. IV)", example: "Rozumiem to pytanie, ale czasem nie rozumiem szybkiej mowy.", bonus: "Czy rozumiesz, co mówi rozmówca?" },
+      { coord: "D3", phrase: "szwagier / szwagierka", example: "Mój szwagier mieszka w Krakowie, a szwagierka pracuje w biurze.", bonus: "Opowiedz krótko o kimś z rodziny." },
+      { coord: "E3", phrase: "często w weekendy", example: "Często w weekendy robimy zakupy albo spacerujemy.", bonus: "Co często robisz w weekendy?" },
+
+      { coord: "A4", phrase: "jadę / jedziesz (wyjątek)", example: "W piątek jadę pociągiem, a ty jedziesz samochodem?", bonus: "Dokąd jedziesz w ten weekend?" },
+      { coord: "B4", phrase: "nie pić kawy / soku", example: "Nie piję kawy ani soku, wolę herbatę.", bonus: "Co pijesz najczęściej w ciągu dnia?" },
+      { coord: "C4", phrase: "mieć ... lat", example: "Mam dwadzieścia cztery lata, a mój brat ma dwadzieścia siedem lat.", bonus: "Ile lat ma ktoś z Twoich znajomych?" },
+      { coord: "D4", phrase: "koszula vs koszulka", example: "Po domu chodzę w koszulce, a na spotkanie zakładam koszulę.", bonus: "W czym chodzisz na co dzień?" },
+      { coord: "E4", phrase: "wyglądać jak...", example: "Ten chłopiec wygląda zupełnie jak ojciec!", bonus: "Do kogo jesteś podobny / podobna?" },
+
+      { coord: "A5", phrase: "razem jemy obiad (wyjątek)", example: "W niedzielę razem jemy obiad z rodziną.", bonus: "O której godzinie zwykle jesz obiad?" },
+      { coord: "B5", phrase: "ten / ta / to", example: "Ten stół jest duży, ta lampa jest nowa, a to jest okno.", bonus: "Podaj trzy przykłady z „ten”, „ta”, „to”." },
+      { coord: "C5", phrase: "w niedzielę po południu", example: "W niedzielę po południu odpoczywam w domu.", bonus: "Jak lubisz odpoczywać w niedzielę?" },
+      { coord: "D5", phrase: "zięć / synowa", example: "Nasz zięć jest bardzo sympatyczny, a synowa lubi gotować.", bonus: "Ułóż zdanie z „zięć” lub „synowa”." },
+      { coord: "E5", phrase: "chcesz pójść...? / chętnie!", example: "— Chcesz pójść na koncert w piątek? — Chętnie! Świetny pomysł!", bonus: "Zaproponuj komuś wspólne wyjście." }
+    ];
+
+    const CELLS_BOARD_2 = [
+      { coord: "A1", phrase: "nie wiem, czy... (gr. IV)", example: "Nie wiem, czy zdążę na autobus o ósmej.", bonus: "Czego jeszcze nie wiesz o tym temacie?" },
+      { coord: "B1", phrase: "nie jem + [Dopełniacz] (wyjątek)", example: "Nie jem cukru ani białego chleba.", bonus: "Czego nie jesz albo nie pijesz?" },
+      { coord: "C1", phrase: "za kwadrans dziewiąta", example: "Zaczynam pracę za kwadrans dziewiąta (o 8:45).", bonus: "O której godzinie masz jutro pierwszą lekcję lub spotkanie?" },
+      { coord: "D1", phrase: "rozmawiam z... (gr. III)", example: "Często rozmawiam z moją babcią przez telefon.", bonus: "Z kim rozmawiałeś / rozmawiałaś dzisiaj?" },
+      { coord: "E1", phrase: "idą do... (wyjątek)", example: "Moi znajomi idą teraz do kawiarni, a ja idę do domu.", bonus: "Dokąd idziesz po zajęciach?" },
+
+      { coord: "A2", phrase: "mieszkam blisko... (gr. III)", example: "Mieszkam blisko centrum, a moi rodzice mieszkają daleko.", bonus: "Gdzie mieszkasz?" },
+      { coord: "B2", phrase: "biorę / bierzesz (wyjątek)", example: "Zawsze biorę parasol, a ty bierzesz kurtkę?", bonus: "Co bierzesz, gdy pada deszcz?" },
+      { coord: "C2", phrase: "umiesz + [czasownik] (gr. IV)", example: "Czy umiesz jeździć na rowerze albo pływać?", bonus: "Co umiesz robić bardzo dobrze?" },
+      { coord: "D2", phrase: "nasz / wasz / ich", example: "To jest nasz samochód, a tam stoi ich dom.", bonus: "Ułóż zdanie ze słowem „nasz” lub „ich”." },
+      { coord: "E2", phrase: "zawsze przed pracą", example: "Zawsze przed pracą piję szklankę wody.", bonus: "Co zawsze robisz przed wyjściem z domu?" },
+
+      { coord: "A3", phrase: "wracam z... (gr. III)", example: "Wracam z pracy o piątej po południu.", bonus: "O której godzinie wracasz do domu?" },
+      { coord: "B3", phrase: "jedzą obiad (wyjątek)", example: "Oni często jedzą obiad na mieście w sobotę.", bonus: "Gdzie zwykle jesz obiad?" },
+      { coord: "C3", phrase: "rozumie / rozumiemy (gr. IV)", example: "Mój kolega dobrze rozumie po polsku i rozumiemy się świetnie.", bonus: "Ułóż zdanie z „rozumiem” lub „rozumiesz”." },
+      { coord: "D3", phrase: "kuzyn / kuzynka", example: "Mój kuzyn studiuje medycynę, a kuzynka mieszka w Warszawie.", bonus: "Czy masz kuzynów lub kuzynki?" },
+      { coord: "E3", phrase: "czasami w poniedziałek", example: "Czasami w poniedziałek jestem trochę zmęczony.", bonus: "Czy lubisz poniedziałki? Dlaczego?" },
+
+      { coord: "A4", phrase: "jadą pociągiem (wyjątek)", example: "Na wakacje jedziemy pociągiem, a oni jadą samochodem.", bonus: "Czym wolisz jeździć: pociągiem czy autem?" },
+      { coord: "B4", phrase: "nie mieć czasu na...", example: "W tygodniu nie mam czasu na długie zakupy.", bonus: "Na co często nie masz czasu?" },
+      { coord: "C4", phrase: "urodzić się w ... roku", example: "Urodziłem się w tysiąc dziewięćset dziewięćdziesiątym piątym roku.", bonus: "W którym roku urodził się ktoś z Twojej rodziny?" },
+      { coord: "D4", phrase: "spodnie vs spódnica", example: "Na co dzień noszę wygodne spodnie, a na imprezę spódnicę.", bonus: "Jakie ubrania lubisz najbardziej?" },
+      { coord: "E4", phrase: "interesuję się + [Narzędnik]", example: "Interesuję się muzyką, sportem i podróżami.", bonus: "Czym się interesujesz w wolnym czasie?" },
+
+      { coord: "A5", phrase: "słucham / oglądam (gr. III)", example: "Wieczorem słucham muzyki i oglądam film.", bonus: "Czego lubisz słuchać albo co lubisz oglądać?" },
+      { coord: "B5", phrase: "ci / te (liczba mnoga)", example: "Ci studenci są z Polski, a te książki są bardzo ciekawe.", bonus: "Podaj przykład z „te” (np. te buty, te warzywa)." },
+      { coord: "C5", phrase: "w czwartek po pracy", example: "W czwartek po pracy idę na siłownię albo na basen.", bonus: "Co robisz w czwartek po pracy lub po zajęciach?" },
+      { coord: "D5", phrase: "teść / teściowa", example: "Mój teść lubi łowić ryby, a teściowa piecze pyszne ciasta.", bonus: "Ułóż zdanie ze słowem „teść” lub „teściowa”." },
+      { coord: "E5", phrase: "może pójdziemy...? / z przyjemnością!", example: "— Może pójdziemy na spacer po obiedzie? — Z przyjemnością!", bonus: "Zaproponuj koledze lub koleżance wspólny plan." }
+    ];
+
+    const boards = {
+      1: {
+        id: 1,
+        name: "Plansza 1 (Gracz 1)",
+        playerLabel: "Gracz 1",
+        cells: CELLS_BOARD_1,
+        mode: "setup",
+        selectedCoord: "A1",
+        ships: generateRandomFleetSet(),
+        shots: {},
+        logs: []
+      },
+      2: {
+        id: 2,
+        name: "Plansza 2 (Gracz 2)",
+        playerLabel: "Gracz 2",
+        cells: CELLS_BOARD_2,
+        mode: "setup",
+        selectedCoord: "A1",
+        ships: generateRandomFleetSet(),
+        shots: {},
+        logs: []
+      }
+    };
+
+    let activeBoardId = 1;
+
+    function getActiveBoard() {
+      return boards[activeBoardId];
+    }
+
+    function checkFleetRules(shipsSet) {
+      const errors = [];
+      if (shipsSet.size !== MAX_SHIPS) {
+        errors.push(`Wybrano ${shipsSet.size} z ${MAX_SHIPS} wymaganych pól ze statkami.`);
+      }
+      return {
+        valid: errors.length === 0,
+        errors
+      };
+    }
+
+    function showValidationMessage(messages, isOk = false) {
+      const box = document.getElementById("validationBox");
+      if (!messages || messages.length === 0) {
+        box.classList.remove("visible", "ok");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.add("visible");
+      box.classList.toggle("ok", isOk);
+      box.innerHTML = messages.join("<br/>");
+    }
+
+    function validateCurrentSetup(showSuccessBanner = true) {
+      const b = getActiveBoard();
+      const res = checkFleetRules(b.ships);
+      if (!res.valid) {
+        showValidationMessage(res.errors, false);
+        return false;
+      }
+      if (showSuccessBanner) {
+        showValidationMessage([
+          `✅ ${b.name}: ustawienie poprawne (${b.ships.size}/${MAX_SHIPS} pól). Możesz zacząć grę!`
+        ], true);
+      } else {
+        showValidationMessage([], false);
+      }
+      return true;
+    }
+
+    function switchBoard(boardId) {
+      activeBoardId = boardId;
+      document.getElementById("tabBoard1").classList.toggle("active-tab", boardId === 1);
+      document.getElementById("tabBoard2").classList.toggle("active-tab", boardId === 2);
+      document.getElementById("exampleBox").classList.remove("visible");
+      showValidationMessage([], false);
+      renderAll();
+    }
+
+    function normalizePl(str) {
+      return (str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function checkWarmup() {
+      const checks = [
+        { id: "wu1a", resId: "wu1Res", ans: ["czyta"] },
+        { id: "wu1b", resId: "wu1Res", ans: ["spotykamy się", "spotykamy sie"] },
+        { id: "wu1c", resId: "wu1Res", ans: ["rozmawiasz"] },
+        { id: "wu2a", resId: "wu2Res", ans: ["wiem"] },
+        { id: "wu2b", resId: "wu2Res", ans: ["umiesz"] },
+        { id: "wu2c", resId: "wu2Res", ans: ["rozumieją", "rozumieja"] },
+        { id: "wu3a", resId: "wu3Res", ans: ["jem"] },
+        { id: "wu3a2", resId: "wu3Res", ans: ["jedzą", "jedza"] },
+        { id: "wu3b", resId: "wu3Res", ans: ["idę", "ide"] },
+        { id: "wu3b2", resId: "wu3Res", ans: ["jadą", "jada"] },
+        { id: "wu3c", resId: "wu3Res", ans: ["biorę", "biore"] }
+      ];
+
+      const groupState = { wu1Res: [], wu2Res: [], wu3Res: [] };
+      checks.forEach(item => {
+        const val = normalizePl(document.getElementById(item.id).value);
+        const ok = item.ans.includes(val);
+        groupState[item.resId].push(ok);
+      });
+
+      Object.entries(groupState).forEach(([resId, arr]) => {
+        const el = document.getElementById(resId);
+        const correct = arr.filter(Boolean).length;
+        el.style.color = correct === arr.length ? "#15803d" : "#b45309";
+        el.textContent = `Poprawnie: ${correct} / ${arr.length}`;
+      });
+    }
+
+    function toggleWarmupKey() {
+      document.getElementById("warmupKeyBox").classList.toggle("visible");
+    }
+
+    function checkGapText() {
+      const gapAnswers = {
+        t_g1: ["jem"],
+        t_g2: ["serem i pomidorami"],
+        t_g3: ["soku"],
+        t_g4: ["wiem"],
+        t_g5: ["umie"],
+        t_g6: ["rozumie"],
+        t_g7: ["spotyka się", "spotyka sie"],
+        t_g8: ["koleżanką", "kolezanka"],
+        t_g9: ["idą", "ida"],
+        t_g10: ["bierze"],
+        t_g11: ["jedzie"],
+        t_g12: ["ich domu"]
+      };
+
+      let score = 0;
+      const total = Object.keys(gapAnswers).length;
+      Object.entries(gapAnswers).forEach(([id, validList]) => {
+        const inp = document.getElementById(id);
+        const userVal = normalizePl(inp.value);
+        const isCorrect = validList.includes(userVal);
+        if (isCorrect) score++;
+        inp.style.borderColor = isCorrect ? "#2e8540" : "#dc2626";
+        inp.style.background = isCorrect ? "#eaf7ee" : "#fef2f2";
+      });
+
+      const summary = document.getElementById("gapSummary");
+      summary.style.color = score === total ? "#15803d" : "#1d4ed8";
+      summary.textContent = `Wynik w tekście z lukami: ${score} / ${total} poprawnych odpowiedzi.`;
+    }
+
+    function toggleGapKey() {
+      document.getElementById("gapKeyBox").classList.toggle("visible");
+    }
+
+    function toggleTextQuestionsKey() {
+      document.getElementById("textQuestionsKeyBox").classList.toggle("visible");
+    }
+
+    function generateRandomFleetSet() {
+      const all = [];
+      for (const r of ROWS) {
+        for (const c of COLS) {
+          all.push(c + r);
+        }
+      }
+      for (let i = all.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [all[i], all[j]] = [all[j], all[i]];
+      }
+      return new Set(all.slice(0, MAX_SHIPS));
+    }
+
+    function randomizeCurrentFleet() {
+      const b = getActiveBoard();
+      if (b.mode !== "setup") return;
+      b.ships = generateRandomFleetSet();
+      showValidationMessage([], false);
+      renderAll();
+    }
+
+    function clearCurrentFleet() {
+      const b = getActiveBoard();
+      if (b.mode !== "setup") return;
+      b.ships = new Set();
+      showValidationMessage([], false);
+      renderAll();
+    }
+
+    function toggleBoardMode() {
+      const b = getActiveBoard();
+      if (b.mode === "setup") {
+        const res = checkFleetRules(b.ships);
+        if (!res.valid) {
+          showValidationMessage([
+            "⚠️ Nie można zacząć gry — popraw ustawienie statków:",
+            ...res.errors
+          ], false);
+          return;
+        }
+        b.mode = "play";
+        showValidationMessage([], false);
+      } else {
+        b.mode = "setup";
+        showValidationMessage([], false);
+      }
+      document.getElementById("exampleBox").classList.remove("visible");
+      renderAll();
+    }
+
+    function resetCurrentBoard() {
+      const b = getActiveBoard();
+      b.mode = "setup";
+      b.ships = generateRandomFleetSet();
+      b.shots = {};
+      b.logs = [];
+      b.selectedCoord = "A1";
+      document.getElementById("sentenceInput").value = "";
+      document.getElementById("exampleBox").classList.remove("visible");
+      showValidationMessage([], false);
+      renderAll();
+    }
+
+    function onCellClick(coord) {
+      const b = getActiveBoard();
+      b.selectedCoord = coord;
+      document.getElementById("exampleBox").classList.remove("visible");
+
+      if (b.mode === "setup") {
+        const nextShips = new Set(b.ships);
+        if (nextShips.has(coord)) {
+          nextShips.delete(coord);
+          b.ships = nextShips;
+          showValidationMessage([], false);
+        } else {
+          if (nextShips.size >= MAX_SHIPS) {
+            showValidationMessage([
+              `Możesz ustawić maksymalnie ${MAX_SHIPS} pól ze statkami. Odkliknij jedno pole, aby wybrać inne.`
+            ], false);
+          } else {
+            nextShips.add(coord);
+            b.ships = nextShips;
+            showValidationMessage([], false);
+          }
+        }
+      }
+      renderAll();
+    }
+
+    function fireAtSelected() {
+      const b = getActiveBoard();
+      if (b.mode !== "play") return;
+
+      const coord = b.selectedCoord;
+      if (b.shots[coord]) {
+        showValidationMessage([
+          `Pole ${coord} było już ostrzelane (${b.shots[coord] === "hit" ? "Trafienie" : "Pudło"}). Wybierz inne pole.`
+        ], false);
+        return;
+      }
+
+      const sentence = (document.getElementById("sentenceInput").value || "").trim() || "Zdanie powiedziane na głos";
+      showValidationMessage([], false);
+
+      const cellData = b.cells.find(c => c.coord === coord) || b.cells[0];
+      const isHit = b.ships.has(coord);
+      const outcome = isHit ? "hit" : "miss";
+
+      b.shots[coord] = outcome;
+      b.logs.unshift({
+        coord,
+        phrase: cellData.phrase,
+        outcome,
+        sentence
+      });
+
+      document.getElementById("sentenceInput").value = "";
+      renderAll();
+    }
+
+    function toggleExample() {
+      document.getElementById("exampleBox").classList.toggle("visible");
+    }
+
+    function renderAll() {
+      const b = getActiveBoard();
+
+      const banner = document.getElementById("modeBanner");
+      const modeLabel = document.getElementById("modeLabel");
+      const btnToggleMode = document.getElementById("btnToggleMode");
+      const btnRandom = document.getElementById("btnRandom");
+      const btnClearShips = document.getElementById("btnClearShips");
+      const btnValidate = document.getElementById("btnValidate");
+
+      if (b.mode === "setup") {
+        banner.classList.remove("play-mode");
+        modeLabel.textContent = `${b.name} — Tryb ustawiania statków: kliknij pola na planszy (wybrano: ${b.ships.size} / ${MAX_SHIPS})`;
+        btnToggleMode.textContent = "Zacznij grę (ukryj statki)";
+        btnRandom.style.display = "inline-block";
+        btnClearShips.style.display = "inline-block";
+        btnValidate.style.display = "inline-block";
+      } else {
+        banner.classList.add("play-mode");
+        const hits = Object.values(b.shots).filter(v => v === "hit").length;
+        modeLabel.textContent = `${b.name} — Gra w toku! Statki ukryte (${b.ships.size} pól) • Trafione: ${hits} / ${b.ships.size}`;
+        btnToggleMode.textContent = "Pokaż / edytuj statki";
+        btnRandom.style.display = "none";
+        btnClearShips.style.display = "none";
+        btnValidate.style.display = "none";
+      }
+
+      const grid = document.getElementById("boardGrid");
+      grid.innerHTML = "";
+
+      const corner = document.createElement("div");
+      corner.className = "axis-cell";
+      grid.appendChild(corner);
+
+      COLS.forEach(col => {
+        const el = document.createElement("div");
+        el.className = "axis-cell";
+        el.textContent = col;
+        grid.appendChild(el);
+      });
+
+      for (let r = 0; r < 5; r++) {
+        const rowLabel = document.createElement("div");
+        rowLabel.className = "axis-cell";
+        rowLabel.textContent = ROWS[r];
+        grid.appendChild(rowLabel);
+
+        for (let c = 0; c < 5; c++) {
+          const cell = b.cells[r * 5 + c];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell-btn";
+          if (cell.coord === b.selectedCoord) btn.classList.add("active-cell");
+
+          let statusText = "";
+          if (b.mode === "setup") {
+            if (b.ships.has(cell.coord)) {
+              btn.classList.add("setup-ship");
+              statusText = "🚢 Twój statek";
+            } else {
+              statusText = "—";
+            }
+          } else {
+            const shot = b.shots[cell.coord];
+            if (shot === "hit") {
+              btn.classList.add("state-hit");
+              statusText = "🎯 Trafienie!";
+            } else if (shot === "miss") {
+              btn.classList.add("state-miss");
+              statusText = "💧 Pudło";
+            }
+          }
+
+          btn.innerHTML = `
+            <span class="cell-coord">${cell.coord}</span>
+            <span class="cell-phrase">${cell.phrase}</span>
+            <span class="cell-status">${statusText}</span>
+          `;
+          btn.onclick = () => onCellClick(cell.coord);
+          grid.appendChild(btn);
+        }
+      }
+
+      const cellData = b.cells.find(c => c.coord === b.selectedCoord) || b.cells[0];
+      document.getElementById("activeCoord").textContent = `${b.name} • Pole ${cellData.coord}`;
+      document.getElementById("activePhrase").textContent = cellData.phrase;
+      document.getElementById("exampleText").textContent = cellData.example;
+
+      const setupHintBox = document.getElementById("setupHintBox");
+      const playControls = document.getElementById("playControls");
+      const phaseBadge = document.getElementById("phaseBadge");
+
+      if (b.mode === "setup") {
+        phaseBadge.textContent = `Ustawianie (${b.ships.size}/${MAX_SHIPS})`;
+        setupHintBox.style.display = "block";
+        playControls.style.display = "none";
+        document.getElementById("bonusText").textContent = cellData.bonus;
+      } else {
+        phaseBadge.textContent = "Strzelanie";
+        setupHintBox.style.display = "none";
+        playControls.style.display = "block";
+        const shot = b.shots[cellData.coord];
+        if (shot === "hit") {
+          document.getElementById("bonusText").textContent = `🎯 Trafienie! Odpowiedz dodatkowo: ${cellData.bonus}`;
+        } else if (shot === "miss") {
+          document.getElementById("bonusText").textContent = `💧 Pudło (brak statku). Pytanie dodatkowe: ${cellData.bonus}`;
+        } else {
+          document.getElementById("bonusText").textContent = `Po oddaniu poprawnego strzału pojawi się tu wynik i pytanie: „${cellData.bonus}”`;
+        }
+      }
+
+      const logList = document.getElementById("logList");
+      if (b.logs.length === 0) {
+        logList.innerHTML = '<div class="log-entry" style="color:var(--muted);">Brak oddanych strzałów na tej planszy.</div>';
+      } else {
+        logList.innerHTML = b.logs.map(item => {
+          const icon = item.outcome === "hit" ? "🎯 Trafienie" : "💧 Pudło";
+          return `<div class="log-entry"><strong>${item.coord}</strong> (${item.phrase}) — ${icon}<br/><em>${item.sentence}</em></div>`;
+        }).join("");
+      }
+
+      [1, 2].forEach(id => {
+        const brd = boards[id];
+        const hits = Object.values(brd.shots).filter(v => v === "hit").length;
+        const total = brd.ships.size;
+        const metaEl = document.getElementById("metaBoard" + id);
+        if (brd.mode === "setup") {
+          metaEl.textContent = `Tryb: Ustaw statki (${total} / ${MAX_SHIPS}) • Trafienia: ${hits} / ${MAX_SHIPS}`;
+        } else {
+          const win = total > 0 && hits >= total ? " • 🎉 Zatopione!" : "";
+          metaEl.textContent = `Tryb: Gra w toku • Trafienia: ${hits} / ${total}${win}`;
+        }
+      });
+
+      const h1 = Object.values(boards[1].shots).filter(v => v === "hit").length;
+      const t1 = boards[1].ships.size || MAX_SHIPS;
+      const h2 = Object.values(boards[2].shots).filter(v => v === "hit").length;
+      const t2 = boards[2].ships.size || MAX_SHIPS;
+      document.getElementById("statsBar").textContent =
+        `Gracz 1: ${h1}/${t1} trafień | Gracz 2: ${h2}/${t2} trafień`;
+    }
+
+    function scrollToEl(id, btn) {
+      document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
