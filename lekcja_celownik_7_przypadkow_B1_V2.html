@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekcja interaktywna (90 min): Celownik (komu? czemu?) oraz przegląd wszystkich 7 przypadków — Poziom B1 (V2)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+      --note-bg: #f8faff;
+      --warn-bg: #fff8e6;
+      --warn-bd: #b45309;
+      --purple-bg: #f3e8ff;
+      --purple-bd: #7e22ce;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1020px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.56rem; line-height: 1.3; color: #0f172a; }
+    h2 { margin: 0 0 10px; font-size: 1.24rem; color: var(--accent); line-height: 1.35; }
+    h3 { margin: 18px 0 8px; font-size: 1.05rem; line-height: 1.4; color: #1e293b; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .pill-purple { background: var(--purple-bg); color: var(--purple-bd); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    blockquote {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--note-bg);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.97rem;
+    }
+    .timing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .timing-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafbfe;
+      font-size: 0.88rem;
+    }
+    .timing-badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+    .rule-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    .rule-table th, .rule-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .rule-table th { background: #f8faff; color: var(--text); font-weight: 700; }
+    .focus-row { background: #fffbeb; }
+
+    .prefix-box {
+      margin: 16px 0;
+      padding: 16px 20px;
+      border: 1px solid var(--warn-bd);
+      border-left: 5px solid var(--warn-bd);
+      background: var(--warn-bg);
+      border-radius: 10px;
+    }
+    .prefix-box h3 { margin-top: 0; color: #92400e; }
+    .prefix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .prefix-card {
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .compact-note {
+      margin: 14px 0;
+      padding: 14px 18px;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--accent);
+      background: #f8faff;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .compact-note h3 { margin-top: 0; color: var(--accent); }
+    .compact-list { margin: 8px 0 0; padding-left: 18px; }
+    .compact-list li { margin-bottom: 6px; }
+
+    /* Interactive Table 4 */
+    .drill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .drill-col {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafbfe;
+    }
+    .drill-col h4 {
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 0.96rem;
+    }
+    .word-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+    .word-row label {
+      flex: 0 0 102px;
+      font-weight: 600;
+    }
+    .word-row input[type="text"] {
+      flex: 1 1 auto;
+      min-width: 110px;
+      padding: 6px 10px;
+      font-size: 0.93rem;
+    }
+    .mini-status {
+      width: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .example-chip {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-bd);
+      border: 1px solid var(--ok-bd);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    /* Cloze Text 10a */
+    .cloze-box {
+      background: #f8faff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #6b46c1;
+      border-radius: 0 12px 12px 0;
+      padding: 18px 22px;
+      margin: 12px 0 16px;
+      font-size: 0.98rem;
+      line-height: 2.05;
+    }
+    .inline-input {
+      width: 195px;
+      padding: 4px 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: #ffffff;
+      margin: 0 3px;
+      transition: all 0.15s ease;
+    }
+    .inline-input.ok, input.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: #14532d; }
+    .inline-input.err, input.err { background: var(--err-bg); border-color: var(--err-bd); color: #7f1d1d; }
+    .cue {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; margin-bottom: 12px; background: #fff; }
+    .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .q-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .q-status { font-size: 0.92rem; font-weight: 700; }
+    .q-prompt { font-weight: 500; margin-bottom: 10px; }
+    .q-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"] {
+      flex: 1 1 240px;
+      padding: 9px 13px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      background: #fff;
+    }
+    button { border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-soft:hover { background: #dce4f0; }
+    .btn-dark { background: #161d26; color: #fff; }
+    .btn-dark:hover { background: #263342; }
+    .auto-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(198, 40, 40, 0.08);
+      border-left: 3px solid var(--err-bd);
+      color: #6f1616;
+      font-size: 0.92rem;
+    }
+    .auto-hint.visible { display: block; }
+    .q-meta { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, 0.14); font-size: 0.9rem; color: var(--muted); }
+    body.show-keys .q-meta { display: block; }
+
+    .role-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 15px 16px;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .role-header {
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .role-tag {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .feedback-panel {
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--purple-bd);
+      background: #faf5ff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .feedback-panel h3 { color: var(--purple-bd); margin-top: 0; }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 11px 13px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
+    }
+    .quick-feedback-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+    .tag-btn {
+      background: #ffffff;
+      border: 1px solid #d8b4fe;
+      color: #6b21a8;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .tag-btn:hover { background: #f3e8ff; }
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .reflection-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .reflection-card label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 1020px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Celownik (komu? czemu?) oraz przegląd wszystkich 7 przypadków — Poziom B1</h1>
+      <div class="meta-line">
+        <span class="pill">Poziom B1 • Lekcja 90 min</span>
+        <span class="pill-purple">Gramatyka z kulturą: Etykieta + tabela końcówek + Miejscownik i Celownik</span>
+        <span>Pełny trening z autokorektą (47 luk)</span>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze odpowiedzi</button>
+        <button type="button" class="btn-primary" onclick="fillAllCorrect()">Wypełnij poprawne odpowiedzi (klucz)</button>
+        <button type="button" class="btn-soft" onclick="resetLesson()">Wyczyść formularze</button>
+      </div>
+      <div class="timing-grid">
+        <div class="timing-card"><span class="timing-badge">0–15 min</span><div>Kompendium zasad pisowni Celownika (rzeczownik, przymiotnik, zaimki) + 7 przypadków.</div></div>
+        <div class="timing-card"><span class="timing-badge">15–35 min</span><div>Ćwiczenie 4: interaktywna tabela końcówek Celownika l. poj. (30 słów + wyjątki).</div></div>
+        <div class="timing-card"><span class="timing-badge">35–55 min</span><div>Ćwiczenie 10a: tekst z lukami „Kto komu pierwszy podaje rękę?” (etykieta w praktyce).</div></div>
+        <div class="timing-card"><span class="timing-badge">55–72 min</span><div>Ćwiczenie 3: Miejscownik (w, na, o, po, przy) oraz miks 7 przypadków w l. poj. i l. mn.</div></div>
+        <div class="timing-card"><span class="timing-badge">72–90 min</span><div>Rozmowa B1 (etykieta, relacje, podziękowania) + notatnik trenera i refleksja.</div></div>
+      </div>
+    </div>
+
+    <!-- 1. SZCZEGÓŁOWE ZASADY PISOWNI CELOWNIKA I 7 PRZYPADKÓW -->
+    <section class="stage">
+      <h2>1. Zasady pisowni i odmiany w Celowniku (komu? czemu?) + przegląd 7 przypadków [15 min]</h2>
+      <blockquote>
+        „Przyjrzyjmy się <strong>naszej etykiecie</strong>. Kobieta jako pierwsza podaje rękę <strong>mężczyźnie</strong>, osoba starsza — <strong>osobie młodszej</strong>, a dyrektor — <strong>zwykłemu pracownikowi</strong>.”
+      </blockquote>
+
+      <div class="compact-note">
+        <h3>Krótka zasada: różnica między <code>-owi</code> a <code>-u</code> w rodzaju męskim (oraz wymiany i zaimki)</h3>
+        <ul class="compact-list">
+          <li><strong><code>-owi</code> vs <code>-u</code> w rodzaju męskim:</strong> <strong><code>-owi</code></strong> to główna, produktywna końcówka większości rzeczowników męskich (<em>studentowi, profesorowi, gościowi, kierownikowi, klientowi</em>; z wypadającym <em>-e-</em>: <em>uczniowi, ministrowi</em>). Końcówka <strong><code>-u</code></strong> zachowała się w zamkniętej grupie częstych/dawnych słów: pokrewieństwo i zwroty (<em>panu, bratu, ojcu, chłopcu, księdzu</em>), zwierzęta i istoty (<em>psu, kotu, lwu, diabłu</em>) oraz <em>Bogu, światu</em>; w części słów spotyka się warianty (<em>orłu / orłowi, kwiatu / kwiatowi</em>). Męskie na <em>-a</em> odmieniają się jak r.ż. (<em>koledze, mężczyźnie, dentyście</em>).</li>
+          <li><strong>Pozostałe rodzaje i liczba mnoga:</strong> r.ż. bierze <strong><code>-e</code></strong> (po twardych z wymianą: <em>mamie, kobiecie, kulturze, Polsce</em>), <strong><code>-y</code></strong> (po stwardniałych: <em>młodzieży, róży, pracy</em>) lub <strong><code>-i</code></strong> (po miękkich i <em>-l</em>: <em>Eli, babci, miłości, Sylwii</em>); r.n. ma zawsze <strong><code>-u</code></strong> (<em>dziecku, oku, uchu, oknu, miastu, państwu</em>); l. mn. wszystkich rodzajów ma <strong><code>-om</code></strong> (<em>studentom, kobietom, dzieciom</em>).</li>
+          <li><strong>Przymiotniki i zaimki:</strong> przymiotniki w l. poj. mają <strong><code>-emu</code></strong> (r.m./n.: <em>starszemu panu, zwykłemu pracownikowi</em>) i <strong><code>-ej</code></strong> (r.ż.: <em>osobie młodszej, starszej pani, całej grupie</em>), a w l. mn. <strong><code>-ym / -im</code></strong>. Zaimki osobowe: <em>mi/mnie, ci/tobie, mu/jemu/niemu, jej/niej, nam, wam, im/nim</em> (krótkie bez akcentu i nie na początku zdania; z <em>n-</em> po przyimkach).</li>
+          <li><strong>Kiedy używamy Celownika:</strong> adresat i relacja (<em>podać rękę, przedstawić się, przyjrzeć się, pomagać, dziękować, ufać, radzić</em>), odczucia i zainteresowanie (<em>podoba mi się, smakuje ci, zależy mi</em>) oraz przyimki (<em>dzięki, przeciwko, ku</em>).</li>
+        </ul>
+      </div>
+
+      <div class="prefix-box">
+        <h3>Szczegółowa reguła pisowni Celownika liczby pojedynczej</h3>
+        <div class="prefix-grid">
+          <div class="prefix-card">
+            <strong>1. Rodzaj męski: <code>-owi</code> vs <code>-u</code></strong><br>
+            • <strong>Regularnie <code>-owi</code>:</strong> większość rzeczowników męskich (<em>studentowi, profesorowi, gościowi, kierownikowi, klientowi</em>).<br>
+            • <strong>Wypadające <code>-e-</code> przed <code>-owi</code>:</strong> <em>uczeń → uczniowi, minister → ministrowi</em>.<br>
+            • <strong>Wyjątki z końcówką <code>-u</code>:</strong> <em>Bogu, księdzu, panu, bratu, kotu, światu, ojcu, chłopcu, diabłu, psu, lwu</em>.<br>
+            • <strong>Wariantywne:</strong> <em>orłu / orłowi, osłu / osłowi, kwiatu / kwiatowi</em>.
+          </div>
+          <div class="prefix-card">
+            <strong>2. Rodzaj żeński (i r.m. na <code>-a</code>): <code>-e</code>, <code>-y</code>, <code>-i</code></strong><br>
+            • <strong><code>-e</code> po twardych + wymiana:</strong><br>
+              <em>b→bi</em> (osobie), <em>m→mi</em> (mamie), <em>n→ni</em> (żonie), <em>t→ci</em> (kobiecie), <em>r→rz</em> (kulturze), <em>k→c</em> (Polsce), <em>g→dz</em> (Oldze), <em>ł→l</em> (szkole), <em>d→dzi</em> (wodzie), <em>p→pi</em> (grupie), <em>z→ź</em> (mężczyźnie).<br>
+            • <strong><code>-y</code> po stwardniałych</strong> (<em>sz, ż, rz, cz, c, dz</em>): <em>młodzieży, Nataszy, róży, uczennicy, pracy, władzy</em>.<br>
+            • <strong><code>-i</code> po miękkich i po <code>-l</code>:</strong> <em>Eli, cioci, babci, miłości, Kasi, Sylwii</em> (podwójne <em>-ii</em> po spółgłosce!).
+          </div>
+          <div class="prefix-card">
+            <strong>3. Rodzaj nijaki i liczba mnoga</strong><br>
+            • <strong>Rodzaj nijaki l. poj. → zawsze <code>-u</code></strong> (bez wymian): <em>dziecku, oku, uchu, oknu, miastu, państwu</em>.<br>
+            • <strong>Wszystkie rodzaje w l. mn. → <code>-om</code>:</strong> <em>studentom, kobietom, dzieciom, ludziom, przyjaciołom</em>.<br>
+            • <strong>Przymiotniki i zaimki:</strong><br>
+              – r.m. i r.n. l. poj.: <strong><code>-emu</code></strong> (<em>dobremu, starszemu, naszemu</em>)<br>
+              – r.ż. l. poj.: <strong><code>-ej</code></strong> (<em>dobrej, młodszej, naszej</em>)<br>
+              – l. mn. (wszystkie rodzaje): <strong><code>-ym / -im</code></strong> (<em>dobrym, naszym</em>)
+          </div>
+          <div class="prefix-card">
+            <strong>4. Zaimki osobowe w Celowniku</strong><br>
+            • <strong>ja</strong> → <em>mi / mnie</em><br>
+            • <strong>ty</strong> → <em>ci / tobie</em><br>
+            • <strong>on, ono</strong> → <em>mu / jemu / niemu</em><br>
+            • <strong>ona</strong> → <em>jej / niej</em><br>
+            • <strong>my</strong> → <em>nam</em> | <strong>wy</strong> → <em>wam</em> | <strong>oni, one</strong> → <em>im / nim</em><br>
+            <em>Zasada:</em> krótkie (<em>mi, ci, mu</em>) nie stoją na początku zdania i nie mają akcentu; formy z <em>n-</em> (<em>niemu, niej, nim</em>) występują po przyimkach (<em>dzięki niemu</em>).
+          </div>
+        </div>
+      </div>
+
+      <h3>Szybka mapa wszystkich 7 przypadków (l. poj. i l. mn.)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>Przypadek</th>
+            <th>Liczba pojedyncza</th>
+            <th>Liczba mnoga</th>
+            <th>Główne użycie na poziomie B1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Mianownik</strong> (<em>Kto? Co?</em>)</td>
+            <td>r.m. <em>-Ø/-a</em>, r.ż. <em>-a/-i</em>, r.n. <em>-o/-e/-ę</em></td>
+            <td>r.mos. <em>-i/-y/-owie</em>, r.nmos. <em>-y/-i/-e/-a</em></td>
+            <td>Podmiot zdania; rzecz w konstrukcji <em>Podoba mi się <strong>ta książka</strong></em>.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Dopełniacz</strong> (<em>Kogo? Czego?</em>)</td>
+            <td>r.m. <em>-a/-u</em>, r.ż. <em>-y/-i</em>, r.n. <em>-a</em></td>
+            <td>r.m. <em>-ów/-y/-i</em>, r.ż./n. <em>-Ø</em></td>
+            <td>Negacja, ilość, przyimki: <em>do, z, od, bez, dla, obok, u, podczas</em>.</td>
+          </tr>
+          <tr class="focus-row">
+            <td><strong>3. Celownik ★</strong> (<em>Komu? Czemu?</em>)</td>
+            <td>r.m. <strong>-owi / -u</strong>, r.ż. <strong>-e / -y / -i</strong>, r.n. <strong>-u</strong></td>
+            <td>wszystkie rodzaje: <strong>-om</strong> (przym. <strong>-ym/-im</strong>)</td>
+            <td><em>podać rękę, przedstawić się, przyjrzeć się, dziękować, pomagać, podobać się, zależeć, dzięki</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Biernik</strong> (<em>Kogo? Co?</em>)</td>
+            <td>r.m. żyw. = D., r.m. nieżyw. = M., r.ż. <em>-ę</em>, r.n. = M.</td>
+            <td>r.mos. = D., r.nmos. = M.</td>
+            <td>Dopełnienie bliższe (<em>podawać rękę, znać, lubić</em>), przyimki: <em>na, przez, po, za</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Narzędnik</strong> (<em>Z kim? Z czym?</em>)</td>
+            <td>r.m./n. <em>-em/-iem</em>, r.ż. <em>-ą</em></td>
+            <td><em>-ami</em> (wyj. <em>ludźmi, dziećmi, przyjaciółmi</em>)</td>
+            <td>Zawód/rola po <em>być/zostać</em>, transport, przyimki: <em>z, przed, nad, pod, za, między</em>.</td>
+          </tr>
+          <tr class="focus-row">
+            <td><strong>6. Miejscownik ★</strong> (<em>O kim? O czym?</em>)</td>
+            <td>r.m./n. <strong>-e</strong> (wymiany!) / <strong>-u</strong>; r.ż. <strong>-e / -y / -i</strong></td>
+            <td>wszystkie rodzaje: <strong>-ach</strong> (wyj. <em>we Włoszech, w Niemczech</em>)</td>
+            <td><strong>Tylko z przyimkami:</strong> <em>w, na, o, po, przy</em> (lokalizacja, temat, czas).</td>
+          </tr>
+          <tr>
+            <td><strong>7. Wołacz</strong> (<em>O!</em>)</td>
+            <td>r.m. <em>-e/-u</em>, r.ż. <em>-o/-u</em></td>
+            <td>= Mianownik l. mn.</td>
+            <td>Zwroty bezpośrednie i korespondencja (<em>Szanowny Panie! Droga Kasiu!</em>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. ĆWICZENIE 4 Z PODRĘCZNIKA (TABELA CELOWNIKA) -->
+    <section class="stage">
+      <h2>2. Ćwiczenie 4: Uzupełnij tabelę Celownika liczby pojedynczej (<em>komu? czemu?</em>) [20 min]</h2>
+      <p>Wpisz poprawne formy Celownika zgodnie z zasadami pisowni i wymianami spółgłoskowymi.</p>
+
+      <h3>A. Rodzaj męski (słowa zakończone na spółgłoskę)</h3>
+      <div class="drill-grid">
+        <div class="drill-col">
+          <h4>Końcówka <code>-owi</code> (formy regularne)</h4>
+          <div class="example-chip">Przykład: student → studentowi</div>
+          <div class="word-row"><label>profesor –</label><input type="text" id="t4_0" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_0"></span></div>
+          <div class="word-row"><label>gość –</label><input type="text" id="t4_1" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_1"></span></div>
+          <div class="word-row"><label>uczeń –</label><input type="text" id="t4_2" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_2"></span></div>
+          <div class="word-row"><label>minister –</label><input type="text" id="t4_3" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_3"></span></div>
+        </div>
+
+        <div class="drill-col">
+          <h4>Końcówka <code>-u</code> (wyjątki — cz. 1)</h4>
+          <div class="example-chip">Bóg → Bogu, ksiądz → księdzu</div>
+          <div class="word-row"><label>pan –</label><input type="text" id="t4_4" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_4"></span></div>
+          <div class="word-row"><label>brat –</label><input type="text" id="t4_5" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_5"></span></div>
+          <div class="word-row"><label>kot –</label><input type="text" id="t4_6" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_6"></span></div>
+          <div class="word-row"><label>świat –</label><input type="text" id="t4_7" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_7"></span></div>
+        </div>
+
+        <div class="drill-col">
+          <h4>Końcówka <code>-u</code> (wyjątki — cz. 2)</h4>
+          <div class="example-chip">Przykład: ojciec → ojcu</div>
+          <div class="word-row"><label>chłopiec –</label><input type="text" id="t4_8" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_8"></span></div>
+          <div class="word-row"><label>diabeł –</label><input type="text" id="t4_9" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_9"></span></div>
+          <div class="word-row"><label>pies –</label><input type="text" id="t4_10" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_10"></span></div>
+          <div class="word-row"><label>lew –</label><input type="text" id="t4_11" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_11"></span></div>
+        </div>
+      </div>
+
+      <h3>B. Rodzaj żeński (i r.m. na <code>-a</code>) oraz rodzaj nijaki</h3>
+      <div class="drill-grid">
+        <div class="drill-col">
+          <h4>r.ż. <code>-e</code> (po twardych + wymiana)</h4>
+          <div class="example-chip">Przykład: osoba → osobie</div>
+          <div class="word-row"><label>mama –</label><input type="text" id="t4_12" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_12"></span></div>
+          <div class="word-row"><label>żona –</label><input type="text" id="t4_13" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_13"></span></div>
+          <div class="word-row"><label>kobieta –</label><input type="text" id="t4_14" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_14"></span></div>
+          <div class="word-row"><label>kultura –</label><input type="text" id="t4_15" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_15"></span></div>
+          <div class="word-row"><label>Polska –</label><input type="text" id="t4_16" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_16"></span></div>
+        </div>
+
+        <div class="drill-col">
+          <h4>r.ż. <code>-y</code> (po stwardniałych)</h4>
+          <div class="example-chip">Przykład: młodzież → młodzieży</div>
+          <div class="word-row"><label>Natasza –</label><input type="text" id="t4_17" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_17"></span></div>
+          <div class="word-row"><label>róża –</label><input type="text" id="t4_18" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_18"></span></div>
+          <div class="word-row"><label>uczennica –</label><input type="text" id="t4_19" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_19"></span></div>
+          <div class="word-row"><label>praca –</label><input type="text" id="t4_20" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_20"></span></div>
+          <div class="word-row"><label>władza –</label><input type="text" id="t4_21" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_21"></span></div>
+        </div>
+
+        <div class="drill-col">
+          <h4>r.ż. <code>-i</code> (po miękkich i po <code>-l</code>)</h4>
+          <div class="example-chip">Przykład: Ela → Eli</div>
+          <div class="word-row"><label>ciocia –</label><input type="text" id="t4_22" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_22"></span></div>
+          <div class="word-row"><label>babcia –</label><input type="text" id="t4_23" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_23"></span></div>
+          <div class="word-row"><label>miłość –</label><input type="text" id="t4_24" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_24"></span></div>
+          <div class="word-row"><label>Kasia –</label><input type="text" id="t4_25" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_25"></span></div>
+          <div class="word-row"><label>Sylwia –</label><input type="text" id="t4_26" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_26"></span></div>
+        </div>
+
+        <div class="drill-col">
+          <h4>Rodzaj nijaki <code>-u</code></h4>
+          <div class="example-chip">Przykład: dziecko → dziecku</div>
+          <div class="word-row"><label>oko –</label><input type="text" id="t4_27" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_27"></span></div>
+          <div class="word-row"><label>ucho –</label><input type="text" id="t4_28" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_28"></span></div>
+          <div class="word-row"><label>okno –</label><input type="text" id="t4_29" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_29"></span></div>
+          <div class="word-row"><label>miasto –</label><input type="text" id="t4_30" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_30"></span></div>
+          <div class="word-row"><label>państwo –</label><input type="text" id="t4_31" placeholder="wpisz formę..." /><span class="mini-status" id="st_t4_31"></span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-dark" onclick="checkTable4()">Sprawdź całą tabelę (Ćwiczenie 4)</button>
+      </div>
+      <div class="q-meta" style="margin-top:10px;">
+        <strong>Klucz do tabeli (Ćwiczenie 4):</strong> profesorowi, gościowi, uczniowi, ministrowi | panu, bratu, kotu, światu | chłopcu, diabłu, psu, lwu | mamie, żonie, kobiecie, kulturze, Polsce | Nataszy, róży, uczennicy, pracy, władzy | cioci, babci, miłości, Kasi, Sylwii | oku, uchu, oknu, miastu, państwu.
+      </div>
+    </section>
+
+    <!-- 3. ĆWICZENIE 10a (TEKST Z LUKAMI) -->
+    <section class="stage">
+      <h2>3. Ćwiczenie 10a: Kto komu pierwszy podaje rękę? Uzupełnij tekst [20 min]</h2>
+      <p>Wpisz słowa z nawiasów w odpowiedniej formie <strong>Celownika</strong> (<em>komu? czemu?</em>) zgodnie z przykładem.</p>
+
+      <div class="cloze-box">
+        Kto komu pierwszy podaje rękę? Przyjrzyjmy się <strong><em>naszej etykiecie</em></strong> <span class="cue">(nasza etykieta)⁰</span>.
+        Musimy pamiętać, że to kobieta jako pierwsza podaje rękę
+        <input type="text" class="inline-input" id="c10_0" placeholder="1..." /> <span class="cue">(mężczyzna)¹</span>.
+        Bardzo ważny jest też wiek – osoba starsza podaje rękę
+        <input type="text" class="inline-input" id="c10_1" placeholder="2..." /> <span class="cue">(osoba młodsza)²</span>.
+        Jeśli więc chłopak przedstawia się
+        <input type="text" class="inline-input" id="c10_2" placeholder="3..." /> <span class="cue">(babcia)³</span> swojej dziewczyny,
+        nie może jako pierwszy podawać ręki
+        <input type="text" class="inline-input" id="c10_3" placeholder="4..." /> <span class="cue">(starsza pani)⁴</span>.
+        Gdy mężczyzna przedstawia się
+        <input type="text" class="inline-input" id="c10_4" placeholder="5..." /> <span class="cue">(cała grupa)⁵</span> kobiet w różnym wieku,
+        musi się skierować w stronę najstarszej damy i czekać, aż ona poda mu dłoń.<br>
+        A co w sytuacji, gdy mężczyzna jest starszy od kobiety? Czy to pani ma podać dłoń
+        <input type="text" class="inline-input" id="c10_5" placeholder="6..." /> <span class="cue">(starszy pan)⁶</span> czy odwrotnie?
+        Musimy pamiętać, że wiek jest ważniejszy niż płeć, więc w tym wypadku to mężczyzna może pierwszy podać rękę
+        <input type="text" class="inline-input" id="c10_6" placeholder="7..." /> <span class="cue">(kobieta)⁷</span>,
+        ale będzie też elegancko, jeśli senior tylko się ukłoni i poczeka na gest damy.<br>
+        W życiu zawodowym kluczowa jest ranga. To oczywiste, że dyrektor podaje dłoń
+        <input type="text" class="inline-input" id="c10_7" placeholder="8..." /> <span class="cue">(zwykły pracownik)⁸</span>.
+        A gdy do gabinetu szefa wchodzi kierownik z asystentką, szef najpierw podaje rękę
+        <input type="text" class="inline-input" id="c10_8" placeholder="9..." /> <span class="cue">(kierownik)⁹</span>, a potem –
+        <input type="text" class="inline-input" id="c10_9" placeholder="10..." /> <span class="cue">(asystentka)¹⁰</span>.<br>
+        Jak się zachować, gdy organizujemy przyjęcie w swoim domu? Pamiętajmy, że to gospodarz pierwszy podaje dłoń
+        <input type="text" class="inline-input" id="c10_10" placeholder="11..." /> <span class="cue">(gość)¹¹</span>.
+        Podobnie w sytuacji zawodowej – biznesmen w swoim biurze może pierwszy podać dłoń
+        <input type="text" class="inline-input" id="c10_11" placeholder="12..." /> <span class="cue">(klient)¹²</span>.
+        Jeśli jednak gościem czy klientem jest bardzo ważna osoba, możemy się tylko ukłonić i poczekać na gest drugiej strony.
+      </div>
+
+      <div>
+        <button type="button" class="btn-dark" onclick="checkCloze10()">Sprawdź tekst (Ćwiczenie 10a)</button>
+      </div>
+      <div class="q-meta" style="margin-top:10px;">
+        <strong>Klucz (1–12):</strong> (1) mężczyźnie, (2) osobie młodszej, (3) babci, (4) starszej pani, (5) całej grupie, (6) starszemu panu, (7) kobiecie, (8) zwykłemu pracownikowi, (9) kierownikowi, (10) asystentce, (11) gościowi, (12) klientowi.
+      </div>
+    </section>
+
+    <!-- 4. UTRWALENIE MIEJSCOWNIKA I 7 PRZYPADKÓW (L. POJ. I L. MN.) -->
+    <section class="stage">
+      <h2>4. Utrwalenie B1: Miejscownik (w, na, o, po, przy) i wszystkie 7 przypadków w l. poj. i l. mn. [17 min]</h2>
+
+      <div class="q-card" id="card_ext_0">
+        <div class="q-top"><span class="q-label">Zadanie 1 — Miejscownik l. poj. i l. mn. (w, na, przy)</span><span class="q-status" id="st_ext_0"></span></div>
+        <div class="q-prompt">Spotkanie biznesowe odbędzie się w __________ (nasze biuro) przy __________ (główna ulica), a goście z zagranicy mieszkają w __________ (dobre hotele).</div>
+        <div class="q-row">
+          <input type="text" id="in_ext_0" placeholder="Wpisz 3 formy oddzielone przecinkami..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkExt(0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_ext_0"></div>
+        <div class="q-meta"><div><strong>Podpowiedź:</strong> <em>biuro → biurze</em> (r→rz); <em>ulica → ulicy</em> (po c → -y); <em>hotele → hotelach</em> (l. mn. -ach).</div><div><strong>Klucz:</strong> naszym biurze, głównej ulicy, dobrych hotelach</div></div>
+      </div>
+
+      <div class="q-card" id="card_ext_1">
+        <div class="q-top"><span class="q-label">Zadanie 2 — Miejscownik po przyimkach „o” i „po”</span><span class="q-status" id="st_ext_1"></span></div>
+        <div class="q-prompt">Po __________ (oficjalna konferencja) rozmawialiśmy o __________ (różnice kulturowe) w __________ (Polska) i we __________ (Włochy).</div>
+        <div class="q-row">
+          <input type="text" id="in_ext_1" placeholder="Wpisz 4 formy oddzielone przecinkami..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkExt(1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_ext_1"></div>
+        <div class="q-meta"><div><strong>Podpowiedź:</strong> <em>konferencji</em> (po -j → -i); <em>różnicach kulturowych</em> (l. mn.); <em>Polsce</em> (k→c); wyjątek <em>Włoszech</em>.</div><div><strong>Klucz:</strong> oficjalnej konferencji, różnicach kulturowych, Polsce, Włoszech</div></div>
+      </div>
+
+      <div class="q-card" id="card_ext_2">
+        <div class="q-top"><span class="q-label">Zadanie 3 — Celownik l. mn. + zaimki osobowe</span><span class="q-status" id="st_ext_2"></span></div>
+        <div class="q-prompt">Czy __________ (ty — forma krótka) podoba się ten pomysł? Przekażę __________ (oni — forma nieakcentowana) wszystkie szczegóły oraz podziękuję __________ (nasi partnerzy) za współpracę.</div>
+        <div class="q-row">
+          <input type="text" id="in_ext_2" placeholder="Wpisz 3 formy oddzielone przecinkami..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkExt(2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_ext_2"></div>
+        <div class="q-meta"><div><strong>Podpowiedź:</strong> <em>ci</em> (krótka forma po <em>Czy</em>); <em>im</em>; <em>naszym partnerom</em> (Celownik l. mn. na -om).</div><div><strong>Klucz:</strong> ci, im, naszym partnerom</div></div>
+      </div>
+
+      <div class="q-card" id="card_ext_3">
+        <div class="q-top"><span class="q-label">Zadanie 4 — Synteza: Dopełniacz, Biernik, Narzędnik i Wołacz</span><span class="q-status" id="st_ext_3"></span></div>
+        <div class="q-prompt">__________ (Szanowna Pani Profesor! — W.), nie mam jeszcze __________ (nowy harmonogram — D.), ale rozmawiałam o tym z __________ (moi koledzy — N.) i przygotowujemy __________ (prezentacja — B.).</div>
+        <div class="q-row">
+          <input type="text" id="in_ext_3" placeholder="Wpisz 4 formy oddzielone przecinkami..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkExt(3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="auto_hint_ext_3"></div>
+        <div class="q-meta"><div><strong>Podpowiedź:</strong> W. <em>Szanowna Pani Profesor</em>; D. po negacji <em>nowego harmonogramu</em>; N. l. mn. <em>moimi kolegami</em>; B. <em>prezentację</em>.</div><div><strong>Klucz:</strong> Szanowna Pani Profesor, nowego harmonogramu, moimi kolegami, prezentację</div></div>
+      </div>
+    </section>
+
+    <!-- 5. ROZMOWA I REFLEKSJA -->
+    <section class="stage">
+      <h2>5. Rozmowa B1 (Gramatyka z kulturą) i refleksja po lekcji [18 min]</h2>
+
+      <div class="role-card">
+        <div class="role-header">
+          <span class="role-tag">Zadanie ustne 1 — Etykieta w Polsce i w Twoim kraju (6 min)</span>
+          <span>Kto komu podaje rękę? Kto komu ustępuje miejsca?</span>
+        </div>
+        <p style="margin:0;">Porównaj zasady etykiety z tekstu 10a ze zwyczajami w swoim kraju. Kto komu pierwszy podaje rękę w sytuacjach towarzyskich i zawodowych? Komu ustępujemy miejsca w autobusie lub tramwaju?</p>
+      </div>
+
+      <div class="role-card">
+        <div class="role-header">
+          <span class="role-tag">Zadanie ustne 2 — Opinie, gusta i wdzięczność (6 min)</span>
+          <span>Co komu się podoba i komu za co dziękujemy?</span>
+        </div>
+        <p style="margin:0;">Opowiedz, jakie elementy polskiej kultury lub kuchni najbardziej podobają się <strong>tobie</strong>, a co spodobało się <strong>twoim znajomym lub rodzinie</strong>. Komu i za co chciałabyś dziś podziękować?</p>
+      </div>
+
+      <div class="feedback-panel">
+        <h3>📝 Notatnik Trenera (uwagi na żywo podczas lekcji)</h3>
+        <div class="quick-feedback-btns">
+          <button type="button" class="tag-btn" onclick="addNote('+ Świetne opanowanie wyjątków Celownika (-u: panu, bratu, psu, ojcu)')">+ Wyjątki Celownika OK</button>
+          <button type="button" class="tag-btn" onclick="addNote('+ Poprawne wymiany spółgłoskowe w r.ż. (k→c, r→rz, t→ci)')">+ Wymiany r.ż. OK</button>
+          <button type="button" class="tag-btn" onclick="addNote('⚠️ Wypadające -e- (uczeń → uczniowi, pies → psu, minister → ministrowi)')">⚠️ Wypadające -e-</button>
+          <button type="button" class="tag-btn" onclick="addNote('⚠️ Odmiana przymiotników w Celowniku (-emu w r.m./n., -ej w r.ż.)')">⚠️ Przymiotnik w C.</button>
+          <button type="button" class="tag-btn" onclick="addNote('💡 Miejscownik: pamiętaj o wymianach przy -e i końcówce -ach w l. mn.')">💡 Miejscownik B1</button>
+        </div>
+        <textarea id="liveFeedbackArea" placeholder="Zapisz uwagi, poprawki i mocne zdania ucznia..."></textarea>
+      </div>
+
+      <div class="reflection-grid">
+        <div class="reflection-card">
+          <label>Co dziś poszło najsprawniej?</label>
+          <textarea id="refl_good" placeholder="Np. Rozróżnienie -owi i -u w Celowniku, tekst 10a..."></textarea>
+        </div>
+        <div class="reflection-card">
+          <label>Które formy warto jeszcze powtórzyć?</label>
+          <textarea id="refl_repeat" placeholder="Np. Wyrazy z wypadającym -e- (diabłu, lwu, uczniowi)..."></textarea>
+        </div>
+        <div class="reflection-card">
+          <label>Praca domowa / kolejny krok</label>
+          <textarea id="refl_hw" placeholder="Np. Ułożyć 6 własnych zdań o etykiecie z Celownikiem i Miejscownikiem..."></textarea>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div id="scoreSummary">Wynik ćwiczeń: 0 / 48</div>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie ćwiczenia</button>
+    </div>
+  </div>
+
+  <script>
+    const T4_ANSWERS = [
+      ["profesorowi"],
+      ["gościowi", "gosciowi"],
+      ["uczniowi"],
+      ["ministrowi"],
+      ["panu"],
+      ["bratu"],
+      ["kotu"],
+      ["światu", "swiatu"],
+      ["chłopcu", "chlopcu"],
+      ["diabłu", "diablu"],
+      ["psu"],
+      ["lwu"],
+      ["mamie"],
+      ["żonie", "zonie"],
+      ["kobiecie"],
+      ["kulturze"],
+      ["polsce"],
+      ["nataszy"],
+      ["róży", "rozy"],
+      ["uczennicy"],
+      ["pracy"],
+      ["władzy", "wladzy"],
+      ["cioci"],
+      ["babci"],
+      ["miłości", "milosci"],
+      ["kasi"],
+      ["sylwii"],
+      ["oku", "oczku"],
+      ["uchu", "uszku"],
+      ["oknu"],
+      ["miastu"],
+      ["państwu", "panstwu"]
+    ];
+
+    const C10_ANSWERS = [
+      ["mężczyźnie", "mezczyznie"],
+      ["osobie młodszej", "osobie mlodszej"],
+      ["babci"],
+      ["starszej pani"],
+      ["całej grupie", "calej grupie"],
+      ["starszemu panu"],
+      ["kobiecie"],
+      ["zwykłemu pracownikowi", "zwyklemu pracownikowi"],
+      ["kierownikowi"],
+      ["asystentce"],
+      ["gościowi", "gosciowi"],
+      ["klientowi"]
+    ];
+
+    const EXT_ANSWERS = [
+      ["naszym biurze, głównej ulicy, dobrych hotelach", "naszym biurze, glownej ulicy, dobrych hotelach"],
+      ["oficjalnej konferencji, różnicach kulturowych, polsce, włoszech", "oficjalnej konferencji, roznicach kulturowych, polsce, wloszech"],
+      ["ci, im, naszym partnerom"],
+      ["szanowna pani profesor, nowego harmonogramu, moimi kolegami, prezentację", "szanowna pani profesor, nowego harmonogramu, moimi kolegami, prezentacje"]
+    ];
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ");
+    }
+
+    function checkTable4() {
+      T4_ANSWERS.forEach((valid, idx) => {
+        const inp = document.getElementById(`t4_${idx}`);
+        const st = document.getElementById(`st_t4_${idx}`);
+        const val = norm(inp.value);
+        inp.classList.remove("ok", "err");
+        st.textContent = "";
+        if (!val) return;
+        if (valid.map(norm).includes(val)) {
+          inp.classList.add("ok");
+          st.textContent = "✓";
+          st.style.color = "#2e8540";
+        } else {
+          inp.classList.add("err");
+          st.textContent = "✕";
+          st.style.color = "#c62828";
+        }
+      });
+      updateSummary();
+    }
+
+    function checkCloze10() {
+      C10_ANSWERS.forEach((valid, idx) => {
+        const inp = document.getElementById(`c10_${idx}`);
+        const val = norm(inp.value);
+        inp.classList.remove("ok", "err");
+        if (!val) return;
+        if (valid.map(norm).includes(val)) {
+          inp.classList.add("ok");
+        } else {
+          inp.classList.add("err");
+        }
+      });
+      updateSummary();
+    }
+
+    function checkExt(idx) {
+      const inp = document.getElementById(`in_ext_${idx}`);
+      const card = document.getElementById(`card_ext_${idx}`);
+      const st = document.getElementById(`st_ext_${idx}`);
+      const hint = document.getElementById(`auto_hint_ext_${idx}`);
+      const val = norm(inp.value);
+      const valid = EXT_ANSWERS[idx].map(norm);
+
+      card.classList.remove("ok", "err");
+      inp.classList.remove("ok", "err");
+      hint.classList.remove("visible");
+      hint.textContent = "";
+
+      if (!val) {
+        st.textContent = "";
+        updateSummary();
+        return;
+      }
+
+      if (valid.includes(val)) {
+        card.classList.add("ok");
+        inp.classList.add("ok");
+        st.textContent = "✓";
+      } else {
+        card.classList.add("err");
+        inp.classList.add("err");
+        st.textContent = "✕";
+        hint.textContent = `Sprawdź końcówki (poprawnie: ${EXT_ANSWERS[idx][0]}).`;
+        hint.classList.add("visible");
+      }
+      updateSummary();
+    }
+
+    function checkAll() {
+      checkTable4();
+      checkCloze10();
+      EXT_ANSWERS.forEach((_, i) => checkExt(i));
+    }
+
+    function fillAllCorrect() {
+      T4_ANSWERS.forEach((arr, idx) => {
+        document.getElementById(`t4_${idx}`).value = arr[0];
+      });
+      C10_ANSWERS.forEach((arr, idx) => {
+        document.getElementById(`c10_${idx}`).value = arr[0];
+      });
+      EXT_ANSWERS.forEach((arr, idx) => {
+        const displayVal = idx === 3
+          ? "Szanowna Pani Profesor, nowego harmonogramu, moimi kolegami, prezentację"
+          : idx === 1
+          ? "oficjalnej konferencji, różnicach kulturowych, Polsce, Włoszech"
+          : arr[0];
+        document.getElementById(`in_ext_${idx}`).value = displayVal;
+      });
+      document.body.classList.add("show-keys");
+      checkAll();
+    }
+
+    function updateSummary() {
+      let ok = 0;
+      const total = T4_ANSWERS.length + C10_ANSWERS.length + EXT_ANSWERS.length;
+      T4_ANSWERS.forEach((_, idx) => {
+        if (document.getElementById(`t4_${idx}`).classList.contains("ok")) ok++;
+      });
+      C10_ANSWERS.forEach((_, idx) => {
+        if (document.getElementById(`c10_${idx}`).classList.contains("ok")) ok++;
+      });
+      EXT_ANSWERS.forEach((_, idx) => {
+        if (document.getElementById(`card_ext_${idx}`).classList.contains("ok")) ok++;
+      });
+      document.getElementById("scoreSummary").textContent = `Wynik ćwiczeń: ${ok} / ${total}`;
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function resetLesson() {
+      document.querySelectorAll("input[type='text'], textarea").forEach(el => {
+        el.value = "";
+        el.classList.remove("ok", "err");
+      });
+      document.querySelectorAll(".q-card").forEach(c => c.classList.remove("ok", "err"));
+      document.querySelectorAll(".q-status, .mini-status, .auto-hint").forEach(el => {
+        el.textContent = "";
+        el.classList.remove("visible");
+      });
+      updateSummary();
+    }
+
+    function addNote(text) {
+      const area = document.getElementById("liveFeedbackArea");
+      area.value = area.value.trim() ? area.value + "\n" + text : text;
+    }
+
+    updateSummary();
+  </script>
+</body>
+</html>
