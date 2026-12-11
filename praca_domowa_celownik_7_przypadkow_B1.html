@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praca domowa (Poziom B1): Celownik (Komu? Czemu?) oraz 7 przypadków w języku polskim</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+      --warn-bg: #fff8e6;
+      --warn-bd: #b45309;
+      --purple-bg: #f3e8ff;
+      --purple-bd: #7e22ce;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1000px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.54rem; line-height: 1.3; color: #0f172a; }
+    h2 { margin: 0 0 10px; font-size: 1.22rem; color: var(--accent); line-height: 1.35; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .pill-purple { background: var(--purple-bg); color: var(--purple-bd); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .cheat-card {
+      background: #f8faff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .cheat-card strong { color: var(--accent); }
+
+    .cases-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .case-pill {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      border-left: 3px solid var(--warn-bd);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; margin-bottom: 12px; background: #fff; }
+    .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .q-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .q-status { font-size: 0.92rem; font-weight: 700; }
+    .q-prompt { font-weight: 500; margin-bottom: 10px; }
+    .q-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"] {
+      flex: 1 1 260px;
+      padding: 9px 13px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      background: #fff;
+    }
+    input.ok, .inline-input.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: #14532d; }
+    input.err, .inline-input.err { background: var(--err-bg); border-color: var(--err-bd); color: #7f1d1d; }
+
+    .cloze-box {
+      background: #f8faff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #6b46c1;
+      border-radius: 0 12px 12px 0;
+      padding: 18px 22px;
+      margin: 12px 0 16px;
+      font-size: 0.98rem;
+      line-height: 2.15;
+    }
+    .inline-input {
+      width: 195px;
+      padding: 4px 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: #ffffff;
+      margin: 0 3px;
+    }
+    .cue { color: var(--muted); font-size: 0.87rem; font-style: italic; }
+
+    button { border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-soft:hover { background: #dce4f0; }
+    .btn-dark { background: #161d26; color: #fff; }
+    .btn-dark:hover { background: #263342; }
+
+    .auto-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(198, 40, 40, 0.08);
+      border-left: 3px solid var(--err-bd);
+      color: #6f1616;
+      font-size: 0.92rem;
+    }
+    .auto-hint.visible { display: block; }
+    .q-meta { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, 0.14); font-size: 0.9rem; color: var(--muted); }
+    body.show-keys .q-meta { display: block; }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px 14px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
+      margin-top: 8px;
+    }
+    .writing-tips {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 1000px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Praca domowa (Poziom B1): Celownik (<em>Komu? Czemu?</em>) oraz 7 przypadków w języku polskim</h1>
+      <div class="meta-line">
+        <span class="pill">Poziom B1 • Czas pracy: ok. 40–50 min</span>
+        <span class="pill-purple">5 zadań: końcówki Celownika + przyimki i czasowniki + tekst z lukami (7 przypadków) + korekta błędów + wypowiedź pisemna</span>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze i podpowiedzi</button>
+        <button type="button" class="btn-primary" onclick="fillAllCorrect()">Wypełnij poprawne odpowiedzi (klucz)</button>
+        <button type="button" class="btn-soft" onclick="resetHomework()">Wyczyść formularze</button>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <strong>Celownik — Liczba pojedyncza (Komu? Czemu?):</strong><br>
+          • <strong>M / N:</strong> <strong>-owi</strong> (<em>bratu, studentowi, psu, ojcu, kotu, panu, dziecku</em> — wyjątki na <strong>-u</strong>!)<br>
+          • <strong>Ż:</strong> <strong>-e</strong> (po twardej, z wymianą: <em>mamie, siostrze, Polsce, koleżance, drodze</em>) lub <strong>-i / -y</strong> (po miękkiej / stwardniałej: <em>pani, babci, nocy</em>)<br>
+          • <strong>Przymiotnik:</strong> <strong>-emu</strong> (M/N) / <strong>-ej</strong> (Ż)
+        </div>
+        <div class="cheat-card">
+          <strong>Celownik — Liczba mnoga i zaimki:</strong><br>
+          • <strong>Wszystkie rodzaje (l. mn.):</strong> <strong>-om</strong> (<em>studentom, kobietom, dzieciom, ludziom</em>)<br>
+          • <strong>Przymiotnik (l. mn.):</strong> <strong>-ym / -im</strong> (<em>dobrym, polskim</em>)<br>
+          • <strong>Zaimki:</strong> <em>mi / mnie, ci / tobie, mu / jemu, jej, nam, wam, im</em><br>
+          • <strong>Przyimki z Celownikiem:</strong> <em>dzięki, przeciwko, wbrew, ku</em>
+        </div>
+      </div>
+
+      <div class="cases-strip">
+        <div class="case-pill"><strong>1. Mianownik</strong><br>Kto? Co?</div>
+        <div class="case-pill"><strong>2. Dopełniacz</strong><br>Kogo? Czego? (nie ma, do, z, od, bez, dla)</div>
+        <div class="case-pill"><strong>3. Celownik</strong><br>Komu? Czemu? (pomagam, ufam, dzięki)</div>
+        <div class="case-pill"><strong>4. Biernik</strong><br>Kogo? Co? (mam, widzę, na, przez)</div>
+        <div class="case-pill"><strong>5. Narzędnik</strong><br>Z kim? Z czym? (jestem, interesuję się)</div>
+        <div class="case-pill"><strong>6. Miejscownik</strong><br>O kim? O czym? (w, na, przy, po, o)</div>
+        <div class="case-pill"><strong>7. Wołacz</strong><br>O! (zwrot do osoby: <em>Marku! Pani Anno!</em>)</div>
+      </div>
+    </div>
+
+    <!-- ZADANIE 1 -->
+    <section class="stage">
+      <h2>Zadanie 1. Celownik (<em>Komu? Czemu?</em>) — formy rzeczowników, przymiotników i zaimków</h2>
+      <p>Uzupełnij zdania poprawną formą w <strong>Celowniku</strong> (uwaga na wyjątki na <em>-u</em> w rodzaju męskim oraz na wymiany spółgłoskowe w rodzaju żeńskim!).</p>
+
+      <div class="q-card" id="card_z1_0">
+        <div class="q-top"><span class="q-label">1.1 (r. męski — końcówka -owi vs -u)</span><span class="q-status" id="st_z1_0"></span></div>
+        <div class="q-prompt">Muszę kupić prezent __________ (mój młodszy brat) oraz __________ (nasz nowy dyrektor).</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_0" placeholder="Wpisz obie frazy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_0"></div>
+        <div class="q-meta"><strong>Klucz:</strong> mojemu młodszemu bratu, naszemu nowemu dyrektorowi (<em>brat</em> to wyjątek z końcówką <strong>-u</strong>, <em>dyrektor</em> ma regularne <strong>-owi</strong>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_1">
+        <div class="q-top"><span class="q-label">1.2 (r. żeński — wymiany spółgłoskowe)</span><span class="q-status" id="st_z1_1"></span></div>
+        <div class="q-prompt">Wczoraj wysłałam długiego maila __________ (moja starsza siostra) i __________ (nasza koleżanka z pracy).</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_1" placeholder="Wpisz obie frazy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_1"></div>
+        <div class="q-meta"><strong>Klucz:</strong> mojej starszej siostrze, naszej koleżance (wymiany: <em>r → rz</em> w <em>siostrze</em>; <em>k → c</em> w <em>koleżance</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_2">
+        <div class="q-top"><span class="q-label">1.3 (liczba mnoga — wszystkie rodzaje)</span><span class="q-status" id="st_z1_2"></span></div>
+        <div class="q-prompt">Dobra organizacja czasu pomaga __________ (wszyscy studenci) oraz __________ (małe dzieci).</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_2" placeholder="Wpisz obie frazy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_2"></div>
+        <div class="q-meta"><strong>Klucz:</strong> wszystkim studentom, małym dzieciom (w liczbie mnogiej Celownik zawsze kończy się na <strong>-om</strong>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_3">
+        <div class="q-top"><span class="q-label">1.4 (zaimki osobowe w Celowniku)</span><span class="q-status" id="st_z1_3"></span></div>
+        <div class="q-prompt">Nie martw się, chętnie __________ (ty) pomogę, a potem opowiem __________ (oni) o naszym projekcie.</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_3" placeholder="Wpisz 2 zaimki oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_3"></div>
+        <div class="q-meta"><strong>Klucz:</strong> ci, im (w środku zdania używamy formy krótkiej <em>ci</em>; od <em>oni/one</em> Celownik to <em>im</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_4">
+        <div class="q-top"><span class="q-label">1.5 (przyimki wymagające Celownika)</span><span class="q-status" id="st_z1_4"></span></div>
+        <div class="q-prompt">Dzięki __________ (ciężka praca) i wbrew __________ (zła pogoda) zdążyliśmy na czas.</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_4" placeholder="Wpisz obie frazy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 4)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_4"></div>
+        <div class="q-meta"><strong>Klucz:</strong> ciężkiej pracy, złej pogodzie (przyimki <em>dzięki</em> i <em>wbrew</em> łączą się z Celownikiem; <em>d → dz</em> w <em>pogodzie</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_5">
+        <div class="q-top"><span class="q-label">1.6 (konstrukcje bezosobowe: jest mi..., chce się...)</span><span class="q-status" id="st_z1_5"></span></div>
+        <div class="q-prompt">__________ (Moja babcia) często jest zimno wieczorami, więc kupiliśmy __________ (ona) ciepły koc.</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_5" placeholder="Wpisz obie formy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 5)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_5"></div>
+        <div class="q-meta"><strong>Klucz:</strong> Mojej babci, jej (rzeczowniki na <em>-cia</em> przyjmują w Celowniku końcówkę <strong>-i</strong>: <em>babci</em>; zaimek <em>ona → jej</em>).</div>
+      </div>
+    </section>
+
+    <!-- ZADANIE 2 -->
+    <section class="stage">
+      <h2>Zadanie 2. Powtórka 7 przypadków — dopasuj odpowiedni przypadek do kontekstu</h2>
+      <p>Uzupełnij luki poprawną formą wyrazów w nawiasie, zwracając uwagę na czasownik lub przyimek, który narzuca przypadek.</p>
+
+      <div class="q-card" id="card_z2_0">
+        <div class="q-top"><span class="q-label">2.1 (Dopełniacz po przeczeniu / przyimku)</span><span class="q-status" id="st_z2_0"></span></div>
+        <div class="q-prompt">Niestety nie mamy dzisiaj __________ (wolny czas), ponieważ wracamy z __________ (ważne spotkanie).</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_0" placeholder="Wpisz obie formy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_0"></div>
+        <div class="q-meta"><strong>Klucz:</strong> wolnego czasu, ważnego spotkania (Dopełniacz po <em>nie mamy</em> oraz po przyimku <em>z</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_1">
+        <div class="q-top"><span class="q-label">2.2 (Narzędnik — zawód, rola, zainteresowania)</span><span class="q-status" id="st_z2_1"></span></div>
+        <div class="q-prompt">Mój przyjaciel jest __________ (doświadczony analityk) i interesuje się __________ (sztuczna inteligencja).</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_1" placeholder="Wpisz obie formy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_1"></div>
+        <div class="q-meta"><strong>Klucz:</strong> doświadczonym analitykiem, sztuczną inteligencją (Narzędnik po <em>być</em> i <em>interesować się</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_2">
+        <div class="q-top"><span class="q-label">2.3 (Miejscownik — miejsce i temat rozmowy)</span><span class="q-status" id="st_z2_2"></span></div>
+        <div class="q-prompt">Rozmawialiśmy wczoraj o __________ (nasza przyszła podróż) po __________ (południowa Polska).</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_2" placeholder="Wpisz obie formy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_2"></div>
+        <div class="q-meta"><strong>Klucz:</strong> naszej przyszłej podróży, południowej Polsce (Miejscownik po <em>o</em> i <em>po</em>; <em>k → c</em> w <em>Polsce</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_3">
+        <div class="q-top"><span class="q-label">2.4 (Biernik vs Celownik w jednym zdaniu)</span><span class="q-status" id="st_z2_3"></span></div>
+        <div class="q-prompt">Przekazałam __________ (ważny dokument — Biernik) __________ (nowy klient — Celownik).</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_3" placeholder="Wpisz obie formy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_3"></div>
+        <div class="q-meta"><strong>Klucz:</strong> ważny dokument, nowemu klientowi (Biernik nieżywotny = Mianownik; Celownik <em>komu?</em> → <em>-owi</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_4">
+        <div class="q-top"><span class="q-label">2.5 (Wołacz — oficjalny i nieoficjalny zwrot)</span><span class="q-status" id="st_z2_4"></span></div>
+        <div class="q-prompt">Dzień dobry, __________ (Pani Profesor)! Czy może mi Pani pomóc? / Cześć, __________ (Kasia)!</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_4" placeholder="Wpisz obie formy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 4)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_4"></div>
+        <div class="q-meta"><strong>Klucz:</strong> Pani Profesor, Kasiu (tytuły z <em>Pani</em> w Wołaczu zostają w formie mianownikowej; zdrobnienia na <em>-ia</em> mają końcówkę <strong>-u</strong>: <em>Kasiu</em>).</div>
+      </div>
+    </section>
+
+    <!-- ZADANIE 3 -->
+    <section class="stage">
+      <h2>Zadanie 3. Tekst z lukami: <em>Wspólny projekt na uczelni</em> (wszystkie 7 przypadków)</h2>
+      <p>Uzupełnij tekst odpowiednimi formami gramatycznymi (numer w nawiasie wskazuje przypadek: 1–M, 2–D, 3–C, 4–B, 5–N, 6–Msc, 7–W).</p>
+
+      <div class="cloze-box">
+        „Cześć, <input type="text" class="inline-input" id="c3_0" placeholder="1..." /> <span class="cue">(Piotr — 7. W)¹</span>! Piszę do Ciebie w sprawie
+        <input type="text" class="inline-input" id="c3_1" placeholder="2..." /> <span class="cue">(nasza prezentacja — 2. D)₂</span> z ekonomii.
+        Wczoraj pokazałam slajdy <input type="text" class="inline-input" id="c3_2" placeholder="3..." /> <span class="cue">(nasz wykładowca — 3. C)³</span>
+        i bardzo <input type="text" class="inline-input" id="c3_3" placeholder="4..." /> <span class="cue">(on — 3. C, zaimek)⁴</span> się spodobały!
+        Powiedział, że mamy świetny pomysł, ale brakuje jeszcze
+        <input type="text" class="inline-input" id="c3_4" placeholder="5..." /> <span class="cue">(jeden wykres — 2. D)⁵</span> na końcu.
+        Czy możesz dzisiaj wieczorem przygotować <input type="text" class="inline-input" id="c3_5" placeholder="6..." /> <span class="cue">(ta tabela — 4. B)⁶</span>?
+        Dzięki <input type="text" class="inline-input" id="c3_6" placeholder="7..." /> <span class="cue">(twoja pomoc — 3. C)⁷</span> na pewno dostaniemy piątkę.
+        Spotkajmy się jutro o 10:00 przed <input type="text" class="inline-input" id="c3_7" placeholder="8..." /> <span class="cue">(główna biblioteka — 5. N)⁸</span>
+        i porozmawiajmy o <input type="text" class="inline-input" id="c3_8" placeholder="9..." /> <span class="cue">(ostatnie szczegóły — 6. Msc)⁹</span>.”
+      </div>
+
+      <div>
+        <button type="button" class="btn-dark" onclick="checkCloze3()">Sprawdź tekst (Zadanie 3)</button>
+      </div>
+      <div class="q-meta" style="margin-top:10px;">
+        <strong>Klucz (1–9):</strong> (1) Piotrze, (2) naszej prezentacji, (3) naszemu wykładowcy, (4) mu, (5) jednego wykresu, (6) tę tabelę, (7) twojej pomocy, (8) główną biblioteką, (9) ostatnich szczegółach.
+      </div>
+    </section>
+
+    <!-- ZADANIE 4 -->
+    <section class="stage">
+      <h2>Zadanie 4. Znajdź i popraw błąd w Celowniku (korekta zdań B1)</h2>
+      <p>W każdym zdaniu znajduje się <strong>jeden błąd</strong> w formie Celownika. Napisz poprawną formę błędnego wyrazu (lub całego wyrażenia).</p>
+
+      <div class="q-card" id="card_z4_0">
+        <div class="q-top"><span class="q-label">4.1 (błąd w końcówce r. męskiego)</span><span class="q-status" id="st_z4_0"></span></div>
+        <div class="q-prompt">Wczoraj pożyczyłem samochód mojemu ojcu, a dzisiaj oddałem kluczyki mojego brata. → Poprawnie: ____________________</div>
+        <div class="q-row">
+          <input type="text" id="in_z4_0" placeholder="Wpisz poprawną frazę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z4', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z4_0"></div>
+        <div class="q-meta"><strong>Klucz:</strong> mojemu bratu (oddać <em>komu?</em> → Celownik: <em>mojemu bratu</em>, a nie Dopełniacz).</div>
+      </div>
+
+      <div class="q-card" id="card_z4_1">
+        <div class="q-top"><span class="q-label">4.2 (błąd w wymianie spółgłoskowej r. żeńskiego)</span><span class="q-status" id="st_z4_1"></span></div>
+        <div class="q-prompt">Lekarz doradził pacjentke dużo odpoczynku i regularne spacery. → Poprawnie: ____________________</div>
+        <div class="q-row">
+          <input type="text" id="in_z4_1" placeholder="Wpisz poprawny wyraz..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z4', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z4_1"></div>
+        <div class="q-meta"><strong>Klucz:</strong> pacjentce (w Celowniku r. ż. <em>k</em> wymienia się na <em>c</em>: <em>pacjentka → pacjentce</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z4_2">
+        <div class="q-top"><span class="q-label">4.3 (błąd w liczbie mnogiej)</span><span class="q-status" id="st_z4_2"></span></div>
+        <div class="q-prompt">Rodzice zawsze ufają swoim dzieciam i wspierają je w trudnych chwilach. → Poprawnie: ____________________</div>
+        <div class="q-row">
+          <input type="text" id="in_z4_2" placeholder="Wpisz poprawny wyraz..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z4', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z4_2"></div>
+        <div class="q-meta"><strong>Klucz:</strong> dzieciom (końcówka Celownika l. mn. to zawsze <strong>-om</strong>, nigdy <em>-am</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z4_3">
+        <div class="q-top"><span class="q-label">4.4 (błąd po przyimku „dzięki”)</span><span class="q-status" id="st_z4_3"></span></div>
+        <div class="q-prompt">Dzięki szybkiego internetu mogliśmy bez problemu pracować zdalnie. → Poprawnie: ____________________</div>
+        <div class="q-row">
+          <input type="text" id="in_z4_3" placeholder="Wpisz poprawną frazę..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z4', 3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z4_3"></div>
+        <div class="q-meta"><strong>Klucz:</strong> szybkiemu internetowi (przyimek <em>dzięki</em> wymaga Celownika: <em>komu? czemu?</em> → <em>szybkiemu internetowi</em>).</div>
+      </div>
+    </section>
+
+    <!-- ZADANIE 5 -->
+    <section class="stage">
+      <h2>Zadanie 5. Krótka wypowiedź pisemna (8–10 zdań)</h2>
+      <div class="writing-tips">
+        <strong>Temat:</strong> Napisz krótki e-mail do przyjaciela lub przyjaciółki, w którym dziękujesz za ostatnią pomoc i opisujesz swoje plany na najbliższy tydzień.<br>
+        <strong>Wymagania B1:</strong> Użyj co najmniej <strong>5 form w Celowniku</strong> (np. <em>dziękuję ci, dzięki twojej radzie, pomogłam koleżance, kupiłam mamie, życzę wam</em>) oraz poprawnego <strong>Wołacza</strong> na początku wiadomości.
+      </div>
+      <textarea id="essayArea" placeholder="Napisz swój e-mail po polsku tutaj..."></textarea>
+    </section>
+
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div id="scoreSummary">Wynik zadań automatycznych: 0 / 24</div>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie zadania</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      z1: [
+        { valid: ["mojemu młodszemu bratu, naszemu nowemu dyrektorowi", "mojemu mlodszemu bratu, naszemu nowemu dyrektorowi"], hint: "„Brat” to wyjątek z końcówką -u (mojemu młodszemu bratu), natomiast „dyrektor” ma regularne -owi (naszemu nowemu dyrektorowi)." },
+        { valid: ["mojej starszej siostrze, naszej koleżance", "mojej starszej siostrze, naszej kolezance"], hint: "Wymiany spółgłoskowe w Celowniku r. ż.: siostra → siostrze (r→rz), koleżanka → koleżance (k→c)." },
+        { valid: ["wszystkim studentom, małym dzieciom", "wszystkim studentom, malym dzieciom"], hint: "W liczbie mnogiej Celownik zawsze ma końcówkę -om (studentom, dzieciom)." },
+        { valid: ["ci, im"], hint: "Krótka forma zaimka „ty” w środku zdania to „ci”, a od „oni” → „im”." },
+        { valid: ["ciężkiej pracy, złej pogodzie", "ciezkiej pracy, zlej pogodzie"], hint: "Przyimki „dzięki” i „wbrew” wymagają Celownika: ciężkiej pracy, złej pogodzie (d→dz)." },
+        { valid: ["mojej babci, jej"], hint: "Rzeczowniki na -cia mają w Celowniku końcówkę -i (mojej babci); zaimek ona → jej." }
+      ],
+      z2: [
+        { valid: ["wolnego czasu, ważnego spotkania", "wolnego czasu, waznego spotkania"], hint: "Dopełniacz po przeczeniu „nie mamy” oraz po przyimku „z”: wolnego czasu, ważnego spotkania." },
+        { valid: ["doświadczonym analitykiem, sztuczną inteligencją", "doswiadczonym analitykiem, sztuczna inteligencja"], hint: "Narzędnik po czasownikach „być” oraz „interesować się”: doświadczonym analitykiem, sztuczną inteligencją." },
+        { valid: ["naszej przyszłej podróży, południowej polsce", "naszej przyszlej podrozy, poludniowej polsce"], hint: "Miejscownik po „o” i „po”: naszej przyszłej podróży, południowej Polsce (k→c)." },
+        { valid: ["ważny dokument, nowemu klientowi", "wazny dokument, nowemu klientowi"], hint: "Przekazać co? (Biernik: ważny dokument) komu? (Celownik: nowemu klientowi)." },
+        { valid: ["pani profesor, kasiu"], hint: "Tytuły z „Pani” w Wołaczu zostają w Mianowniku (Pani Profesor), a zdrobnienia na -ia mają -u (Kasiu)." }
+      ],
+      z4: [
+        { valid: ["mojemu bratu"], hint: "Oddać komu? → Celownik: mojemu bratu (nie Dopełniacz „mojego brata”)." },
+        { valid: ["pacjentce"], hint: "Wymiana k → c w Celowniku r. ż.: pacjentka → pacjentce." },
+        { valid: ["dzieciom", "swoim dzieciom"], hint: "Końcówka Celownika liczby mnogiej to zawsze -om (dzieciom)." },
+        { valid: ["szybkiemu internetowi", "dzięki szybkiemu internetowi", "dzieki szybkiemu internetowi"], hint: "Przyimek „dzięki” łączy się z Celownikiem (komu? czemu?): szybkiemu internetowi." }
+      ]
+    };
+
+    const C3_ANSWERS = [
+      ["piotrze"],
+      ["naszej prezentacji"],
+      ["naszemu wykładowcy", "naszemu wykladowcy"],
+      ["mu"],
+      ["jednego wykresu"],
+      ["tę tabelę", "te tabele"],
+      ["twojej pomocy"],
+      ["główną biblioteką", "glowna biblioteka"],
+      ["ostatnich szczegółach", "ostatnich szczegolach"]
+    ];
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ");
+    }
+
+    function checkOne(group, idx) {
+      const item = DATA[group][idx];
+      const inp = document.getElementById(`in_${group}_${idx}`);
+      const card = document.getElementById(`card_${group}_${idx}`);
+      const st = document.getElementById(`st_${group}_${idx}`);
+      const hint = document.getElementById(`hint_${group}_${idx}`);
+      const val = norm(inp.value);
+
+      card.classList.remove("ok", "err");
+      inp.classList.remove("ok", "err");
+      hint.classList.remove("visible");
+      hint.textContent = "";
+
+      if (!val) {
+        st.textContent = "";
+        updateSummary();
+        return;
+      }
+
+      if (item.valid.map(norm).includes(val)) {
+        card.classList.add("ok");
+        inp.classList.add("ok");
+        st.textContent = "✓";
+      } else {
+        card.classList.add("err");
+        inp.classList.add("err");
+        st.textContent = "✕";
+        hint.textContent = item.hint;
+        hint.classList.add("visible");
+      }
+      updateSummary();
+    }
+
+    function checkCloze3() {
+      C3_ANSWERS.forEach((valid, idx) => {
+        const inp = document.getElementById(`c3_${idx}`);
+        const val = norm(inp.value);
+        inp.classList.remove("ok", "err");
+        if (!val) return;
+        if (valid.map(norm).includes(val)) {
+          inp.classList.add("ok");
+        } else {
+          inp.classList.add("err");
+        }
+      });
+      updateSummary();
+    }
+
+    function checkAll() {
+      Object.keys(DATA).forEach(group => {
+        DATA[group].forEach((_, idx) => checkOne(group, idx));
+      });
+      checkCloze3();
+    }
+
+    function fillAllCorrect() {
+      Object.keys(DATA).forEach(group => {
+        DATA[group].forEach((item, idx) => {
+          document.getElementById(`in_${group}_${idx}`).value = item.valid[0];
+        });
+      });
+      const c3Sample = ["Piotrze", "naszej prezentacji", "naszemu wykładowcy", "mu", "jednego wykresu", "tę tabelę", "twojej pomocy", "główną biblioteką", "ostatnich szczegółach"];
+      c3Sample.forEach((val, idx) => {
+        document.getElementById(`c3_${idx}`).value = val;
+      });
+      document.body.classList.add("show-keys");
+      checkAll();
+    }
+
+    function updateSummary() {
+      let ok = 0;
+      let total = C3_ANSWERS.length;
+      Object.keys(DATA).forEach(group => {
+        total += DATA[group].length;
+        DATA[group].forEach((_, idx) => {
+          if (document.getElementById(`card_${group}_${idx}`).classList.contains("ok")) ok++;
+        });
+      });
+      C3_ANSWERS.forEach((_, idx) => {
+        if (document.getElementById(`c3_${idx}`).classList.contains("ok")) ok++;
+      });
+      document.getElementById("scoreSummary").textContent = `Wynik zadań automatycznych: ${ok} / ${total}`;
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function resetHomework() {
+      document.querySelectorAll("input[type='text'], textarea").forEach(el => {
+        el.value = "";
+        el.classList.remove("ok", "err");
+      });
+      document.querySelectorAll(".q-card").forEach(c => c.classList.remove("ok", "err"));
+      document.querySelectorAll(".q-status, .auto-hint").forEach(el => {
+        el.textContent = "";
+        el.classList.remove("visible");
+      });
+      updateSummary();
+    }
+
+    updateSummary();
+  </script>
+</body>
+</html>
