@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praca domowa (Poziom B1): Czasowniki ruchu — iść / chodzić, jechać / jeździć oraz prefiksy przy-, wy-, od-, do-</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161d26;
+      --muted: #4b5666;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --accent-bg: #e8efff;
+      --ok-bg: #eaf7ee;
+      --ok-bd: #2e8540;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+      --note-bg: #f8faff;
+      --warn-bg: #fff8e6;
+      --warn-bd: #b45309;
+      --purple-bg: #f3e8ff;
+      --purple-bd: #7e22ce;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1000px; margin: 24px auto 96px; padding: 0 16px; }
+    .hero, .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.54rem; line-height: 1.3; color: #0f172a; }
+    h2 { margin: 0 0 10px; font-size: 1.22rem; color: var(--accent); line-height: 1.35; }
+    h3 { margin: 16px 0 8px; font-size: 1.04rem; line-height: 1.4; color: #1e293b; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .pill { background: var(--accent-bg); color: var(--accent); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .pill-purple { background: var(--purple-bg); color: var(--purple-bd); font-weight: 700; padding: 3px 11px; border-radius: 999px; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .cheat-card {
+      background: #f8faff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .cheat-card strong { color: var(--accent); }
+
+    .prefix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .prefix-card {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--warn-bd);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; margin-bottom: 12px; background: #fff; }
+    .q-card.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .q-card.err { background: var(--err-bg); border-color: var(--err-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .q-status { font-size: 0.92rem; font-weight: 700; }
+    .q-prompt { font-weight: 500; margin-bottom: 10px; }
+    .q-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"] {
+      flex: 1 1 240px;
+      padding: 9px 13px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      background: #fff;
+    }
+    input.ok, .inline-input.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: #14532d; }
+    input.err, .inline-input.err { background: var(--err-bg); border-color: var(--err-bd); color: #7f1d1d; }
+
+    .cloze-box {
+      background: #f8faff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #6b46c1;
+      border-radius: 0 12px 12px 0;
+      padding: 18px 22px;
+      margin: 12px 0 16px;
+      font-size: 0.98rem;
+      line-height: 2.1;
+    }
+    .inline-input {
+      width: 175px;
+      padding: 4px 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: #ffffff;
+      margin: 0 3px;
+    }
+    .cue { color: var(--muted); font-size: 0.88rem; font-style: italic; }
+
+    button { border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-soft { background: #e8edf4; color: var(--text); }
+    .btn-soft:hover { background: #dce4f0; }
+    .btn-dark { background: #161d26; color: #fff; }
+    .btn-dark:hover { background: #263342; }
+
+    .auto-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(198, 40, 40, 0.08);
+      border-left: 3px solid var(--err-bd);
+      color: #6f1616;
+      font-size: 0.92rem;
+    }
+    .auto-hint.visible { display: block; }
+    .q-meta { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, 0.14); font-size: 0.9rem; color: var(--muted); }
+    body.show-keys .q-meta { display: block; }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px 14px;
+      border: 1px solid #b9c4d2;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
+      margin-top: 8px;
+    }
+    .writing-tips {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #161d26; color: #fff; padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 20;
+    }
+    .sticky-inner { width: 100%; max-width: 1000px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Praca domowa (Poziom B1): Czasowniki ruchu — <em>iść / chodzić, jechać / jeździć</em> oraz prefiksy <em>przy-, wy-, od-, do-</em></h1>
+      <div class="meta-line">
+        <span class="pill">Poziom B1 • Czas pracy: ok. 35–45 min</span>
+        <span class="pill-purple">5 zadań: wybór czasownika + prefiksy + tekst z lukami + transformacje + wypowiedź pisemna</span>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn-soft" onclick="toggleKeys()">Pokaż / ukryj klucze i podpowiedzi</button>
+        <button type="button" class="btn-primary" onclick="fillAllCorrect()">Wypełnij poprawne odpowiedzi (klucz)</button>
+        <button type="button" class="btn-soft" onclick="resetHomework()">Wyczyść formularze</button>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <strong>1. Jednorazowo / w tym momencie (w jedną stronę):</strong><br>
+          • pieszo: <strong>iść</strong> (<em>idę, idziesz... szedłem / szłam</em>)<br>
+          • transportem: <strong>jechać</strong> (<em>jadę, jedziesz... jechałem / jechałam</em>)
+        </div>
+        <div class="cheat-card">
+          <strong>2. Regularnie / wielokrotnie / tam i z powrotem:</strong><br>
+          • pieszo: <strong>chodzić</strong> (<em>chodzę, chodzisz... chodziłem</em>)<br>
+          • transportem: <strong>jeździć</strong> (<em>jeżdżę, jeździsz... jeździłem</em>)
+        </div>
+      </div>
+
+      <div class="prefix-grid">
+        <div class="prefix-card">
+          <strong>przy-</strong> (dotarcie do celu)<br>
+          <em>przyjść / przychodzić</em> (pieszo)<br>
+          <em>przyjechać / przyjeżdżać</em> (pojazdem)<br>
+          Przyimek: <strong>do + D.</strong>, <strong>z + D.</strong>
+        </div>
+        <div class="prefix-card">
+          <strong>wy-</strong> (opuszczenie miejsca)<br>
+          <em>wyjść / wychodzić</em> (pieszo)<br>
+          <em>wyjechać / wyjeżdżać</em> (pojazdem)<br>
+          Przyimek: <strong>z + D.</strong>, <strong>do / na + D./B.</strong>
+        </div>
+        <div class="prefix-card">
+          <strong>od-</strong> (oddalenie / odjazd)<br>
+          <em>odejść / odchodzić</em> (pieszo)<br>
+          <em>odjechać / odjeżdżać</em> (pojazdem)<br>
+          Przyimek: <strong>od + D.</strong>, <strong>z + D.</strong>
+        </div>
+        <div class="prefix-card">
+          <strong>do-</strong> (osiągnięcie punktu końcowego)<br>
+          <em>dojść / dochodzić</em> (pieszo)<br>
+          <em>dojechać / dojeżdżać</em> (pojazdem)<br>
+          Przyimek: <strong>do + D.</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZADANIE 1 -->
+    <section class="stage">
+      <h2>Zadanie 1. <em>Iść / chodzić</em> czy <em>jechać / jeździć</em>? Wpisz poprawną formę czasownika</h2>
+      <p>Zwróć uwagę na kontekst (czy czynność jest jednorazowa, czy powtarzalna, oraz czy ktoś porusza się pieszo, czy środkiem transportu) i na czas.</p>
+
+      <div class="q-card" id="card_z1_0">
+        <div class="q-top"><span class="q-label">1.1 (czas teraźniejszy — teraz)</span><span class="q-status" id="st_z1_0"></span></div>
+        <div class="q-prompt">Cześć, Marek! Dokąd teraz tak szybko __________ (ty — pieszo)?</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_0" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_0"></div>
+        <div class="q-meta"><strong>Klucz:</strong> idziesz (czynność jednorazowa „teraz”, pieszo → <em>iść</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_1">
+        <div class="q-top"><span class="q-label">1.2 (czas teraźniejszy — regularnie)</span><span class="q-status" id="st_z1_1"></span></div>
+        <div class="q-prompt">Zazwyczaj __________ (ja — transportem) na uczelnię tramwajem, ale dzisiaj jest ładna pogoda, więc __________ (ja — pieszo).</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_1" placeholder="Wpisz 2 formy oddzielone przecinkiem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_1"></div>
+        <div class="q-meta"><strong>Klucz:</strong> jeżdżę, idę (zazwyczaj = powtarzalnie transportem → <em>jeździć</em>; dzisiaj = jednorazowo pieszo → <em>iść</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_2">
+        <div class="q-top"><span class="q-label">1.3 (czas przeszły — wielokrotnie)</span><span class="q-status" id="st_z1_2"></span></div>
+        <div class="q-prompt">Kiedy mieszkaliśmy w Krakowie, w każdy weekend __________ (my — transportem) w góry.</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_2" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_2"></div>
+        <div class="q-meta"><strong>Klucz:</strong> jeździliśmy / jeździłyśmy (w każdy weekend = regularnie transportem → <em>jeździć</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_3">
+        <div class="q-top"><span class="q-label">1.4 (czas przeszły — jednorazowo)</span><span class="q-status" id="st_z1_3"></span></div>
+        <div class="q-prompt">Wczoraj wieczorem Adam __________ (pieszo) do apteki, bo bolała go głowa.</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_3" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_3"></div>
+        <div class="q-meta"><strong>Klucz:</strong> poszedł / szedł (wczoraj wieczorem = konkretna sytuacja; forma dokonana <em>poszedł</em> lub niedokonana <em>szedł</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_4">
+        <div class="q-top"><span class="q-label">1.5 (czas teraźniejszy — rutyna)</span><span class="q-status" id="st_z1_4"></span></div>
+        <div class="q-prompt">Czy twoja siostra często __________ (pieszo) na zajęcia z jogi?</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_4" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 4)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_4"></div>
+        <div class="q-meta"><strong>Klucz:</strong> chodzi (często = czynność powtarzalna pieszo → <em>chodzić</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z1_5">
+        <div class="q-top"><span class="q-label">1.6 (czas przeszły — w drodze)</span><span class="q-status" id="st_z1_5"></span></div>
+        <div class="q-prompt">Kiedy __________ (my — transportem) wczoraj pociągiem do Warszawy, czytaliśmy bardzo ciekawy artykuł.</div>
+        <div class="q-row">
+          <input type="text" id="in_z1_5" placeholder="Wpisz formę czasownika..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z1', 5)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z1_5"></div>
+        <div class="q-meta"><strong>Klucz:</strong> jechaliśmy / jechałyśmy (jedna podróż w trakcie trwania → <em>jechać</em>).</div>
+      </div>
+    </section>
+
+    <!-- ZADANIE 2 -->
+    <section class="stage">
+      <h2>Zadanie 2. Prefiksy <em>przy-, wy-, od-, do-</em> (aspekt dokonany i niedokonany)</h2>
+      <p>Uzupełnij zdania właściwym czasownikiem z prefiksem <strong>przy-, wy-, od-</strong> lub <strong>do-</strong> w odpowiedniej formie.</p>
+
+      <div class="q-card" id="card_z2_0">
+        <div class="q-top"><span class="q-label">2.1 (wyjazd w podróż — dokonany)</span><span class="q-status" id="st_z2_0"></span></div>
+        <div class="q-prompt">W przyszły piątek moi rodzice __________ na urlop nad morze.</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_0" placeholder="Wpisz formę (prefiks wy-)..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_0"></div>
+        <div class="q-meta"><strong>Klucz:</strong> wyjadą (opuszczenie miasta pojazdem w przyszłości → <em>wyjechać</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_1">
+        <div class="q-top"><span class="q-label">2.2 (regularny dojazd — niedokonany)</span><span class="q-status" id="st_z2_1"></span></div>
+        <div class="q-prompt">Codziennie rano __________ (ja) do biura metrem — zajmuje mi to tylko dwadzieścia minut.</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_1" placeholder="Wpisz formę (prefiks do-)..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_1"></div>
+        <div class="q-meta"><strong>Klucz:</strong> dojeżdżam (codzienne docieranie do celu transportem → <em>dojeżdżać</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_2">
+        <div class="q-top"><span class="q-label">2.3 (odjazd pociągu — czas przeszły)</span><span class="q-status" id="st_z2_2"></span></div>
+        <div class="q-prompt">Spóźniliśmy się na dworzec o dwie minuty i nasz pociąg już __________.</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_2" placeholder="Wpisz formę (prefiks od-)..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_2"></div>
+        <div class="q-meta"><strong>Klucz:</strong> odjechał (pociąg opuścił peron/stację → <em>odjechać</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_3">
+        <div class="q-top"><span class="q-label">2.4 (przyjście na spotkanie — czas przeszły)</span><span class="q-status" id="st_z2_3"></span></div>
+        <div class="q-prompt">Czy wszyscy goście __________ (rodzaj męskoosobowy) już na konferencję?</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_3" placeholder="Wpisz formę (prefiks przy-, pieszo)..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_3"></div>
+        <div class="q-meta"><strong>Klucz:</strong> przyszli (uwaga na temat czasu przeszłego: <em>przyszedł</em>, ale w l. mn. <em>przyszli / przyszły</em>!).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_4">
+        <div class="q-top"><span class="q-label">2.5 (wyjście z domu — tryb rozkazujący / prośba)</span><span class="q-status" id="st_z2_4"></span></div>
+        <div class="q-prompt">Zazwyczaj __________ (ja) z domu o 7:30, żeby nie stać w korkach.</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_4" placeholder="Wpisz formę (prefiks wy-, pieszo)..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 4)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_4"></div>
+        <div class="q-meta"><strong>Klucz:</strong> wychodzę (regularne opuszczanie domu pieszo → <em>wychodzić</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z2_5">
+        <div class="q-top"><span class="q-label">2.6 (dotarcie pieszo do końca trasy)</span><span class="q-status" id="st_z2_5"></span></div>
+        <div class="q-prompt">Szliśmy przez las ponad godzinę, aż w końcu __________ (my — r. m-os.) do schroniska.</div>
+        <div class="q-row">
+          <input type="text" id="in_z2_5" placeholder="Wpisz formę (prefiks do-, pieszo)..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z2', 5)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z2_5"></div>
+        <div class="q-meta"><strong>Klucz:</strong> doszliśmy (osiągnięcie celu pieszo → <em>dojść</em>; w l. mn. <em>doszliśmy</em>).</div>
+      </div>
+    </section>
+
+    <!-- ZADANIE 3 -->
+    <section class="stage">
+      <h2>Zadanie 3. Tekst z lukami: <em>Podróż służbowa do Gdańska</em></h2>
+      <p>Uzupełnij opowiadanie odpowiednimi formami czasowników ruchu z prefiksami (w nawiasie podano wskazówkę dotyczącą prefiksu lub sposobu ruchu).</p>
+
+      <div class="cloze-box">
+        W poniedziałek rano musiałam wcześnie wstać, ponieważ o 7:15
+        <input type="text" class="inline-input" id="c3_0" placeholder="1..." /> <span class="cue">(od- / pociąg — czas przeszły)¹</span> mój pociąg z Łodzi do Gdańska.
+        <input type="text" class="inline-input" id="c3_1" placeholder="2..." /> <span class="cue">(wy- / pieszo — ja, ż.)²</span> z mieszkania o 6:20 i szybko
+        <input type="text" class="inline-input" id="c3_2" placeholder="3..." /> <span class="cue">(do- / pieszo — ja, ż.)³</span> na przystanek tramwajowy.
+        Na dworzec <input type="text" class="inline-input" id="c3_3" placeholder="4..." /> <span class="cue">(przy- / pojazdem — ja, ż.)⁴</span> dziesięć minut przed odjazdem.
+        Kiedy pociąg <input type="text" class="inline-input" id="c3_4" placeholder="5..." /> <span class="cue">(przy- / pojazdem — cel: Gdańsk)⁵</span> do Gdańska Głównego,
+        na peronie czekał już mój kolega z oddziału. Razem
+        <input type="text" class="inline-input" id="c3_5" placeholder="6..." /> <span class="cue">(wy- / pieszo — my, nmos.)⁶</span> z budynku dworca i
+        <input type="text" class="inline-input" id="c3_6" placeholder="7..." /> <span class="cue">(jechać — my, nmos. w trakcie)⁷</span> taksówką do biura klienta.
+        Spotkanie trwało trzy godziny, a wieczorem zadowolona
+        <input type="text" class="inline-input" id="c3_7" placeholder="8..." /> <span class="cue">(wrócić / przy- — ja, ż. do Łodzi)⁸</span> do domu.
+      </div>
+
+      <div>
+        <button type="button" class="btn-dark" onclick="checkCloze3()">Sprawdź tekst (Zadanie 3)</button>
+      </div>
+      <div class="q-meta" style="margin-top:10px;">
+        <strong>Klucz (1–8):</strong> (1) odjeżdżał / odjechał, (2) Wyszłam, (3) doszłam, (4) przyjechałam, (5) przyjechał / dojechał, (6) wyszliśmy / wyszłyśmy, (7) jechaliśmy / jechałyśmy, (8) przyjechałam / wróciłam.
+      </div>
+    </section>
+
+    <!-- ZADANIE 4 -->
+    <section class="stage">
+      <h2>Zadanie 4. Zmień aspekt lub powtarzalność (transformacje zdań B1)</h2>
+      <p>Przekształć zdanie zgodnie ze wskazówką w nawiasie, zachowując sens i poprawny czas.</p>
+
+      <div class="q-card" id="card_z4_0">
+        <div class="q-top"><span class="q-label">4.1 (z jednorazowego na regularny)</span><span class="q-status" id="st_z4_0"></span></div>
+        <div class="q-prompt">Dzisiaj jadę do pracy rowerem. → Zazwyczaj ____________________ do pracy rowerem.</div>
+        <div class="q-row">
+          <input type="text" id="in_z4_0" placeholder="Wpisz brakującą formę czasownika..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z4', 0)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z4_0"></div>
+        <div class="q-meta"><strong>Klucz:</strong> jeżdżę (1. os. l. poj. od <em>jeździć</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z4_1">
+        <div class="q-top"><span class="q-label">4.2 (z niedokonanego na dokonany)</span><span class="q-status" id="st_z4_1"></span></div>
+        <div class="q-prompt">Goście właśnie przychodzą do biura. → Goście już ____________________ do biura.</div>
+        <div class="q-row">
+          <input type="text" id="in_z4_1" placeholder="Wpisz brakującą formę czasownika..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z4', 1)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z4_1"></div>
+        <div class="q-meta"><strong>Klucz:</strong> przyszli / przyszły (aspekt dokonany od <em>przychodzić</em> → <em>przyjść</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z4_2">
+        <div class="q-top"><span class="q-label">4.3 (z przyjazdu na odjazd — przeciwieństwo)</span><span class="q-status" id="st_z4_2"></span></div>
+        <div class="q-prompt">Autobus przyjechał na przystanek o 8:00, a ____________________ z przystanku o 8:02.</div>
+        <div class="q-row">
+          <input type="text" id="in_z4_2" placeholder="Wpisz przeciwny czasownik z prefiksem..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z4', 2)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z4_2"></div>
+        <div class="q-meta"><strong>Klucz:</strong> odjechał (przeciwieństwo <em>przyjechać</em> dla komunikacji → <em>odjechać</em>).</div>
+      </div>
+
+      <div class="q-card" id="card_z4_3">
+        <div class="q-top"><span class="q-label">4.4 (z pieszo na transportem)</span><span class="q-status" id="st_z4_3"></span></div>
+        <div class="q-prompt">Marek chodzi na basen pieszo. → Marek ____________________ na basen autobusem.</div>
+        <div class="q-row">
+          <input type="text" id="in_z4_3" placeholder="Wpisz odpowiedni czasownik..." autocomplete="off" />
+          <button type="button" class="btn-dark" onclick="checkOne('z4', 3)">Sprawdź</button>
+        </div>
+        <div class="auto-hint" id="hint_z4_3"></div>
+        <div class="q-meta"><strong>Klucz:</strong> jeździ (powtarzalna czynność transportem → <em>jeździć</em>).</div>
+      </div>
+    </section>
+
+    <!-- ZADANIE 5 -->
+    <section class="stage">
+      <h2>Zadanie 5. Krótka wypowiedź pisemna (8–10 zdań)</h2>
+      <div class="writing-tips">
+        <strong>Temat:</strong> Opisz swoją typową drogę na uczelnię lub do pracy oraz jedną ostatnią podróż (weekendową lub służbową).<br>
+        <strong>Wymagania B1:</strong> Użyj co najmniej <strong>6 różnych form</strong> z dzisiejszego tematu, w tym minimum jednego czasownika z każdym z prefiksów: <strong>przy-, wy-, od-, do-</strong> (np. <em>wychodzę, dojeżdżam, odjeżdża, przyjechałam</em>).
+      </div>
+      <textarea id="essayArea" placeholder="Napisz swój tekst po polsku tutaj..."></textarea>
+    </section>
+
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div id="scoreSummary">Wynik zadań automatycznych: 0 / 24</div>
+      <button type="button" class="btn-primary" onclick="checkAll()">Sprawdź wszystkie zadania</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      z1: [
+        { valid: ["idziesz"], hint: "Pytanie o czynność odbywającą się „teraz” pieszo → 2. os. l. poj. od iść (idziesz)." },
+        { valid: ["jeżdżę, idę", "jezdze, ide"], hint: "Pierwsza luka: zazwyczaj + tramwajem → jeżdżę; druga luka: dzisiaj + pieszo → idę." },
+        { valid: ["jeździliśmy", "jeździłyśmy", "jezdzilismy", "jezdzilyśmy"], hint: "„W każdy weekend” oznacza czynność powtarzalną pojazdem → jeździliśmy / jeździłyśmy." },
+        { valid: ["poszedł", "szedł", "poszedl", "szedl"], hint: "Jednorazowa sytuacja wczoraj wieczorem pieszo → poszedł (lub szedł)." },
+        { valid: ["chodzi"], hint: "„Często” oznacza powtarzalność pieszo → chodzi." },
+        { valid: ["jechaliśmy", "jechałyśmy", "jechalismy", "jechalysmy"], hint: "Podróż w trakcie trwania (wczoraj pociągiem) → jechaliśmy / jechałyśmy." }
+      ],
+      z2: [
+        { valid: ["wyjadą", "wyjada"], hint: "Opuszczenie miasta w podróż w przyszłości (3. os. l. mn.) → wyjadą." },
+        { valid: ["dojeżdżam", "dojezdzam"], hint: "Codzienne docieranie do biura metrem → dojeżdżam (niedokonany)." },
+        { valid: ["odjechał", "odjechal"], hint: "Pociąg opuścił stację → odjechał." },
+        { valid: ["przyszli"], hint: "Czas przeszły od przyjść w rodzaju męskoosobowym (wszyscy goście) → przyszli." },
+        { valid: ["wychodzę", "wychodze"], hint: "Regularne opuszczanie domu pieszo (zazwyczaj) → wychodzę." },
+        { valid: ["doszliśmy", "doszlismy"], hint: "Osiągnięcie celu pieszo (dojść) w 1. os. l. mn. r. m-os. → doszliśmy." }
+      ],
+      z4: [
+        { valid: ["jeżdżę", "jezdze"], hint: "Czynność powtarzalna (zazwyczaj) pojazdem → 1. os. l. poj. od jeździć: jeżdżę." },
+        { valid: ["przyszli", "przyszły", "przyszly"], hint: "Aspekt dokonany od przychodzić (goście już...) → przyszli / przyszły." },
+        { valid: ["odjechał", "odjechal"], hint: "Przeciwieństwo przyjechał → odjechał." },
+        { valid: ["jeździ", "jezdzi"], hint: "Czynność powtarzalna transportem (autobusem) → jeździ." }
+      ]
+    };
+
+    const C3_ANSWERS = [
+      ["odjeżdżał", "odjechał", "odjezdzal", "odjechal"],
+      ["wyszłam", "wyszlam"],
+      ["doszłam", "doszlam"],
+      ["przyjechałam", "przyjechalam"],
+      ["przyjechał", "dojechał", "przyjechal", "dojechal"],
+      ["wyszliśmy", "wyszłyśmy", "wyszlismy", "wyszlyśmy"],
+      ["jechaliśmy", "jechałyśmy", "jechalismy", "jechalysmy"],
+      ["przyjechałam", "wróciłam", "przyjechalam", "wrocilam"]
+    ];
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ");
+    }
+
+    function checkOne(group, idx) {
+      const item = DATA[group][idx];
+      const inp = document.getElementById(`in_${group}_${idx}`);
+      const card = document.getElementById(`card_${group}_${idx}`);
+      const st = document.getElementById(`st_${group}_${idx}`);
+      const hint = document.getElementById(`hint_${group}_${idx}`);
+      const val = norm(inp.value);
+
+      card.classList.remove("ok", "err");
+      inp.classList.remove("ok", "err");
+      hint.classList.remove("visible");
+      hint.textContent = "";
+
+      if (!val) {
+        st.textContent = "";
+        updateSummary();
+        return;
+      }
+
+      if (item.valid.map(norm).includes(val)) {
+        card.classList.add("ok");
+        inp.classList.add("ok");
+        st.textContent = "✓";
+      } else {
+        card.classList.add("err");
+        inp.classList.add("err");
+        st.textContent = "✕";
+        hint.textContent = item.hint;
+        hint.classList.add("visible");
+      }
+      updateSummary();
+    }
+
+    function checkCloze3() {
+      C3_ANSWERS.forEach((valid, idx) => {
+        const inp = document.getElementById(`c3_${idx}`);
+        const val = norm(inp.value);
+        inp.classList.remove("ok", "err");
+        if (!val) return;
+        if (valid.map(norm).includes(val)) {
+          inp.classList.add("ok");
+        } else {
+          inp.classList.add("err");
+        }
+      });
+      updateSummary();
+    }
+
+    function checkAll() {
+      Object.keys(DATA).forEach(group => {
+        DATA[group].forEach((_, idx) => checkOne(group, idx));
+      });
+      checkCloze3();
+    }
+
+    function fillAllCorrect() {
+      Object.keys(DATA).forEach(group => {
+        DATA[group].forEach((item, idx) => {
+          document.getElementById(`in_${group}_${idx}`).value = item.valid[0];
+        });
+      });
+      const c3Sample = ["odjeżdżał", "Wyszłam", "doszłam", "przyjechałam", "przyjechał", "wyszliśmy", "jechaliśmy", "przyjechałam"];
+      c3Sample.forEach((val, idx) => {
+        document.getElementById(`c3_${idx}`).value = val;
+      });
+      document.body.classList.add("show-keys");
+      checkAll();
+    }
+
+    function updateSummary() {
+      let ok = 0;
+      let total = C3_ANSWERS.length;
+      Object.keys(DATA).forEach(group => {
+        total += DATA[group].length;
+        DATA[group].forEach((_, idx) => {
+          if (document.getElementById(`card_${group}_${idx}`).classList.contains("ok")) ok++;
+        });
+      });
+      C3_ANSWERS.forEach((_, idx) => {
+        if (document.getElementById(`c3_${idx}`).classList.contains("ok")) ok++;
+      });
+      document.getElementById("scoreSummary").textContent = `Wynik zadań automatycznych: ${ok} / ${total}`;
+    }
+
+    function toggleKeys() {
+      document.body.classList.toggle("show-keys");
+    }
+
+    function resetHomework() {
+      document.querySelectorAll("input[type='text'], textarea").forEach(el => {
+        el.value = "";
+        el.classList.remove("ok", "err");
+      });
+      document.querySelectorAll(".q-card").forEach(c => c.classList.remove("ok", "err"));
+      document.querySelectorAll(".q-status, .auto-hint").forEach(el => {
+        el.textContent = "";
+        el.classList.remove("visible");
+      });
+      updateSummary();
+    }
+
+    updateSummary();
+  </script>
+</body>
+</html>
