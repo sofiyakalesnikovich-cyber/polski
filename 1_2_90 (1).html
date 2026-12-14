@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Польский язык A2 → B1: Интерактивный урок (Занятия 1 и 2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .pl-word {
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .soft-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .pill-tab-active {
+      background: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35);
+    }
+    .pill-tab-inactive {
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .pill-tab-inactive:hover {
+      background: #e2e8f0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Верхняя панель навигации и таймера 90 минут -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Название и переключатель Занятие 1 / Занятие 2 -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              A2 → B1 • Без зубрёжки
+            </span>
+            <span class="text-xs text-slate-500">Режим экрана: репетитор + ученик</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+            Интерактивный модуль спряжений и живой речи
+          </h1>
+        </div>
+
+        <!-- Переключатель занятий -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start sm:self-auto" role="tablist" aria-label="Выбор занятия">
+          <button
+            id="tab-lesson-1"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            onclick="switchLesson(1)"
+            class="px-3.5 py-2 rounded-lg text-sm font-semibold transition pill-tab-active"
+          >
+            Занятие 1 • Диагностика и опора
+          </button>
+          <button
+            id="tab-lesson-2"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchLesson(2)"
+            class="px-3.5 py-2 rounded-lg text-sm font-semibold transition pill-tab-inactive"
+          >
+            Занятие 2 • Сценарии и союзы
+          </button>
+        </div>
+      </div>
+
+      <!-- Встроенный таймер на 90 минут -->
+      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+        <div class="flex items-center gap-2.5">
+          <div class="text-xs font-medium text-slate-500 leading-tight">
+            <div>Таймер урока</div>
+            <div id="timer-block-label" class="text-[11px] text-indigo-600 font-semibold">Блок 1 (0–15 мин)</div>
+          </div>
+          <div id="timer-display" class="font-mono text-xl sm:text-2xl font-bold text-slate-900 tabular-nums px-2 py-0.5 bg-white rounded-lg border border-slate-200">
+            90:00
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="timer-toggle-btn"
+            type="button"
+            onclick="toggleTimer()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+          >
+            Старт
+          </button>
+          <button
+            type="button"
+            onclick="resetTimer()"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
+            title="Сбросить таймер на 90:00"
+          >
+            Сброс
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Таймлайн блоков на 90 минут (динамически обновляется под выбранное занятие) -->
+    <div id="timeline-bar" class="bg-slate-50/90 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+        <div id="timeline-blocks" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- Методическая подсказка для репетитора (сворачиваемая) -->
+    <section class="soft-card p-4 sm:p-5 bg-gradient-to-r from-indigo-50/70 via-white to-emerald-50/50 border-indigo-100">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-white text-xs font-bold">i</span>
+          <h2 id="lesson-banner-title" class="text-sm sm:text-base font-bold text-slate-900"></h2>
+        </div>
+        <button
+          type="button"
+          onclick="toggleTutorNote()"
+          class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 self-start sm:self-auto underline underline-offset-2"
+        >
+          <span id="tutor-note-toggle-text">Скрыть памятку для репетитора</span>
+        </button>
+      </div>
+      <div id="tutor-note-body" class="mt-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5"></div>
+    </section>
+
+    <!-- ==================== ЗАНЯТИЕ 1 ==================== -->
+    <div id="lesson-1-content" class="space-y-8">
+
+      <!-- Блок 1 (0–15 мин): Диагностический мини-тест с разбором причин ошибок -->
+      <section aria-labelledby="l1-diag-title" class="soft-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Блок 1 • 0–15 мин</span>
+            <h2 id="l1-diag-title" class="text-xl font-bold text-slate-900 mt-0.5">
+              Диагностика спряжений: где именно «ломается» форма?
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Смотрим без оценки и спешки: в окончаниях <span class="font-semibold">-ę/-isz</span>, <span class="font-semibold">-am/-asz</span>, <span class="font-semibold">-e/-esz</span>, <span class="font-semibold">-em/-esz (IV)</span>, в <span class="font-semibold">ja/ty</span>, в <span class="font-semibold">oni/one</span> или в чередовании согласных.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="diag-score-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+              Проверено: 0 / 8
+            </span>
+            <button
+              type="button"
+              onclick="resetDiagnostics()"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
+            >
+              Сбросить тест
+            </button>
+          </div>
+        </div>
+
+        <div id="diagnostics-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Блок 2 (15–45 мин): Шпаргалка окончаний и карточка базовых глаголов + IV спряжение -->
+      <section aria-labelledby="l1-cheatsheet-title" class="soft-card p-5 sm:p-6 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Блок 2 • 15–45 мин</span>
+          <h2 id="l1-cheatsheet-title" class="text-xl font-bold text-slate-900 mt-0.5">
+            Шпаргалка окончаний и карточка главных глаголов настоящего времени (включая IV спряжение)
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Нажимайте на любой глагол или форму, чтобы услышать произношение и увидеть закономерность — без необходимости учить сложную теорию наизусть.
+          </p>
+        </div>
+
+        <!-- Три группы окончаний + IV спряжение + ловушка oni/one -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3.5">
+          <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+            <div class="text-xs font-bold text-indigo-700 uppercase">Модель 1 • -ę / -isz (-ysz)</div>
+            <div class="text-base font-bold text-slate-900 mt-1">ja -ę, ty -isz/-ysz</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              Часто встречается в глаголах движения и состояния: <span class="pl-word">robię / robisz</span>, <span class="pl-word">mówię / mówisz</span>, <span class="pl-word">widzę / widzisz</span>. В <span class="pl-word">oni/one</span> обычно <span class="pl-word">-ą</span> (например, <span class="pl-word">robią</span>).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Модель 2 • -am / -asz</div>
+            <div class="text-base font-bold text-slate-900 mt-1">ja -am, ty -asz</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              Самая предсказуемая и дружелюбная группа для A2/B1: <span class="pl-word">mam / masz</span>, <span class="pl-word">czytam / czytasz</span>, <span class="pl-word">czekam / czekasz</span>. В <span class="pl-word">oni/one</span> — <span class="pl-word">-ają</span> (<span class="pl-word">mają, czytają</span>).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100">
+            <div class="text-xs font-bold text-amber-800 uppercase">Модель 3 • -e / -esz</div>
+            <div class="text-base font-bold text-slate-900 mt-1">ja -ę/-e, ty -esz</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              Часто бывает чередование согласных перед <span class="pl-word">-e/-esz</span>: <span class="pl-word">chcę / chcesz</span>, <span class="pl-word">idę / idziesz</span>, <span class="pl-word">jadę / jedziesz</span>. В <span class="pl-word">oni/one</span> — <span class="pl-word">-ą</span> (<span class="pl-word">chcą, idą, jadą</span>).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-violet-50/80 border border-violet-200">
+            <div class="text-xs font-bold text-violet-800 uppercase">IV спряжение • -em / -esz</div>
+            <div class="text-base font-bold text-slate-900 mt-1">ja -em, ty -esz</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              Всего <strong>5 основных глаголов</strong>: <span class="pl-word">umieć, rozumieć, śmieć, wiedzieć, jeść</span>. В <span class="pl-word">on/ona/ono</span> без доп. <span class="pl-word">-e</span>: <span class="pl-word">umie, rozumie, śmie, wie, je</span>. В <span class="pl-word">oni/one</span>: <span class="pl-word">-eją</span> (<span class="pl-word">umieją, rozumieją, śmieją</span>) или <span class="pl-word">-dzą</span> (<span class="pl-word">wiedzą, jedzą</span>).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-100">
+            <div class="text-xs font-bold text-rose-700 uppercase">Опора • oni vs one</div>
+            <div class="text-base font-bold text-slate-900 mt-1">форма в настоящем одна!</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              В <strong>настоящем</strong> времени глагол одинаков для <span class="pl-word">oni</span> и <span class="pl-word">one</span>: <span class="pl-word">oni/one mają, robią, umieją, wiedzą, jedzą</span>. Различие рода проявится в прошедшем времени!
+            </p>
+          </div>
+        </div>
+
+        <!-- Отдельный наглядный блок IV спряжения (5 глаголов + UWAGA + приставки) -->
+        <div class="rounded-2xl border border-violet-200 bg-violet-50/40 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-violet-200/70 pb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-600 text-white">IV KONIUGACJA (-em, -esz)</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                  5 основных глаголов IV спряжения + правило UWAGA
+                </h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                Главная примета: <span class="font-semibold">ja → -em</span>, <span class="font-semibold">ty → -esz</span>, <span class="font-semibold">on/ona/ono → umie / rozumie / śmie / wie / je</span>, <span class="font-semibold">my → -emy</span>, <span class="font-semibold">wy → -ecie</span>.
+              </p>
+            </div>
+          </div>
+
+          <div id="conj4-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+          <!-- Правило UWAGA и глаголы с приставками -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs sm:text-sm text-slate-800 space-y-1">
+              <div class="font-bold text-amber-900 flex items-center gap-1.5">
+                <span>⚠ ОБРАТИ ВНИМАНИЕ! (UWAGA) • Форма ONI / ONE</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                • <strong>umieją, rozumieją, śmieją</strong> → окончание <span class="pl-word">-eją</span>.<br />
+                • <strong>wiedzą, jedzą</strong> → чередование на <span class="pl-word">-dzą</span>.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white border border-violet-200 text-xs sm:text-sm text-slate-800 space-y-1.5">
+              <div class="font-bold text-violet-900">
+                Глаголы с приставками спрягаются так же:
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <button
+                  type="button"
+                  onclick="speakPolish('zrozumieć, rozumiem, zrozumiem', 0.9)"
+                  class="px-2.5 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 border border-violet-200 text-slate-900 font-medium text-left transition"
+                >
+                  <span class="font-bold">zrozumieć</span> (понять) → <span class="text-violet-800 font-semibold">zrozumiem</span> 🔊
+                </button>
+                <button
+                  type="button"
+                  onclick="speakPolish('dowiedzieć się, wiem, dowiem się', 0.9)"
+                  class="px-2.5 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 border border-violet-200 text-slate-900 font-medium text-left transition"
+                >
+                  <span class="font-bold">dowiedzieć się</span> (узнать) → <span class="text-violet-800 font-semibold">dowiem się</span> 🔊
+                </button>
+                <button
+                  type="button"
+                  onclick="speakPolish('zjeść, jem, zjem', 0.9)"
+                  class="px-2.5 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 border border-violet-200 text-slate-900 font-medium text-left transition"
+                >
+                  <span class="font-bold">zjeść</span> (съесть) → <span class="text-violet-800 font-semibold">zjem</span> 🔊
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Селектор глаголов для подробного разбора (включая IV спряжение) -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Выберите глагол для подробного разбора (базовые + IV спряжение):</span>
+            <div class="flex items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer select-none">
+                <input id="toggle-endings-highlight" type="checkbox" checked onchange="renderVerbCard()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                Подсвечивать окончания и чередования
+              </label>
+            </div>
+          </div>
+
+          <div id="verb-tabs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2"></div>
+        </div>
+
+        <!-- Активная карточка глагола -->
+        <div id="verb-card-container" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-6"></div>
+      </section>
+
+      <!-- Блок 3 (45–75 мин): Тренажёр подстановки в коротких фразах -->
+      <section aria-labelledby="l1-drill-title" class="soft-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Блок 3 • 45–75 мин</span>
+            <h2 id="l1-drill-title" class="text-xl font-bold text-slate-900 mt-0.5">
+              Тренажёр подстановки в коротких фразах
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Выберите нужную форму или впишите её вручную, затем нажмите «Проверить» и озвучьте готовую фразу вслух.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="drill-score-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+              Верно: 0 / 12
+            </span>
+            <button
+              type="button"
+              onclick="resetDrills()"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
+            >
+              Очистить ответы
+            </button>
+          </div>
+        </div>
+
+        <div id="drill-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Блок 4 (75–90 мин): Итоговая «Шпаргалка-опора» и переход ко 2-му занятию -->
+      <section aria-labelledby="l1-wrapup-title" class="soft-card p-5 sm:p-6 bg-slate-900 text-white border-slate-800 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Блок 4 • 75–90 мин • Итог Занятия 1</span>
+            <h2 id="l1-wrapup-title" class="text-xl font-bold mt-0.5">
+              Чек-лист опоры перед Занятием 2
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="switchLesson(2)"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white transition self-start md:self-auto"
+          >
+            Перейти к Занятию 2 →
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-200">
+          <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
+            <div class="font-bold text-indigo-300 mb-1">1. Сначала смотрим на «кто»</div>
+            <p class="text-slate-300 leading-relaxed">Находим подлежащее или местоимение (<span class="text-white font-semibold">ja, ty, on/ona, my, wy, oni/one</span>) — не угадываем по интуиции без опоры.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
+            <div class="font-bold text-emerald-300 mb-1">2. Проверяем группу окончания</div>
+            <p class="text-slate-300 leading-relaxed">Сверяем с шаблоном: <span class="text-white font-semibold">-ę/-isz</span>, <span class="text-white font-semibold">-am/-asz</span>, <span class="text-white font-semibold">-e/-esz</span> или <span class="text-white font-semibold">IV (-em/-esz: umieją/rozumieją vs wiedzą/jedzą)</span>.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
+            <div class="font-bold text-amber-300 mb-1">3. Проговариваем вслух спокойно</div>
+            <p class="text-slate-300 leading-relaxed">На Занятии 2 будем собирать живые фразы о себе, о другом человеке и о группе людей с союзами.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ЗАНЯТИЕ 2 ==================== -->
+    <div id="lesson-2-content" class="hidden space-y-8">
+
+      <!-- Блок 1 (0–25 мин): Живые речевые рамки (о себе, о другом человеке, о группе людей) -->
+      <section aria-labelledby="l2-frames-title" class="soft-card p-5 sm:p-6 space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Блок 1 • 0–25 мин</span>
+          <h2 id="l2-frames-title" class="text-xl font-bold text-slate-900 mt-0.5">
+            Речевые рамки: говорим вслух без спешки
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Три ракурса — <span class="font-semibold">о себе (ja)</span>, <span class="font-semibold">о другом человеке (on/ona)</span> и <span class="font-semibold">о группе людей (my / oni / one)</span>. Переключайте варианты, слушайте озвучку и проговаривайте вслух.
+          </p>
+        </div>
+
+        <div id="frames-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Блок 2 (25–50 мин): Конструктор мини-сценариев и базовых союзов -->
+      <section aria-labelledby="l2-conj-title" class="soft-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Блок 2 • 25–50 мин</span>
+            <h2 id="l2-conj-title" class="text-xl font-bold text-slate-900 mt-0.5">
+              Соединяем мысли союзами: <span class="text-indigo-700">i, ale, bo, dlatego, chociaż</span>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Сначала посмотрите на подсказку-смысл союза, затем соберите целое предложение из двух частей и проверьте.
+            </p>
+          </div>
+          <span id="conj-score-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 self-start sm:self-center">
+            Собрано верно: 0 / 5
+          </span>
+        </div>
+
+        <!-- Карточки 5 базовых союзов -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-indigo-700 text-base">i</div>
+            <div class="text-xs text-slate-600 mt-0.5">и, а также (добавляем факт)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-indigo-700 text-base">ale</div>
+            <div class="text-xs text-slate-600 mt-0.5">но (контраст, поворот мысли)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-indigo-700 text-base">bo</div>
+            <div class="text-xs text-slate-600 mt-0.5">потому что (указываем причину)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-indigo-700 text-base">dlatego</div>
+            <div class="text-xs text-slate-600 mt-0.5">поэтому (указываем следствие)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-indigo-700 text-base">chociaż</div>
+            <div class="text-xs text-slate-600 mt-0.5">хотя (уступка вопреки чему-то)</div>
+          </div>
+        </div>
+
+        <!-- Интерактивный конструктор 5 сценариев -->
+        <div id="conj-builder-list" class="space-y-4"></div>
+      </section>
+
+      <!-- Блок 3 (50–75 мин): Короткое чтение и аудирование с опорой на ключевые слова -->
+      <section aria-labelledby="l2-listen-title" class="soft-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Блок 3 • 50–75 мин</span>
+            <h2 id="l2-listen-title" class="text-xl font-bold text-slate-900 mt-0.5">
+              Чтение и аудирование с опорой на ключевые слова
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Шаг 1: нажмите «Показать ключевые слова» или сначала послушайте текст через синтез речи. Шаг 2: ответьте на вопросы и проверьте ключи.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <button
+              id="tts-play-btn"
+              type="button"
+              onclick="toggleSpeech()"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5"
+            >
+              <span>▶ Озвучить текст (PL)</span>
+            </button>
+            <button
+              type="button"
+              onclick="stopSpeech()"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
+            >
+              Стоп
+            </button>
+          </div>
+        </div>
+
+        <!-- Настройки озвучки и подсказок -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 font-medium text-slate-700 cursor-pointer">
+              <input id="toggle-keywords" type="checkbox" onchange="renderReadingText()" class="rounded border-slate-300 text-indigo-600" />
+              Подсветить ключевые слова в тексте
+            </label>
+            <label class="inline-flex items-center gap-1.5 font-medium text-slate-700 cursor-pointer">
+              <input id="toggle-transcript" type="checkbox" checked onchange="renderReadingText()" class="rounded border-slate-300 text-indigo-600" />
+              Текстовая опора (транскрипт)
+            </label>
+            <label class="inline-flex items-center gap-1.5 font-medium text-slate-700 cursor-pointer">
+              <input id="toggle-ru-translation" type="checkbox" onchange="renderReadingText()" class="rounded border-slate-300 text-indigo-600" />
+              Перевод на русский
+            </label>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-500">Темп речи:</span>
+            <select id="speech-rate" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-700">
+              <option value="0.75">Медленно (0.75x — для A2)</option>
+              <option value="0.95" selected>Спокойно (0.95x)</option>
+              <option value="1.1">Обычно (1.1x)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Левая колонка: текст для чтения / аудирования -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/40 border border-indigo-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900">Текст: «Dzień w biurze i wieczór w mieście»</h3>
+                <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">Настоящее время + союзы</span>
+              </div>
+              <div id="reading-text-box" class="text-sm sm:text-base text-slate-800 leading-relaxed space-y-2.5"></div>
+              <div id="reading-ru-box" class="hidden pt-2 border-t border-indigo-200/70 text-xs sm:text-sm text-slate-600 italic"></div>
+            </div>
+            <div id="tts-status" class="text-xs text-slate-500"></div>
+          </div>
+
+          <!-- Правая колонка: вопросы и проверка -->
+          <div class="lg:col-span-5 space-y-3">
+            <div id="listening-questions" class="space-y-3"></div>
+            <div class="flex items-center justify-between pt-2">
+              <span id="listen-score-badge" class="text-xs font-bold text-slate-700">Верно: 0 / 4</span>
+              <button
+                type="button"
+                onclick="checkAllListening()"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+              >
+                Проверить ответы и ключи
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Блок 4 (75–90 мин): Свободная речь по опоре и закрепление -->
+      <section aria-labelledby="l2-wrapup-title" class="soft-card p-5 sm:p-6 bg-slate-900 text-white border-slate-800 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Блок 4 • 75–90 мин • Итог Занятия 2</span>
+            <h2 id="l2-wrapup-title" class="text-xl font-bold mt-0.5">
+              Мини-задание вслух: 3 предложения о своём дне
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="switchLesson(1)"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/25 text-white transition self-start md:self-auto"
+          >
+            ← Вернуться к Занятию 1
+          </button>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Попросите ученика без спешки сказать 3 фразы в настоящем времени, соединив их хотя бы двумя союзами (<span class="text-white font-semibold">i, ale, bo, dlatego, chociaż</span>):
+          1) что он/она делает днём; 2) чего хочет или куда едет/идёт вечером; 3) почему или вопреки чему это происходит.
+        </p>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Интерактивный урок польского языка (A2 → B1) • Занятия 1 и 2 по 90 минут</span>
+      <span>Озвучка работает через встроенный синтез речи браузера (Web Speech API)</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И КОНФИГУРАЦИЯ УРОКОВ (90 МИНУТ КАЖДЫЙ)
+    // =========================================================================
+    const state = {
+      currentLesson: 1,
+      selectedVerbId: 'miec',
+      diagAnswers: {},
+      drillAnswers: {},
+      conjAnswers: {},
+      listenAnswers: {},
+      listenChecked: false,
+      timerSeconds: 90 * 60,
+      timerRunning: false,
+      timerInterval: null,
+    };
+
+    const LESSON_META = {
+      1: {
+        bannerTitle: 'Занятие 1 (90 мин): Диагностика спряжений и «шпаргалка окончаний»',
+        tutorNote: [
+          '<strong>Задача урока:</strong> спокойно увидеть, где именно рассыпаются формы настоящего времени (в окончаниях <em>-ę/-isz, -am/-asz, -e/-esz</em>, в <strong>IV спряжении <em>-em/-esz</em></strong>, в <em>ja/ty</em>, в <em>oni/one</em> или в чередованиях согласных), и дать ученику визуальную опору на базовые глаголы и 5 глаголов IV спряжения.',
+          '<strong>Темп для ученика A2:</strong> не требуйте мгновенного ответа. Пусть сначала найдёт «кто действует» и «какой шаблон окончания», а потом проговорит фразу вслух.'
+        ],
+        blocks: [
+          { range: '0–15 мин', title: 'Диагностика', startSec: 90 * 60, endSec: 75 * 60 },
+          { range: '15–45 мин', title: 'Шпаргалка и глаголы (вкл. IV)', startSec: 75 * 60, endSec: 45 * 60 },
+          { range: '45–75 мин', title: 'Подстановка в фразах', startSec: 45 * 60, endSec: 15 * 60 },
+          { range: '75–90 мин', title: 'Итог и опора', startSec: 15 * 60, endSec: 0 },
+        ],
+      },
+      2: {
+        bannerTitle: 'Занятие 2 (90 мин): Закрепляем настоящее время в живых мини-сценариях',
+        tutorNote: [
+          '<strong>Задача урока:</strong> перевести спряжения (включая <em>umieć, rozumieć, wiedzieć, jeść</em>) в живую речь через рамки «о себе», «о другом человеке» и «о группе людей», подключить базовые союзы (<em>i, ale, bo, dlatego, chociaż</em>) и потренировать понимание текста/аудио по ключевым словам.',
+          '<strong>Совет по озвучке:</strong> сначала включите аудио на скорости 0.75x или 0.95x; если ученику трудно на слух, включите текстовую опору и подсветку ключевых слов.'
+        ],
+        blocks: [
+          { range: '0–25 мин', title: 'Речевые рамки', startSec: 90 * 60, endSec: 65 * 60 },
+          { range: '25–50 мин', title: 'Союзы и сценарии', startSec: 65 * 60, endSec: 40 * 60 },
+          { range: '50–75 мин', title: 'Чтение и аудирование', startSec: 40 * 60, endSec: 15 * 60 },
+          { range: '75–90 мин', title: 'Речь вслух и итог', startSec: 15 * 60, endSec: 0 },
+        ],
+      },
+    };
+
+    // =========================================================================
+    // 2. ДАННЫЕ ДЛЯ ЗАНЯТИЯ 1
+    // =========================================================================
+    const DIAGNOSTIC_ITEMS = [
+      {
+        id: 'd1',
+        category: 'Окончания -am/-asz vs -ę/-isz',
+        prompt: 'Ty często ___ nowe książki wieczorem.',
+        hint: 'Глагол czytać (читать) • лицо: ty',
+        options: ['czytasz', 'czytesz', 'czyta'],
+        correct: 'czytasz',
+        reason: 'Глагол czytać относится к группе -am/-asz: ja czytam, ty czytasz (не -esz).',
+      },
+      {
+        id: 'd2',
+        category: 'Чередование согласных (d → dź)',
+        prompt: 'Ja ___ na dworzec wcześnie rano.',
+        hint: 'Глагол iść (идти пешком) • лицо: ja',
+        options: ['idę', 'idzę', 'idzie'],
+        correct: 'idę',
+        reason: 'В форме ja пишется idę (с -ę на конце и d перед -ę), а чередование d → dź появляется в ty idziesz, on idzie.',
+      },
+      {
+        id: 'd3',
+        category: 'Чередование согласных (t → ć)',
+        prompt: 'Ty ___ pociągiem do pracy w piątek?',
+        hint: 'Глагол jechać (ехать транспортом) • лицо: ty',
+        options: ['jedziesz', 'jechasz', 'jedzisz'],
+        correct: 'jedziesz',
+        reason: 'От основы jad- в ty происходит чередование a → e и t → ć (записывается как dz): jedziesz.',
+      },
+      {
+        id: 'd4',
+        category: 'Окончания -e/-esz',
+        prompt: 'On ___ napić się kawy przed spotkaniem.',
+        hint: 'Глагол chcieć (хотеть) • лицо: on',
+        options: ['chce', 'chca', 'chci'],
+        correct: 'chce',
+        reason: 'Группа на -e/-esz: ja chcę, ty chcesz, on/ona chce.',
+      },
+      {
+        id: 'd5',
+        category: 'Форма oni / one',
+        prompt: 'Moi koledzy i koleżanki ___ dzisiaj po południu.',
+        hint: 'Глагол robić (делать) • группа людей (oni/one)',
+        options: ['robią', 'robi', 'robimy'],
+        correct: 'robią',
+        reason: 'Для множественного числа oni/one в настоящем времени берём форму 3-го лица множественного числа: robią.',
+      },
+      {
+        id: 'd6',
+        category: 'Модальный глагол móc',
+        prompt: 'Czy wy ___ przyjść jutro na dziesiątą?',
+        hint: 'Глагол móc (мочь) • лицо: wy',
+        options: ['możecie', 'mocie', 'możemy'],
+        correct: 'możecie',
+        reason: 'В глаголе móc в настоящем времени появляется чередование ó → o и ż: mogę, możesz, może, możemy, możecie, mogą.',
+      },
+      {
+        id: 'd7',
+        category: 'IV спряжение (-em / -esz)',
+        prompt: 'Ja już dobrze ___ po polsku i ___ ten tekst.',
+        hint: 'Глаголы umieć (уметь) + rozumieć (понимать) • лицо: ja',
+        options: ['umiem / rozumiem', 'umię / rozumię', 'umam / rozumam'],
+        correct: 'umiem / rozumiem',
+        reason: 'IV спряжение имеет примету ja → -em, ty → -esz: ja umiem, rozumiem, śmiem, wiem, jem.',
+      },
+      {
+        id: 'd8',
+        category: 'IV спряжение • UWAGA oni/one (-eją vs -dzą)',
+        prompt: 'Oni dobrze ___ ten temat i chętnie ___ śniadanie.',
+        hint: 'Глаголы wiedzieć (знать) + jeść (есть) • группа oni/one',
+        options: ['wiedzą / jedzą', 'wiedzą / jeją', 'wieją / jedzą'],
+        correct: 'wiedzą / jedzą',
+        reason: 'В UWAGA для oni/one: umieją, rozumieją, śmieją (-eją), но wiedzą, jedzą (-dzą).',
+      },
+    ];
+
+    const CONJ4_VERBS = [
+      {
+        infinitive: 'umieć',
+        ru: 'уметь',
+        forms: { ja: 'umiem', ty: 'umiesz', on: 'umie', my: 'umiemy', wy: 'umiecie', oni: 'umieją' },
+        oniType: '-eją',
+        example: 'Umiem już trochę mówić po polsku.',
+      },
+      {
+        infinitive: 'rozumieć',
+        ru: 'понимать',
+        forms: { ja: 'rozumiem', ty: 'rozumiesz', on: 'rozumie', my: 'rozumiemy', wy: 'rozumiecie', oni: 'rozumieją' },
+        oniType: '-eją',
+        example: 'Rozumiesz, co mówi lektor?',
+      },
+      {
+        infinitive: 'śmieć',
+        ru: 'сметь / осмеливаться',
+        forms: { ja: 'śmiem', ty: 'śmiesz', on: 'śmie', my: 'śmiemy', wy: 'śmiecie', oni: 'śmieją' },
+        oniType: '-eją',
+        example: 'Nie śmiem zapytać o to jeszcze raz.',
+      },
+      {
+        infinitive: 'wiedzieć',
+        ru: 'знать информацию',
+        forms: { ja: 'wiem', ty: 'wiesz', on: 'wie', my: 'wiemy', wy: 'wiecie', oni: 'wiedzą' },
+        oniType: '-dzą',
+        example: 'Oni już wiedzą, kiedy jest egzamin.',
+      },
+      {
+        infinitive: 'jeść',
+        ru: 'есть / кушать',
+        forms: { ja: 'jem', ty: 'jesz', on: 'je', my: 'jemy', wy: 'jecie', oni: 'jedzą' },
+        oniType: '-dzą',
+        example: 'Jemy razem śniadanie przed wyjściem.',
+      },
+    ];
+
+    const VERBS_DATA = [
+      {
+        id: 'miec',
+        infinitive: 'mieć',
+        ru: 'иметь',
+        pattern: 'Группа -am / -asz (особая основа ma-)',
+        tip: 'В настоящем времени основа ma- почти везде: mam, masz, ma, mamy, macie, mają.',
+        forms: [
+          { pro: 'ja', form: 'mam', stem: 'ma', end: 'm', ex: 'Mam dzisiaj dużo pracy.' },
+          { pro: 'ty', form: 'masz', stem: 'ma', end: 'sz', ex: 'Masz wolny czas w sobotę?' },
+          { pro: 'on / ona / ono', form: 'ma', stem: 'ma', end: '', ex: 'Ona ma świetny pomysł.' },
+          { pro: 'my', form: 'mamy', stem: 'ma', end: 'my', ex: 'Mamy mało czasu.' },
+          { pro: 'wy', form: 'macie', stem: 'ma', end: 'cie', ex: 'Macie już bilety?' },
+          { pro: 'oni / one', form: 'mają', stem: 'ma', end: 'ją', ex: 'Oni mają nowe mieszkanie.' },
+        ],
+      },
+      {
+        id: 'byc',
+        infinitive: 'być',
+        ru: 'быть',
+        pattern: 'Нерегулярный базовый глагол',
+        tip: 'Важно не путать jestem (я есть) с my jesteśmy (мы есть) и oni/one są.',
+        forms: [
+          { pro: 'ja', form: 'jestem', stem: 'jest', end: 'em', ex: 'Jestem teraz w domu.' },
+          { pro: 'ty', form: 'jesteś', stem: 'jest', end: 'eś', ex: 'Jesteś gotowy do wyjścia?' },
+          { pro: 'on / ona / ono', form: 'jest', stem: 'jest', end: '', ex: 'On jest bardzo zajęty.' },
+          { pro: 'my', form: 'jesteśmy', stem: 'jesteś', end: 'my', ex: 'Jesteśmy już na miejscu.' },
+          { pro: 'wy', form: 'jesteście', stem: 'jesteś', end: 'cie', ex: 'Jesteście z Warszawy?' },
+          { pro: 'oni / one', form: 'są', stem: 's', end: 'ą', ex: 'One są bardzo miłe.' },
+        ],
+      },
+      {
+        id: 'robic',
+        infinitive: 'robić',
+        ru: 'делать',
+        pattern: 'Группа -ę / -isz (чередование b → bi перед -ę/-ą)',
+        tip: 'Мягкость b (bi) сохраняется во всех формах: robię, robisz, robi, robimy, robicie, robią.',
+        forms: [
+          { pro: 'ja', form: 'robię', stem: 'robi', end: 'ę', ex: 'Robię teraz notatki.' },
+          { pro: 'ty', form: 'robisz', stem: 'robi', end: 'sz', ex: 'Co robisz po południu?' },
+          { pro: 'on / ona / ono', form: 'robi', stem: 'robi', end: '', ex: 'Ona robi pyszny obiad.' },
+          { pro: 'my', form: 'robimy', stem: 'robi', end: 'my', ex: 'Robimy przerwę na kawę.' },
+          { pro: 'wy', form: 'robicie', stem: 'robi', end: 'cie', ex: 'Co wy robicie w weekend?' },
+          { pro: 'oni / one', form: 'robią', stem: 'robi', end: 'ą', ex: 'Oni robią postępy.' },
+        ],
+      },
+      {
+        id: 'isc',
+        infinitive: 'iść',
+        ru: 'идти (пешком)',
+        pattern: 'Группа -e / -esz (чередования id- / idz- / idzi-)',
+        tip: 'Используем, когда идём пешком в конкретное место сейчас или в ближайшем будущем.',
+        forms: [
+          { pro: 'ja', form: 'idę', stem: 'id', end: 'ę', ex: 'Idę teraz do sklepu.' },
+          { pro: 'ty', form: 'idziesz', stem: 'idz', end: 'esz', ex: 'Idziesz ze mną na spacer?' },
+          { pro: 'on / ona / ono', form: 'idzie', stem: 'idzi', end: 'e', ex: 'On idzie pieszo do biura.' },
+          { pro: 'my', form: 'idziemy', stem: 'idzi', end: 'emy', ex: 'Idziemy razem na spotkanie.' },
+          { pro: 'wy', form: 'idziecie', stem: 'idzi', end: 'ecie', ex: 'Dokąd wy idziecie?' },
+          { pro: 'oni / one', form: 'idą', stem: 'id', end: 'ą', ex: 'One idą do parku.' },
+        ],
+      },
+      {
+        id: 'jechac',
+        infinitive: 'jechać',
+        ru: 'ехать (транспортом)',
+        pattern: 'Группа -e / -esz (чередование a → e и d → dz/dzi)',
+        tip: 'Используем для поездки на машине, автобусе, трамвае, поезде или велосипеде.',
+        forms: [
+          { pro: 'ja', form: 'jadę', stem: 'jad', end: 'ę', ex: 'Jadę dzisiaj autobusem.' },
+          { pro: 'ty', form: 'jedziesz', stem: 'jedz', end: 'esz', ex: 'Jedziesz pociągiem do Krakowa?' },
+          { pro: 'on / ona / ono', form: 'jedzie', stem: 'jedzi', end: 'e', ex: 'Ona jedzie rowerem.' },
+          { pro: 'my', form: 'jedziemy', stem: 'jedzi', end: 'emy', ex: 'Jedziemy nad morze.' },
+          { pro: 'wy', form: 'jedziecie', stem: 'jedzi', end: 'ecie', ex: 'Kiedy wy jedziecie?' },
+          { pro: 'oni / one', form: 'jadą', stem: 'jad', end: 'ą', ex: 'Oni jadą samochodem.' },
+        ],
+      },
+      {
+        id: 'chciec',
+        infinitive: 'chcieć',
+        ru: 'хотеть',
+        pattern: 'Группа -e / -esz (основа chc-)',
+        tip: 'Очень полезен с инфинитивом: chcę + zrobić / pojechać / porozmawiać.',
+        forms: [
+          { pro: 'ja', form: 'chcę', stem: 'chc', end: 'ę', ex: 'Chcę mówić po polsku.' },
+          { pro: 'ty', form: 'chcesz', stem: 'chc', end: 'esz', ex: 'Chcesz herbaty czy kawy?' },
+          { pro: 'on / ona / ono', form: 'chce', stem: 'chc', end: 'e', ex: 'On chce zmienić pracę.' },
+          { pro: 'my', form: 'chcemy', stem: 'chc', end: 'emy', ex: 'Chcemy zdać egzamin B1.' },
+          { pro: 'wy', form: 'chcecie', stem: 'chc', end: 'ecie', ex: 'Czego wy chcecie?' },
+          { pro: 'oni / one', form: 'chcą', stem: 'chc', end: 'ą', ex: 'One chcą odpocząć.' },
+        ],
+      },
+      {
+        id: 'moc',
+        infinitive: 'móc',
+        ru: 'мочь',
+        pattern: 'Группа -e / -esz (чередование ó → o и g → ż)',
+        tip: 'В ja и oni/one сохраняется g (mogę, mogą), а в остальных лицах появляется ż (możesz, może...).',
+        forms: [
+          { pro: 'ja', form: 'mogę', stem: 'mog', end: 'ę', ex: 'Mogę pomóc w zadaniu.' },
+          { pro: 'ty', form: 'możesz', stem: 'moż', end: 'esz', ex: 'Możesz powtórzyć wolniej?' },
+          { pro: 'on / ona / ono', form: 'może', stem: 'moż', end: 'e', ex: 'Ona może przyjść później.' },
+          { pro: 'my', form: 'możemy', stem: 'moż', end: 'emy', ex: 'Możemy zacząć teraz.' },
+          { pro: 'wy', form: 'możecie', stem: 'moż', end: 'ecie', ex: 'Możecie usiąść tutaj.' },
+          { pro: 'oni / one', form: 'mogą', stem: 'mog', end: 'ą', ex: 'Oni mogą zostać dłużej.' },
+        ],
+      },
+      {
+        id: 'umiec',
+        infinitive: 'umieć (IV)',
+        ru: 'уметь',
+        pattern: 'IV спряжение (-em / -esz) • oni/one: umieją (-eją)',
+        tip: 'В 3-м лице ед. ч. форма umie (без дополнительного -e), а в oni/one — umieją. Так же: zrozumiem.',
+        forms: [
+          { pro: 'ja', form: 'umiem', stem: 'umi', end: 'em', ex: 'Umiem pływać i jeździć na rowerze.' },
+          { pro: 'ty', form: 'umiesz', stem: 'umi', end: 'esz', ex: 'Umiesz już napisać krótki tekst?' },
+          { pro: 'on / ona / ono', form: 'umie', stem: 'umi', end: 'e', ex: 'Ona świetnie umie gotować.' },
+          { pro: 'my', form: 'umiemy', stem: 'umi', end: 'emy', ex: 'Umiemy już dużo słów.' },
+          { pro: 'wy', form: 'umiecie', stem: 'umi', end: 'ecie', ex: 'Umiecie pracować w zespole?' },
+          { pro: 'oni / one', form: 'umieją', stem: 'umi', end: 'eją', ex: 'Oni umieją dobrze rozmawiać.' },
+        ],
+      },
+      {
+        id: 'rozumiec',
+        infinitive: 'rozumieć (IV)',
+        ru: 'понимать',
+        pattern: 'IV спряжение (-em / -esz) • oni/one: rozumieją (-eją)',
+        tip: 'Приставочный глагол спрягается так же: zrozumieć → zrozumiem, rozumiesz, rozumie...',
+        forms: [
+          { pro: 'ja', form: 'rozumiem', stem: 'rozumi', end: 'em', ex: 'Rozumiem pytanie, ale mówię powoli.' },
+          { pro: 'ty', form: 'rozumiesz', stem: 'rozumi', end: 'esz', ex: 'Rozumiesz tę regułę?' },
+          { pro: 'on / ona / ono', form: 'rozumie', stem: 'rozumi', end: 'e', ex: 'On rozumie po polsku i po angielsku.' },
+          { pro: 'my', form: 'rozumiemy', stem: 'rozumi', end: 'emy', ex: 'Rozumiemy, dlaczego to jest ważne.' },
+          { pro: 'wy', form: 'rozumiecie', stem: 'rozumi', end: 'ecie', ex: 'Czy wszystko rozumiecie?' },
+          { pro: 'oni / one', form: 'rozumieją', stem: 'rozumi', end: 'eją', ex: 'One rozumieją bez tłumaczenia.' },
+        ],
+      },
+      {
+        id: 'smiec',
+        infinitive: 'śmieć (IV)',
+        ru: 'сметь / осмеливаться',
+        pattern: 'IV спряжение (-em / -esz) • oni/one: śmieją (-eją)',
+        tip: 'Небольшой глагол IV спряжения: ja śmiem, ty śmiesz, on/ona śmie, oni/one śmieją.',
+        forms: [
+          { pro: 'ja', form: 'śmiem', stem: 'śmi', end: 'em', ex: 'Nie śmiem przeszkadzać.' },
+          { pro: 'ty', form: 'śmiesz', stem: 'śmi', end: 'esz', ex: 'Śmiesz zapytać o cenę?' },
+          { pro: 'on / ona / ono', form: 'śmie', stem: 'śmi', end: 'e', ex: 'Nikt nie śmie powiedzieć słowa.' },
+          { pro: 'my', form: 'śmiemy', stem: 'śmi', end: 'emy', ex: 'Nie śmiemy prosić o więcej.' },
+          { pro: 'wy', form: 'śmiecie', stem: 'śmi', end: 'ecie', ex: 'Śmiecie wejść bez pukania?' },
+          { pro: 'oni / one', form: 'śmieją', stem: 'śmi', end: 'eją', ex: 'Oni nie śmieją się głośno.' },
+        ],
+      },
+      {
+        id: 'wiedziec',
+        infinitive: 'wiedzieć (IV)',
+        ru: 'знать информацию',
+        pattern: 'IV спряжение (-em / -esz) • UWAGA oni/one: wiedzą (-dzą)',
+        tip: 'Wiedzieć = знать факт/информацию. В oni/one меняется основа на wiedzą. С приставкой: dowiedzieć się → dowiem się.',
+        forms: [
+          { pro: 'ja', form: 'wiem', stem: 'wi', end: 'em', ex: 'Wiem, gdzie jest przystanek.' },
+          { pro: 'ty', form: 'wiesz', stem: 'wi', end: 'esz', ex: 'Wiesz, o której zaczyna się film?' },
+          { pro: 'on / ona / ono', form: 'wie', stem: 'wi', end: 'e', ex: 'Ona wie wszystko o tym projekcie.' },
+          { pro: 'my', form: 'wiemy', stem: 'wi', end: 'emy', ex: 'Wiemy, jak to zrobić.' },
+          { pro: 'wy', form: 'wiecie', stem: 'wi', end: 'ecie', ex: 'Wiecie już, co będzie na teście?' },
+          { pro: 'oni / one', form: 'wiedzą', stem: 'wi', end: 'edzą', ex: 'Oni wiedzą, kiedy mamy przerwę.' },
+        ],
+      },
+      {
+        id: 'jesc',
+        infinitive: 'jeść (IV)',
+        ru: 'есть / кушать',
+        pattern: 'IV спряжение (-em / -esz) • UWAGA oni/one: jedzą (-dzą)',
+        tip: 'В 3-м лице ед. ч. форма je, а в oni/one — jedzą (-dzą). С приставкой: zjeść → zjem.',
+        forms: [
+          { pro: 'ja', form: 'jem', stem: 'j', end: 'em', ex: 'Jem teraz śniadanie.' },
+          { pro: 'ty', form: 'jesz', stem: 'j', end: 'esz', ex: 'Co jesz dzisiaj na obiad?' },
+          { pro: 'on / ona / ono', form: 'je', stem: 'j', end: 'e', ex: 'On je zupę i kanapkę.' },
+          { pro: 'my', form: 'jemy', stem: 'j', end: 'emy', ex: 'Jemy kolację o osiemnastej.' },
+          { pro: 'wy', form: 'jecie', stem: 'j', end: 'ecie', ex: 'Jecie często na mieście?' },
+          { pro: 'oni / one', form: 'jedzą', stem: 'j', end: 'edzą', ex: 'One jedzą dużo owoców i warzyw.' },
+        ],
+      },
+    ];
+
+    const DRILL_ITEMS = [
+      {
+        id: 'dr1',
+        before: 'My często',
+        after: 'w weekendy do rodziców.',
+        verbRu: 'ехать транспортом (jechać)',
+        options: ['jedziemy', 'jedziecie', 'jadą'],
+        answer: 'jedziemy',
+        explain: 'Лицо «my» → окончание -emy и основа jedzi-: my jedziemy.',
+      },
+      {
+        id: 'dr2',
+        before: 'Czy ty',
+        after: 'czas w czwartek po południu?',
+        verbRu: 'иметь (mieć)',
+        options: ['masz', 'mam', 'ma'],
+        answer: 'masz',
+        explain: 'Лицо «ty» → ty masz.',
+      },
+      {
+        id: 'dr3',
+        before: 'Ja teraz',
+        after: 'na spotkanie z lektorem.',
+        verbRu: 'идти пешком (iść)',
+        options: ['idę', 'idziesz', 'idą'],
+        answer: 'idę',
+        explain: 'Лицо «ja» → ja idę.',
+      },
+      {
+        id: 'dr4',
+        before: 'Moi znajomi',
+        after: 'w tym roku egzamin B1.',
+        verbRu: 'хотеть (chcieć)',
+        options: ['chcą', 'chce', 'chcemy'],
+        answer: 'chcą',
+        explain: 'Moi znajomi = oni → окончание -ą: oni chcą.',
+      },
+      {
+        id: 'dr5',
+        before: 'Ona bardzo dobrze',
+        after: 'swoją pracę.',
+        verbRu: 'делать (robić)',
+        options: ['robi', 'robię', 'robisz'],
+        answer: 'robi',
+        explain: 'Лицо «ona» → ona robi.',
+      },
+      {
+        id: 'dr6',
+        before: 'Czy ja',
+        after: 'otworzyć okno?',
+        verbRu: 'мочь (móc)',
+        options: ['mogę', 'możesz', 'może'],
+        answer: 'mogę',
+        explain: 'Лицо «ja» → ja mogę (через g + ę).',
+      },
+      {
+        id: 'dr7',
+        before: 'Wy dzisiaj',
+        after: 'bardzo zmęczeni po pracy.',
+        verbRu: 'быть (być)',
+        options: ['jesteście', 'jesteśmy', 'są'],
+        answer: 'jesteście',
+        explain: 'Лицо «wy» → wy jesteście.',
+      },
+      {
+        id: 'dr8',
+        before: 'One zawsze',
+        after: 'notatki na lekcji.',
+        verbRu: 'делать (robić)',
+        options: ['robią', 'robi', 'robicie'],
+        answer: 'robią',
+        explain: 'Лицо «one» в настоящем времени → robią.',
+      },
+      {
+        id: 'dr9',
+        before: 'Ja dobrze',
+        after: 'po polsku, ale mówię powoli.',
+        verbRu: 'IV спряжение: rozumieć (понимать)',
+        options: ['rozumiem', 'rozumię', 'rozumam'],
+        answer: 'rozumiem',
+        explain: 'IV спряжение (-em / -esz): ja rozumiem.',
+      },
+      {
+        id: 'dr10',
+        before: 'Czy ty już',
+        after: ', o której jest spotkanie?',
+        verbRu: 'IV спряжение: wiedzieć (знать)',
+        options: ['wiesz', 'wiem', 'wiedzą'],
+        answer: 'wiesz',
+        explain: 'IV спряжение для «ty» → wiesz (без -sz на конце у «ja», «ty» имеет -sz: wiesz).',
+      },
+      {
+        id: 'dr11',
+        before: 'Moi koledzy świetnie',
+        after: 'gotować i często',
+        verbRu: 'IV спряжение: umieć + jeść',
+        options: ['umieją / jedzą', 'umią / jeją', 'umieją / jeją'],
+        answer: 'umieją / jedzą',
+        explain: 'UWAGA oni/one в IV спряжении: umieją (-eją), jedzą (-dzą).',
+      },
+      {
+        id: 'dr12',
+        before: 'Ona zawsze',
+        after: 'śniadanie przed pracą.',
+        verbRu: 'IV спряжение: jeść (есть / кушать)',
+        options: ['je', 'jem', 'jesz'],
+        answer: 'je',
+        explain: 'Лицо «ona» в глаголе jeść → je.',
+      },
+    ];
+
+    // =========================================================================
+    // 3. ДАННЫЕ ДЛЯ ЗАНЯТИЯ 2
+    // =========================================================================
+    const SPEECH_FRAMES = [
+      {
+        role: 'О себе (ja)',
+        badge: 'Личный опыт',
+        color: 'indigo',
+        templates: [
+          {
+            pl: 'Codziennie rano robię kawę i idę do pracy, bo chcę być na czas.',
+            ru: 'Каждое утро я делаю кофе и иду на работу, потому что хочу быть вовремя.',
+            sayPrompt: 'Скажите о себе: что вы делаете утром и куда идёте/едете.',
+          },
+          {
+            pl: 'Mam teraz dużo zadań, ale mogę pomóc ci po lekcji.',
+            ru: 'У меня сейчас много задач, но я могу помочь тебе после урока.',
+            sayPrompt: 'Скажите о себе: что у вас сейчас есть/чего нет и что вы можете.',
+          },
+          {
+            pl: 'Rozumiem już dużo po polsku i umiem napisać krótką wiadomość.',
+            ru: 'Я уже многое понимаю по-польски и умею написать короткое сообщение.',
+            sayPrompt: 'Скажите с глаголами IV спряжения (umiem / rozumiem / wiem), что вы уже умеете или знаете.',
+          },
+        ],
+      },
+      {
+        role: 'О другом человеке (on / ona)',
+        badge: 'Третье лицо ед. ч.',
+        color: 'emerald',
+        templates: [
+          {
+            pl: 'Marek ma mało czasu, chociaż bardzo chce zapisać się na kurs.',
+            ru: 'У Марека мало времени, хотя он очень хочет записаться на курс.',
+            sayPrompt: 'Скажите о друге/коллеге: чего он/она хочет и что у него/неё получается.',
+          },
+          {
+            pl: 'Anna jedzie dziś pociągiem, dlatego wychodzi z domu wcześniej.',
+            ru: 'Анна едет сегодня поездом, поэтому выходит из дома пораньше.',
+            sayPrompt: 'Скажите о ком-то: куда он/она едет или идёт сегодня.',
+          },
+          {
+            pl: 'Kasia dobrze rozumie tekst, ale nie wie jeszcze, kiedy jest egzamin.',
+            ru: 'Кася хорошо понимает текст, но ещё не знает, когда экзамен.',
+            sayPrompt: 'Скажите о ком-то с rozumie / wie / je.',
+          },
+        ],
+      },
+      {
+        role: 'О группе людей (my / oni / one)',
+        badge: 'Множественное число',
+        color: 'amber',
+        templates: [
+          {
+            pl: 'My często rozmawiamy po polsku i robimy wspólne notatki.',
+            ru: 'Мы часто разговариваем по-польски и делаем общие заметки.',
+            sayPrompt: 'Скажите о вашей группе/семье: что вы делаете вместе регулярно.',
+          },
+          {
+            pl: 'Moi koledzy chcą jechać w góry, ale nie mają jeszcze biletów.',
+            ru: 'Мои коллеги хотят поехать в горы, но ещё не купили/не имеют билетов.',
+            sayPrompt: 'Скажите о знакомых (oni/one): чего они хотят или что делают по выходным.',
+          },
+          {
+            pl: 'Oni już wiedzą o spotkaniu i jedzą razem obiad w biurze.',
+            ru: 'Они уже знают о встрече и вместе обедают в офисе.',
+            sayPrompt: 'Скажите о группе людей с wiedzą / jedzą / umieją.',
+          },
+        ],
+      },
+    ];
+
+    const CONJ_SCENARIOS = [
+      {
+        id: 'c1',
+        partA: 'Lubię uczyć się języków,',
+        partB: 'czasami brakuje mi cierpliwości.',
+        ruHint: 'Добавляем контраст («но»)',
+        correct: 'ale',
+        options: ['i', 'ale', 'bo', 'dlatego', 'chociaż'],
+        fullPl: 'Lubię uczyć się języków, ale czasami brakuje mi cierpliwości.',
+        fullRu: 'Мне нравится учить языки, но иногда мне не хватает терпения.',
+      },
+      {
+        id: 'c2',
+        partA: 'Dzisiaj pada deszcz,',
+        partB: 'jedziemy do centrum samochodem.',
+        ruHint: 'Указываем следствие («поэтому»)',
+        correct: 'dlatego',
+        options: ['i', 'ale', 'bo', 'dlatego', 'chociaż'],
+        fullPl: 'Dzisiaj pada deszcz, dlatego jedziemy do centrum samochodem.',
+        fullRu: 'Сегодня идёт дождь, поэтому мы едем в центр на машине.',
+      },
+      {
+        id: 'c3',
+        partA: 'Nie mogę dzisiaj przyjść na spotkanie,',
+        partB: 'mam ważną rozmowę online.',
+        ruHint: 'Объясняем причину («потому что»)',
+        correct: 'bo',
+        options: ['i', 'ale', 'bo', 'dlatego', 'chociaż'],
+        fullPl: 'Nie mogę dzisiaj przyjść na spotkanie, bo mam ważną rozmowę online.',
+        fullRu: 'Я не могу сегодня прийти на встречу, потому что у меня важный онлайн-разговор.',
+      },
+      {
+        id: 'c4',
+        partA: 'On idzie na spacer do parku,',
+        partB: 'jest trochę chłodno.',
+        ruHint: 'Выражаем уступку вопреки условию («хотя»)',
+        correct: 'chociaż',
+        options: ['i', 'ale', 'bo', 'dlatego', 'chociaż'],
+        fullPl: 'On idzie na spacer do parku, chociaż jest trochę chłodno.',
+        fullRu: 'Он идёт погулять в парк, хотя немного прохладно.',
+      },
+      {
+        id: 'c5',
+        partA: 'Wieczorem czytam artykuł po polsku',
+        partB: 'powtarzam nowe słowa.',
+        ruHint: 'Соединяем два действия подряд («и»)',
+        correct: 'i',
+        options: ['i', 'ale', 'bo', 'dlatego', 'chociaż'],
+        fullPl: 'Wieczorem czytam artykuł po polsku i powtarzam nowe słowa.',
+        fullRu: 'Вечером я читаю статью по-польски и повторяю новые слова.',
+      },
+      {
+        id: 'c6',
+        partA: 'Dobrze rozumiem ten dialog,',
+        partB: 'nie wiem jeszcze wszystkich słów.',
+        ruHint: 'Показываем контраст («но»)',
+        correct: 'ale',
+        options: ['i', 'ale', 'bo', 'dlatego', 'chociaż'],
+        fullPl: 'Dobrze rozumiem ten dialog, ale nie wiem jeszcze wszystkich słów.',
+        fullRu: 'Я хорошо понимаю этот диалог, но ещё не знаю всех слов.',
+      },
+    ];
+
+    const READING_PARAGRAPHS = [
+      {
+        pl: 'Zosia pracuje w biurze, ale w środę kończy pracę wcześniej, bo chce zdążyć na lekcję i dobrze rozumie nowe tematy.',
+        ru: 'Зося работает в офисе, но в среду заканчивает работу пораньше, потому что хочет успеть на урок и хорошо понимает новые темы.',
+        keywords: ['pracuje', 'wcześniej', 'chce', 'lekcję', 'rozumie'],
+      },
+      {
+        pl: 'Zwykle jedzie tramwajem, chociaż dzisiaj idzie pieszo, ponieważ pogoda jest bardzo ładna.',
+        ru: 'Обычно она едет на трамвае, хотя сегодня идёт пешком, поскольку погода очень хорошая.',
+        keywords: ['jedzie tramwajem', 'idzie pieszo', 'pogoda'],
+      },
+      {
+        pl: 'Po zajęciach spotyka się ze znajomymi — oni już wiedzą o planach i jedzą razem kolację, dlatego wraca do domu późno.',
+        ru: 'После занятий она встречается со знакомыми — они уже знают о планах и вместе ужинают, поэтому возвращается домой поздно.',
+        keywords: ['znajomymi', 'wiedzą', 'jedzą razem kolację', 'wraca', 'późno'],
+      },
+    ];
+
+    const LISTENING_QUESTIONS = [
+      {
+        id: 'lq1',
+        q: '1. Dlaczego Zosia kończy pracę wcześniej w środę?',
+        options: [
+          'Chce zdążyć na lekcję.',
+          'Nie ma dzisiaj żadnej pracy.',
+          'Jedzie w podróż służbową.',
+        ],
+        correct: 0,
+        keyHint: 'Ключевые слова в тексте: «wcześniej, bo chce zdążyć na lekcję».',
+      },
+      {
+        id: 'lq2',
+        q: '2. Jak Zosia wraca/przemieszcza się dzisiaj?',
+        options: [
+          'Jedzie tramwajem jak zwykle.',
+          'Idzie pieszo, bo jest ładna pogoda.',
+          'Jedzie pociągiem do innego miasta.',
+        ],
+        correct: 1,
+        keyHint: 'Ключевые слова: «dzisiaj idzie pieszo, ponieważ pogoda jest bardzo ładna».',
+      },
+      {
+        id: 'lq3',
+        q: '3. Co robią razem ze znajomymi po zajęciach?',
+        options: [
+          'Oglądają film w kinie.',
+          'Robią razem plan na weekend.',
+          'Sprzątają mieszkanie.',
+        ],
+        correct: 1,
+        keyHint: 'Ключевые слова: «spotyka się ze znajomymi i robią razem plan na weekend».',
+      },
+      {
+        id: 'lq4',
+        q: '4. Dlaczego wraca do domu późno?',
+        options: [
+          'Bo spóźnia się tramwaj.',
+          'Bo po zajęciach spotyka się ze znajomymi, którzy wiedzą o planach i jedzą kolację.',
+          'Bo pracuje w nocy.',
+        ],
+        correct: 1,
+        keyHint: 'Связка «dlatego» указывает на следствие встречи, где знакомые «wiedzą» и «jedzą».',
+      },
+    ];
+
+    // =========================================================================
+    // 4. ПЕРЕКЛЮЧЕНИЕ ЗАНЯТИЙ И ТАЙМЕР 90 МИНУТ
+    // =========================================================================
+    function switchLesson(lessonNum) {
+      stopSpeech();
+      state.currentLesson = lessonNum;
+
+      const tab1 = document.getElementById('tab-lesson-1');
+      const tab2 = document.getElementById('tab-lesson-2');
+      const c1 = document.getElementById('lesson-1-content');
+      const c2 = document.getElementById('lesson-2-content');
+
+      if (lessonNum === 1) {
+        tab1.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition pill-tab-active';
+        tab2.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition pill-tab-inactive';
+        tab1.setAttribute('aria-selected', 'true');
+        tab2.setAttribute('aria-selected', 'false');
+        c1.classList.remove('hidden');
+        c2.classList.add('hidden');
+      } else {
+        tab2.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition pill-tab-active';
+        tab1.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition pill-tab-inactive';
+        tab2.setAttribute('aria-selected', 'true');
+        tab1.setAttribute('aria-selected', 'false');
+        c2.classList.remove('hidden');
+        c1.classList.add('hidden');
+      }
+
+      renderLessonBanner();
+      renderTimeline();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderLessonBanner() {
+      const meta = LESSON_META[state.currentLesson];
+      document.getElementById('lesson-banner-title').textContent = meta.bannerTitle;
+      document.getElementById('tutor-note-body').innerHTML = meta.tutorNote.map((p) => `<p>${p}</p>`).join('');
+    }
+
+    function toggleTutorNote() {
+      const body = document.getElementById('tutor-note-body');
+      const label = document.getElementById('tutor-note-toggle-text');
+      const isHidden = body.classList.toggle('hidden');
+      label.textContent = isHidden ? 'Показать памятку для репетитора' : 'Скрыть памятку для репетитора';
+    }
+
+    function renderTimeline() {
+      const blocks = LESSON_META[state.currentLesson].blocks;
+      const container = document.getElementById('timeline-blocks');
+      let activeLabel = 'Урок завершён';
+
+      container.innerHTML = blocks.map((b, idx) => {
+        const isCurrent = state.timerSeconds <= b.startSec && state.timerSeconds > b.endSec;
+        if (isCurrent) {
+          activeLabel = `Блок ${idx + 1} (${b.range})`;
+        }
+        return `
+          <div class="px-3 py-2 rounded-lg border transition ${
+            isCurrent
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-200'
+          }">
+            <div class="font-bold text-[11px] ${isCurrent ? 'text-indigo-100' : 'text-indigo-600'}">${b.range}</div>
+            <div class="font-semibold truncate">${b.title}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('timer-block-label').textContent = activeLabel;
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.timerSeconds / 60);
+      const secs = state.timerSeconds % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('timer-display').textContent = formatted;
+      renderTimeline();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = 'Старт';
+      } else {
+        if (state.timerSeconds <= 0) {
+          state.timerSeconds = 90 * 60;
+        }
+        state.timerRunning = true;
+        btn.textContent = 'Пауза';
+        state.timerInterval = setInterval(() => {
+          if (state.timerSeconds > 0) {
+            state.timerSeconds -= 1;
+            updateTimerDisplay();
+          } else {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            btn.textContent = 'Старт';
+            renderTimeline();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = 90 * 60;
+      document.getElementById('timer-toggle-btn').textContent = 'Старт';
+      updateTimerDisplay();
+    }
+
+    // =========================================================================
+    // 5. СИНТЕЗ РЕЧИ (WEB SPEECH API) ДЛЯ ОЗВУЧКИ ПОЛЬСКИХ ФРАЗ
+    // =========================================================================
+    function speakPolish(text, rateOverride = null, onEndCallback = null) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          updateTtsStatus('Синтез речи не поддерживается в этом браузере. Используйте текстовую опору.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pl-PL';
+
+        const rateSelect = document.getElementById('speech-rate');
+        const selectedRate = rateOverride !== null ? rateOverride : (rateSelect ? parseFloat(rateSelect.value) : 0.95);
+        utterance.rate = selectedRate;
+
+        const voices = window.speechSynthesis.getVoices();
+        const plVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('pl'));
+        if (plVoice) {
+          utterance.voice = plVoice;
+        }
+
+        utterance.onend = () => {
+          if (typeof onEndCallback === 'function') onEndCallback();
+        };
+        utterance.onerror = () => {
+          if (typeof onEndCallback === 'function') onEndCallback();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        updateTtsStatus('Не удалось запустить озвучку. Проверьте настройки звука браузера.');
+      }
+    }
+
+    function stopSpeech() {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (_) {}
+      const playBtn = document.getElementById('tts-play-btn');
+      if (playBtn) {
+        playBtn.innerHTML = '<span>▶ Озвучить текст (PL)</span>';
+      }
+      updateTtsStatus('');
+    }
+
+    function toggleSpeech() {
+      const playBtn = document.getElementById('tts-play-btn');
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+      const fullText = READING_PARAGRAPHS.map((p) => p.pl).join(' ');
+      if (playBtn) {
+        playBtn.innerHTML = '<span>❚❚ Идёт озвучка...</span>';
+      }
+      updateTtsStatus('Озвучивается текст на польском языке...');
+      speakPolish(fullText, null, () => {
+        if (playBtn) {
+          playBtn.innerHTML = '<span>▶ Озвучить текст (PL)</span>';
+        }
+        updateTtsStatus('Озвучка завершена.');
+      });
+    }
+
+    function updateTtsStatus(msg) {
+      const el = document.getElementById('tts-status');
+      if (el) el.textContent = msg;
+    }
+
+    // =========================================================================
+    // 6. РЕНДЕР И ЛОГИКА ЗАНЯТИЯ 1
+    // =========================================================================
+    function renderDiagnostics() {
+      const list = document.getElementById('diagnostics-list');
+      let checkedCount = 0;
+
+      list.innerHTML = DIAGNOSTIC_ITEMS.map((item, index) => {
+        const picked = state.diagAnswers[item.id];
+        if (picked) checkedCount += 1;
+        const isCorrect = picked === item.correct;
+
+        const optionsHtml = item.options.map((opt) => {
+          let btnClass = 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300';
+          if (picked) {
+            if (opt === item.correct) {
+              btnClass = 'bg-emerald-600 text-white border-emerald-600';
+            } else if (opt === picked) {
+              btnClass = 'bg-rose-600 text-white border-rose-600';
+            } else {
+              btnClass = 'bg-slate-50 text-slate-400 border-slate-200';
+            }
+          }
+          return `
+            <button
+              type="button"
+              onclick="selectDiagAnswer('${item.id}', '${opt}')"
+              class="px-3 py-1.5 rounded-lg text-sm font-semibold border transition ${btnClass}"
+            >
+              ${opt}
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (picked) {
+          feedbackHtml = `
+            <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${
+              isCorrect
+                ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
+                : 'bg-amber-50 text-amber-950 border border-amber-200'
+            }">
+              <span class="font-bold">${isCorrect ? '✓ Верно:' : '✗ Разбор причины:'}</span> ${item.reason}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-indigo-700">
+                <span>Вопрос ${index + 1} • ${item.category}</span>
+                <button
+                  type="button"
+                  onclick="speakPolish('${item.prompt.replace('___', item.correct)}')"
+                  class="text-slate-500 hover:text-indigo-700 font-medium"
+                  title="Озвучить правильный вариант"
+                >
+                  🔊 Слушать
+                </button>
+              </div>
+              <p class="text-base font-semibold text-slate-900 mt-1.5">${item.prompt}</p>
+              <p class="text-xs text-slate-500 mt-1">${item.hint}</p>
+              <div class="flex flex-wrap gap-2 mt-3">${optionsHtml}</div>
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('diag-score-badge').textContent = `Проверено: ${checkedCount} / ${DIAGNOSTIC_ITEMS.length}`;
+    }
+
+    function selectDiagAnswer(id, option) {
+      state.diagAnswers[id] = option;
+      const item = DIAGNOSTIC_ITEMS.find((d) => d.id === id);
+      if (item) {
+        speakPolish(item.prompt.replace('___', option), 0.9);
+      }
+      renderDiagnostics();
+    }
+
+    function resetDiagnostics() {
+      state.diagAnswers = {};
+      renderDiagnostics();
+    }
+
+    function renderVerbTabs() {
+      const container = document.getElementById('verb-tabs');
+      container.innerHTML = VERBS_DATA.map((v) => {
+        const active = v.id === state.selectedVerbId;
+        return `
+          <button
+            type="button"
+            onclick="selectVerb('${v.id}')"
+            class="p-2.5 rounded-xl border text-left transition ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200'
+            }"
+          >
+            <div class="font-bold text-sm">${v.infinitive}</div>
+            <div class="text-[11px] ${active ? 'text-indigo-100' : 'text-slate-500'}">${v.ru}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVerb(id) {
+      state.selectedVerbId = id;
+      renderVerbTabs();
+      renderVerbCard();
+    }
+
+    function renderConj4Grid() {
+      const container = document.getElementById('conj4-grid');
+      if (!container) return;
+
+      container.innerHTML = CONJ4_VERBS.map((v) => `
+        <div class="p-3.5 rounded-xl bg-white border border-violet-200 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm text-slate-900">${v.infinitive}</span>
+              <button
+                type="button"
+                onclick="speakPolish('${v.infinitive}: ja ${v.forms.ja}, ty ${v.forms.ty}, on ${v.forms.on}, oni ${v.forms.oni}', 0.88)"
+                class="text-xs font-semibold text-violet-700 hover:text-violet-950"
+                title="Озвучить парадигму"
+              >
+                🔊
+              </button>
+            </div>
+            <div class="text-[11px] text-slate-500">${v.ru}</div>
+
+            <div class="mt-2.5 space-y-1 text-xs">
+              <div class="flex justify-between"><span class="text-slate-500">ja</span><span class="font-bold text-violet-800">${v.forms.ja}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">ty</span><span class="font-bold text-slate-900">${v.forms.ty}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">on/ona/ono</span><span class="font-bold text-slate-900">${v.forms.on}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">my</span><span class="font-semibold text-slate-800">${v.forms.my}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">wy</span><span class="font-semibold text-slate-800">${v.forms.wy}</span></div>
+              <div class="flex justify-between pt-1 border-t border-slate-100">
+                <span class="text-slate-500">oni/one</span>
+                <span class="font-bold ${v.oniType === '-dzą' ? 'text-amber-700' : 'text-emerald-700'}">${v.forms.oni} (${v.oniType})</span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="speakPolish('${v.example.replace(/'/g, "\\'")}', 0.9)"
+            class="text-left text-[11px] text-slate-600 hover:text-violet-800 bg-slate-50 rounded-lg p-2 border border-slate-100 transition"
+          >
+            «${v.example}»
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderVerbCard() {
+      const verb = VERBS_DATA.find((v) => v.id === state.selectedVerbId) || VERBS_DATA[0];
+      const highlight = document.getElementById('toggle-endings-highlight').checked;
+      const container = document.getElementById('verb-card-container');
+
+      const rowsHtml = verb.forms.map((f) => {
+        const displayForm = highlight
+          ? `<span class="text-slate-900 font-bold">${f.stem}</span><span class="px-1 py-0.5 rounded bg-indigo-100 text-indigo-800 font-extrabold">${f.end || '—'}</span>`
+          : `<span class="font-bold text-slate-900">${f.form}</span>`;
+
+        return `
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col justify-between gap-2 hover:border-indigo-300 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-500">${f.pro}</span>
+              <button
+                type="button"
+                onclick="speakPolish('${f.pro} ${f.form}. ${f.ex}')"
+                class="text-xs font-semibold text-indigo-600 hover:text-indigo-800"
+                title="Озвучить форму и пример"
+              >
+                🔊 Озвучить
+              </button>
+            </div>
+            <div class="text-lg tracking-tight">${displayForm}</div>
+            <div class="text-xs text-slate-600 border-t border-slate-100 pt-1.5">${f.ex}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-2xl font-bold text-slate-900">${verb.infinitive}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-700">${verb.ru}</span>
+              <button
+                type="button"
+                onclick="speakPolish('${verb.infinitive}')"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition"
+              >
+                🔊 Инфинитив
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-indigo-700 mt-1">${verb.pattern}</p>
+          </div>
+          <div class="text-xs text-slate-700 bg-white border border-slate-200 rounded-xl p-3 max-w-md">
+            <span class="font-bold text-slate-900">Опора:</span> ${verb.tip}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+          ${rowsHtml}
+        </div>
+      `;
+    }
+
+    function renderDrills() {
+      const list = document.getElementById('drill-list');
+      let correctCount = 0;
+
+      list.innerHTML = DRILL_ITEMS.map((d, idx) => {
+        const entry = state.drillAnswers[d.id] || { value: '', checked: false };
+        const isCorrect = entry.checked && entry.value.trim().toLowerCase() === d.answer.toLowerCase();
+        if (isCorrect) correctCount += 1;
+
+        const chipsHtml = d.options.map((opt) => {
+          const selected = entry.value === opt;
+          return `
+            <button
+              type="button"
+              onclick="pickDrillChip('${d.id}', '${opt}')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                selected
+                  ? 'bg-indigo-100 text-indigo-800 border-indigo-400'
+                  : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+              }"
+            >
+              ${opt}
+            </button>
+          `;
+        }).join('');
+
+        let feedback = '';
+        if (entry.checked) {
+          feedback = `
+            <div class="mt-2.5 p-2.5 rounded-xl text-xs ${
+              isCorrect
+                ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
+                : 'bg-rose-50 text-rose-900 border border-rose-200'
+            }">
+              <span class="font-bold">${isCorrect ? '✓ Отлично!' : `✗ Правильно: ${d.answer}.`}</span> ${d.explain}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>Фраза ${idx + 1} • ${d.verbRu}</span>
+              <button
+                type="button"
+                onclick="speakPolish('${d.before} ${entry.value || d.answer} ${d.after}')"
+                class="text-indigo-600 hover:text-indigo-800 font-semibold"
+              >
+                🔊 Прослушать
+              </button>
+            </div>
+            <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed flex flex-wrap items-center gap-1.5">
+              <span>${d.before}</span>
+              <input
+                type="text"
+                value="${entry.value}"
+                oninput="updateDrillInput('${d.id}', this.value)"
+                placeholder="форма..."
+                aria-label="Ответ для фразы ${idx + 1}"
+                class="w-32 px-2.5 py-1 rounded-lg border text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                  entry.checked
+                    ? (isCorrect ? 'border-emerald-500 bg-emerald-50/50 text-emerald-900' : 'border-rose-500 bg-rose-50/50 text-rose-900')
+                    : 'border-slate-300 bg-slate-50 text-slate-900'
+                }"
+              />
+              <span>${d.after}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap gap-1.5">${chipsHtml}</div>
+              <button
+                type="button"
+                onclick="checkSingleDrill('${d.id}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+              >
+                Проверить
+              </button>
+            </div>
+            ${feedback}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('drill-score-badge').textContent = `Верно: ${correctCount} / ${DRILL_ITEMS.length}`;
+    }
+
+    function updateDrillInput(id, val) {
+      const prev = state.drillAnswers[id] || { value: '', checked: false };
+      state.drillAnswers[id] = { value: val, checked: false };
+      if (!prev.checked) {
+        const badge = document.getElementById('drill-score-badge');
+        let c = 0;
+        DRILL_ITEMS.forEach((item) => {
+          const st = state.drillAnswers[item.id];
+          if (st && st.checked && st.value.trim().toLowerCase() === item.answer.toLowerCase()) c += 1;
+        });
+        badge.textContent = `Верно: ${c} / ${DRILL_ITEMS.length}`;
+      }
+    }
+
+    function pickDrillChip(id, opt) {
+      state.drillAnswers[id] = { value: opt, checked: true };
+      const item = DRILL_ITEMS.find((d) => d.id === id);
+      if (item) {
+        speakPolish(`${item.before} ${opt} ${item.after}`, 0.92);
+      }
+      renderDrills();
+    }
+
+    function checkSingleDrill(id) {
+      const current = state.drillAnswers[id] || { value: '', checked: false };
+      state.drillAnswers[id] = { value: current.value, checked: true };
+      const item = DRILL_ITEMS.find((d) => d.id === id);
+      if (item && current.value.trim()) {
+        speakPolish(`${item.before} ${current.value.trim()} ${item.after}`, 0.92);
+      }
+      renderDrills();
+    }
+
+    function resetDrills() {
+      state.drillAnswers = {};
+      renderDrills();
+    }
+
+    // =========================================================================
+    // 7. РЕНДЕР И ЛОГИКА ЗАНЯТИЯ 2
+    // =========================================================================
+    function renderSpeechFrames() {
+      const grid = document.getElementById('frames-grid');
+      grid.innerHTML = SPEECH_FRAMES.map((frame, fIdx) => {
+        const badgeColors = {
+          indigo: 'bg-indigo-100 text-indigo-800',
+          emerald: 'bg-emerald-100 text-emerald-800',
+          amber: 'bg-amber-100 text-amber-900',
+        };
+
+        const itemsHtml = frame.templates.map((t, tIdx) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm font-semibold text-slate-900 leading-snug">${t.pl}</p>
+              <button
+                type="button"
+                onclick="speakPolish('${t.pl.replace(/'/g, "\\'")}', 0.9)"
+                class="shrink-0 px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 text-xs font-semibold"
+                title="Озвучить пример"
+              >
+                🔊
+              </button>
+            </div>
+            <p class="text-xs text-slate-600">${t.ru}</p>
+            <div class="pt-1.5 border-t border-slate-200/70 text-xs text-indigo-800 font-medium">
+              💬 Задание вслух (${fIdx + 1}.${tIdx + 1}): <span class="font-normal text-slate-700">${t.sayPrompt}</span>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900">${frame.role}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeColors[frame.color]}">${frame.badge}</span>
+            </div>
+            <div class="space-y-3">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderConjunctionBuilder() {
+      const list = document.getElementById('conj-builder-list');
+      let correctCount = 0;
+
+      list.innerHTML = CONJ_SCENARIOS.map((sc, idx) => {
+        const picked = state.conjAnswers[sc.id];
+        const isCorrect = picked === sc.correct;
+        if (isCorrect) correctCount += 1;
+
+        const buttonsHtml = sc.options.map((opt) => {
+          let cls = 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300';
+          if (picked) {
+            if (opt === sc.correct) {
+              cls = 'bg-emerald-600 text-white border-emerald-600';
+            } else if (opt === picked) {
+              cls = 'bg-rose-600 text-white border-rose-600';
+            } else {
+              cls = 'bg-slate-50 text-slate-400 border-slate-200';
+            }
+          }
+          return `
+            <button
+              type="button"
+              onclick="pickConjunction('${sc.id}', '${opt}')"
+              class="px-3 py-1 rounded-lg text-xs font-bold border transition ${cls}"
+            >
+              ${opt}
+            </button>
+          `;
+        }).join('');
+
+        const assembled = `${sc.partA} <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">${picked || '___'}</span> ${sc.partB}`;
+
+        let feedback = '';
+        if (picked) {
+          feedback = `
+            <div class="mt-2.5 p-3 rounded-xl text-xs ${
+              isCorrect
+                ? 'bg-emerald-50 text-emerald-950 border border-emerald-200'
+                : 'bg-amber-50 text-amber-950 border border-amber-200'
+            }">
+              <div class="font-bold">${isCorrect ? '✓ Собрано точно!' : `✗ Лучше подходит союз «${sc.correct}».`}</div>
+              <div class="mt-0.5 text-slate-700">${sc.fullRu}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-1.5">
+              <span class="font-semibold text-indigo-700">Сценарий ${idx + 1} • ${sc.ruHint}</span>
+              <button
+                type="button"
+                onclick="speakPolish('${sc.fullPl}', 0.9)"
+                class="text-xs font-semibold text-indigo-600 hover:text-indigo-800"
+              >
+                🔊 Озвучить фразу
+              </button>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${assembled}</p>
+            <div class="flex flex-wrap gap-2 mt-3">${buttonsHtml}</div>
+            ${feedback}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('conj-score-badge').textContent = `Собрано верно: ${correctCount} / ${CONJ_SCENARIOS.length}`;
+    }
+
+    function pickConjunction(id, opt) {
+      state.conjAnswers[id] = opt;
+      const sc = CONJ_SCENARIOS.find((s) => s.id === id);
+      if (sc) {
+        const spoken = `${sc.partA} ${opt} ${sc.partB}`;
+        speakPolish(spoken, 0.9);
+      }
+      renderConjunctionBuilder();
+    }
+
+    function renderReadingText() {
+      const showTranscript = document.getElementById('toggle-transcript').checked;
+      const highlightKeywords = document.getElementById('toggle-keywords').checked;
+      const showRu = document.getElementById('toggle-ru-translation').checked;
+
+      const textBox = document.getElementById('reading-text-box');
+      const ruBox = document.getElementById('reading-ru-box');
+
+      if (!showTranscript) {
+        textBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-white/80 border border-dashed border-indigo-300 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-800">Режим аудирования без текста</p>
+            <p class="text-xs text-slate-600">Нажмите «Озвучить текст (PL)» сверху или включите «Текстовая опора», если нужна подсказка.</p>
+          </div>
+        `;
+      } else {
+        textBox.innerHTML = READING_PARAGRAPHS.map((para) => {
+          let html = para.pl;
+          if (highlightKeywords) {
+            para.keywords.forEach((kw) => {
+              const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const re = new RegExp(`(${escaped})`, 'gi');
+              html = html.replace(
+                re,
+                '<mark class="px-1 py-0.5 rounded bg-amber-200/90 text-slate-950 font-semibold">$1</mark>'
+              );
+            });
+          }
+          return `<p>${html}</p>`;
+        }).join('');
+      }
+
+      if (showRu) {
+        ruBox.classList.remove('hidden');
+        ruBox.innerHTML = READING_PARAGRAPHS.map((p) => `<p>${p.ru}</p>`).join('');
+      } else {
+        ruBox.classList.add('hidden');
+      }
+    }
+
+    function renderListeningQuestions() {
+      const container = document.getElementById('listening-questions');
+      let correctCount = 0;
+
+      container.innerHTML = LISTENING_QUESTIONS.map((item) => {
+        const chosen = state.listenAnswers[item.id];
+        const isRight = chosen === item.correct;
+        if (state.listenChecked && isRight) correctCount += 1;
+
+        const optsHtml = item.options.map((optText, idx) => {
+          const isSelected = chosen === idx;
+          let style = 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200';
+          if (state.listenChecked) {
+            if (idx === item.correct) {
+              style = 'bg-emerald-50 text-emerald-950 border-emerald-400 font-semibold';
+            } else if (isSelected) {
+              style = 'bg-rose-50 text-rose-950 border-rose-400';
+            }
+          } else if (isSelected) {
+            style = 'bg-indigo-50 text-indigo-900 border-indigo-400 font-semibold';
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectListeningOption('${item.id}', ${idx})"
+              class="w-full text-left px-3 py-2 rounded-xl border text-xs sm:text-sm transition ${style}"
+            >
+              ${optText}
+            </button>
+          `;
+        }).join('');
+
+        const keyNote = state.listenChecked
+          ? `<div class="mt-2 text-[11px] text-indigo-800 bg-indigo-50/80 border border-indigo-100 rounded-lg px-2.5 py-1.5">${item.keyHint}</div>`
+          : '';
+
+        return `
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-slate-900">${item.q}</div>
+            <div class="space-y-1.5">${optsHtml}</div>
+            ${keyNote}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('listen-score-badge').textContent = `Верно: ${correctCount} / ${LISTENING_QUESTIONS.length}`;
+    }
+
+    function selectListeningOption(qId, idx) {
+      state.listenAnswers[qId] = idx;
+      state.listenChecked = false;
+      renderListeningQuestions();
+    }
+
+    function checkAllListening() {
+      state.listenChecked = true;
+      renderListeningQuestions();
+    }
+
+    // =========================================================================
+    // 8. ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLessonBanner();
+      updateTimerDisplay();
+
+      // Занятие 1
+      renderDiagnostics();
+      renderConj4Grid();
+      renderVerbTabs();
+      renderVerbCard();
+      renderDrills();
+
+      // Занятие 2
+      renderSpeechFrames();
+      renderConjunctionBuilder();
+      renderReadingText();
+      renderListeningQuestions();
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
