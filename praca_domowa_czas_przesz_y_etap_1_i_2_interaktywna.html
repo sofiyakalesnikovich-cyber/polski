@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praca domowa: Czas przeszły — Etap 1 i Etap 2 (A1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-card: #ffffff;
+      --ink-main: #18202c;
+      --border-line: #dad6ca;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-heading {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .hw-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      box-shadow: 0 3px 14px rgba(24, 32, 44, 0.04);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dad6ca]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-indigo-800 text-white text-xs font-extrabold tracking-wider px-2.5 py-1 rounded-lg">
+          A1 • PRACA DOMOWA
+        </span>
+        <div>
+          <h1 class="font-serif-heading font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+            Czas przeszły: Etap 1 i Etap 2
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">
+            KIEDY? + czasowniki regularne (czytać) i czasownik BYĆ
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Student Switcher -->
+        <div class="inline-flex bg-[#efede6] p-1 rounded-xl border border-[#dad6ca] text-xs font-bold" role="group" aria-label="Wybór ucznia">
+          <button type="button" id="btn-student-m" onclick="setStudent('m')"
+            class="px-2.5 py-1 rounded-lg transition cursor-pointer bg-indigo-800 text-white">
+            👨 Artur (-łem)
+          </button>
+          <button type="button" id="btn-student-f" onclick="setStudent('f')"
+            class="px-2.5 py-1 rounded-lg transition cursor-pointer text-slate-600 hover:text-slate-900">
+            👩 Katia (-łam)
+          </button>
+        </div>
+
+        <!-- RU Hints Toggle -->
+        <button type="button" onclick="toggleRu()"
+          class="px-3 py-1.5 rounded-xl border border-[#dad6ca] bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold transition cursor-pointer">
+          🇷🇺 Podpowiedzi: <span id="ru-status">WŁ.</span>
+        </button>
+
+        <!-- Live Score -->
+        <div class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs font-extrabold flex items-center gap-1.5">
+          <span>⭐</span>
+          <span id="score-badge">0 / 32</span>
+        </div>
+
+        <!-- Reset -->
+        <button type="button" onclick="resetHomework()"
+          class="px-2.5 py-1.5 rounded-xl border border-[#dad6ca] bg-white hover:bg-stone-100 text-slate-600 text-xs font-semibold transition cursor-pointer">
+          Wyczyść
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Jump Sub-bar -->
+    <div class="bg-[#f7f6f2] border-t border-[#e8e5dc]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <a href="#part-1" class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-[#dad6ca] hover:border-slate-900 text-slate-800 shrink-0">
+          Zadanie 1: KIEDY? (12)
+        </a>
+        <a href="#part-2" class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-[#dad6ca] hover:border-slate-900 text-slate-800 shrink-0">
+          Zadanie 2: Czasownik BYĆ (10)
+        </a>
+        <a href="#part-3" class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-[#dad6ca] hover:border-slate-900 text-slate-800 shrink-0">
+          Zadanie 3: Czasowniki regularne (10)
+        </a>
+        <a href="#part-4" class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-[#dad6ca] hover:border-slate-900 text-slate-800 shrink-0">
+          Zadanie 4: Twoje zdania (4)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="hw-root" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & DATA (STRICTLY STAGE 1 & STAGE 2)
+    // =========================================================================
+
+    const state = {
+      student: 'm', // 'm' = Artur, 'f' = Katia
+      showRu: true,
+      playingId: null,
+
+      // Task 1: KIEDY? (12 items)
+      t1Answers: {},
+      t1Checked: false,
+
+      // Task 2: BYĆ (10 items)
+      t2Answers: {},
+      t2Checked: false,
+
+      // Task 3: Regular past tense verbs (10 items)
+      t3Answers: {},
+      t3Checked: false,
+
+      // Task 4: Personal open answers (4 items)
+      t4Answers: {
+        q1: '',
+        q2: '',
+        q3: '',
+        q4: ''
+      }
+    };
+
+    // Task 1: KIEDY? (wczoraj, przedwczoraj, ... temu, w zeszłym)
+    const TASK_1_ITEMS = [
+      { id: 't1_1', ru: 'вчера', answers: ['wczoraj'], hint: 'Bezpośrednio (1 dzień temu)' },
+      { id: 't1_2', ru: 'позавчера', answers: ['przedwczoraj'], hint: 'Dzień przed wczoraj' },
+      { id: 't1_3', ru: '1 неделю назад', answers: ['tydzień temu', '1 tydzień temu'], hint: '(1) + tydzień + temu' },
+      { id: 't1_4', ru: '3 недели назад', answers: ['3 tygodnie temu', 'trzy tygodnie temu'], hint: '(2, 3, 4) + tygodnie + temu' },
+      { id: 't1_5', ru: '5 недель назад', answers: ['5 tygodni temu', 'pięć tygodni temu'], hint: '(5, 6, 7...) + tygodni + temu' },
+      { id: 't1_6', ru: '1 год назад', answers: ['rok temu', '1 rok temu'], hint: '(1) + rok + temu' },
+      { id: 't1_7', ru: '2 года назад', answers: ['2 lata temu', 'dwa lata temu'], hint: '(2, 3, 4) + lata + temu' },
+      { id: 't1_8', ru: '6 лет назад', answers: ['6 lat temu', 'sześć lat temu'], hint: '(5, 6, 7...) + lat + temu' },
+      { id: 't1_9', ru: 'на прошлой неделе', answers: ['w zeszłym tygodniu', 'w ostatnim tygodniu'], hint: 'w zeszłym + tygodniu' },
+      { id: 't1_10', ru: 'в прошлом месяце', answers: ['w zeszłym miesiącu', 'w ostatnim miesiącu'], hint: 'w zeszłym + miesiącu' },
+      { id: 't1_11', ru: 'в прошлом году', answers: ['w zeszłym roku', 'w ostatnim roku'], hint: 'w zeszłym + roku' },
+      { id: 't1_12', ru: '4 дня назад', answers: ['4 dni temu', 'cztery dni temu'], hint: '(2, 3, 4) + dni + temu' }
+    ];
+
+    // Task 2: Czasownik BYĆ w czasie przeszłym
+    const TASK_2_ITEMS = [
+      { id: 't2_1', before: 'Wczoraj po południu ja (Artur)', after: 'w bibliotece.', options: ['byłem', 'byłam', 'był'], answer: 'byłem', ru: 'Вчера после обеда я (Артур) был в библиотеке.' },
+      { id: 't2_2', before: 'Gdzie ty (Katia)', after: 'przedwczoraj wieczorem?', options: ['byłaś', 'byłeś', 'była'], answer: 'byłaś', ru: 'Где ты (Катя) была позавчера вечером?' },
+      { id: 't2_3', before: 'Film', after: 'naprawdę bardzo ciekawy!', options: ['był', 'była', 'było'], answer: 'był', ru: 'Фильм был действительно очень интересным!' },
+      { id: 't2_4', before: 'W zeszły weekend my (Artur i Katia)', after: 'razem na rynku.', options: ['byliśmy', 'byłyśmy', 'byli'], answer: 'byliśmy', ru: 'В прошлые выходные мы (Артур и Катя) были вместе на площади.' },
+      { id: 't2_5', before: 'Zuzanna i Dominika', after: 'wczoraj w domu.', options: ['były', 'byli', 'była'], answer: 'były', ru: 'Зузанна и Доминика были вчера дома.' },
+      { id: 't2_6', before: 'Dlaczego wy (panowie) nie', after: 'wczoraj na kursie?', options: ['byliście', 'byłyście', 'byliśmy'], answer: 'byliście', ru: 'Почему вы (мужчины) не были вчера на курсе?' },
+      { id: 't2_7', before: 'Dwa dni temu ja (Katia)', after: 'u koleżanki.', options: ['byłam', 'byłem', 'była'], answer: 'byłam', ru: 'Два дня назад я (Катя) была у подруги.' },
+      { id: 't2_8', before: 'Czy ty (Artur)', after: 'już w Krakowie?', options: ['byłeś', 'byłaś', 'był'], answer: 'byłeś', ru: 'Ты (Артур) уже был в Кракове?' },
+      { id: 't2_9', before: 'W ostatnim miesiącu oni', after: 'w Warszawie.', options: ['byli', 'były', 'byliśmy'], answer: 'byli', ru: 'В прошлом месяце они были в Варшаве.' },
+      { id: 't2_10', before: 'W sobotę my (Zuzanna i Dominika)', after: 'w parku.', options: ['byłyśmy', 'byliśmy', 'były'], answer: 'byłyśmy', ru: 'В субботу мы (Зузанна и Доминика) были в парке.' }
+    ];
+
+    // Task 3: Czasowniki regularne (wzór CZYTAĆ + czasowniki z Etapu 2)
+    const TASK_3_ITEMS = [
+      { id: 't3_1', before: 'Wczoraj wieczorem Artur długo', verb: 'pracować', after: 'przy komputerze.', options: ['pracował', 'pracowała', 'pracowali'], answer: 'pracował', ru: 'Вчера вечером Артур долго работал за компьютером.' },
+      { id: 't3_2', before: 'Katia rano', verb: 'uczyć się', after: 'nowych słówek po polsku.', options: ['uczyła się', 'uczył się', 'uczyły się'], answer: 'uczyła się', ru: 'Катя утром учила новые польские слова.' },
+      { id: 't3_3', before: 'W sobotę Zuzanna i Dominika', verb: 'gotować', after: 'zupę pomidorową.', options: ['gotowały', 'gotowali', 'gotowała'], answer: 'gotowały', ru: 'В субботу Зузанна и Доминика готовили томатный суп.' },
+      { id: 't3_4', before: 'Dwa dni temu my (Artur i Katia)', verb: 'oglądać', after: 'nowy polski film.', options: ['oglądaliśmy', 'oglądałyśmy', 'oglądali'], answer: 'oglądaliśmy', ru: 'Два дня назад мы (Артур и Катя) смотрели новый польский фильм.' },
+      { id: 't3_5', before: 'Czy ty (Katia)', verb: 'pić', after: 'już dzisiaj poranną kawę?', options: ['piłaś', 'piłeś', 'piła'], answer: 'piłaś', ru: 'Ты (Катя) уже пила сегодня утренний кофе?' },
+      { id: 't3_6', before: 'W zeszłym roku oni', verb: 'mieszkać', after: 'w Gdańsku.', options: ['mieszkali', 'mieszkały', 'mieszkał'], answer: 'mieszkali', ru: 'В прошлом году они жили в Гданьске.' },
+      { id: 't3_7', before: 'W niedzielę wy (koleżanki)', verb: 'ćwiczyć', after: 'jogę w domu.', options: ['ćwiczyłyście', 'ćwiczyliście', 'ćwiczyły'], answer: 'ćwiczyłyście', ru: 'В воскресенье вы (подруги) занимались йогой дома.' },
+      { id: 't3_8', before: 'W ostatni weekend my (Artur i Katia)', verb: 'spotkać się', after: 'ze znajomymi.', options: ['spotkaliśmy się', 'spotkałyśmy się', 'spotkali się'], answer: 'spotkaliśmy się', ru: 'В прошлые выходные мы (Артур и Катя) встретились со знакомыми.' },
+      { id: 't3_9', before: 'Czy ty (Artur) też', verb: 'grać', after: 'wczoraj w gry komputerowe?', options: ['grałeś', 'grałaś', 'grał'], answer: 'grałeś', ru: 'Ты (Артур) тоже играл вчера в компьютерные игры?' },
+      { id: 't3_10', before: 'Co wy (Michał i Patryk)', verb: 'robić', after: 'wczoraj po pracy?', options: ['robiliście', 'robiłyście', 'robiliśmy'], answer: 'robiliście', ru: 'Что вы (Михал и Патрик) делали вчера после работы?' }
+    ];
+
+    const TASK_4_QUESTIONS = [
+      {
+        id: 'q1',
+        qM: '1. Gdzie byłeś wczoraj po południu?',
+        qF: '1. Gdzie byłaś wczoraj po południu?',
+        ru: 'Где ты был(а) вчера после обеда?',
+        placeholderM: 'Np. Wczoraj po południu byłem w domu / w biurze / w parku...',
+        placeholderF: 'Np. Wczoraj po południu byłam w domu / w biurze / w parku...'
+      },
+      {
+        id: 'q2',
+        qM: '2. Co robiłeś w zeszły weekend wieczorem?',
+        qF: '2. Co robiłaś w zeszły weekend wieczorem?',
+        ru: 'Что ты делал(а) в прошлые выходные вечером?',
+        placeholderM: 'Np. W zeszły weekend wieczorem czytałem książkę i oglądałem film...',
+        placeholderF: 'Np. W zeszły weekend wieczorem czytałam książkę i oglądałam film...'
+      },
+      {
+        id: 'q3',
+        qM: '3. Co robiliście razem dwa albo trzy dni temu? (użyj formy „my”)',
+        qF: '3. Co robiliście razem dwa albo trzy dni temu? (użyj formy „my”)',
+        ru: 'Что вы делали вместе два или три дня назад?',
+        placeholderM: 'Np. Dwa dni temu oglądaliśmy serial, gotowaliśmy obiad i rozmawialiśmy...',
+        placeholderF: 'Np. Dwa dni temu oglądaliśmy serial, gotowaliśmy obiad i rozmawialiśmy...'
+      },
+      {
+        id: 'q4',
+        qM: '4. Gdzie mieszkałeś 5 lat temu?',
+        qF: '4. Gdzie mieszkałaś 5 lat temu?',
+        ru: 'Где ты жил(а) 5 лет назад?',
+        placeholderM: 'Np. Pięć lat temu mieszkałem w...',
+        placeholderF: 'Np. Pięć lat temu mieszkałam w...'
+      }
+    ];
+
+    // =========================================================================
+    // 2. HELPERS, AUDIO & SCORING
+    // =========================================================================
+
+    function normalizeStr(s) {
+      return (s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._hwToast);
+      window._hwToast = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function playPolish(id, text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Twoja przeglądarka nie obsługuje syntezatora mowy.');
+        return;
+      }
+      if (state.playingId === id) {
+        window.speechSynthesis.cancel();
+        state.playingId = null;
+        renderHomework();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      state.playingId = id;
+      renderHomework();
+
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'pl-PL';
+      utt.rate = 0.9;
+      const voices = window.speechSynthesis.getVoices();
+      const plVoice = voices.find(v => v.lang.toLowerCase().startsWith('pl'));
+      if (plVoice) utt.voice = plVoice;
+
+      utt.onend = () => {
+        state.playingId = null;
+        renderHomework();
+      };
+      utt.onerror = () => {
+        state.playingId = null;
+        renderHomework();
+      };
+      window.speechSynthesis.speak(utt);
+    }
+
+    function calculateScore() {
+      let pts = 0;
+      TASK_1_ITEMS.forEach(item => {
+        const val = normalizeStr(state.t1Answers[item.id]);
+        if (val && item.answers.includes(val)) pts++;
+      });
+      TASK_2_ITEMS.forEach(item => {
+        if (state.t2Answers[item.id] === item.answer) pts++;
+      });
+      TASK_3_ITEMS.forEach(item => {
+        if (state.t3Answers[item.id] === item.answer) pts++;
+      });
+      document.getElementById('score-badge').textContent = `${pts} / 32`;
+      return pts;
+    }
+
+    function setStudent(s) {
+      state.student = s;
+      const bM = document.getElementById('btn-student-m');
+      const bF = document.getElementById('btn-student-f');
+      if (s === 'm') {
+        bM.className = 'px-2.5 py-1 rounded-lg transition cursor-pointer bg-indigo-800 text-white';
+        bF.className = 'px-2.5 py-1 rounded-lg transition cursor-pointer text-slate-600 hover:text-slate-900';
+      } else {
+        bF.className = 'px-2.5 py-1 rounded-lg transition cursor-pointer bg-emerald-700 text-white';
+        bM.className = 'px-2.5 py-1 rounded-lg transition cursor-pointer text-slate-600 hover:text-slate-900';
+      }
+      renderHomework();
+    }
+
+    function toggleRu() {
+      state.showRu = !state.showRu;
+      document.getElementById('ru-status').textContent = state.showRu ? 'WŁ.' : 'WYŁ.';
+      renderHomework();
+    }
+
+    function resetHomework() {
+      state.t1Answers = {};
+      state.t1Checked = false;
+      state.t2Answers = {};
+      state.t2Checked = false;
+      state.t3Answers = {};
+      state.t3Checked = false;
+      state.t4Answers = { q1: '', q2: '', q3: '', q4: '' };
+      calculateScore();
+      renderHomework();
+      showToast('Praca domowa została wyczyszczona.');
+    }
+
+    function copyPersonalAnswers() {
+      const who = state.student === 'm' ? 'Artur' : 'Katia';
+      const score = calculateScore();
+      const lines = [
+        `Praca domowa (${who}) — Czas przeszły (Etap 1 i 2)`,
+        `Wynik testów (Zadania 1–3): ${score} / 32 pkt`,
+        ``,
+        `Zadanie 4 (Moje zdania):`,
+        `1. ${state.t4Answers.q1 || '—'}`,
+        `2. ${state.t4Answers.q2 || '—'}`,
+        `3. ${state.t4Answers.q3 || '—'}`,
+        `4. ${state.t4Answers.q4 || '—'}`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = lines;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Skopiowano odpowiedzi! Możesz wkleić je lektorowi.');
+      } catch (e) {
+        showToast('Zaznacz tekst ręcznie, aby skopiować.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 3. RENDER SECTIONS
+    // =========================================================================
+
+    function renderHomework() {
+      const m = state.student === 'm';
+      const root = document.getElementById('hw-root');
+
+      root.innerHTML = `
+        <!-- COMPACT GRAMMAR REMINDER (ONLY STAGE 1 & 2) -->
+        <section class="hw-card p-5 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-serif-heading text-xl font-bold text-slate-900">
+              Ściągawka przed startem (tylko Etap 1 i Etap 2)
+            </h2>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${m ? 'bg-indigo-100 text-indigo-950' : 'bg-emerald-100 text-emerald-950'}">
+              Aktywny profil: ${m ? '👨 Artur (-łem, -łeś, -ł)' : '👩 Katia (-łam, -łaś, -ła)'}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-1">
+              <div class="font-black uppercase text-amber-950">1. KIEDY? (Etap 1)</div>
+              <div>• <strong>wczoraj</strong>, <strong>przedwczoraj</strong></div>
+              <div>• <strong>1</strong>: tydzień / miesiąc / rok <strong>temu</strong></div>
+              <div>• <strong>2, 3, 4</strong>: dni / tygodnie / miesiące / lata <strong>temu</strong></div>
+              <div>• <strong>5+</strong>: dni / tygodni / miesięcy / lat <strong>temu</strong></div>
+              <div>• <strong>w zeszłym</strong> tygodniu / miesiącu / roku</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-1">
+              <div class="font-black uppercase text-sky-950">2. Czasownik BYĆ (Etap 2)</div>
+              <div>• <strong>ja:</strong> byłem (m) / byłam (ż)</div>
+              <div>• <strong>ty:</strong> byłeś (m) / byłaś (ż)</div>
+              <div>• <strong>on / ona / ono:</strong> był / była / było</div>
+              <div>• <strong>my:</strong> byliśmy (m-os.) / byłyśmy (niem-os.)</div>
+              <div>• <strong>wy / oni / one:</strong> byliście, byli / byłyście, były</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200 space-y-1">
+              <div class="font-black uppercase text-indigo-950">3. Czasowniki regularne (Etap 2)</div>
+              <div>• <strong>czytać:</strong> czytałem / czytałam / czytaliśmy</div>
+              <div>• <strong>pracować:</strong> pracował / pracowała</div>
+              <div>• <strong>uczyć się:</strong> uczyłem się / uczyła się</div>
+              <div>• <strong>gotować, sprzątać, oglądać, pić, mieszkać, ćwiczyć, grać, spotkać się, robić, rozmawiać</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TASK 1: KIEDY? -->
+        <section id="part-1" class="hw-card p-5 sm:p-6 space-y-4 scroll-mt-28">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e5dc] pb-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Etap 1 • Zadanie 1 (12 pkt)</span>
+              <h2 class="font-serif-heading text-2xl font-bold text-slate-900">Przetłumacz określenia czasu KIEDY? na język polski</h2>
+            </div>
+            <button type="button" onclick="state.t1Checked = true; calculateScore(); renderHomework(); showToast('Sprawdzono Zadanie 1!');"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">
+              Sprawdź Zadanie 1
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${TASK_1_ITEMS.map((item, idx) => {
+              const userVal = state.t1Answers[item.id] || '';
+              const isOk = item.answers.includes(normalizeStr(userVal));
+              let borderCls = 'border-[#dad6ca] bg-[#faf9f6]';
+              if (state.t1Checked) {
+                borderCls = isOk ? 'border-emerald-500 bg-emerald-50/70' : 'border-rose-400 bg-rose-50/70';
+              }
+              return `
+                <div class="p-3 rounded-xl border ${borderCls} space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-900">${idx + 1}. ${item.ru}</span>
+                    ${state.t1Checked ? `
+                      <button type="button" onclick="playPolish('${item.id}', '${item.answers[0]}')"
+                        class="text-xs px-2 py-0.5 rounded bg-white border border-slate-300 cursor-pointer" title="Posłuchaj wymowy">
+                        ${state.playingId === item.id ? '⏹️' : '🔊'}
+                      </button>
+                    ` : ''}
+                  </div>
+                  <input type="text" value="${userVal}" placeholder="Wpisz po polsku..."
+                    oninput="state.t1Answers['${item.id}'] = this.value; calculateScore();"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-indigo-800" />
+                  ${state.showRu && !state.t1Checked ? `<div class="text-[11px] text-slate-500">${item.hint}</div>` : ''}
+                  ${state.t1Checked ? `
+                    <div class="text-xs font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">
+                      ${isOk ? '✓ Dobrze!' : `✗ Poprawnie: ${item.answers[0]}`}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- TASK 2: BYĆ -->
+        <section id="part-2" class="hw-card p-5 sm:p-6 space-y-4 scroll-mt-28">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e5dc] pb-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800">Etap 2 • Zadanie 2 (10 pkt)</span>
+              <h2 class="font-serif-heading text-2xl font-bold text-slate-900">Wybierz poprawną formę czasownika BYĆ</h2>
+            </div>
+            <button type="button" onclick="state.t2Checked = true; calculateScore(); renderHomework(); showToast('Sprawdzono Zadanie 2!');"
+              class="px-4 py-2 rounded-xl bg-sky-800 hover:bg-sky-900 text-white text-xs font-bold cursor-pointer">
+              Sprawdź Zadanie 2
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${TASK_2_ITEMS.map((item, idx) => {
+              const chosen = state.t2Answers[item.id];
+              const isOk = chosen === item.answer;
+              const fullSentence = `${item.before} ${item.answer} ${item.after}`;
+              return `
+                <div class="p-3.5 rounded-xl border border-[#e5e2d9] bg-[#faf9f6] flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <p class="text-sm font-semibold text-slate-900">
+                        <span class="text-xs font-bold text-slate-400 mr-1">${idx + 1}.</span>
+                        ${item.before}
+                        <span class="px-2 py-0.5 rounded bg-white border border-slate-300 text-sky-900 font-extrabold">${chosen || '......'}</span>
+                        ${item.after}
+                      </p>
+                      <button type="button" onclick="playPolish('${item.id}', '${fullSentence.replace(/'/g, "\\'")}')"
+                        class="text-xs px-2 py-1 rounded-lg bg-white border border-slate-300 shrink-0 cursor-pointer" title="Posłuchaj zdania">
+                        ${state.playingId === item.id ? '⏹️' : '🔊'}
+                      </button>
+                    </div>
+                    ${state.showRu ? `<div class="text-xs text-slate-500 mt-1">🇷🇺 ${item.ru}</div>` : ''}
+                  </div>
+
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.options.map(opt => {
+                      let btnCls = 'bg-white text-slate-800 border-[#dad6ca] hover:border-slate-900';
+                      if (state.t2Checked) {
+                        if (opt === item.answer) btnCls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (opt === chosen) btnCls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === opt) {
+                        btnCls = 'bg-sky-800 text-white border-sky-800';
+                      }
+                      return `
+                        <button type="button" onclick="state.t2Answers['${item.id}'] = '${opt}'; calculateScore(); renderHomework();"
+                          class="px-3 py-1 rounded-lg text-xs font-bold border cursor-pointer transition ${btnCls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${state.t2Checked ? `
+                    <div class="text-xs font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">
+                      ${isOk ? '✓ Dobrze!' : `✗ Poprawnie: ${item.answer}`}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- TASK 3: REGULAR VERBS -->
+        <section id="part-3" class="hw-card p-5 sm:p-6 space-y-4 scroll-mt-28">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e5dc] pb-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Etap 2 • Zadanie 3 (10 pkt)</span>
+              <h2 class="font-serif-heading text-2xl font-bold text-slate-900">Czasowniki regularne (wzór CZYTAĆ)</h2>
+            </div>
+            <button type="button" onclick="state.t3Checked = true; calculateScore(); renderHomework(); showToast('Sprawdzono Zadanie 3!');"
+              class="px-4 py-2 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white text-xs font-bold cursor-pointer">
+              Sprawdź Zadanie 3
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${TASK_3_ITEMS.map((item, idx) => {
+              const chosen = state.t3Answers[item.id];
+              const isOk = chosen === item.answer;
+              const fullSentence = `${item.before} ${item.answer} ${item.after}`;
+              return `
+                <div class="p-3.5 rounded-xl border border-[#e5e2d9] bg-[#faf9f6] flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[11px] font-bold text-indigo-800">(${item.verb})</span>
+                        <p class="text-sm font-semibold text-slate-900">
+                          <span class="text-xs font-bold text-slate-400 mr-1">${idx + 1}.</span>
+                          ${item.before}
+                          <span class="px-2 py-0.5 rounded bg-white border border-slate-300 text-indigo-900 font-extrabold">${chosen || '......'}</span>
+                          ${item.after}
+                        </p>
+                      </div>
+                      <button type="button" onclick="playPolish('${item.id}', '${fullSentence.replace(/'/g, "\\'")}')"
+                        class="text-xs px-2 py-1 rounded-lg bg-white border border-slate-300 shrink-0 cursor-pointer" title="Posłuchaj zdania">
+                        ${state.playingId === item.id ? '⏹️' : '🔊'}
+                      </button>
+                    </div>
+                    ${state.showRu ? `<div class="text-xs text-slate-500 mt-1">🇷🇺 ${item.ru}</div>` : ''}
+                  </div>
+
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.options.map(opt => {
+                      let btnCls = 'bg-white text-slate-800 border-[#dad6ca] hover:border-slate-900';
+                      if (state.t3Checked) {
+                        if (opt === item.answer) btnCls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (opt === chosen) btnCls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === opt) {
+                        btnCls = 'bg-indigo-800 text-white border-indigo-800';
+                      }
+                      return `
+                        <button type="button" onclick="state.t3Answers['${item.id}'] = '${opt}'; calculateScore(); renderHomework();"
+                          class="px-3 py-1 rounded-lg text-xs font-bold border cursor-pointer transition ${btnCls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${state.t3Checked ? `
+                    <div class="text-xs font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">
+                      ${isOk ? '✓ Dobrze!' : `✗ Poprawnie: ${item.answer}`}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- TASK 4: PERSONAL SENTENCES (ARTUR & KATIA) -->
+        <section id="part-4" class="hw-card p-5 sm:p-6 space-y-4 scroll-mt-28 mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e5dc] pb-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Etap 1 + 2 • Zadanie 4 (Praca własna)</span>
+              <h2 class="font-serif-heading text-2xl font-bold text-slate-900">
+                Napisz swoje zdania (${m ? '👨 Artur: -łem' : '👩 Katia: -łam'})
+              </h2>
+            </div>
+            <button type="button" onclick="copyPersonalAnswers()"
+              class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+              📋 Kopiuj wszystkie odpowiedzi dla lektora
+            </button>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600">
+            Użyj określeń <strong>KIEDY?</strong> (<em>wczoraj, przedwczoraj, dwa dni temu, w zeszły weekend, 5 lat temu</em>) oraz czasowników z Etapu 2 (<em>byłem/byłam, pracowałem/pracowałam, czytałem/czytałam, oglądaliśmy, gotowaliśmy, mieszkaliśmy</em>).
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${TASK_4_QUESTIONS.map(q => {
+              const title = m ? q.qM : q.qF;
+              const ph = m ? q.placeholderM : q.placeholderF;
+              const val = state.t4Answers[q.id] || '';
+              return `
+                <div class="p-4 rounded-xl bg-[#faf9f6] border border-[#dad6ca] space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <label class="text-xs sm:text-sm font-bold text-slate-900">${title}</label>
+                    <button type="button" onclick="playPolish('q_${q.id}', '${title.replace(/'/g, "\\'")}')"
+                      class="text-xs px-2 py-0.5 rounded bg-white border border-slate-300 shrink-0 cursor-pointer" title="Posłuchaj pytania">
+                      ${state.playingId === 'q_' + q.id ? '⏹️' : '🔊'}
+                    </button>
+                  </div>
+                  ${state.showRu ? `<div class="text-xs text-slate-500">🇷🇺 ${q.ru}</div>` : ''}
+                  <textarea rows="2" placeholder="${ph}"
+                    oninput="state.t4Answers['${q.id}'] = this.value"
+                    class="w-full p-2.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:border-emerald-700">${val}</textarea>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      calculateScore();
+      renderHomework();
+    });
+  </script>
+</body>
+</html>
