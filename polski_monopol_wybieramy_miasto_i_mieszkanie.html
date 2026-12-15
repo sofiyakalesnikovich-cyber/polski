@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polski Monopol: Wybieramy Miasto i Mieszkanie</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --board-bg: #f7f5ee;
+      --board-tile: #fffdf7;
+      --board-border: #1e293b;
+      --monopoly-green: #15803d;
+      --monopoly-navy: #1e3a8a;
+      --monopoly-amber: #d97706;
+      --monopoly-red: #b91c1c;
+      --monopoly-purple: #6d28d9;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e9e5d8;
+      background-image: radial-gradient(#cbc4b0 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Monopoly Deed Card Styling */
+    .deed-card {
+      background: var(--board-tile);
+      border: 2.5px solid #1e293b;
+      box-shadow: 4px 4px 0px #1e293b;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .deed-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 6px 7px 0px #1e293b;
+    }
+
+    .deed-card.selected-card {
+      ring: 3px solid #15803d;
+      transform: translateY(-4px);
+      box-shadow: 7px 8px 0px #15803d;
+    }
+
+    /* Dice Animation */
+    @keyframes diceRoll {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(90deg) scale(1.15); }
+      50% { transform: rotate(180deg) scale(0.95); }
+      75% { transform: rotate(270deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .dice-rolling {
+      animation: diceRoll 0.55s ease-in-out;
+    }
+
+    /* Player Token Pulse */
+    @keyframes tokenBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .player-token {
+      animation: tokenBounce 1.8s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar for Glossary Drawer */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1ede1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP DASHBOARD: BUDGET, COMFORT, STAGE TRACKER & TOOLS -->
+  <header class="bg-[#fffdf7] border-b-2 border-slate-900 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Game Logo -->
+      <div class="flex items-center gap-3">
+        <div class="bg-red-700 text-white font-black tracking-wider px-3 py-1.5 rounded-lg border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] text-xs sm:text-sm uppercase transform -rotate-1">
+          POLSKI MONOPOL
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold text-base sm:text-xl text-slate-900 leading-tight">
+            Wybieramy Miasto i Mieszkanie
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+            Gra komunikacyjna A2/B1 • Stopniowanie • Ruch • Zdania podrzędne
+          </p>
+        </div>
+      </div>
+
+      <!-- Player Stats Bar -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Budget Counter -->
+        <div class="bg-emerald-50 border-2 border-slate-900 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-[2px_2px_0px_#0f172a]">
+          <span class="text-lg">💰</span>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-emerald-800 tracking-wide">Budżet miesięczny</div>
+            <div id="budget-display" class="text-sm sm:text-base font-black text-emerald-950">4500 zł</div>
+          </div>
+        </div>
+
+        <!-- Comfort Score -->
+        <div class="bg-amber-50 border-2 border-slate-900 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-[2px_2px_0px_#0f172a]">
+          <span class="text-lg">⭐</span>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-amber-800 tracking-wide">Komfort życia</div>
+            <div id="comfort-display" class="text-sm sm:text-base font-black text-amber-950">50 pkt</div>
+          </div>
+        </div>
+
+        <!-- Current Selection Summary Pill -->
+        <div class="hidden lg:flex bg-slate-100 border-2 border-slate-900 rounded-xl px-3 py-1.5 items-center gap-2">
+          <span class="text-base">📍</span>
+          <div class="text-xs font-semibold text-slate-700 max-w-[200px] truncate" id="location-status">
+            Start: Szukamy miasta...
+          </div>
+        </div>
+
+        <!-- Glossary Button -->
+        <button onclick="toggleGlossary(true)" class="bg-indigo-700 hover:bg-indigo-800 active:translate-y-0.5 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] transition flex items-center gap-1.5 cursor-pointer">
+          <span>📖</span>
+          <span>Słowniczek</span>
+        </button>
+
+        <!-- Reset Button -->
+        <button onclick="resetGame()" title="Zacznij grę od nowa" class="bg-white hover:bg-slate-100 active:translate-y-0.5 text-slate-700 font-bold text-xs sm:text-sm px-2.5 py-2 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] transition cursor-pointer">
+          🔄
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN GAME CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-5">
+
+    <!-- MONOPOLY BOARD TRACK (4 STAGES + START/FINISH) -->
+    <section class="bg-[#f7f5ee] border-2 border-slate-900 rounded-2xl p-3 sm:p-4 shadow-[4px_4px_0px_#0f172a]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-black uppercase tracking-wider bg-slate-900 text-white px-2.5 py-1 rounded-md">
+            Plansza gry
+          </span>
+          <span id="stage-subtitle" class="text-xs sm:text-sm font-semibold text-slate-700">
+            Rzuć kostką lub wybierz etap, aby przejść dalej
+          </span>
+        </div>
+
+        <!-- Interactive Dice Roller -->
+        <div class="flex items-center gap-2.5 self-start sm:self-auto">
+          <button id="dice-btn" onclick="rollDiceAndAdvance()" class="bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-950 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] flex items-center gap-2 transition cursor-pointer">
+            <span id="dice-icon" class="text-lg inline-block">🎲</span>
+            <span id="dice-label">Rzuć kostką (Następny krok)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Board Track Grid -->
+      <div id="board-track" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ACTIVE STAGE WORKSPACE -->
+    <div id="game-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left 8 Columns: Decision Cards / Stage Content -->
+      <div class="lg:col-span-8 flex flex-col gap-4" id="stage-content-area">
+        <!-- Rendered dynamically per stage -->
+      </div>
+
+      <!-- Right 4 Columns: Grammar Mission, Scaffolding Hints & Tutor Evaluation -->
+      <aside class="lg:col-span-4 flex flex-col gap-4 sticky top-20">
+        <!-- Grammar Mission Card -->
+        <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0f172a]">
+          <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🎯</span>
+              <h2 class="font-bold text-sm uppercase tracking-wide">Misja gramatyczna</h2>
+            </div>
+            <span class="text-[11px] bg-amber-400 text-slate-950 font-extrabold px-2 py-0.5 rounded-full">
+              Obowiązkowe!
+            </span>
+          </div>
+
+          <div class="p-4 flex flex-col gap-3">
+            <p id="mission-instruction" class="text-sm font-medium text-slate-800 leading-relaxed">
+              Porównaj opcje i uzasadnij swój wybór, używając wszystkich trzech elementów gramatycznych:
+            </p>
+
+            <!-- 3 Mandatory Grammar Pillars Checklist -->
+            <div class="space-y-2 text-xs">
+              <label class="flex items-start gap-2.5 p-2 rounded-xl bg-emerald-50/80 border border-emerald-200 cursor-pointer hover:bg-emerald-100/70 transition">
+                <input type="checkbox" id="chk-grad" class="mt-0.5 w-4 h-4 accent-emerald-700 rounded" />
+                <div>
+                  <span class="font-bold text-emerald-950 block">1. Stopniowanie (przymiotnik / przysłówek)</span>
+                  <span class="text-emerald-800">np. <em>tańszy, wygodniejszy, lepiej skomunikowany, najbardziej opłacalny</em></span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-xl bg-sky-50/80 border border-sky-200 cursor-pointer hover:bg-sky-100/70 transition">
+                <input type="checkbox" id="chk-move" class="mt-0.5 w-4 h-4 accent-sky-700 rounded" />
+                <div>
+                  <span class="font-bold text-sky-950 block">2. Czasowniki ruchu</span>
+                  <span class="text-sky-800">np. <em>dojeżdżać, chodzić pieszo, wychodzić z domu, jeździć tramwajem</em></span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-2 rounded-xl bg-purple-50/80 border border-purple-200 cursor-pointer hover:bg-purple-100/70 transition">
+                <input type="checkbox" id="chk-clause" class="mt-0.5 w-4 h-4 accent-purple-700 rounded" />
+                <div>
+                  <span class="font-bold text-purple-950 block">3. Zdania podrzędne (spójniki)</span>
+                  <span class="text-purple-800"><em>że, żeby, bo / ponieważ, kiedy, jeśli, który</em></span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Toggleable Sentence Starters (Karty podpowiedzi) -->
+            <div class="border-t border-slate-200 pt-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">💡 Karty podpowiedzi</span>
+                <button onclick="toggleHints()" id="hint-toggle-btn" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 underline cursor-pointer">
+                  Ukryj podpowiedzi
+                </button>
+              </div>
+              <div id="hints-container" class="flex flex-col gap-1.5">
+                <!-- Populated dynamically per stage -->
+              </div>
+            </div>
+
+            <!-- Tutor Evaluation Buttons -->
+            <div class="border-t-2 border-dashed border-slate-300 pt-3 mt-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Ocena lektora / Samoocena odpowiedzi:
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="evaluateAnswer(true)" class="bg-emerald-600 hover:bg-emerald-700 active:translate-y-0.5 text-white font-bold text-xs py-2.5 px-3 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] transition cursor-pointer">
+                  ✅ Zaliczone! (+200 zł)
+                </button>
+                <button onclick="evaluateAnswer(false)" class="bg-amber-100 hover:bg-amber-200 active:translate-y-0.5 text-amber-950 font-bold text-xs py-2.5 px-3 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] transition cursor-pointer">
+                  🔁 Wymaga poprawki
+                </button>
+              </div>
+              <div id="eval-feedback" class="hidden mt-2 text-xs font-semibold px-3 py-2 rounded-xl border"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Quick Grammar Builder / Check -->
+        <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a]">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">⚡ Szybki test spójnika i formy</h3>
+            <button onclick="nextMiniQuiz()" class="text-xs font-bold text-slate-500 hover:text-slate-900 cursor-pointer">Następne ↻</button>
+          </div>
+          <p id="quiz-question" class="text-xs sm:text-sm font-medium text-slate-800 mb-2.5 leading-snug"></p>
+          <div id="quiz-options" class="grid grid-cols-3 gap-1.5"></div>
+          <p id="quiz-result" class="text-xs font-semibold mt-2 min-h-[16px]"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- VOCABULARY GLOSSARY MODAL / DRAWER ("Słowniczek & ściągawka") -->
+  <div id="glossary-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-[8px_8px_0px_#0f172a] overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-indigo-800 text-white px-5 py-3.5 border-b-2 border-slate-900 flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-lg sm:text-xl">📖 Słowniczek i ściągawka gramatyczna</h2>
+          <p class="text-xs text-indigo-200">Kliknij dowolne słówko na planszy lub przeglądaj według etapów lejka wyboru</p>
+        </div>
+        <button onclick="toggleGlossary(false)" class="bg-white text-slate-900 hover:bg-slate-100 font-black px-3 py-1 rounded-lg border-2 border-slate-900 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-300 flex flex-wrap gap-1.5" id="glossary-tabs">
+        <button onclick="filterGlossary('all')" data-tab="all" class="gloss-tab bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Wszystkie (4 etapy)</button>
+        <button onclick="filterGlossary('miasto')" data-tab="miasto" class="gloss-tab bg-white text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 cursor-pointer">1. Miasto</button>
+        <button onclick="filterGlossary('dzielnica')" data-tab="dzielnica" class="gloss-tab bg-white text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 cursor-pointer">2. Dzielnica</button>
+        <button onclick="filterGlossary('mieszkanie')" data-tab="mieszkanie" class="gloss-tab bg-white text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 cursor-pointer">3. Mieszkanie</button>
+        <button onclick="filterGlossary('decyzja')" data-tab="decyzja" class="gloss-tab bg-white text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 cursor-pointer">4. Decyzja i negocjacje</button>
+      </div>
+
+      <!-- Glossary Content -->
+      <div id="glossary-list" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION FOR VOCABULARY CLICKS -->
+  <div id="vocab-toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl border-2 border-amber-400 shadow-xl z-40 hidden items-center gap-3 max-w-md w-[92%]">
+    <span class="text-lg">💡</span>
+    <div class="text-xs sm:text-sm">
+      <span id="toast-pl" class="font-bold text-amber-300"></span> —
+      <span id="toast-ru" class="text-slate-100"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GAME DATA: CITIES, DISTRICTS, CHANCE CARDS, APARTMENTS & VOCABULARY
+    // =========================================================================
+
+    const VOCAB_DICTIONARY = [
+      // Stage 1: Miasto
+      { stage: 'miasto', pl: 'koszty życia', ru: 'стоимость жизни', ex: 'W Krakowie koszty życia są niższe niż w Warszawie.' },
+      { stage: 'miasto', pl: 'rynek pracy', ru: 'рынок труда', ex: 'Wybieram Warszawę, ponieważ ma największy rynek pracy.' },
+      { stage: 'miasto', pl: 'tempo życia', ru: 'темп жизни', ex: 'W Gdańsku tempo życia jest spokojniejsze niż w stolicy.' },
+      { stage: 'miasto', pl: 'przeludnione miasto', ru: 'перенаселённый город', ex: 'Nie lubię przeludnionych miast, gdzie wszędzie są tłumy.' },
+      { stage: 'miasto', pl: 'komunikacja między miastami', ru: 'междугороднее сообщение', ex: 'Z Wrocławia jest dobra komunikacja między miastami.' },
+      { stage: 'miasto', pl: 'przyjazny dla mieszkańców', ru: 'дружелюбный для жителей', ex: 'Szukam miasta, które jest przyjazne dla mieszkańców.' },
+
+      // Stage 2: Dzielnica
+      { stage: 'dzielnica', pl: 'dobrze skomunikowana dzielnica', ru: 'район с хорошей транспортной развязкой', ex: 'Chcę mieszkać w dobrze skomunikowanej dzielnicy, żeby szybko dojeżdżać do pracy.' },
+      { stage: 'dzielnica', pl: 'dojazd do centrum', ru: 'дорога в центр', ex: 'Dojazd do centrum zajmuje tylko piętnaście minut tramwajem.' },
+      { stage: 'dzielnica', pl: 'infrastruktura w zasięgu ręki', ru: 'инфраструктура в шаговой доступности', ex: 'Ważne jest dla mnie, żeby cała infrastruktura była w zasięgu ręki.' },
+      { stage: 'dzielnica', pl: 'tereny zielone / ścieżki rowerowe', ru: 'зелёные зоны / велодорожки', ex: 'Kiedy mam wolny czas, chodzę pieszo po terenach zielonych.' },
+      { stage: 'dzielnica', pl: 'sypialnia miasta', ru: 'спальный район', ex: 'Sypialnia miasta jest cichsza, ale gorzej skomunikowana.' },
+      { stage: 'dzielnica', pl: 'korki w godzinach szczytu', ru: 'пробки в часы пик', ex: 'Jeśli pojedziesz samochodem, utkniesz w korkach w godzinach szczytu.' },
+
+      // Stage 3: Mieszkanie
+      { stage: 'mieszkanie', pl: 'czynsz administracyjny', ru: 'административная квартплата (ЖКХ)', ex: 'Oprócz ceny najmu trzeba płacić wysoki czynsz administracyjny.' },
+      { stage: 'mieszkanie', pl: 'opłaty licznikowe', ru: 'оплата по счётчикам (вода, свет, газ)', ex: 'Opłaty licznikowe zależą od tego, ile zużywasz prądu i wody.' },
+      { stage: 'mieszkanie', pl: 'kaucja zwrotna', ru: 'возвратный залог', ex: 'Właściciel poprosił o kaucję zwrotną w wysokości jednego czynszu.' },
+      { stage: 'mieszkanie', pl: 'ogrzewanie miejskie', ru: 'центральное отопление', ex: 'Mieszkanie, które ma ogrzewanie miejskie, jest tańsze zimą.' },
+      { stage: 'mieszkanie', pl: 'rozkład pokoju / metraż', ru: 'планировка комнаты / метраж', ex: 'To mieszkanie ma mniejszy metraż, ale lepszy rozkład.' },
+      { stage: 'mieszkanie', pl: 'nasłonecznione i przytulne', ru: 'солнечное и уютное', ex: 'Wolę mieszkanie bardziej nasłonecznione, nawet jeśli jest droższe.' },
+
+      // Stage 4: Decyzja i negocjacje
+      { stage: 'decyzja', pl: 'stosunek ceny do jakości', ru: 'соотношение цены и качества', ex: 'Ten lokal ma najlepszy stosunek ceny do jakości.' },
+      { stage: 'decyzja', pl: 'iść na kompromis', ru: 'пойти на компромисс', ex: 'Muszę iść na kompromis, żeby zmieścić się w budżecie.' },
+      { stage: 'decyzja', pl: 'ukryte koszty', ru: 'скрытые расходы', ex: 'Zawsze sprawdzam umowę, żeby uniknąć ukrytych kosztów.' },
+      { stage: 'decyzja', pl: 'opłaca się / nie opłaca się', ru: 'выгодно / невыгодно', ex: 'Moim zdaniem bardziej opłaca się mieszkać blisko metra.' },
+      { stage: 'decyzja', pl: 'pod warunkiem, że...', ru: 'при условии, что...', ex: 'Podpiszę umowę pod warunkiem, że właściciel obniży kaucję.' },
+      { stage: 'decyzja', pl: 'w dłuższej perspektywie', ru: 'в долгосрочной перспективе', ex: 'W dłuższej perspektywie ten wybór będzie bardziej opłacalny.' }
+    ];
+
+    const CITIES = [
+      {
+        id: 'warszawa',
+        name: 'Warszawa',
+        color: 'bg-red-700',
+        badge: 'Stolica i kariera',
+        avgRent: 3400,
+        comfortDelta: +5,
+        pros: ['Największy rynek pracy i najwyższe zarobki', 'Metro i świetnie rozwinięta komunikacja', 'Najwięcej wydarzeń kulturalnych'],
+        cons: ['Najwyższe koszty życia i drogi najem', 'Szybkie tempo życia i korki w godzinach szczytu'],
+        vocab: ['rynek pracy', 'koszty życia', 'tempo życia']
+      },
+      {
+        id: 'krakow',
+        name: 'Kraków',
+        color: 'bg-amber-600',
+        badge: 'Historia i kultura',
+        avgRent: 2900,
+        comfortDelta: +8,
+        pros: ['Bardziej kameralny niż Warszawa', 'Bogate życie studenckie i kulturalne', 'Blisko w góry na weekend'],
+        cons: ['Zimą gorsza jakość powietrza (smog)', 'Dużo turystów w centrum'],
+        vocab: ['przyjazny dla mieszkańców', 'przeludnione miasto', 'koszty życia']
+      },
+      {
+        id: 'gdansk',
+        name: 'Gdańsk (Trójmiasto)',
+        color: 'bg-emerald-700',
+        badge: 'Morze i spokój',
+        avgRent: 2800,
+        comfortDelta: +12,
+        pros: ['Czystsze powietrze i bliskość morza', 'Spokojniejsze tempo życia', 'Szybka kolej miejska (SKM) między miastami'],
+        cons: ['Mniejszy rynek pracy niż w Warszawie', 'Droższy najem w sezonie letnim'],
+        vocab: ['tempo życia', 'komunikacja między miastami', 'przyjazny dla mieszkańców']
+      },
+      {
+        id: 'wroclaw',
+        name: 'Wrocław',
+        color: 'bg-blue-800',
+        badge: 'Mosty i rozwój',
+        avgRent: 2850,
+        comfortDelta: +9,
+        pros: ['Dynamicznie rozwijający się rynek IT i biznesu', 'Dużo zieleni, parków i wysp', 'Blisko granicy z Niemcami i Czechami'],
+        cons: ['Częste remonty i korki w godzinach szczytu', 'Trudno znaleźć tanie mieszkanie blisko rynku'],
+        vocab: ['rynek pracy', 'korki w godzinach szczytu', 'komunikacja między miastami']
+      }
+    ];
+
+    const DISTRICTS = [
+      {
+        id: 'srodmiescie',
+        name: 'Śródmieście (Centrum)',
+        color: 'bg-purple-700',
+        commute: '10 min pieszo lub tramwajem',
+        rentMod: +450,
+        comfortDelta: +10,
+        desc: 'Wszędzie chodzisz pieszo. Kawiarnie, urzędy i sklepy są na miejscu, ale wieczorami jest głośniej i drożej.',
+        vocab: ['infrastruktura w zasięgu ręki', 'dojazd do centrum', 'korki w godzinach szczytu']
+      },
+      {
+        id: 'park',
+        name: 'Zielona Okolica przy Parku',
+        color: 'bg-emerald-700',
+        commute: '20 min tramwajem / rowerem',
+        rentMod: +150,
+        comfortDelta: +15,
+        desc: 'Dobrze skomunikowana dzielnica z parkiem i ścieżkami rowerowymi. Idealny balans między ciszą a szybkim dojazdem.',
+        vocab: ['dobrze skomunikowana dzielnica', 'tereny zielone / ścieżki rowerowe', 'dojazd do centrum']
+      },
+      {
+        id: 'sypialnia',
+        name: 'Spokojna Sypialnia Miasta',
+        color: 'bg-amber-600',
+        commute: '40 min autobusem z przesiadką',
+        rentMod: -350,
+        comfortDelta: -5,
+        desc: 'Najtańszy najem i cisza w nocy, ale rano musisz wychodzić z domu wcześniej, żeby nie utknąć w korkach.',
+        vocab: ['sypialnia miasta', 'korki w godzinach szczytu', 'stosunek ceny do jakości']
+      }
+    ];
+
+    const CHANCE_CARDS = [
+      {
+        id: 'chance1',
+        title: 'Karta Szansy #1: Remont torowiska!',
+        badge: 'Transport i logistyka',
+        budgetImpact: -150,
+        comfortImpact: -8,
+        text: 'W wybranej dzielnicy rozpoczął się remont torów tramwajowych. Teraz dojazd do centrum zajmuje o 25 minut dłużej, a autobusy stoją w korkach w godzinach szczytu. Co zrobisz, żeby nie spóźniać się do pracy?',
+        vocab: ['dojazd do centrum', 'korki w godzinach szczytu', 'iść na kompromis']
+      },
+      {
+        id: 'chance2',
+        title: 'Karta Szansy #2: Oferta właściciela!',
+        badge: 'Finanse i ogrzewanie',
+        budgetImpact: +300,
+        comfortImpact: -4,
+        text: 'Właściciel mieszkania obniża czynsz o 300 zł miesięcznie, jeśli podpiszesz umowę na cały rok. Ostrzega jednak, że w mieszkaniu jest ogrzewanie elektryczne, które zimą jest droższe niż ogrzewanie miejskie. Czy to się opłaca?',
+        vocab: ['ogrzewanie miejskie', 'opłaca się / nie opłaca się', 'ukryte koszty']
+      },
+      {
+        id: 'chance3',
+        title: 'Karta Szansy #3: Okazja blisko centrum!',
+        badge: 'Kompromis lokalizacji',
+        budgetImpact: -100,
+        comfortImpact: +6,
+        text: 'Pojawiło się bardziej nasłonecznione mieszkanie bliżej centrum, ale jego okna wychodzą na głośną ulicę. W poprzednim wariancie jest ciszej, ale musisz jeździć z przesiadką. Który wariant wybierzesz i dlaczego?',
+        vocab: ['nasłonecznione i przytulne', 'stosunek ceny do jakości', 'pod warunkiem, że...']
+      }
+    ];
+
+    const APARTMENTS = [
+      {
+        id: 'aptA',
+        name: 'Mieszkanie A: „Kompaktowe przy Metrze / Tramwaju”',
+        color: 'bg-blue-800',
+        metraz: '36 m² (2 pokoje)',
+        basePrice: 2600,
+        czynsz: 650,
+        kaucja: 3000,
+        heating: 'Ogrzewanie miejskie',
+        pros: 'Świetny rozkład, bardzo blisko przystanku, niskie rachunki zimą.',
+        cons: 'Mniejszy metraż, brak balkonu, wysoka kaucja zwrotna.',
+        comfortDelta: +12,
+        vocab: ['czynsz administracyjny', 'ogrzewanie miejskie', 'kaucja zwrotna']
+      },
+      {
+        id: 'aptB',
+        name: 'Mieszkanie B: „Przestronne z Balkonem na Obrzeżach”',
+        color: 'bg-emerald-700',
+        metraz: '54 m² (3 pokoje + balkon)',
+        basePrice: 2350,
+        czynsz: 750,
+        kaucja: 2400,
+        heating: 'Ogrzewanie gazowe / liczniki',
+        pros: 'Duży metraż, słoneczny salon, niższy czynsz podstawowy.',
+        cons: 'Dłuższy dojazd do centrum, wyższe opłaty licznikowe zimą.',
+        comfortDelta: +10,
+        vocab: ['rozkład pokoju / metraż', 'opłaty licznikowe', 'nasłonecznione i przytulne']
+      }
+    ];
+
+    const MINI_QUIZZES = [
+      {
+        q: 'Wybieram tę dzielnicę, _____ szybko dojeżdżać do pracy tramwajem.',
+        options: ['że', 'żeby', 'który'],
+        correct: 'żeby',
+        explain: 'Cel działania (для того чтобы + bezokolicznik) → używamy „żeby”.'
+      },
+      {
+        q: 'Gdańsk jest _____ niż Warszawa, ale ma mniejszy rynek pracy.',
+        options: ['spokojniejszy', 'bardziej spokojnie', 'najspokojniej'],
+        correct: 'spokojniejszy',
+        explain: 'Porównanie dwóch miast (Gdańsk vs Warszawa) → stopień wyższy przymiotnika: „spokojniejszy”.'
+      },
+      {
+        q: 'Szukam mieszkania, _____ ma ogrzewanie miejskie i niski czynsz.',
+        options: ['kiedy', 'które', 'ponieważ'],
+        correct: 'które',
+        explain: 'Określenie rzeczownika rodzaju nijakiego (to mieszkanie → które).'
+      },
+      {
+        q: 'Codziennie rano _____ z domu o 7:30 i _____ pieszo na przystanek.',
+        options: ['wychodzę / chodzę', 'wyjeżdżam / jadę', 'idę / jeżdżę'],
+        correct: 'wychodzę / chodzę',
+        explain: 'Regularne czynności piesze: wychodzić z domu i chodzić pieszo.'
+      },
+      {
+        q: '_____ koszty życia w centrum będą za wysokie, poszukam pokoju na obrzeżach.',
+        options: ['Żeby', 'Jeśli', 'Który'],
+        correct: 'Jeśli',
+        explain: 'Warunek (если) → używamy spójnika „Jeśli”.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. GAME STATE
+    // =========================================================================
+
+    let state = {
+      currentStage: 0, // 0: Start, 1: Miasto, 2: Dzielnica, 3: Karta Szansy, 4: Mieszkanie, 5: Podsumowanie
+      budget: 4500,
+      comfort: 50,
+      selectedCity: null,
+      selectedDistrict: null,
+      activeChanceIndex: 0,
+      chanceResolved: false,
+      selectedApartment: null,
+      hintsVisible: true,
+      listeningMode: false, // Hides Chance card text for tutor audio reading
+      quizIndex: 0,
+      bonusEarned: 0
+    };
+
+    const BOARD_TILES = [
+      { stage: 0, label: 'START', sub: 'Budżet 4500 zł', icon: '🏁', color: 'bg-slate-800' },
+      { stage: 1, label: 'ETAP 1', sub: 'Wybór Miasta', icon: '🏙️', color: 'bg-red-700' },
+      { stage: 2, label: 'ETAP 2', sub: 'Wybór Dzielnicy', icon: '🚋', color: 'bg-amber-600' },
+      { stage: 3, label: 'SZANSA ?', sub: 'Rynek i Niespodzianka', icon: '🎲', color: 'bg-purple-700' },
+      { stage: 4, label: 'ETAP 4', sub: 'Finał: Mieszkanie', icon: '🔑', color: 'bg-emerald-700' },
+      { stage: 5, label: 'FINAŁ', sub: 'Podsumowanie', icon: '🏆', color: 'bg-blue-800' }
+    ];
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+
+    function updateDashboard() {
+      const budgetEl = document.getElementById('budget-display');
+      budgetEl.textContent = `${state.budget} zł`;
+      budgetEl.className = state.budget >= 1000
+        ? 'text-sm sm:text-base font-black text-emerald-950'
+        : 'text-sm sm:text-base font-black text-red-700';
+
+      document.getElementById('comfort-display').textContent = `${state.comfort} pkt`;
+
+      const locParts = [];
+      if (state.selectedCity) locParts.push(state.selectedCity.name);
+      if (state.selectedDistrict) locParts.push(state.selectedDistrict.name.split('(')[0].trim());
+      if (state.selectedApartment) locParts.push(state.selectedApartment.id === 'aptA' ? 'Mieszkanie A' : 'Mieszkanie B');
+
+      document.getElementById('location-status').textContent =
+        locParts.length > 0 ? locParts.join(' → ') : 'Start: Szukamy miasta...';
+    }
+
+    function renderBoardTrack() {
+      const track = document.getElementById('board-track');
+      track.innerHTML = BOARD_TILES.map(tile => {
+        const isCurrent = state.currentStage === tile.stage;
+        const isCompleted = state.currentStage > tile.stage;
+        return `
+          <button onclick="goToStage(${tile.stage})"
+            class="text-left rounded-xl border-2 border-slate-900 overflow-hidden transition cursor-pointer flex flex-col justify-between
+            ${isCurrent ? 'bg-amber-100 ring-2 ring-slate-900 shadow-[3px_3px_0px_#0f172a] -translate-y-0.5' : 'bg-[#fffdf7] hover:bg-slate-50'}">
+            <div class="${tile.color} text-white px-2.5 py-1 flex items-center justify-between text-[10px] font-black tracking-wider">
+              <span>${tile.label}</span>
+              <span>${isCompleted ? '✓' : tile.icon}</span>
+            </div>
+            <div class="p-2.5 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900 leading-tight">${tile.sub}</span>
+              ${isCurrent ? '<span class="player-token text-base" title="Twój pionek">🎩</span>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderVocabBadges(vocabList) {
+      return `
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          ${vocabList.map(word => `
+            <button type="button" onclick="event.stopPropagation(); showVocabTranslation('${word.replace(/'/g, "\\'")}')"
+              class="text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 px-2 py-0.5 rounded-md transition cursor-pointer flex items-center gap-1"
+              title="Kliknij, aby zobaczyć tłumaczenie">
+              <span>📘</span><span>${word}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderStageContent() {
+      const area = document.getElementById('stage-content-area');
+      const subtitle = document.getElementById('stage-subtitle');
+
+      // Reset grammar checkboxes for fresh speaking round
+      ['chk-grad', 'chk-move', 'chk-clause'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      document.getElementById('eval-feedback').classList.add('hidden');
+
+      if (state.currentStage === 0) {
+        subtitle.textContent = 'Etap 0: Poznaj profil postaci i zasady gry';
+        updateHints([
+          'Moim zdaniem najważniejsze jest to, żeby miasto miało...',
+          'Wolę mieszkać w miejscu, które jest spokojniejsze niż..., ponieważ...',
+          'Codziennie chcę chodzić pieszo lub jeździć tramwajem, żeby nie stać w korkach.'
+        ]);
+        area.innerHTML = `
+          <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl p-5 sm:p-6 shadow-[4px_4px_0px_#0f172a]">
+            <div class="inline-block bg-emerald-700 text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-lg border border-slate-900 mb-3">
+              Karta Postaci • Start Gry
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+              Przeprowadzka w Polsce: Twoja misja!
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+              Masz budżet <strong>4500 zł miesięcznie</strong> na mieszkanie i codzienne dojazdy. Pracujesz hybrydowo, lubisz spacery i dobrą kawę, ale nie cierpisz korków w godzinach szczytu. Przejdź przez <strong>4 etapy gry</strong>, porównuj opcje i uzasadniaj każdą decyzję po polsku!
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              <div class="bg-amber-50 border-2 border-slate-900 rounded-xl p-3.5">
+                <div class="text-xl mb-1">1️⃣</div>
+                <div class="font-bold text-sm text-slate-900">Porównuj warianty</div>
+                <p class="text-xs text-slate-600 mt-1">Używaj stopniowania: <em>tańszy, wygodniejszy, lepiej skomunikowany</em>.</p>
+              </div>
+              <div class="bg-sky-50 border-2 border-slate-900 rounded-xl p-3.5">
+                <div class="text-xl mb-1">2️⃣</div>
+                <div class="font-bold text-sm text-slate-900">Planuj trasę i ruch</div>
+                <p class="text-xs text-slate-600 mt-1">Mów, jak się przemieszczasz: <em>dojeżdżać, chodzić pieszo, wychodzić</em>.</p>
+              </div>
+              <div class="bg-purple-50 border-2 border-slate-900 rounded-xl p-3.5">
+                <div class="text-xl mb-1">3️⃣</div>
+                <div class="font-bold text-sm text-slate-900">Łącz zdania</div>
+                <p class="text-xs text-slate-600 mt-1">Argumentuj spójnikami: <em>że, żeby, bo/ponieważ, kiedy, jeśli, który</em>.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="goToStage(1)" class="bg-emerald-600 hover:bg-emerald-700 active:translate-y-0.5 text-white font-extrabold text-sm px-5 py-3 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] transition cursor-pointer">
+                Rozpocznij grę: Etap 1 (Wybór Miasta) →
+              </button>
+              <button onclick="toggleGlossary(true)" class="bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm px-4 py-3 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] transition cursor-pointer">
+                📖 Powtórz słownictwo przed startem
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.currentStage === 1) {
+        subtitle.textContent = 'Etap 1 z 4: Porównaj dwa miasta i wybierz swoje miejsce do życia';
+        updateHints([
+          'Wybieram [Miasto], ponieważ jest spokojniejsze / bardziej dynamiczne niż...',
+          'Myślę, że w tym mieście łatwiej znaleźć pracę, która daje dobre perspektywy.',
+          'Jeśli zamieszkam w..., będę częściej chodzić pieszo / jeździć pociągiem nad morze.'
+        ]);
+        area.innerHTML = `
+          <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0f172a]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-xs font-black uppercase tracking-wider text-red-700">Krok 1 • Skala Makro</span>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Wybór miasta: gdzie chcesz zamieszkać?</h2>
+              </div>
+              <span class="text-xs bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg font-semibold text-slate-700">
+                Zadanie: Porównaj 2 miasta i kliknij swój wybór
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${CITIES.map(city => {
+                const isSelected = state.selectedCity && state.selectedCity.id === city.id;
+                return `
+                  <div onclick="selectCity('${city.id}')" class="deed-card rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between ${isSelected ? 'selected-card' : ''}">
+                    <div>
+                      <div class="${city.color} text-white px-4 py-2.5 border-b-2 border-slate-900 flex items-center justify-between">
+                        <div>
+                          <div class="text-[10px] uppercase font-bold opacity-90">${city.badge}</div>
+                          <h3 class="font-extrabold text-lg leading-tight">${city.name}</h3>
+                        </div>
+                        <div class="text-right">
+                          <div class="text-[10px] uppercase opacity-90">Śr. koszt najmu</div>
+                          <div class="font-black text-sm">~${city.avgRent} zł</div>
+                        </div>
+                      </div>
+                      <div class="p-3.5 text-xs space-y-2">
+                        <div>
+                          <span class="font-bold text-emerald-800 block mb-0.5">✅ Plusy:</span>
+                          <ul class="list-disc list-inside text-slate-700 space-y-0.5">
+                            ${city.pros.map(p => `<li>${p}</li>`).join('')}
+                          </ul>
+                        </div>
+                        <div>
+                          <span class="font-bold text-red-800 block mb-0.5">⚠️ Minusy:</span>
+                          <ul class="list-disc list-inside text-slate-700 space-y-0.5">
+                            ${city.cons.map(c => `<li>${c}</li>`).join('')}
+                          </ul>
+                        </div>
+                        ${renderVocabBadges(city.vocab)}
+                      </div>
+                    </div>
+                    <div class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                      <span class="text-xs font-bold text-slate-600">Komfort: +${city.comfortDelta} pkt</span>
+                      <span class="text-xs font-extrabold ${isSelected ? 'text-emerald-700' : 'text-slate-900'}">
+                        ${isSelected ? '✓ Wybrano to miasto' : 'Wybierz miasto →'}
+                      </span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-200 flex justify-between items-center">
+              <span class="text-xs text-slate-600">
+                ${state.selectedCity ? `Wybrane miasto: <strong>${state.selectedCity.name}</strong>` : 'Kliknij kartę miasta, aby podjąć decyzję.'}
+              </span>
+              <button onclick="goToStage(2)" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+                Dalej: Wybór dzielnicy →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.currentStage === 2) {
+        const cityName = state.selectedCity ? state.selectedCity.name : 'wybranym mieście';
+        subtitle.textContent = `Etap 2 z 4: Wybierz dzielnicę w mieście ${cityName}`;
+        updateHints([
+          'Wybieram dzielnicę, która jest bliżej parku, żeby codziennie chodzić tam pieszo.',
+          'Kiedy wracam z pracy w godzinach szczytu, wolę jeździć tramwajem niż stać w korkach.',
+          'Ta okolica jest lepiej skomunikowana niż sypialnia miasta, bo wszystko jest w zasięgu ręki.'
+        ]);
+        area.innerHTML = `
+          <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0f172a]">
+            <div class="mb-3">
+              <span class="text-xs font-black uppercase tracking-wider text-amber-700">Krok 2 • Skala Mezo (${cityName})</span>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Wybór dzielnicy i codziennych dojazdów</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Opisz, jak będziesz przemieszczać się każdego dnia i dlaczego ten kompromis jest najlepszy.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              ${DISTRICTS.map(dist => {
+                const isSelected = state.selectedDistrict && state.selectedDistrict.id === dist.id;
+                const priceTag = dist.rentMod >= 0 ? `+${dist.rentMod} zł/mies.` : `${dist.rentMod} zł/mies.`;
+                return `
+                  <div onclick="selectDistrict('${dist.id}')" class="deed-card rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between ${isSelected ? 'selected-card' : ''}">
+                    <div>
+                      <div class="${dist.color} text-white px-3.5 py-2.5 border-b-2 border-slate-900">
+                        <div class="text-[10px] uppercase font-bold opacity-90">Wpływ na budżet: ${priceTag}</div>
+                        <h3 class="font-extrabold text-base leading-snug">${dist.name}</h3>
+                      </div>
+                      <div class="p-3.5 text-xs space-y-2.5">
+                        <div class="bg-slate-100 px-2.5 py-1.5 rounded-lg font-bold text-slate-800">
+                          🚋 Dojazd: ${dist.commute}
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">${dist.desc}</p>
+                        ${renderVocabBadges(dist.vocab)}
+                      </div>
+                    </div>
+                    <div class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                      <span class="text-xs font-bold ${dist.comfortDelta >= 0 ? 'text-emerald-700' : 'text-red-700'}">
+                        Komfort: ${dist.comfortDelta >= 0 ? '+' : ''}${dist.comfortDelta} pkt
+                      </span>
+                      <span class="text-xs font-extrabold ${isSelected ? 'text-emerald-700' : 'text-slate-900'}">
+                        ${isSelected ? '✓ Wybrano' : 'Wybierz →'}
+                      </span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-200 flex justify-between items-center">
+              <button onclick="goToStage(1)" class="text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">← Wróć do miast</button>
+              <button onclick="goToStage(3)" class="bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
+                Dalej: Karta Szansy! 🎲 →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.currentStage === 3) {
+        const card = CHANCE_CARDS[state.activeChanceIndex];
+        subtitle.textContent = 'Etap 3 z 4: Karta Szansy — reaguj na zmianę sytuacji na rynku!';
+        updateHints([
+          'Jeśli dojazd będzie dłuższy, zacznę wychodzić z domu wcześniej albo pojadę rowerem.',
+          'Moim zdaniem to się nie opłaca, ponieważ zimą opłaty będą wyższe niż w poprzednim mieszkaniu.',
+          'Wybieram wariant, który jest cichszy, żeby lepiej odpoczywać po pracy.'
+        ]);
+        area.innerHTML = `
+          <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl p-4 sm:p-6 shadow-[4px_4px_0px_#0f172a]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-xs font-black uppercase tracking-wider text-purple-700">Krok 3 • Niespodzianka i Słuchanie</span>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Karta Szansy / Rynek Nieruchomości</h2>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <!-- Toggle Listening Mode for Tutor -->
+                <button onclick="toggleListeningMode()" class="text-xs font-bold px-3 py-1.5 rounded-xl border-2 border-slate-900 cursor-pointer transition
+                  ${state.listeningMode ? 'bg-amber-400 text-slate-950' : 'bg-white text-slate-800 hover:bg-slate-100'}">
+                  ${state.listeningMode ? '👁️ Pokaż tekst karty' : '🎧 Tryb słuchania (ukryj tekst)'}
+                </button>
+                <button onclick="drawAnotherChance()" class="text-xs font-bold bg-purple-100 hover:bg-purple-200 text-purple-950 px-3 py-1.5 rounded-xl border-2 border-slate-900 cursor-pointer">
+                  🔄 Inna karta
+                </button>
+              </div>
+            </div>
+
+            <!-- Monopoly Chance Card Visual -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-100 border-2 border-slate-900 rounded-2xl p-5 shadow-[4px_4px_0px_#0f172a] relative">
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-purple-700 text-white text-xs font-black uppercase px-3 py-1 rounded-full border border-slate-900">
+                  ${card.badge}
+                </span>
+                <span class="text-2xl">❓</span>
+              </div>
+
+              <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 mb-2">${card.title}</h3>
+
+              ${state.listeningMode ? `
+                <div class="bg-slate-900 text-amber-300 rounded-xl p-4 text-sm font-semibold flex items-center gap-3 my-3">
+                  <span class="text-2xl">🎧</span>
+                  <div>
+                    <div class="uppercase text-xs tracking-wider text-white font-bold">Zadanie na rozumienie ze słuchu</div>
+                    <div>Lektor czyta kartę na głos. Posłuchaj uważnie i odpowiedz na pytanie!</div>
+                  </div>
+                </div>
+              ` : `
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed bg-white/80 p-3.5 rounded-xl border border-amber-300">
+                  „${card.text}”
+                </p>
+              `}
+
+              <div class="mt-3">
+                <span class="text-xs font-bold text-slate-700">Słowa klucze do odpowiedzi:</span>
+                ${renderVocabBadges(card.vocab)}
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-amber-300 flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-bold text-slate-700">
+                  Efekt karty:
+                  <span class="${card.budgetImpact >= 0 ? 'text-emerald-700' : 'text-red-700'}">
+                    ${card.budgetImpact >= 0 ? '+' : ''}${card.budgetImpact} zł
+                  </span> |
+                  <span class="${card.comfortImpact >= 0 ? 'text-emerald-700' : 'text-red-700'}">
+                    ${card.comfortImpact >= 0 ? '+' : ''}${card.comfortImpact} pkt komfortu
+                  </span>
+                </div>
+                <button onclick="applyChanceEffect()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl border-2 border-slate-900 cursor-pointer">
+                  ${state.chanceResolved ? '✓ Efekt zastosowany' : 'Zastosuj efekt karty'}
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-200 flex justify-between items-center">
+              <button onclick="goToStage(2)" class="text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">← Wróć do dzielnic</button>
+              <button onclick="goToStage(4)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
+                Dalej: Finałowy wybór mieszkania →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.currentStage === 4) {
+        subtitle.textContent = 'Etap 4 z 4: Porównaj Mieszkanie A i Mieszkanie B — podejmij finałową decyzję!';
+        updateHints([
+          'Wybieram Mieszkanie A, ponieważ ma ogrzewanie miejskie, które jest tańsze zimą niż gazowe.',
+          'Chociaż Mieszkanie B ma większy metraż, wolę lokal, który jest bliżej przystanku.',
+          'Idę na kompromis i biorę mniejsze mieszkanie, żeby szybciej dojeżdżać do centrum.'
+        ]);
+        area.innerHTML = `
+          <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#0f172a]">
+            <div class="mb-3">
+              <span class="text-xs font-black uppercase tracking-wider text-emerald-700">Krok 4 • Skala Mikro i Negocjacje</span>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Finałowy targ: Mieszkanie A czy Mieszkanie B?</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Porównaj metraż, czynsz administracyjny, ogrzewanie i kaucję. Wybierz lokal, który najlepiej pasuje do Twojego budżetu.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${APARTMENTS.map(apt => {
+                const isSelected = state.selectedApartment && state.selectedApartment.id === apt.id;
+                const totalMonthly = apt.basePrice + apt.czynsz;
+                return `
+                  <div onclick="selectApartment('${apt.id}')" class="deed-card rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between ${isSelected ? 'selected-card' : ''}">
+                    <div>
+                      <div class="${apt.color} text-white px-4 py-3 border-b-2 border-slate-900">
+                        <div class="flex justify-between items-center text-[11px] font-bold opacity-90 mb-0.5">
+                          <span>${apt.metraz}</span>
+                          <span>Razem: ${totalMonthly} zł/mies.</span>
+                        </div>
+                        <h3 class="font-extrabold text-base sm:text-lg leading-snug">${apt.name}</h3>
+                      </div>
+
+                      <div class="p-4 text-xs space-y-2.5">
+                        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-2.5 rounded-xl border border-slate-200 font-semibold">
+                          <div>💵 Najem: <strong>${apt.basePrice} zł</strong></div>
+                          <div>🏢 Czynsz adm.: <strong>${apt.czynsz} zł</strong></div>
+                          <div>🔒 Kaucja zwrotna: <strong>${apt.kaucja} zł</strong></div>
+                          <div>🔥 <strong>${apt.heating}</strong></div>
+                        </div>
+
+                        <p class="text-emerald-900"><strong>✅ Zalety:</strong> ${apt.pros}</p>
+                        <p class="text-red-900"><strong>⚠️ Wady:</strong> ${apt.cons}</p>
+
+                        ${renderVocabBadges(apt.vocab)}
+                      </div>
+                    </div>
+
+                    <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                      <span class="text-xs font-bold text-slate-700">Komfort: +${apt.comfortDelta} pkt</span>
+                      <span class="text-xs font-extrabold ${isSelected ? 'text-emerald-700' : 'text-slate-900'}">
+                        ${isSelected ? '✓ Podpisano umowę!' : 'Wybierz to mieszkanie →'}
+                      </span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-200 flex justify-between items-center">
+              <button onclick="goToStage(3)" class="text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">← Wróć do Karty Szansy</button>
+              <button onclick="goToStage(5)" class="bg-blue-800 hover:bg-blue-900 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] cursor-pointer">
+                🏆 Zobacz podsumowanie i finałowy monolog →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.currentStage === 5) {
+        const city = state.selectedCity ? state.selectedCity.name : 'Gdańsk';
+        const dist = state.selectedDistrict ? state.selectedDistrict.name : 'Zielona Okolica przy Parku';
+        const apt = state.selectedApartment ? state.selectedApartment.name : 'Mieszkanie A';
+
+        subtitle.textContent = 'Finał gry! Podsumowanie decyzji i zadanie końcowe (5–6 zdań)';
+        updateHints([
+          `Zdecydowałem/am się przeprowadzić do miasta ${city}, ponieważ...`,
+          `Wybrałem/am dzielnicę (${dist}), która jest lepiej skomunikowana niż..., żeby codziennie...`,
+          `Wziąłem/Wzięłam ${apt}, chociaż..., bo ma lepszy stosunek ceny do jakości.`
+        ]);
+
+        area.innerHTML = `
+          <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-2xl p-5 sm:p-6 shadow-[4px_4px_0px_#0f172a]">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+              <div>
+                <span class="bg-amber-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-lg border border-slate-900">
+                  🏆 Koniec gry • Akt własności / Umowa najmu
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                  Twoja decyzja mieszkaniowa w Polsce
+                </h2>
+              </div>
+              <div class="text-right bg-emerald-50 border-2 border-slate-900 px-3.5 py-2 rounded-xl">
+                <div class="text-[10px] font-bold uppercase text-emerald-800">Wynik końcowy</div>
+                <div class="text-sm font-black text-emerald-950">${state.budget} zł | ${state.comfort} pkt</div>
+              </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              <div class="bg-red-50 border-2 border-slate-900 rounded-xl p-3.5">
+                <div class="text-[11px] font-bold uppercase text-red-800">1. Wybrane Miasto</div>
+                <div class="font-extrabold text-base text-slate-900 mt-0.5">${city}</div>
+              </div>
+              <div class="bg-amber-50 border-2 border-slate-900 rounded-xl p-3.5">
+                <div class="text-[11px] font-bold uppercase text-amber-800">2. Wybrana Dzielnica</div>
+                <div class="font-extrabold text-base text-slate-900 mt-0.5">${dist}</div>
+              </div>
+              <div class="bg-emerald-50 border-2 border-slate-900 rounded-xl p-3.5">
+                <div class="text-[11px] font-bold uppercase text-emerald-800">3. Wybrane Mieszkanie</div>
+                <div class="font-extrabold text-base text-slate-900 mt-0.5">${apt}</div>
+              </div>
+            </div>
+
+            <!-- Final Speaking Challenge -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border-2 border-slate-900">
+              <div class="flex items-center gap-2 text-amber-300 font-extrabold text-xs uppercase tracking-wider mb-2">
+                <span>🎤</span><span>Finałowe wyzwanie ustne (5–6 pełnych zdań)</span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-100 leading-relaxed mb-3">
+                Opowiedz przyjacielowi o swojej decyzji! Połącz wszystkie etapy w jedną spójną wypowiedź:
+              </p>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+                <li>Dlaczego wybrałeś/aś <strong>${city}</strong> zamiast innego miasta? (<em>stopniowanie + ponieważ/bo</em>)</li>
+                <li>Jak będziesz dojeżdżać do pracy i chodzić na spacery w dzielnicy <strong>${dist}</strong>? (<em>czasowniki ruchu + kiedy/żeby</em>)</li>
+                <li>Na jaki kompromis poszedłeś/poszłaś, wybierając <strong>${apt}</strong>? (<em>który/które + jeśli</em>)</li>
+              </ul>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button onclick="resetGame()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
+                🔄 Zagraj ponownie z innym budżetem / miastem
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateHints(hintsArray) {
+      const container = document.getElementById('hints-container');
+      container.innerHTML = hintsArray.map(h => `
+        <div class="text-xs bg-amber-50/90 border border-amber-200 text-slate-800 px-2.5 py-1.5 rounded-lg italic">
+          „${h}”
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE ACTIONS & GAMEPLAY LOGIC
+    // =========================================================================
+
+    function goToStage(stageNum) {
+      state.currentStage = stageNum;
+      renderBoardTrack();
+      renderStageContent();
+      updateDashboard();
+    }
+
+    function rollDiceAndAdvance() {
+      const diceIcon = document.getElementById('dice-icon');
+      const diceLabel = document.getElementById('dice-label');
+      diceIcon.classList.remove('dice-rolling');
+      void diceIcon.offsetWidth; // trigger reflow
+      diceIcon.classList.add('dice-rolling');
+
+      const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+      const roll = Math.floor(Math.random() * 6);
+      diceIcon.textContent = faces[roll];
+      diceLabel.textContent = `Wyrzucono ${roll + 1}! Przechodzisz dalej`;
+
+      setTimeout(() => {
+        const next = state.currentStage < 5 ? state.currentStage + 1 : 0;
+        goToStage(next);
+        diceLabel.textContent = 'Rzuć kostką (Następny krok)';
+      }, 450);
+    }
+
+    function selectCity(cityId) {
+      const city = CITIES.find(c => c.id === cityId);
+      if (!city) return;
+      // Revert previous city comfort if changed
+      if (state.selectedCity) {
+        state.comfort -= state.selectedCity.comfortDelta;
+      }
+      state.selectedCity = city;
+      state.comfort += city.comfortDelta;
+      updateDashboard();
+      renderStageContent();
+    }
+
+    function selectDistrict(distId) {
+      const dist = DISTRICTS.find(d => d.id === distId);
+      if (!dist) return;
+      if (state.selectedDistrict) {
+        state.budget += state.selectedDistrict.rentMod;
+        state.comfort -= state.selectedDistrict.comfortDelta;
+      }
+      state.selectedDistrict = dist;
+      state.budget -= dist.rentMod;
+      state.comfort += dist.comfortDelta;
+      updateDashboard();
+      renderStageContent();
+    }
+
+    function toggleListeningMode() {
+      state.listeningMode = !state.listeningMode;
+      renderStageContent();
+    }
+
+    function drawAnotherChance() {
+      state.activeChanceIndex = (state.activeChanceIndex + 1) % CHANCE_CARDS.length;
+      state.chanceResolved = false;
+      renderStageContent();
+    }
+
+    function applyChanceEffect() {
+      if (state.chanceResolved) return;
+      const card = CHANCE_CARDS[state.activeChanceIndex];
+      state.budget += card.budgetImpact;
+      state.comfort += card.comfortImpact;
+      state.chanceResolved = true;
+      updateDashboard();
+      renderStageContent();
+    }
+
+    function selectApartment(aptId) {
+      const apt = APARTMENTS.find(a => a.id === aptId);
+      if (!apt) return;
+      const monthlyCost = apt.basePrice + apt.czynsz;
+      if (state.selectedApartment) {
+        const prevCost = state.selectedApartment.basePrice + state.selectedApartment.czynsz;
+        state.budget += prevCost;
+        state.comfort -= state.selectedApartment.comfortDelta;
+      }
+      state.selectedApartment = apt;
+      state.budget -= monthlyCost;
+      state.comfort += apt.comfortDelta;
+      updateDashboard();
+      renderStageContent();
+    }
+
+    function toggleHints() {
+      state.hintsVisible = !state.hintsVisible;
+      const container = document.getElementById('hints-container');
+      const btn = document.getElementById('hint-toggle-btn');
+      if (state.hintsVisible) {
+        container.classList.remove('hidden');
+        btn.textContent = 'Ukryj podpowiedzi';
+      } else {
+        container.classList.add('hidden');
+        btn.textContent = 'Pokaż podpowiedzi';
+      }
+    }
+
+    function evaluateAnswer(isSuccess) {
+      const fb = document.getElementById('eval-feedback');
+      fb.classList.remove('hidden');
+      if (isSuccess) {
+        state.budget += 200;
+        state.comfort += 3;
+        state.bonusEarned += 200;
+        updateDashboard();
+        fb.className = 'mt-2 text-xs font-semibold px-3 py-2 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-900';
+        fb.textContent = 'Świetna wypowiedź! +200 zł bonusu do budżetu i +3 pkt komfortu.';
+      } else {
+        fb.className = 'mt-2 text-xs font-semibold px-3 py-2 rounded-xl border bg-amber-50 border-amber-300 text-amber-900';
+        fb.textContent = 'Spróbuj jeszcze raz: dodaj brakujący spójnik (żeby / który / jeśli) lub formę porównania!';
+      }
+    }
+
+    // =========================================================================
+    // 5. VOCABULARY DRAWER & TOAST
+    // =========================================================================
+
+    let toastTimeout = null;
+    function showVocabTranslation(plWord) {
+      const found = VOCAB_DICTIONARY.find(v => v.pl.toLowerCase() === plWord.toLowerCase());
+      const toast = document.getElementById('vocab-toast');
+      document.getElementById('toast-pl').textContent = plWord;
+      document.getElementById('toast-ru').textContent = found ? found.ru : 'Zobacz w słowniczku';
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+
+    function toggleGlossary(open) {
+      const modal = document.getElementById('glossary-modal');
+      if (open) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        filterGlossary('all');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function filterGlossary(stageFilter) {
+      document.querySelectorAll('.gloss-tab').forEach(btn => {
+        if (btn.dataset.tab === stageFilter) {
+          btn.className = 'gloss-tab bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer';
+        } else {
+          btn.className = 'gloss-tab bg-white text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 cursor-pointer';
+        }
+      });
+
+      const list = document.getElementById('glossary-list');
+      const items = stageFilter === 'all'
+        ? VOCAB_DICTIONARY
+        : VOCAB_DICTIONARY.filter(v => v.stage === stageFilter);
+
+      const stageBadgeMap = {
+        miasto: { label: '1. Miasto', cls: 'bg-red-100 text-red-900' },
+        dzielnica: { label: '2. Dzielnica', cls: 'bg-amber-100 text-amber-900' },
+        mieszkanie: { label: '3. Mieszkanie', cls: 'bg-emerald-100 text-emerald-900' },
+        decyzja: { label: '4. Decyzja', cls: 'bg-purple-100 text-purple-900' }
+      };
+
+      list.innerHTML = items.map(item => {
+        const badge = stageBadgeMap[item.stage];
+        return `
+          <div class="bg-white border border-slate-300 rounded-xl p-3 flex flex-col justify-between gap-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-extrabold text-sm text-slate-900">${item.pl}</div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0 ${badge.cls}">${badge.label}</span>
+            </div>
+            <div class="text-xs font-semibold text-indigo-800">${item.ru}</div>
+            <div class="text-xs text-slate-600 italic bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200">
+              „${item.ex}”
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. MINI GRAMMAR QUIZ WIDGET
+    // =========================================================================
+
+    function renderMiniQuiz() {
+      const item = MINI_QUIZZES[state.quizIndex];
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-result').textContent = '';
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = item.options.map(opt => `
+        <button onclick="checkMiniQuiz('${opt}')" class="bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs py-1.5 px-2 rounded-lg border border-slate-400 transition cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function checkMiniQuiz(chosen) {
+      const item = MINI_QUIZZES[state.quizIndex];
+      const res = document.getElementById('quiz-result');
+      if (chosen === item.correct) {
+        res.className = 'text-xs font-semibold mt-2 text-emerald-700';
+        res.textContent = `✓ Dobrze! ${item.explain}`;
+      } else {
+        res.className = 'text-xs font-semibold mt-2 text-red-700';
+        res.textContent = `✗ Nie tym razem. ${item.explain}`;
+      }
+    }
+
+    function nextMiniQuiz() {
+      state.quizIndex = (state.quizIndex + 1) % MINI_QUIZZES.length;
+      renderMiniQuiz();
+    }
+
+    function resetGame() {
+      state = {
+        currentStage: 0,
+        budget: 4500,
+        comfort: 50,
+        selectedCity: null,
+        selectedDistrict: null,
+        activeChanceIndex: 0,
+        chanceResolved: false,
+        selectedApartment: null,
+        hintsVisible: true,
+        listeningMode: false,
+        quizIndex: 0,
+        bonusEarned: 0
+      };
+      updateDashboard();
+      renderBoardTrack();
+      renderStageContent();
+      renderMiniQuiz();
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDashboard();
+      renderBoardTrack();
+      renderStageContent();
+      renderMiniQuiz();
+    });
+  </script>
+</body>
+</html>
