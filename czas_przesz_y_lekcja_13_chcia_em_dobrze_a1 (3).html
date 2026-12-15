@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Czas przeszły: Lekcja 13 — Chciałem dobrze! (A1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-card: #ffffff;
+      --bg-soft: #efede6;
+      --ink-main: #18202c;
+      --ink-muted: #526071;
+      --accent-indigo: #3730a3;
+      --accent-emerald: #047857;
+      --accent-amber: #b45309;
+      --border-line: #dad6ca;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-heading {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .lesson-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      box-shadow: 0 3px 14px rgba(24, 32, 44, 0.04);
+    }
+
+    .past-mark {
+      background-color: #fef3c7;
+      color: #78350f;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid #fde68a;
+    }
+
+    .step-anchor {
+      scroll-margin-top: 126px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER & STEP PROGRESS NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dad6ca] shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Lesson Identity -->
+      <div class="flex items-center gap-3">
+        <span class="bg-indigo-800 text-white text-xs font-extrabold tracking-wider px-2.5 py-1 rounded-lg">
+          A1 • LEKCJA 13
+        </span>
+        <div>
+          <h1 class="font-serif-heading font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+            Czas przeszły: Chciałem dobrze!
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">
+            Spójna lekcja krok po kroku • Artur &amp; Katia
+          </p>
+        </div>
+      </div>
+
+      <!-- Global Controls: Gender Switch, RU Hints, Score & Reset -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Couple Gender Switch -->
+        <div class="inline-flex bg-[#efede6] p-1 rounded-xl border border-[#dad6ca] text-xs font-bold" role="group" aria-label="Wybór osoby">
+          <button type="button" id="btn-gender-m" onclick="setGender('m')"
+            class="px-2.5 py-1 rounded-lg transition cursor-pointer bg-indigo-800 text-white">
+            👨 On (Artur)
+          </button>
+          <button type="button" id="btn-gender-f" onclick="setGender('f')"
+            class="px-2.5 py-1 rounded-lg transition cursor-pointer text-slate-600 hover:text-slate-900">
+            👩 Ona (Katia)
+          </button>
+        </div>
+
+        <!-- Russian Hints Toggle -->
+        <button type="button" onclick="toggleRuHints()"
+          class="px-3 py-1.5 rounded-xl border border-[#dad6ca] bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold transition cursor-pointer">
+          🇷🇺 RU: <span id="ru-badge-text">WŁ.</span>
+        </button>
+
+        <!-- Live Progress Counter -->
+        <div class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs font-extrabold flex items-center gap-1.5">
+          <span>⭐</span>
+          <span id="score-counter">0 / 41</span>
+        </div>
+
+        <!-- Reset Progress -->
+        <button type="button" onclick="resetLesson()"
+          class="px-2.5 py-1.5 rounded-xl border border-[#dad6ca] bg-white hover:bg-stone-100 text-slate-600 hover:text-slate-900 text-xs font-semibold transition cursor-pointer"
+          title="Wyczyść wszystkie odpowiedzi">
+          Wyczyść
+        </button>
+      </div>
+    </div>
+
+    <!-- 6-Step Sticky Navigation Bar -->
+    <div class="bg-[#f7f6f2] border-t border-[#e8e5dc]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="step-nav-bar">
+        <a href="#step-1" data-step="1" class="step-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 bg-slate-900 text-white border-slate-900">
+          1. KIEDY? i rozgrzewka
+        </a>
+        <a href="#step-2" data-step="2" class="step-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 bg-white text-slate-700 border-[#dad6ca] hover:border-slate-900">
+          2. Porcja 1: CZYTAĆ i BYĆ
+        </a>
+        <a href="#step-3" data-step="3" class="step-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 bg-white text-slate-700 border-[#dad6ca] hover:border-slate-900">
+          3. Porcja 2: ...eć (MIEĆ, CHCIEĆ)
+        </a>
+        <a href="#step-4" data-step="4" class="step-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 bg-white text-slate-700 border-[#dad6ca] hover:border-slate-900">
+          4. Porcja 3: JEŚĆ
+        </a>
+        <a href="#step-5" data-step="5" class="step-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 bg-white text-slate-700 border-[#dad6ca] hover:border-slate-900">
+          5. Porcja 4: IŚĆ / PÓJŚĆ (baza)
+        </a>
+        <a href="#step-6" data-step="6" class="step-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 bg-white text-slate-700 border-[#dad6ca] hover:border-slate-900">
+          6. Finał: Mowa i praca domowa
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTINUOUS 6-STEP LESSON CANVAS -->
+  <main id="lesson-canvas" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-10">
+    <!-- Rendered dynamically by JS for instant Gender & RU updates while keeping all 6 steps cohesive -->
+  </main>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast-banner" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // 1. LESSON STATE & DATA
+    // =========================================================================
+
+    const TOTAL_ITEMS = 41; // 4 (Step1) + 9 (BYĆ) + 11 (Ćw6) + 4 (Dialog1) + 4 (Step3 drill) + 3 (Step4 text) + 8 (Ćw1 JEŚĆ) - let's track dynamically by exact count
+
+    const state = {
+      gender: 'm', // 'm' (On - Artur) or 'f' (Ona - Katia)
+      showRu: true,
+      correctSet: new Set(),
+
+      // Step 1: KIEDY? interactive explorer + 4-question warmup
+      whenCategory: 'wczoraj',
+      whenNumGroup: '1',
+      whenUnit: 'tydzień',
+      whenZeszlyUnit: 'tygodniu',
+      step1Answers: {},
+
+      // Step 2: Porcja 1 (CZYTAĆ + BYĆ + Dialogue 1 + Ćw 6)
+      bycInputs: {},
+      bycChecked: false,
+      dlg1Hidden: false,
+      dlg1Answers: {},
+      cw6Answers: {},
+      cw6Checked: false,
+
+      // Step 3: Porcja 2 (...eć alternacja + DIALOG_1 Javier & Mami + drill)
+      dlgJavierHidden: false,
+      dlgJavierAnswers: {},
+      step3Answers: {},
+      step3Checked: false,
+
+      // Step 4: Porcja 3 (JEŚĆ + Niedzielny obiad text + Ćw 1)
+      text4Hidden: false,
+      text4Answers: {},
+      cw1Answers: {},
+      cw1Checked: false,
+
+      // Step 5: Porcja 4 (IŚĆ / PÓJŚĆ baza + Dialogue 2 + Short Text + Ćw 2)
+      dlg2Hidden: false,
+      dlg2Answers: {},
+      text5Hidden: false,
+      text5Answers: {},
+      cw2Answers: {},
+      cw2Checked: false,
+
+      // Audio TTS State
+      playingAudioId: null,
+      speechRate: 0.92,
+
+      // Step 6: Speaking Generator & Mini-Story Builder
+      speakingIndex: 0,
+      storyBuilder: {
+        when: 'Wczoraj po południu',
+        whereWas: 'w domu',
+        had: 'dużo pracy',
+        ate: 'zupę pomidorową',
+        went: 'do parku na spacer'
+      }
+    };
+
+    // --- STEP 1 DATA ---
+    const STEP1_WARMUP = [
+      {
+        id: 's1_1',
+        q: 'Jak powiemy po polsku „3 недели назад”?',
+        options: ['3 tydzień temu', '3 tygodnie temu', '3 tygodni temu'],
+        answer: '3 tygodnie temu',
+        ru: 'Для чисел 2, 3, 4 używamy formy: dni, tygodnie, miesiące, lata temu.'
+      },
+      {
+        id: 's1_2',
+        q: 'Jak powiemy po polsku „5 лет назад”?',
+        options: ['5 lat temu', '5 lata temu', '5 rok temu'],
+        answer: '5 lat temu',
+        ru: 'Dla 5, 6, 7... używamy formy: dni, tygodni, miesięcy, lat temu.'
+      },
+      {
+        id: 's1_3',
+        q: 'Co znaczy wyrażenie „w ostatnim miesiącu”?',
+        options: ['w przyszłym miesiącu', 'w zeszłym miesiącu', 'za miesiąc'],
+        answer: 'w zeszłym miesiącu',
+        ru: 'W podręczniku: w ostatnim = w zeszłym (tygodniu, miesiącu, roku).'
+      },
+      {
+        id: 's1_4',
+        q: 'Jak powiemy „позавчера” po polsku?',
+        options: ['wczoraj', 'przedwczoraj', 'jutro'],
+        answer: 'przedwczoraj',
+        ru: 'wczoraj = вчера, przedwczoraj = позавчера.'
+      }
+    ];
+
+    // --- STEP 2 DATA ---
+    const BYC_TABLE_FIELDS = [
+      { id: 'ja_m', label: 'ja (r. męski)', answer: 'byłem' },
+      { id: 'ty_m', label: 'ty (r. męski)', answer: 'byłeś' },
+      { id: 'on_m', label: 'on (r. męski)', answer: 'był' },
+      { id: 'ja_f', label: 'ja (r. żeński)', answer: 'byłam' },
+      { id: 'ty_f', label: 'ty (r. żeński)', answer: 'byłaś' },
+      { id: 'ono_n', label: 'ono (r. nijaki)', answer: 'było' },
+      { id: 'my_mos', label: 'my (r. męskoos.)', answer: 'byliśmy' },
+      { id: 'wy_mos', label: 'wy (r. męskoos.)', answer: 'byliście' },
+      { id: 'one_nmos', label: 'one (r. niemęskoos.)', answer: 'były' }
+    ];
+
+    const DIALOGUE_1_LINES = [
+      { who: 'Zuzanna', line: 'Cześć Michał! Gdzie <span class="past-mark">byłeś</span> wczoraj po południu? Dzwoniłam do ciebie o piątej, ale nie odbierałeś telefonu.' },
+      { who: 'Michał', line: 'Cześć Zuzia! Przepraszam, <span class="past-mark">byłem</span> w bibliotece uniwersyteckiej, a mój telefon leżał wyciszony w plecaku. Szukałem materiałów do projektu, a potem wieczorem długo <span class="past-mark">pracowałem</span> w domu przy komputerze. A ty co <span class="past-mark">robiłaś</span> przez cały dzień?' },
+      { who: 'Zuzanna', line: 'W zeszłym tygodniu zaczęłam nowy intensywny kurs językowy, więc wczoraj rano <span class="past-mark">uczyłam się</span> nowych słówek i <span class="past-mark">czytałam</span> długi artykuł o historii Krakowa. Po południu odwiedziła mnie Dominika — razem <span class="past-mark">sprzątałyśmy</span> kuchnię, a później <span class="past-mark">gotowałyśmy</span> zupę pomidorową i piekłyśmy szarlotkę.' },
+      { who: 'Michał', line: 'Brzmi świetnie! Szkoda, że nie wiedziałem o tej szarlotce! A pamiętasz, że dwa dni temu <span class="past-mark">oglądaliśmy</span> razem nowy polski film kryminalny? Rozmawiałem o nim dzisiaj z Patrykiem.' },
+      { who: 'Zuzanna', line: 'Oczywiście, że pamiętam! Film <span class="past-mark">był</span> naprawdę wciągający, chociaż końcówka <span class="past-mark">była</span> trochę zaskakująca. W zeszłym miesiącu <span class="past-mark">oglądaliśmy</span> podobną historię w kinie.' },
+      { who: 'Michał', line: 'Masz rację! A w ostatni weekend <span class="past-mark">spotkaliśmy się</span> jeszcze z Dawidem i Wiktorią na rynku i długo <span class="past-mark">rozmawialiśmy</span> o wakacjach.' }
+    ];
+
+    const DIALOGUE_1_QS = [
+      {
+        id: 'd1_q1',
+        q: 'Gdzie był Michał wczoraj po południu i dlaczego nie odebrał telefonu?',
+        options: ['W kinie z Patrykiem', 'W bibliotece uniwersyteckiej, a telefon był wyciszony', 'U Dominiki na obiedzie'],
+        answer: 'W bibliotece uniwersyteckiej, a telefon był wyciszony'
+      },
+      {
+        id: 'd1_q2',
+        q: 'Co robiły Zuzanna i Dominika wczoraj po południu?',
+        options: ['Grały w karty i oglądały serial', 'Sprzątały kuchnię, gotowały zupę pomidorową i piekły szarlotkę', 'Ćwiczyły jogę w parku'],
+        answer: 'Sprzątały kuchnię, gotowały zupę pomidorową i piekły szarlotkę'
+      },
+      {
+        id: 'd1_q3',
+        q: 'Kiedy Michał i Zuzanna oglądali razem polski film kryminalny?',
+        options: ['Dwa dni temu', 'Rok temu', 'Przedwczoraj rano'],
+        answer: 'Dwa dni temu'
+      }
+    ];
+
+    const CW6_EXERCISES = [
+      { id: 'a', prefix: 'Tom wieczorem', hint: 'uczyć się', suffix: 'języka polskiego.', answer: 'uczył się', options: ['uczył się', 'uczyła się', 'uczyli się'], ru: 'Том вечером учил польский язык.' },
+      { id: 'b', prefix: 'Oni', hint: 'mieszkać', suffix: 'w Krakowie 5 lat.', answer: 'mieszkali', options: ['mieszkali', 'mieszkały', 'mieszkał'], ru: 'Они (мужчины / смешанная группа) жили в Кракове 5 лет.' },
+      { id: 'c', prefix: 'Karolina', hint: 'gotować', suffix: 'zupę pomidorową.', answer: 'gotowała', options: ['gotowała', 'gotował', 'gotowały'], ru: 'Каролина готовила томатный суп.' },
+      { id: 'd', prefix: 'Pan Grzegorz', hint: 'pracować', suffix: 'dziś w domu.', answer: 'pracował', options: ['pracował', 'pracowała', 'pracowali'], ru: 'Пан Гжегож работал сегодня дома.' },
+      { id: 'e', prefix: 'O dziesiątej pani Joanna', hint: 'pić', suffix: 'kawę.', answer: 'piła', options: ['piła', 'pił', 'piły'], ru: 'В десять часов пани Иоанна пила кофе.' },
+      { id: 'f', prefix: 'W niedzielę Mami', hint: 'oglądać', suffix: 'polski serial w telewizji.', answer: 'oglądała', options: ['oglądała', 'oglądał', 'oglądali'], ru: 'В воскресенье Мами смотрела польский сериал по телевизору.' },
+      { id: 'g', prefix: 'W weekend', hint: 'spotkać się / my, r. m.', suffix: 'z nimi.', answer: 'spotkaliśmy się', options: ['spotkaliśmy się', 'spotkałyśmy się', 'spotkali się'], ru: 'В выходные мы (мужско-личный род) встретились с ними.' },
+      { id: 'h', prefix: 'W sobotę one', hint: 'ćwiczyć', suffix: 'jogę.', answer: 'ćwiczyły', options: ['ćwiczyły', 'ćwiczyli', 'ćwiczyła'], ru: 'В субботу они (женщины) занимались йогой.' },
+      { id: 'i', prefix: 'Czy ty też', hint: 'grać / r. m.', suffix: 'w karty całą noc?', answer: 'grałeś', options: ['grałeś', 'grałaś', 'graliście'], ru: 'Ты (мужчина) тоже играл в карты всю ночь?' },
+      { id: 'j', prefix: 'My', hint: 'sprzątać / r. ż.', suffix: 'dzisiaj mieszkanie.', answer: 'sprzątałyśmy', options: ['sprzątałyśmy', 'sprzątaliśmy', 'sprzątałaś'], ru: 'Мы (женщины) сегодня убирали квартиру.' },
+      { id: 'k', prefix: '', hint: 'czytać / wy, r. m.', suffix: 'już książki po polsku?', answer: 'Czytaliście', options: ['Czytaliście', 'Czytałyście', 'Czytali'], ru: 'Вы (мужчины) уже читали книги по-польски?' }
+    ];
+
+    // --- STEP 3 DATA (DIALOG_1 113B1 + ALTERNACJA ...eć) ---
+    const DIALOGUE_JAVIER_LINES = [
+      { who: 'Kacper', line: 'Wiesz, Natalia, kilka dni temu <span class="past-mark">byłem</span> w Muzeum Narodowym. Opowiadałaś mi ostatnio tak dużo o Witkacym i jego portretach, więc koniecznie <span class="past-mark">musiałem</span> zobaczyć te obrazy na żywo.' },
+      { who: 'Natalia', line: 'No proszę! Nie <span class="past-mark">wiedziałam</span>, że sztuka współczesna jest tak interesująca dla ciebie. Szczerze mówiąc, <span class="past-mark">myślałam</span>, że pytałeś o wystawę tylko dlatego, bo <span class="past-mark">chciałeś</span> być miły. I jak wrażenia? Który obraz najbardziej ci się podobał?' },
+      { who: 'Kacper', line: 'Hmm!! Tak naprawdę to... zupełnie nie pamiętam! <span class="past-mark">Byłem</span> w muzeum ponad dwie godziny, <span class="past-mark">widziałem</span> różne sale i obrazy, ale w głowie mam pustkę!' },
+      { who: 'Natalia', line: 'Jak to nie pamiętasz? Przecież tam wiszą najsłynniejsze dzieła!' },
+      { who: 'Kacper', line: 'Natalia! <span class="past-mark">Spotkałem</span> tam naprawdę piękną dziewczynę! Stała obok obrazu i robiła notatki. Nie <span class="past-mark">widziałem</span> jeszcze w życiu tak pięknej kobiety!' },
+      { who: 'Natalia', line: 'Aha, wszystko jasne! Czyli zamiast sztuki <span class="past-mark">wolałeś</span> romantyczną randkę?' },
+      { who: 'Kacper', line: 'Marzenie! Niestety, ona wcale nie <span class="past-mark">chciała</span> ze mną rozmawiać! Najpierw proponowałem wspólną kawę w muzeum, potem lody, obiad w centrum, kino, a nawet weekend w Zakopanem! Grzecznie prosiłem o numer telefonu, i nic!' },
+      { who: 'Natalia', line: 'Zupełnie nic? Nawet nie podała imienia? <span class="text-xs font-semibold text-rose-700 ml-1">(zupełnie nic = kompletnie nic)</span>' },
+      { who: 'Kacper', line: 'Nic! Najpierw mówiła spokojnie: „To bardzo miłe, ale dziękuję”, później powtarzała: „Przepraszam, ale naprawdę nie mam czasu”, a potem mówiła trochę głośniej i <span class="past-mark">chciała</span> dzwonić na policję! W końcu przyszła ochrona. Panowie ochroniarze <span class="past-mark">musieli</span> mnie grzecznie wyprowadzić z muzeum. Kiedy wychodziłem, <span class="past-mark">słyszałem</span> wyraźnie, jak się za mną śmiali! A Wiktoria mówiła mi w zeszłym tygodniu, że Polki uwielbiają romantycznych mężczyzn!!!' },
+      { who: 'Natalia', line: 'Oj, Kacper, romantycznych tak, ale nie aż tak nachalnych na pierwszej minucie!' }
+    ];
+
+    const DIALOGUE_JAVIER_QS = [
+      {
+        id: 'dj_1',
+        q: 'Dlaczego Kacper poszedł kilka dni temu do Muzeum Narodowego?',
+        options: ['Bo Natalia opowiadała o Witkacym i musiał zobaczyć jego obrazy', 'Bo miał tam umówione spotkanie z Wiktorią', 'Bo szukał tam cichej kawiarni do pracy'],
+        answer: 'Bo Natalia opowiadała o Witkacym i musiał zobaczyć jego obrazy'
+      },
+      {
+        id: 'dj_2',
+        q: 'Co Kacper najlepiej zapamiętał z wizyty w muzeum?',
+        options: ['Wszystkie obrazy Witkacego z pierwszej sali', 'Piękną dziewczynę, która robiła notatki obok obrazu', 'Ceny biletów na wystawę'],
+        answer: 'Piękną dziewczynę, która robiła notatki obok obrazu'
+      },
+      {
+        id: 'dj_3',
+        q: 'Co proponował Kacper tej dziewczynie?',
+        options: ['Tylko krótki spacer po parku', 'Kawę, lody, obiad w centrum, kino i weekend w Zakopanem', 'Pomoc w pisaniu notatek'],
+        answer: 'Kawę, lody, obiad w centrum, kino i weekend w Zakopanem'
+      },
+      {
+        id: 'dj_4',
+        q: 'Kto wyprowadził Kacpra z muzeum i co on wtedy słyszał?',
+        options: ['Natalia i Wiktoria, które go szukały', 'Panowie z ochrony, którzy śmiali się za nim', 'Policja, która przyjechała na miejsce'],
+        answer: 'Panowie z ochrony, którzy śmiali się za nim'
+      }
+    ];
+
+    const STEP3_DRILL = [
+      { id: 's3_1', prompt: 'Wczoraj nie _______ (my / r. m. — mieć) czasu na zakupy.', answer: 'mieliśmy', options: ['mieliśmy', 'miałyśmy', 'miałem'], ru: 'Вчера у нас (мужско-личный род) не было времени на покупки (чередование a → e!).' },
+      { id: 's3_2', prompt: 'Ona nie _______ (chcieć) rozmawiać z Kacprem w muzeum.', answer: 'chciała', options: ['chciała', 'chciał', 'chcieli'], ru: 'Она не хотела разговаривать с Кацпером в музее.' },
+      { id: 's3_3', prompt: 'Panowie z ochrony _______ (musieć) wyprowadzić Kacpra.', answer: 'musieli', options: ['musieli', 'musiały', 'musiał'], ru: 'Мужчины из охраны должны были вывести Кацпера (r. męskoosobowy → e).' },
+      { id: 's3_4', prompt: 'Nie _______ (ja, r. ż. — wiedzieć), że Witkacy jest tak ciekawy!', answer: 'wiedziałam', options: ['wiedziałam', 'wiedziałem', 'wiedzieliśmy'], ru: 'Я (женщина) не знала, что Виткацы такой интересный!' }
+    ];
+
+    // --- STEP 4 DATA (JEŚĆ) ---
+    const TEXT4_QS = [
+      {
+        id: 't4_1',
+        q: 'Co jadł Michał w niedzielę rano na śniadanie?',
+        options: ['Barszcz czerwony i pierogi z mięsem', 'Jajecznicę ze szczypiorkiem, świeży chleb i pił kawę', 'Tylko owsiankę z owocami'],
+        answer: 'Jajecznicę ze szczypiorkiem, świeży chleb i pił kawę'
+      },
+      {
+        id: 't4_2',
+        q: 'Gdzie Michał i Zuzanna jedli obiad w niedzielę po południu?',
+        options: ['W domu u rodziców Dawida', 'W małej przytulnej restauracji w centrum', 'W japońskiej restauracji'],
+        answer: 'W małej przytulnej restauracji w centrum'
+      },
+      {
+        id: 't4_3',
+        q: 'Co jadły Wiktoria i Dominika przy stoliku obok?',
+        options: ['Zupę pomidorową i ciepłą szarlotkę z lodami', 'Pizzę i sałatkę grecką', 'Nic nie jadły, tylko piły herbatę'],
+        answer: 'Zupę pomidorową i ciepłą szarlotkę z lodami'
+      }
+    ];
+
+    const CW1_JESC_ITEMS = [
+      { id: 'a', prompt: 'Czy ty ______ już barszcz czerwony?', answer: 'jadłeś', options: ['jedli', 'jadłeś', 'jadł'], ru: 'Ты (мужчина) уже ел красный борщ?' },
+      { id: 'b', prompt: 'Mami ______ już obiad.', answer: 'jadła', options: ['jeść', 'jemy', 'jadła'], ru: 'Мами уже ела обед.' },
+      { id: 'c', prompt: 'Angela i Mami ______ w japońskiej restauracji.', answer: 'jadły', options: ['jedli', 'jadły', 'je'], ru: 'Анжела и Мами ели в японском ресторане (две женщины → jadły).' },
+      { id: 'd', prompt: 'Pan Grzegorz i Karol ______ dzisiaj pizzę.', answer: 'jedli', options: ['jedli', 'jecie', 'jadło'], ru: 'Пан Гжегож и Кароль ели сегодня пиццу (двое мужчин → jedli).' },
+      { id: 'e', prompt: 'Karolina jest głodna. Jeszcze nie ______ obiadu.', answer: 'jadła', options: ['jadłaś', 'jadł', 'jadła'], ru: 'Каролина голодна. Она ещё не ела обед.' },
+      { id: 'f', prompt: 'Oni po obiedzie ______ deser.', answer: 'jedli', options: ['jedliśmy', 'jadłyście', 'jedli'], ru: 'Они после обеда ели десерт.' },
+      { id: 'g', prompt: 'Co wy ______ na śniadanie?', answer: 'jadłyście', options: ['jadłaś', 'jadł', 'jadłyście'], ru: 'Что вы (женщины) ели на завтрак?' },
+      { id: 'h', prompt: 'Tom źle się czuje. Nie ______ dziś śniadania.', answer: 'jadł', options: ['jadł', 'jesz', 'jadła'], ru: 'Том плохо себя чувствует. Он не ел сегодня завтрак.' }
+    ];
+
+    // --- STEP 5 DATA (IŚĆ / PÓJŚĆ BAZA) ---
+    const DIALOGUE_2_LINES = [
+      { who: 'Natalia', line: 'Patryk, widziałam, że rano nie było cię w mieszkaniu. Dokąd <span class="past-mark">poszedłeś</span> tak wcześnie?' },
+      { who: 'Patryk', line: 'Cześć Natalia! Wcześnie rano, już o siódmej, <span class="past-mark">poszedłem</span> do piekarni za rogiem po świeży chleb i ciepłe bułki. A potem razem z Dawidem <span class="past-mark">poszliśmy</span> na szybki trening na siłownię.' },
+      { who: 'Natalia', line: 'Rozumiem! A ja o dziesiątej <span class="past-mark">poszłam</span> na duże zakupy spożywcze, a później razem z Dominiką <span class="past-mark">poszłyśmy</span> na długi spacer do parku i na kawę.' },
+      { who: 'Patryk', line: 'Kiedy wracałem z treningu, nagle zaczął padać deszcz, ale na szczęście miałem w plecaku parasol! A dokąd <span class="past-mark">poszliście</span> wieczorem?' },
+      { who: 'Natalia', line: 'Wieczorem <span class="past-mark">poszliśmy</span> wszyscy razem — ty, ja, Dawid i Dominika — do nowego kina w centrum!' }
+    ];
+
+    const TEXT5_QS = [
+      {
+        id: 't5_1',
+        q: 'Dokąd poszedł Patryk wcześnie rano, a dokąd poszedł potem z Dawidem?',
+        options: ['Do kina, a potem do muzeum', 'Do piekarni po chleb i bułki, a potem na trening na siłownię', 'Do biblioteki, a potem do domu'],
+        answer: 'Do piekarni po chleb i bułki, a potem na trening na siłownię'
+      },
+      {
+        id: 't5_2',
+        q: 'Z kim Natalia poszła na spacer i na kawę po zakupach?',
+        options: ['Z Dominiką', 'Z Dawidem', 'Sama'],
+        answer: 'Z Dominiką'
+      },
+      {
+        id: 't5_3',
+        q: 'Dokąd poszli wszyscy razem wieczorem?',
+        options: ['Do nowego kina w centrum', 'Na zakupy do galerii', 'Do japońskiej restauracji'],
+        answer: 'Do nowego kina w centrum'
+      }
+    ];
+
+    const CW2_ISC_ITEMS = [
+      { id: 'a', prompt: 'Czy pani Joanna jest w domu? Niestety nie, ______ na zakupy.', answer: 'poszła', options: ['poszła', 'poszedł', 'poszli'], ru: 'Пани Иоанна дома? К сожалению, нет, она пошла за покупками.' },
+      { id: 'b', prompt: 'Angela i Mami ______ na obiad do japońskiej restauracji.', answer: 'poszły', options: ['poszły', 'poszli', 'poszła'], ru: 'Анжела и Мами пошли на обед (две женщины → poszły).' },
+      { id: 'c', prompt: 'Karol i pan Grzegorz ______ na mecz.', answer: 'poszli', options: ['poszli', 'poszły', 'poszedł'], ru: 'Кароль и пан Гжегож пошли на матч (мужчины → poszli).' },
+      { id: 'd', prompt: 'Karolina nie ______ dzisiaj do szkoły.', answer: 'poszła', options: ['poszła', 'poszedł', 'poszli'], ru: 'Каролина не пошла сегодня в школу.' },
+      { id: 'e', prompt: 'Nie ______ (my / r. m.) dzisiaj do kina, bo padał deszcz.', answer: 'poszliśmy', options: ['poszliśmy', 'poszłyśmy', 'poszliście'], ru: 'Мы (мужско-личный род) не пошли сегодня в кино.' },
+      { id: 'f', prompt: '______ (ty / r. ż.) sama do teatru?', answer: 'Poszłaś', options: ['Poszłaś', 'Poszedłeś', 'Poszła'], ru: 'Ты (женщина) пошла одна в театр?' },
+      { id: 'g', prompt: 'Po południu Adam ______ na trening.', answer: 'poszedł', options: ['poszedł', 'poszła', 'poszli'], ru: 'После обеда Адам пошёл на тренировку.' },
+      { id: 'h', prompt: 'Dlaczego nie ______ (wy / r. m.) wczoraj na koncert?', answer: 'poszliście', options: ['poszliście', 'poszłyście', 'poszliśmy'], ru: 'Почему вы (мужчины) вчера не пошли на концерт?' },
+      { id: 'i', prompt: '______ (ja) rano do piekarni po chleb i bułki.', answer: 'Poszedłem / Poszłam', options: ['Poszedłem', 'Poszłam', 'Poszedłem / Poszłam'], ru: 'Я пошёл / пошла утром в булочную за хлебом и булочками.' },
+      { id: 'j', prompt: 'Gdzie byłyście? ______ (my) na chwilę do tego sklepu.', answer: 'Poszłyśmy', options: ['Poszłyśmy', 'Poszliśmy', 'Poszłaś'], ru: 'Где вы (женщины) были? Мы зашли на минутку в этот магазин.' },
+      { id: 'k', prompt: '______ (wy / r. ż.) wczoraj do fryzjera? Tak. Nie widać?', answer: 'Poszłyście', options: ['Poszłyście', 'Poszliście', 'Poszła'], ru: 'Вы (женщины) ходили вчера в парикмахерскую?' }
+    ];
+
+    // --- STEP 6 DATA ---
+    const SPEAKING_CARDS = [
+      {
+        tag: 'Porcja 1 • CZYTAĆ, BYĆ, KIEDY?',
+        qM: 'Artur, gdzie byłeś w zeszły weekend i co robiłeś wieczorem?',
+        qF: 'Katia, gdzie byłaś w zeszły weekend i co robiłaś wieczorem?',
+        ru: 'Где ты был(а) в прошлые выходные и что делал(а) вечером?',
+        startM: 'W zeszły weekend byłem w..., a wieczorem czytałem / oglądałem...',
+        startF: 'W zeszły weekend byłam w..., a wieczorem czytałam / oglądałam...'
+      },
+      {
+        tag: 'Porcja 2 • Czasowniki na ...eć (MIEĆ, CHCIEĆ, MUSIEĆ)',
+        qM: 'Czy miałeś wczoraj dużo pracy i co chciałeś zrobić po pracy?',
+        qF: 'Czy miałaś wczoraj dużo pracy i co chciałaś zrobić po pracy?',
+        ru: 'Было ли у тебя вчера много работы и что ты хотел(а) сделать после работы?',
+        startM: 'Wczoraj miałem dużo pracy, ale po południu chciałem...',
+        startF: 'Wczoraj miałam dużo pracy, ale po południu chciałam...'
+      },
+      {
+        tag: 'Porcja 3 • Czasownik JEŚĆ',
+        qM: 'Co jadłeś dzisiaj na śniadanie i co jedliście razem wczoraj na obiad?',
+        qF: 'Co jadłaś dzisiaj na śniadanie i co jedliście razem wczoraj na obiad?',
+        ru: 'Что ты ел(а) сегодня на завтрак и что вы ели вместе вчера на обед?',
+        startM: 'Dzisiaj na śniadanie jadłem..., a wczoraj jedliśmy razem...',
+        startF: 'Dzisiaj na śniadanie jadłam..., a wczoraj jedliśmy razem...'
+      },
+      {
+        tag: 'Porcja 4 • Podstawowe IŚĆ / PÓJŚĆ',
+        qM: 'Dokąd poszedłeś wczoraj albo dwa dni temu i dlaczego tam poszedłeś?',
+        qF: 'Dokąd poszłaś wczoraj albo dwa dni temu i dlaczego tam poszłaś?',
+        ru: 'Куда ты пошёл/пошла вчера или два дня назад и почему?',
+        startM: 'Dwa dni temu poszedłem do..., ponieważ chciałem...',
+        startF: 'Dwa dni temu poszłam do..., ponieważ chciałam...'
+      }
+    ];
+
+    // =========================================================================
+    // 2. HELPERS & SCORE TRACKING
+    // =========================================================================
+
+    function isMale() {
+      return state.gender === 'm';
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-banner');
+      box.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(window._lessonToastTimer);
+      window._lessonToastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    function registerCorrect(key) {
+      if (!state.correctSet.has(key)) {
+        state.correctSet.add(key);
+        document.getElementById('score-counter').textContent = `${state.correctSet.size} / 46`;
+      }
+    }
+
+    function updateScoreBadge() {
+      document.getElementById('score-counter').textContent = `${state.correctSet.size} / 46`;
+    }
+
+    // =========================================================================
+    // AUDIO PLAYBACK (Web Speech API - Polish pl-PL)
+    // =========================================================================
+
+    function stopAudio(silent = false) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (state.playingAudioId !== null) {
+        state.playingAudioId = null;
+        if (!silent) renderLesson();
+      }
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function getPolishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find(v => v.lang.toLowerCase().startsWith('pl') && (v.name.includes('Paulina') || v.name.includes('Zosia') || v.name.includes('Google'))) ||
+        voices.find(v => v.lang.toLowerCase().startsWith('pl')) ||
+        null
+      );
+    }
+
+    function playPolishText(audioId, rawText) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Twoja przeglądarka nie obsługuje syntezatora mowy.');
+        return;
+      }
+
+      if (state.playingAudioId === audioId) {
+        stopAudio();
+        return;
+      }
+
+      stopAudio(true);
+      state.playingAudioId = audioId;
+      renderLesson();
+
+      const cleanText = stripHtml(rawText);
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'pl-PL';
+      utterance.rate = state.speechRate;
+      const plVoice = getPolishVoice();
+      if (plVoice) utterance.voice = plVoice;
+
+      utterance.onend = () => {
+        if (state.playingAudioId === audioId) {
+          state.playingAudioId = null;
+          renderLesson();
+        }
+      };
+      utterance.onerror = () => {
+        if (state.playingAudioId === audioId) {
+          state.playingAudioId = null;
+          renderLesson();
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playDialogueLines(audioId, lines) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Twoja przeglądarka nie obsługuje syntezatora mowy.');
+        return;
+      }
+
+      if (state.playingAudioId === audioId) {
+        stopAudio();
+        return;
+      }
+
+      stopAudio(true);
+      state.playingAudioId = audioId;
+      renderLesson();
+
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('pl'));
+      const femaleVoice = voices.find(v => /paulina|zosia|ewa|agnieszka|female|kobieta/i.test(v.name)) || voices[0] || null;
+      const maleVoice = voices.find(v => /krzysztof|adam|marek|male|mężczyzna/i.test(v.name)) || voices[1] || femaleVoice;
+
+      const femaleNames = ['Zuzanna', 'Natalia', 'Dominika', 'Wiktoria', 'Mami', 'Karolina'];
+
+      lines.forEach((item, idx) => {
+        const cleanLine = stripHtml(item.line);
+        const utt = new SpeechSynthesisUtterance(cleanLine);
+        utt.lang = 'pl-PL';
+        utt.rate = state.speechRate;
+        const isFem = femaleNames.includes(item.who);
+        if (isFem && femaleVoice) {
+          utt.voice = femaleVoice;
+          utt.pitch = 1.06;
+        } else if (!isFem && maleVoice) {
+          utt.voice = maleVoice;
+          utt.pitch = 0.94;
+        }
+
+        if (idx === lines.length - 1) {
+          utt.onend = () => {
+            if (state.playingAudioId === audioId) {
+              state.playingAudioId = null;
+              renderLesson();
+            }
+          };
+          utt.onerror = () => {
+            if (state.playingAudioId === audioId) {
+              state.playingAudioId = null;
+              renderLesson();
+            }
+          };
+        }
+        window.speechSynthesis.speak(utt);
+      });
+    }
+
+    function toggleDialogueListening(flagKey, audioId, lines) {
+      state[flagKey] = !state[flagKey];
+      renderLesson();
+      if (state[flagKey]) {
+        playDialogueLines(audioId, lines);
+      } else if (state.playingAudioId === audioId) {
+        stopAudio();
+      }
+    }
+
+    function toggleTextListening(flagKey, audioId, text) {
+      state[flagKey] = !state[flagKey];
+      renderLesson();
+      if (state[flagKey]) {
+        playPolishText(audioId, text);
+      } else if (state.playingAudioId === audioId) {
+        stopAudio();
+      }
+    }
+
+    function cycleSpeechRate() {
+      const rates = [0.8, 0.92, 1.05];
+      const nextIdx = (rates.indexOf(state.speechRate) + 1) % rates.length;
+      state.speechRate = rates[nextIdx];
+      showToast(`Tempo lektora: ${state.speechRate === 0.8 ? 'Wolno (0.8x)' : state.speechRate === 0.92 ? 'Normalnie (0.92x)' : 'Szybciej (1.05x)'}`);
+      renderLesson();
+    }
+
+    function setGender(g) {
+      state.gender = g;
+      const btnM = document.getElementById('btn-gender-m');
+      const btnF = document.getElementById('btn-gender-f');
+      if (g === 'm') {
+        btnM.className = 'px-2.5 py-1 rounded-lg transition cursor-pointer bg-indigo-800 text-white';
+        btnF.className = 'px-2.5 py-1 rounded-lg transition cursor-pointer text-slate-600 hover:text-slate-900';
+      } else {
+        btnF.className = 'px-2.5 py-1 rounded-lg transition cursor-pointer bg-emerald-700 text-white';
+        btnM.className = 'px-2.5 py-1 rounded-lg transition cursor-pointer text-slate-600 hover:text-slate-900';
+      }
+      renderLesson();
+    }
+
+    function toggleRuHints() {
+      state.showRu = !state.showRu;
+      document.getElementById('ru-badge-text').textContent = state.showRu ? 'WŁ.' : 'WYŁ.';
+      renderLesson();
+    }
+
+    function resetLesson() {
+      state.correctSet.clear();
+      state.step1Answers = {};
+      state.bycInputs = {};
+      state.bycChecked = false;
+      state.dlg1Answers = {};
+      state.cw6Answers = {};
+      state.cw6Checked = false;
+      state.dlgJavierAnswers = {};
+      state.step3Answers = {};
+      state.step3Checked = false;
+      state.text4Answers = {};
+      state.cw1Answers = {};
+      state.cw1Checked = false;
+      state.dlg2Answers = {};
+      state.text5Answers = {};
+      state.cw2Answers = {};
+      state.cw2Checked = false;
+      updateScoreBadge();
+      renderLesson();
+      showToast('Wszystkie odpowiedzi zostały wyczyszczone.');
+    }
+
+    // =========================================================================
+    // 3. STEP 1 BUILDER HELPERS
+    // =========================================================================
+
+    function getKiedyOutput() {
+      const m = isMale();
+      if (state.whenCategory === 'wczoraj') {
+        return {
+          pl: m ? 'Wczoraj byłem w domu i czytałem książkę.' : 'Wczoraj byłam w domu i czytałam książkę.',
+          ru: 'Вчера я был(а) дома и читал(а) книгу.'
+        };
+      }
+      if (state.whenCategory === 'przedwczoraj') {
+        return {
+          pl: m ? 'Przedwczoraj pracowałem do późna i miałem mało czasu.' : 'Przedwczoraj pracowałam do późna i miałam mało czasu.',
+          ru: 'Позавчера я работал(а) допоздна и у меня было мало времени.'
+        };
+      }
+      if (state.whenCategory === 'temu') {
+        const forms = {
+          '1': { tydzień: '1 tydzień temu', miesiąc: '1 miesiąc temu', rok: '1 rok temu', dzień: '1 dzień temu' },
+          '2-4': { tydzień: '2, 3, 4 tygodnie temu', miesiąc: '2, 3, 4 miesiące temu', rok: '2, 3, 4 lata temu', dzień: '2, 3, 4 dni temu' },
+          '5+': { tydzień: '5, 6, 7... tygodni temu', miesiąc: '5, 6, 7... miesięcy temu', rok: '5, 6, 7... lat temu', dzień: '5, 6, 7... dni temu' }
+        };
+        const chosenPhrase = forms[state.whenNumGroup][state.whenUnit];
+        return {
+          pl: m ? `Byłem w Krakowie ${chosenPhrase}.` : `Byłam w Krakowie ${chosenPhrase}.`,
+          ru: `Я был(а) в Кракове (${chosenPhrase}).`
+        };
+      }
+      const zeszlyMap = {
+        tygodniu: 'w zeszłym tygodniu (= w ostatnim tygodniu)',
+        miesiącu: 'w zeszłym miesiącu (= w ostatnim miesiącu)',
+        roku: 'w zeszłym roku (= w ostatnim roku)'
+      };
+      return {
+        pl: m ? `Spotkaliśmy się ${zeszlyMap[state.whenZeszlyUnit]}.` : `Spotkałyśmy się ${zeszlyMap[state.whenZeszlyUnit]}.`,
+        ru: 'w ostatnim = w zeszłym (на прошлой неделе / в прошлом месяце / в прошлом году).'
+      };
+    }
+
+    // =========================================================================
+    // 4. RENDERING EACH OF THE 6 COHESIVE STEPS
+    // =========================================================================
+
+    function renderStep1() {
+      const out = getKiedyOutput();
+      return `
+        <section id="step-1" class="step-anchor space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Krok 1 z 6 • Rozgrzewka</span>
+              <h2 class="font-serif-heading text-2xl sm:text-3xl font-bold text-slate-900">KIEDY? — określenia czasu w przeszłości</h2>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">Podstawa do wszystkich kolejnych kroków</span>
+          </div>
+
+          <!-- Visual Reference Matrix (matching page 86) -->
+          <div class="lesson-card p-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-5">
+              <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-300">
+                <div class="text-xs font-black uppercase text-slate-700 mb-1">Bezpośrednio</div>
+                <div class="text-sm font-extrabold text-slate-900">wczoraj</div>
+                <div class="text-sm font-extrabold text-slate-900">przedwczoraj</div>
+                ${state.showRu ? '<div class="text-xs text-slate-500 mt-1">🇷🇺 вчера, позавчера</div>' : ''}
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+                <div class="text-xs font-black uppercase text-sky-900 mb-1">(1) + TEMU</div>
+                <div class="text-sm font-bold text-sky-950">tydzień temu</div>
+                <div class="text-sm font-bold text-sky-950">miesiąc temu</div>
+                <div class="text-sm font-bold text-sky-950">rok temu</div>
+                ${state.showRu ? '<div class="text-xs text-sky-800 mt-1">🇷🇺 1 неделю/месяц/год назад</div>' : ''}
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                <div class="text-xs font-black uppercase text-indigo-900 mb-1">2, 3, 4 + TEMU</div>
+                <div class="text-sm font-bold text-indigo-950">dni, tygodnie</div>
+                <div class="text-sm font-bold text-indigo-950">miesiące, lata</div>
+                <div class="text-xs font-extrabold text-indigo-800 mt-0.5">+ TEMU</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="text-xs font-black uppercase text-amber-900 mb-1">5, 6, 7... + TEMU / W ZESZŁYM</div>
+                <div class="text-sm font-bold text-amber-950">dni, tygodni, miesięcy, lat temu</div>
+                <div class="text-xs font-extrabold text-amber-900 mt-1.5 pt-1.5 border-t border-amber-200">
+                  w zeszłym tygodniu / miesiącu / roku <span class="underline">(w ostatnim = w zeszłym)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive KIEDY? Explorer -->
+            <div class="bg-[#f7f6f2] p-4 rounded-xl border border-[#dad6ca] space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-700 mr-1">Kliknij i sprawdź przykład:</span>
+                ${[
+                  { k: 'wczoraj', l: 'wczoraj' },
+                  { k: 'przedwczoraj', l: 'przedwczoraj' },
+                  { k: 'temu', l: '... TEMU' },
+                  { k: 'zeszly', l: 'w zeszłym (= w ostatnim)' }
+                ].map(b => `
+                  <button type="button" onclick="state.whenCategory='${b.k}'; renderLesson();"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition
+                    ${state.whenCategory === b.k ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-[#dad6ca]'}">
+                    ${b.l}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${state.whenCategory === 'temu' ? `
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-semibold text-slate-600">Liczba:</span>
+                    ${['1', '2-4', '5+'].map(g => `
+                      <button type="button" onclick="state.whenNumGroup='${g}'; renderLesson();"
+                        class="px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer
+                        ${state.whenNumGroup === g ? 'bg-indigo-800 text-white border-indigo-800' : 'bg-white text-slate-800 border-[#dad6ca]'}">
+                        ${g}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-semibold text-slate-600">Czas:</span>
+                    ${['dzień', 'tydzień', 'miesiąc', 'rok'].map(u => `
+                      <button type="button" onclick="state.whenUnit='${u}'; renderLesson();"
+                        class="px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer
+                        ${state.whenUnit === u ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-800 border-[#dad6ca]'}">
+                        ${u}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${state.whenCategory === 'zeszly' ? `
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span class="text-xs font-semibold text-slate-600">Forma:</span>
+                  ${['tygodniu', 'miesiącu', 'roku'].map(zu => `
+                    <button type="button" onclick="state.whenZeszlyUnit='${zu}'; renderLesson();"
+                      class="px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer
+                      ${state.whenZeszlyUnit === zu ? 'bg-amber-700 text-white border-amber-700' : 'bg-white text-slate-800 border-[#dad6ca]'}">
+                      w zeszłym ${zu}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <div class="p-3.5 rounded-xl bg-slate-900 text-white">
+                <div class="text-sm sm:text-base font-bold">${out.pl}</div>
+                ${state.showRu ? `<div class="text-xs text-slate-300 mt-0.5">🇷🇺 ${out.ru}</div>` : ''}
+              </div>
+            </div>
+
+            <!-- 4-Question Quick Warmup -->
+            <div class="mt-5 pt-4 border-t border-[#e8e5dc]">
+              <h3 class="text-sm font-extrabold text-slate-900 mb-3">Szybka rozgrzewka (4 pytania):</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${STEP1_WARMUP.map((item, i) => {
+                  const chosen = state.step1Answers[item.id];
+                  const isOk = chosen === item.answer;
+                  return `
+                    <div class="p-3.5 rounded-xl bg-[#faf9f6] border border-[#dad6ca] space-y-2">
+                      <div class="text-xs sm:text-sm font-bold text-slate-900">${i + 1}. ${item.q}</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${item.options.map(opt => {
+                          let cls = 'bg-white text-slate-800 border-[#dad6ca] hover:border-slate-900';
+                          if (chosen) {
+                            if (opt === item.answer) cls = 'bg-emerald-700 text-white border-emerald-700';
+                            else if (opt === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                          }
+                          return `
+                            <button type="button" onclick="answerStep1('${item.id}', '${opt}', '${item.answer}')"
+                              class="px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer transition ${cls}">
+                              ${opt}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                      ${chosen && state.showRu ? `<div class="text-xs ${isOk ? 'text-emerald-800' : 'text-rose-800'}">🇷🇺 ${item.ru}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep2() {
+      const m = isMale();
+      return `
+        <section id="step-2" class="step-anchor space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Krok 2 z 6 • Porcja 1</span>
+              <h2 class="font-serif-heading text-2xl sm:text-3xl font-bold text-slate-900">Regularne czasowniki (CZYTAĆ) i BYĆ</h2>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">Podstawa: temat + -ł- + końcówka rodzaju i osoby</span>
+          </div>
+
+          <!-- Conjugation Card CZYTAĆ + Interactive Fill-in Table BYĆ -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- CZYTAĆ -->
+            <div class="lesson-card p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">CZYTAĆ — wzór regularny</h3>
+                <span class="text-[11px] font-bold bg-indigo-100 text-indigo-900 px-2.5 py-0.5 rounded-full">l. poj. i l. mn.</span>
+              </div>
+              ${state.showRu ? '<p class="text-xs text-slate-500 mb-3">🇷🇺 Мужчина говорит <strong>czytałem</strong>, женщина — <strong>czytałam</strong>. Пара (Artur + Katia) = <strong>czytaliśmy</strong>.</p>' : ''}
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#efede6] text-slate-900 text-left border-b border-[#dad6ca]">
+                      <th class="p-2 font-bold">Osoba</th>
+                      <th class="p-2 font-bold ${m ? 'bg-indigo-100 text-indigo-950' : ''}">r. męski</th>
+                      <th class="p-2 font-bold ${!m ? 'bg-emerald-100 text-emerald-950' : ''}">r. żeński</th>
+                      <th class="p-2 font-bold">r. nijaki</th>
+                      <th class="p-2 font-bold">r. męskoos.</th>
+                      <th class="p-2 font-bold">r. niemęskoos.</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#ece9e0]">
+                    <tr>
+                      <td class="p-2 font-semibold">ja</td>
+                      <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold text-indigo-950' : ''}">czytał<strong>em</strong></td>
+                      <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold text-emerald-950' : ''}">czytał<strong>am</strong></td>
+                      <td class="p-2 text-slate-400">—</td>
+                      <td class="p-2 font-semibold">czytali<strong>śmy</strong> (my)</td>
+                      <td class="p-2 font-semibold">czytały<strong>śmy</strong> (my)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold">ty</td>
+                      <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold text-indigo-950' : ''}">czytał<strong>eś</strong></td>
+                      <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold text-emerald-950' : ''}">czytał<strong>aś</strong></td>
+                      <td class="p-2 text-slate-400">—</td>
+                      <td class="p-2 font-semibold">czytali<strong>ście</strong> (wy)</td>
+                      <td class="p-2 font-semibold">czytały<strong>ście</strong> (wy)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-semibold">on/ona/ono</td>
+                      <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold text-indigo-950' : ''}">czytał</td>
+                      <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold text-emerald-950' : ''}">czytał<strong>a</strong></td>
+                      <td class="p-2">czytał<strong>o</strong></td>
+                      <td class="p-2 font-semibold">czytal<strong>i</strong> (oni)</td>
+                      <td class="p-2 font-semibold">czytał<strong>y</strong> (one)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- BYĆ Interactive Table (113A2) -->
+            <div class="lesson-card p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">BYĆ — uzupełnij tabelkę (113A2)</h3>
+                <button type="button" onclick="checkBycTable()"
+                  class="px-3 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-900 text-white text-xs font-bold cursor-pointer">
+                  Sprawdź BYĆ
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 mb-3">
+                Wzorzec z podręcznika: <em>ona była (-ła), oni byli (-li), my byłyśmy (-łyśmy), wy byłyście (-łyście)</em>. Uzupełnij pozostałe:
+              </p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${BYC_TABLE_FIELDS.map(f => {
+                  const val = state.bycInputs[f.id] || '';
+                  const isOk = val.trim().toLowerCase() === f.answer;
+                  let boxStyle = 'border-[#dad6ca] bg-[#faf9f6]';
+                  if (state.bycChecked) {
+                    boxStyle = isOk ? 'border-emerald-500 bg-emerald-50' : 'border-rose-400 bg-rose-50';
+                  }
+                  return `
+                    <div class="p-2 rounded-lg border ${boxStyle}">
+                      <label class="block text-[11px] font-bold text-slate-700 mb-1">${f.label}</label>
+                      <input type="text" value="${val}" placeholder="..."
+                        oninput="state.bycInputs['${f.id}'] = this.value"
+                        class="w-full px-2 py-1 rounded bg-white border border-slate-300 text-xs font-bold focus:outline-none focus:border-indigo-800" />
+                      ${state.bycChecked && !isOk ? `<div class="text-[10px] font-bold text-rose-700 mt-0.5">→ ${f.answer}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Dialogue 1: Wczoraj wieczorem w domu -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#e8e5dc]">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-emerald-800">Dialog 1 • Porcja 1 w praktyce</span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">„Wczoraj wieczorem w domu” (Zuzanna i Michał)</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="playDialogueLines('dlg1', DIALOGUE_1_LINES)"
+                  class="px-3.5 py-1.5 rounded-xl border border-indigo-900 text-xs font-bold cursor-pointer transition
+                  ${state.playingAudioId === 'dlg1' ? 'bg-rose-700 text-white border-rose-700' : 'bg-indigo-800 text-white hover:bg-indigo-900'}">
+                  ${state.playingAudioId === 'dlg1' ? '⏹️ Stop audio' : '🔊 Słuchaj dialogu'}
+                </button>
+                <button type="button" onclick="cycleSpeechRate()"
+                  class="px-2.5 py-1.5 rounded-xl border border-[#dad6ca] bg-[#f7f6f2] text-xs font-bold text-slate-700 cursor-pointer"
+                  title="Zmień prędkość lektora">
+                  ${state.speechRate}x
+                </button>
+                <button type="button" onclick="toggleDialogueListening('dlg1Hidden', 'dlg1', DIALOGUE_1_LINES)"
+                  class="px-3.5 py-1.5 rounded-xl border border-slate-900 text-xs font-bold cursor-pointer transition
+                  ${state.dlg1Hidden ? 'bg-amber-400 text-slate-950' : 'bg-slate-900 text-white'}">
+                  ${state.dlg1Hidden ? '👁️ Pokaż tekst' : '🎧 Ukryj tekst (Auto-Audio)'}
+                </button>
+              </div>
+            </div>
+
+            ${state.dlg1Hidden ? `
+              <div class="p-4 rounded-xl bg-slate-900 text-white text-xs sm:text-sm">
+                <strong class="text-amber-300">🎧 Tryb słuchania (Auto-Audio):</strong> Nagranie dialogu Zuzanny i Michała uruchamia się automatycznie! Posłuchajcie form <em>byłeś, pracowałem, robiłaś, uczyłam się, czytałam, sprzątałyśmy, gotowałyśmy, oglądaliśmy, spotkaliśmy się</em> i odpowiedzcie na 3 pytania.
+              </div>
+            ` : `
+              <div class="space-y-2 text-sm">
+                ${DIALOGUE_1_LINES.map(d => `
+                  <div class="p-2.5 rounded-xl bg-[#faf9f6] border border-[#ece9e0]">
+                    <strong class="text-indigo-900 mr-1.5">${d.who}:</strong>${d.line}
+                  </div>
+                `).join('')}
+              </div>
+            `}
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${DIALOGUE_1_QS.map((q, idx) => {
+                const chosen = state.dlg1Answers[q.id];
+                return `
+                  <div class="p-3 rounded-xl bg-[#f7f6f2] border border-[#dad6ca] flex flex-col justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-900">${idx + 1}. ${q.q}</div>
+                    <div class="space-y-1">
+                      ${q.options.map(opt => {
+                        let c = 'bg-white text-slate-800 border-[#dad6ca]';
+                        if (chosen === opt) {
+                          c = opt === q.answer ? 'bg-emerald-700 text-white border-emerald-700 font-bold' : 'bg-rose-700 text-white border-rose-700 font-bold';
+                        }
+                        return `
+                          <button type="button" onclick="answerSingleChoice('dlg1Answers', '${q.id}', '${opt.replace(/'/g, "\\'")}', '${q.answer.replace(/'/g, "\\'")}')"
+                            class="w-full text-left text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer ${c}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Textbook Exercise Ćwiczenie 6 (113A6) -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-indigo-800">Ćwiczenie z podręcznika • 113A6</span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">Ćwiczenie 6 — wybierz poprawną formę</h3>
+              </div>
+              <button type="button" onclick="checkCw6()"
+                class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                Sprawdź Ćwiczenie 6
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${CW6_EXERCISES.map(item => {
+                const chosen = state.cw6Answers[item.id];
+                const isOk = chosen === item.answer;
+                return `
+                  <div class="p-3.5 rounded-xl border border-[#e5e2d9] bg-[#faf9f6] flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-bold text-slate-500">${item.id}) <span class="italic text-indigo-900">(${item.hint})</span></div>
+                      <div class="text-sm font-semibold text-slate-900 mt-0.5">
+                        ${item.prefix} <span class="px-2 py-0.5 rounded bg-white border border-slate-300 text-indigo-900 font-extrabold">${chosen || '......'}</span> ${item.suffix}
+                      </div>
+                      ${state.showRu ? `<div class="text-xs text-slate-500 mt-0.5">🇷🇺 ${item.ru}</div>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${item.options.map(opt => `
+                        <button type="button" onclick="state.cw6Answers['${item.id}']='${opt}'; renderLesson();"
+                          class="px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer
+                          ${chosen === opt ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-[#dad6ca]'}">
+                          ${opt}
+                        </button>
+                      `).join('')}
+                    </div>
+                    ${state.cw6Checked ? `
+                      <div class="text-xs font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">
+                        ${isOk ? '✓ Dobrze!' : `✗ Poprawnie: ${item.answer}`}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep3() {
+      const m = isMale();
+      return `
+        <section id="step-3" class="step-anchor space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Krok 3 z 6 • Porcja 2</span>
+              <h2 class="font-serif-heading text-2xl sm:text-3xl font-bold text-slate-900">Czasowniki na ...eć (MIEĆ, CHCIEĆ, MUSIEĆ, WIEDZIEĆ, WOLEĆ)</h2>
+            </div>
+            <span class="text-xs font-semibold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-lg">UWAGA ALTERNACJA! a / e</span>
+          </div>
+
+          <!-- Visual Alternation Card -->
+          <div class="lesson-card p-5">
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 mb-4">
+              <div class="text-xs font-black uppercase tracking-wider text-amber-950 mb-1">
+                UWAGA ALTERNACJA! Czasowniki typu: mieć, chcieć, musieć, wiedzieć, woleć, widzieć, słyszeć
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 text-xs sm:text-sm">
+                <div class="p-3 rounded-lg bg-white border border-amber-200">
+                  <span class="inline-block font-black bg-amber-600 text-white px-2 py-0.5 rounded mr-1">a</span>
+                  <strong>r. męski l. poj.</strong> oraz <strong>r. żeński, r. nijaki (l. poj. + l. mn.)</strong><br/>
+                  <span class="text-slate-600 text-xs">miałem, miałeś, miał • miałam, miała, miało, miałyśmy, miały</span>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-amber-200">
+                  <span class="inline-block font-black bg-indigo-800 text-white px-2 py-0.5 rounded mr-1">e</span>
+                  <strong>r. męskoosobowy l. mn. (my, wy, oni)</strong><br/>
+                  <span class="text-slate-600 text-xs">mieliśmy, mieliście, mieli • chcieliśmy, musieli, wiedzieli</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-[#efede6] text-slate-900 text-left border-b border-[#dad6ca]">
+                    <th class="p-2 font-bold">Osoba</th>
+                    <th class="p-2 font-bold ${m ? 'bg-indigo-100 text-indigo-950' : ''}">r. męski</th>
+                    <th class="p-2 font-bold ${!m ? 'bg-emerald-100 text-emerald-950' : ''}">r. żeński</th>
+                    <th class="p-2 font-bold">r. nijaki</th>
+                    <th class="p-2 font-bold bg-amber-100/70">r. męskoos. (alternacja e!)</th>
+                    <th class="p-2 font-bold">r. niemęskoos.</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#ece9e0]">
+                  <tr>
+                    <td class="p-2 font-semibold">ja</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">mi<strong>a</strong>łem / chci<strong>a</strong>łem</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">mi<strong>a</strong>łam / chci<strong>a</strong>łam</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 font-bold text-indigo-950">mi<strong>e</strong>liśmy / chci<strong>e</strong>liśmy</td>
+                    <td class="p-2">mi<strong>a</strong>łyśmy / chci<strong>a</strong>łyśmy</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">ty</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">mi<strong>a</strong>łeś / musi<strong>a</strong>łeś</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">mi<strong>a</strong>łaś / musi<strong>a</strong>łaś</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 font-bold text-indigo-950">mi<strong>e</strong>liście / musi<strong>e</strong>liście</td>
+                    <td class="p-2">mi<strong>a</strong>łyście / musi<strong>a</strong>łyście</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">on/ona/ono</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">mi<strong>a</strong>ł / wolał</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">mi<strong>a</strong>ła / wolała</td>
+                    <td class="p-2">mi<strong>a</strong>ło</td>
+                    <td class="p-2 font-bold text-indigo-950">mi<strong>e</strong>li / musi<strong>e</strong>li</td>
+                    <td class="p-2">mi<strong>a</strong>ły / musi<strong>a</strong>ły</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Authentic Textbook Dialogue: DIALOG_1 (113B1) Kacper & Natalia -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#e8e5dc]">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-indigo-800">DIALOG_1 (113B1) • Szkoła „Glossa”</span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">Kacper i Natalia w Muzeum Narodowym</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="playDialogueLines('dlgJavier', DIALOGUE_JAVIER_LINES)"
+                  class="px-3.5 py-1.5 rounded-xl border border-indigo-900 text-xs font-bold cursor-pointer transition
+                  ${state.playingAudioId === 'dlgJavier' ? 'bg-rose-700 text-white border-rose-700' : 'bg-indigo-800 text-white hover:bg-indigo-900'}">
+                  ${state.playingAudioId === 'dlgJavier' ? '⏹️ Stop audio' : '🔊 Słuchaj dialogu'}
+                </button>
+                <button type="button" onclick="cycleSpeechRate()"
+                  class="px-2.5 py-1.5 rounded-xl border border-[#dad6ca] bg-[#f7f6f2] text-xs font-bold text-slate-700 cursor-pointer"
+                  title="Zmień prędkość lektora">
+                  ${state.speechRate}x
+                </button>
+                <button type="button" onclick="toggleDialogueListening('dlgJavierHidden', 'dlgJavier', DIALOGUE_JAVIER_LINES)"
+                  class="px-3.5 py-1.5 rounded-xl border border-slate-900 text-xs font-bold cursor-pointer transition
+                  ${state.dlgJavierHidden ? 'bg-amber-400 text-slate-950' : 'bg-slate-900 text-white'}">
+                  ${state.dlgJavierHidden ? '👁️ Pokaż tekst dialogu' : '🎧 Ukryj tekst (Auto-Audio)'}
+                </button>
+              </div>
+            </div>
+
+            ${state.dlgJavierHidden ? `
+              <div class="p-4 rounded-xl bg-slate-900 text-white text-xs sm:text-sm">
+                <strong class="text-amber-300">🎧 Tryb słuchania (Auto-Audio):</strong> Nagranie rozmowy Kacpra i Natalii odtwarza się automatycznie! Zwróćcie uwagę na formy: <em>musiałem, wiedziałam, myślałam, chciałeś, widziałem, wolałeś, musieli, słyszałem</em>.
+              </div>
+            ` : `
+              <div class="space-y-2 text-sm leading-relaxed">
+                ${DIALOGUE_JAVIER_LINES.map(l => `
+                  <div class="p-2.5 rounded-xl bg-[#faf9f6] border border-[#ece9e0]">
+                    <strong class="text-indigo-900 mr-1.5">${l.who}:</strong>${l.line}
+                  </div>
+                `).join('')}
+              </div>
+            `}
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${DIALOGUE_JAVIER_QS.map((q, idx) => {
+                const chosen = state.dlgJavierAnswers[q.id];
+                return `
+                  <div class="p-3 rounded-xl bg-[#f7f6f2] border border-[#dad6ca] space-y-1.5">
+                    <div class="text-xs font-bold text-slate-900">${idx + 1}. ${q.q}</div>
+                    <div class="space-y-1">
+                      ${q.options.map(opt => {
+                        let c = 'bg-white text-slate-800 border-[#dad6ca]';
+                        if (chosen === opt) {
+                          c = opt === q.answer ? 'bg-emerald-700 text-white border-emerald-700 font-bold' : 'bg-rose-700 text-white border-rose-700 font-bold';
+                        }
+                        return `
+                          <button type="button" onclick="answerSingleChoice('dlgJavierAnswers', '${q.id}', '${opt.replace(/'/g, "\\'")}', '${q.answer.replace(/'/g, "\\'")}')"
+                            class="w-full text-left text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer ${c}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Short Drill on ...eć Alternation -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-serif-heading font-bold text-lg text-slate-900">Trening alternacji a / e (mieć, chcieć, musieć, wiedzieć)</h3>
+              <button type="button" onclick="checkStep3Drill()"
+                class="px-3.5 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold cursor-pointer">
+                Sprawdź
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${STEP3_DRILL.map(item => {
+                const chosen = state.step3Answers[item.id];
+                const isOk = chosen === item.answer;
+                return `
+                  <div class="p-3 rounded-xl bg-[#faf9f6] border border-[#dad6ca] space-y-2">
+                    <div class="text-xs sm:text-sm font-semibold text-slate-900">
+                      ${item.prompt.replace('_______', `<strong class="text-amber-800">[${chosen || '...'}]</strong>`)}
+                    </div>
+                    ${state.showRu ? `<div class="text-xs text-slate-500">🇷🇺 ${item.ru}</div>` : ''}
+                    <div class="flex flex-wrap gap-1.5">
+                      ${item.options.map(opt => `
+                        <button type="button" onclick="state.step3Answers['${item.id}']='${opt}'; renderLesson();"
+                          class="px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer
+                          ${chosen === opt ? 'bg-amber-700 text-white border-amber-700' : 'bg-white text-slate-800 border-[#dad6ca]'}">
+                          ${opt}
+                        </button>
+                      `).join('')}
+                    </div>
+                    ${state.step3Checked ? `
+                      <div class="text-xs font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">
+                        ${isOk ? '✓ Dobrze!' : `✗ Poprawnie: ${item.answer}`}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    const TEXT4_FULL_AUDIO = 'W niedzielę rano nie spieszyliśmy się do pracy i długo spaliśmy. Ja jadłem ciepłą jajecznicę ze szczypiorkiem oraz świeży chleb z masłem i piłem mocną kawę, a Zuzanna jadła owsiankę z owocami i piła zieloną herbatę z cytryną. Po południu wybraliśmy się na długi spacer po parku, a potem razem jedliśmy obiad w małej, przytulnej restauracji w centrum — zamówiliśmy tradycyjny barszcz czerwony i domowe pierogi. Przy stoliku obok siedziały Wiktoria i Dominika; one jadły zupę pomidorową i ciepłą szarlotkę z lodami, a wieczorem wszyscy rozmawialiśmy o planach na przyszły tydzień.';
+
+    function renderStep4() {
+      const m = isMale();
+      return `
+        <section id="step-4" class="step-anchor space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Krok 4 z 6 • Porcja 3</span>
+              <h2 class="font-serif-heading text-2xl sm:text-3xl font-bold text-slate-900">Czasownik JEŚĆ (jadłem vs jedliśmy)</h2>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">Strona 89 • Ćwiczenie 1 (113C2)</span>
+          </div>
+
+          <!-- JEŚĆ Table -->
+          <div class="lesson-card p-5">
+            <p class="text-xs text-slate-600 mb-3">
+              Zapamiętaj zmianę tematu: w l. poj. i r. niemęskoosobowym mamy <strong>jadł- / jadła-</strong>, a w r. męskoosobowym l. mn. — <strong>jedli-</strong>.
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-[#efede6] text-slate-900 text-left border-b border-[#dad6ca]">
+                    <th class="p-2 font-bold">Osoba</th>
+                    <th class="p-2 font-bold ${m ? 'bg-indigo-100 text-indigo-950' : ''}">r. męski</th>
+                    <th class="p-2 font-bold ${!m ? 'bg-emerald-100 text-emerald-950' : ''}">r. żeński</th>
+                    <th class="p-2 font-bold">r. nijaki</th>
+                    <th class="p-2 font-bold bg-emerald-100/70">r. męskoos. (jedli-)</th>
+                    <th class="p-2 font-bold">r. niemęskoos. (jadły-)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#ece9e0]">
+                  <tr>
+                    <td class="p-2 font-semibold">ja</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">j<strong>a</strong>dłem</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">j<strong>a</strong>dłam</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 font-bold text-emerald-950">j<strong>e</strong>dliśmy (my)</td>
+                    <td class="p-2">j<strong>a</strong>dłyśmy (my)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">ty</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">j<strong>a</strong>dłeś</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">j<strong>a</strong>dłaś</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 font-bold text-emerald-950">j<strong>e</strong>dliście (wy)</td>
+                    <td class="p-2">j<strong>a</strong>dłyście (wy)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">on/ona/ono</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">j<strong>a</strong>dł</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">j<strong>a</strong>dła</td>
+                    <td class="p-2">j<strong>a</strong>dło</td>
+                    <td class="p-2 font-bold text-emerald-950">j<strong>e</strong>dli (oni)</td>
+                    <td class="p-2">j<strong>a</strong>dły (one)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Reading / Listening Text: Niedzielny obiad -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#e8e5dc]">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-emerald-800">Tekst do czytania i słuchania • Porcja 3</span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">„Niedzielny obiad i śniadanie w biegu”</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="playPolishText('text4', TEXT4_FULL_AUDIO)"
+                  class="px-3.5 py-1.5 rounded-xl border border-emerald-900 text-xs font-bold cursor-pointer transition
+                  ${state.playingAudioId === 'text4' ? 'bg-rose-700 text-white border-rose-700' : 'bg-emerald-700 text-white hover:bg-emerald-800'}">
+                  ${state.playingAudioId === 'text4' ? '⏹️ Stop audio' : '🔊 Słuchaj tekstu'}
+                </button>
+                <button type="button" onclick="cycleSpeechRate()"
+                  class="px-2.5 py-1.5 rounded-xl border border-[#dad6ca] bg-[#f7f6f2] text-xs font-bold text-slate-700 cursor-pointer"
+                  title="Zmień prędkość lektora">
+                  ${state.speechRate}x
+                </button>
+                <button type="button" onclick="toggleTextListening('text4Hidden', 'text4', TEXT4_FULL_AUDIO)"
+                  class="px-3.5 py-1.5 rounded-xl border border-slate-900 text-xs font-bold cursor-pointer transition
+                  ${state.text4Hidden ? 'bg-amber-400 text-slate-950' : 'bg-slate-900 text-white'}">
+                  ${state.text4Hidden ? '👁️ Pokaż tekst' : '🎧 Ukryj tekst (Auto-Audio)'}
+                </button>
+              </div>
+            </div>
+
+            ${state.text4Hidden ? `
+              <div class="p-4 rounded-xl bg-slate-900 text-white text-xs sm:text-sm">
+                <strong class="text-amber-300">🎧 Tryb słuchania (Auto-Audio):</strong> Nagranie tekstu o niedzielnym śniadaniu i obiedzie odtwarza się automatycznie! Posłuchajcie form <em>jadłem, jadła, jedliśmy, jadły</em> i wybierzcie odpowiedzi poniżej.
+              </div>
+            ` : `
+              <div class="text-sm leading-relaxed bg-[#faf9f6] p-4 rounded-xl border border-[#ece9e0] space-y-2.5">
+                <p>
+                  W niedzielę rano nie spieszyliśmy się do pracy i długo spaliśmy. Ja <span class="past-mark">jadłem</span> ciepłą jajecznicę ze szczypiorkiem oraz świeży chleb z masłem i piłem mocną kawę, a Zuzanna <span class="past-mark">jadła</span> owsiankę z owocami i piła zieloną herbatę z cytryną.
+                </p>
+                <p>
+                  Po południu wybraliśmy się na długi spacer po parku, a potem razem <span class="past-mark">jedliśmy</span> obiad w małej, przytulnej restauracji w centrum — zamówiliśmy tradycyjny barszcz czerwony i domowe pierogi. Przy stoliku obok siedziały Wiktoria i Dominika; one <span class="past-mark">jadły</span> zupę pomidorową i ciepłą szarlotkę z lodami, a wieczorem wszyscy rozmawialiśmy o planach na przyszły tydzień.
+                </p>
+              </div>
+            `}
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${TEXT4_QS.map((q, idx) => {
+                const chosen = state.text4Answers[q.id];
+                return `
+                  <div class="p-3 rounded-xl bg-[#f7f6f2] border border-[#dad6ca] space-y-1.5">
+                    <div class="text-xs font-bold text-slate-900">${idx + 1}. ${q.q}</div>
+                    <div class="space-y-1">
+                      ${q.options.map(opt => {
+                        let c = 'bg-white text-slate-800 border-[#dad6ca]';
+                        if (chosen === opt) {
+                          c = opt === q.answer ? 'bg-emerald-700 text-white border-emerald-700 font-bold' : 'bg-rose-700 text-white border-rose-700 font-bold';
+                        }
+                        return `
+                          <button type="button" onclick="answerSingleChoice('text4Answers', '${q.id}', '${opt.replace(/'/g, "\\'")}', '${q.answer.replace(/'/g, "\\'")}')"
+                            class="w-full text-left text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer ${c}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Textbook Exercise Ćwiczenie 1 (113C2) -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-emerald-800">Ćwiczenie z podręcznika • 113C2</span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">Ćwiczenie 1 — wybierz poprawną formę (JEŚĆ)</h3>
+              </div>
+              <button type="button" onclick="checkCw1()"
+                class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                Sprawdź Ćwiczenie 1
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${CW1_JESC_ITEMS.map(item => {
+                const chosen = state.cw1Answers[item.id];
+                const isOk = chosen === item.answer;
+                return `
+                  <div class="p-3 rounded-xl border border-[#e5e2d9] bg-[#faf9f6] flex flex-col justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-bold text-slate-500 mr-1">${item.id})</span>
+                      <span class="text-sm font-semibold text-slate-900">${item.prompt.replace('______', `<strong class="text-emerald-900">[${chosen || '......'}]</strong>`)}</span>
+                      ${state.showRu ? `<div class="text-xs text-slate-500 mt-0.5">🇷🇺 ${item.ru}</div>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${item.options.map(opt => `
+                        <button type="button" onclick="state.cw1Answers['${item.id}']='${opt}'; renderLesson();"
+                          class="px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer
+                          ${chosen === opt ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-800 border-[#dad6ca]'}">
+                          ${opt}
+                        </button>
+                      `).join('')}
+                    </div>
+                    ${state.cw1Checked ? `
+                      <div class="text-xs font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">
+                        ${isOk ? '✓ Dobrze!' : `✗ Poprawnie: ${item.answer}`}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep5() {
+      const m = isMale();
+      return `
+        <section id="step-5" class="step-anchor space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900">Krok 5 z 6 • Porcja 4</span>
+              <h2 class="font-serif-heading text-2xl sm:text-3xl font-bold text-slate-900">Podstawowy start: IŚĆ / PÓJŚĆ (bez pełnej teorii ruchu)</h2>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">Ćwiczenie 2 (113C3)</span>
+          </div>
+
+          <!-- Basic IŚĆ / PÓJŚĆ Reference Card -->
+          <div class="lesson-card p-5 space-y-4">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-[#efede6] text-slate-900 text-left border-b border-[#dad6ca]">
+                    <th class="p-2 font-bold">Osoba</th>
+                    <th class="p-2 font-bold ${m ? 'bg-indigo-100 text-indigo-950' : ''}">r. męski</th>
+                    <th class="p-2 font-bold ${!m ? 'bg-emerald-100 text-emerald-950' : ''}">r. żeński</th>
+                    <th class="p-2 font-bold">r. nijaki</th>
+                    <th class="p-2 font-bold bg-sky-100/70">r. męskoos. (poszli-)</th>
+                    <th class="p-2 font-bold">r. niemęskoos. (poszły-)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#ece9e0]">
+                  <tr>
+                    <td class="p-2 font-semibold">ja</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">poszedłem</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">poszłam</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 font-bold text-sky-950">poszliśmy (my)</td>
+                    <td class="p-2">poszłyśmy (my)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">ty</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">poszedłeś</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">poszłaś</td>
+                    <td class="p-2 text-slate-400">—</td>
+                    <td class="p-2 font-bold text-sky-950">poszliście (wy)</td>
+                    <td class="p-2">poszłyście (wy)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">on/ona/ono</td>
+                    <td class="p-2 ${m ? 'bg-indigo-50 font-extrabold' : ''}">poszedł</td>
+                    <td class="p-2 ${!m ? 'bg-emerald-50 font-extrabold' : ''}">poszła</td>
+                    <td class="p-2">poszło</td>
+                    <td class="p-2 font-bold text-sky-950">poszli (oni)</td>
+                    <td class="p-2">poszły (one)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+                <div class="font-bold text-sky-950">Wczoraj <span class="underline">${m ? 'poszedłem' : 'poszłam'}</span> do kina na „Rewers”.</div>
+                ${state.showRu ? '<div class="text-sky-800 mt-0.5">🇷🇺 Вчера я пошёл/пошла в кино (конкретный поход).</div>' : ''}
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">Kiedy <span class="underline">${m ? 'szedłem' : 'szłam'}</span> do kina, padał deszcz.</div>
+                ${state.showRu ? '<div class="text-slate-600 mt-0.5">🇷🇺 Когда я шёл/шла в кино, шёл дождь (в процессе).</div>' : ''}
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">Kiedy <span class="underline">${m ? 'byłem mały' : 'byłam mała'}</span>, rzadko <span class="underline">${m ? 'chodziłem' : 'chodziłam'}</span> do kina.</div>
+                ${state.showRu ? '<div class="text-slate-600 mt-0.5">🇷🇺 Когда я был(а) маленьким/маленькой, редко ходил(а) в кино.</div>' : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Dialogue 2 + Short Text -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#e8e5dc]">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-sky-900">Dialog 2 i krótki tekst • Porcja 4</span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">„Gdzie poszliście rano i wieczorem?” (Patryk i Natalia)</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="playDialogueLines('dlg2', DIALOGUE_2_LINES)"
+                  class="px-3.5 py-1.5 rounded-xl border border-sky-900 text-xs font-bold cursor-pointer transition
+                  ${state.playingAudioId === 'dlg2' ? 'bg-rose-700 text-white border-rose-700' : 'bg-sky-900 text-white hover:bg-sky-950'}">
+                  ${state.playingAudioId === 'dlg2' ? '⏹️ Stop audio' : '🔊 Słuchaj dialogu'}
+                </button>
+                <button type="button" onclick="cycleSpeechRate()"
+                  class="px-2.5 py-1.5 rounded-xl border border-[#dad6ca] bg-[#f7f6f2] text-xs font-bold text-slate-700 cursor-pointer"
+                  title="Zmień prędkość lektora">
+                  ${state.speechRate}x
+                </button>
+                <button type="button" onclick="toggleDialogueListening('dlg2Hidden', 'dlg2', DIALOGUE_2_LINES)"
+                  class="px-3.5 py-1.5 rounded-xl border border-slate-900 text-xs font-bold cursor-pointer transition
+                  ${state.dlg2Hidden ? 'bg-amber-400 text-slate-950' : 'bg-slate-900 text-white'}">
+                  ${state.dlg2Hidden ? '👁️ Pokaż tekst' : '🎧 Ukryj tekst (Auto-Audio)'}
+                </button>
+              </div>
+            </div>
+
+            ${state.dlg2Hidden ? `
+              <div class="p-4 rounded-xl bg-slate-900 text-white text-xs sm:text-sm">
+                <strong class="text-amber-300">🎧 Tryb słuchania (Auto-Audio):</strong> Nagranie dialogu Patryka i Natalii uruchamia się automatycznie! Posłuchajcie form <em>poszedłem, poszliśmy, poszłam, poszłyśmy</em> i odpowiedzcie na pytania.
+              </div>
+            ` : `
+              <div class="space-y-2 text-sm">
+                ${DIALOGUE_2_LINES.map(l => `
+                  <div class="p-2.5 rounded-xl bg-[#faf9f6] border border-[#ece9e0]">
+                    <strong class="text-sky-900 mr-1.5">${l.who}:</strong>${l.line}
+                  </div>
+                `).join('')}
+              </div>
+            `}
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${TEXT5_QS.map((q, idx) => {
+                const chosen = state.text5Answers[q.id];
+                return `
+                  <div class="p-3 rounded-xl bg-[#f7f6f2] border border-[#dad6ca] space-y-1.5">
+                    <div class="text-xs font-bold text-slate-900">${idx + 1}. ${q.q}</div>
+                    <div class="space-y-1">
+                      ${q.options.map(opt => {
+                        let c = 'bg-white text-slate-800 border-[#dad6ca]';
+                        if (chosen === opt) {
+                          c = opt === q.answer ? 'bg-emerald-700 text-white border-emerald-700 font-bold' : 'bg-rose-700 text-white border-rose-700 font-bold';
+                        }
+                        return `
+                          <button type="button" onclick="answerSingleChoice('text5Answers', '${q.id}', '${opt.replace(/'/g, "\\'")}', '${q.answer.replace(/'/g, "\\'")}')"
+                            class="w-full text-left text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer ${c}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Textbook Exercise Ćwiczenie 2 (113C3) -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-sky-900">Ćwiczenie z podręcznika • 113C3</span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">Ćwiczenie 2 — uzupełnij formy IŚĆ / PÓJŚĆ</h3>
+              </div>
+              <button type="button" onclick="checkCw2()"
+                class="px-4 py-2 rounded-xl bg-sky-900 hover:bg-sky-950 text-white text-xs font-bold cursor-pointer">
+                Sprawdź Ćwiczenie 2
+              </button>
+            </div>
+
+            <div class="space-y-2.5">
+              ${CW2_ISC_ITEMS.map(item => {
+                const chosen = state.cw2Answers[item.id];
+                const isOk = item.answer.includes('/')
+                  ? item.answer.split('/').map(s => s.trim()).includes(chosen)
+                  : chosen === item.answer;
+                return `
+                  <div class="p-3 rounded-xl border border-[#e5e2d9] bg-[#faf9f6] flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-bold text-slate-500 mr-1">${item.id})</span>
+                      <span class="text-sm font-semibold text-slate-900">${item.prompt.replace('______', `<strong class="text-sky-900">[${chosen || '......'}]</strong>`)}</span>
+                      ${state.showRu ? `<div class="text-xs text-slate-500 mt-0.5">🇷🇺 ${item.ru}</div>` : ''}
+                      ${state.cw2Checked && chosen ? `
+                        <div class="text-xs font-bold mt-0.5 ${isOk ? 'text-emerald-700' : 'text-rose-700'}">
+                          ${isOk ? '✓ Dobrze!' : `✗ Poprawnie: ${item.answer}`}
+                        </div>
+                      ` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 shrink-0">
+                      ${item.options.map(opt => `
+                        <button type="button" onclick="state.cw2Answers['${item.id}']='${opt.replace(/'/g, "\\'")}'; renderLesson();"
+                          class="px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer
+                          ${chosen === opt ? 'bg-sky-900 text-white border-sky-900' : 'bg-white text-slate-800 border-[#dad6ca]'}">
+                          ${opt}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildGeneratedParagraph() {
+      const m = isMale();
+      const s = state.storyBuilder;
+      const byl = m ? 'byłem' : 'byłam';
+      const mial = m ? 'miałem' : 'miałam';
+      const chcial = m ? 'chciałem' : 'chciałam';
+      const jadl = m ? 'jadłem' : 'jadłam';
+      const poszedl = m ? 'poszedłem' : 'poszłam';
+
+      return `${s.when} ${byl} ${s.whereWas} i ${mial} ${s.had}. Na obiad ${jadl} ${s.ate}, a potem razem jedliśmy deser. Wieczorem ${chcial} odpocząć, więc ${poszedl} ${s.went}.`;
+    }
+
+    function copyStoryToClipboard() {
+      const text = buildGeneratedParagraph();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Skopiowano tekst do schowka!');
+      } catch (e) {
+        showToast('Zaznacz tekst ręcznie, aby skopiować.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function renderStep6() {
+      const m = isMale();
+      const card = SPEAKING_CARDS[state.speakingIndex];
+      const question = m ? card.qM : card.qF;
+      const starter = m ? card.startM : card.startF;
+      const sb = state.storyBuilder;
+
+      return `
+        <section id="step-6" class="step-anchor space-y-5 pb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Krok 6 z 6 • Finał lekcji</span>
+              <h2 class="font-serif-heading text-2xl sm:text-3xl font-bold text-slate-900">Łączymy wszystkie 4 porcje w mowie + zadanie domowe</h2>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">Aktywny głos: ${m ? '👨 Artur (r. męski)' : '👩 Katia (r. żeński)'}</span>
+          </div>
+
+          <!-- Interactive Speaking Prompt Generator -->
+          <div class="lesson-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-indigo-800">Konwersacja • Karty do rozmowy</span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">Losuj pytanie do rozmowy</h3>
+              </div>
+              <button type="button" onclick="state.speakingIndex = (state.speakingIndex + 1) % SPEAKING_CARDS.length; renderLesson();"
+                class="px-4 py-2 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white text-xs font-bold cursor-pointer">
+                Losuj następne pytanie →
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#faf9f6] border border-[#dad6ca] space-y-2.5">
+              <div class="text-xs font-extrabold text-indigo-800 uppercase">${card.tag}</div>
+              <div class="text-base sm:text-lg font-bold text-slate-900">${question}</div>
+              ${state.showRu ? `<div class="text-xs text-slate-500">🇷🇺 ${card.ru}</div>` : ''}
+              <div class="pt-1">
+                <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Początek odpowiedzi:</div>
+                <div class="p-3 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-800">
+                  „${starter}”
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Sentence Mini-Story Builder + Homework -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 lesson-card p-5 space-y-3">
+              <h3 class="font-serif-heading font-bold text-xl text-slate-900">Kreator krótkiego opowiadania o wczorajszym dniu</h3>
+              <p class="text-xs text-slate-500">
+                Wybierz elementy z listy, a system automatycznie dopasuje końcówki dla <strong>${m ? 'Artura (-łem)' : 'Kati (-łam)'}</strong>:
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">1. KIEDY?</label>
+                  <select onchange="state.storyBuilder.when = this.value; renderLesson();"
+                    class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold">
+                    ${['Wczoraj po południu', 'Przedwczoraj wieczorem', 'W zeszły weekend', 'Dwa dni temu'].map(v =>
+                      `<option value="${v}" ${sb.when === v ? 'selected' : ''}>${v}</option>`
+                    ).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">2. GDZIE BYŁEM / BYŁAM?</label>
+                  <select onchange="state.storyBuilder.whereWas = this.value; renderLesson();"
+                    class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold">
+                    ${['w domu', 'w centrum', 'w Muzeum Narodowym', 'w bibliotece'].map(v =>
+                      `<option value="${v}" ${sb.whereWas === v ? 'selected' : ''}>${v}</option>`
+                    ).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">3. CO MIAŁEM / MIAŁAM?</label>
+                  <select onchange="state.storyBuilder.had = this.value; renderLesson();"
+                    class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold">
+                    ${['dużo pracy', 'wolny czas', 'spotkanie po polsku', 'dobry humor'].map(v =>
+                      `<option value="${v}" ${sb.had === v ? 'selected' : ''}>${v}</option>`
+                    ).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">4. CO JADŁEM / JADŁAM?</label>
+                  <select onchange="state.storyBuilder.ate = this.value; renderLesson();"
+                    class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold">
+                    ${['zupę pomidorową', 'barszcz czerwony', 'pizzę', 'śniadanie w kawiarni'].map(v =>
+                      `<option value="${v}" ${sb.ate === v ? 'selected' : ''}>${v}</option>`
+                    ).join('')}
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block font-bold text-slate-700 mb-1">5. DOKĄD POSZEDŁEM / POSZŁAM?</label>
+                  <select onchange="state.storyBuilder.went = this.value; renderLesson();"
+                    class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold">
+                    ${['do parku na spacer', 'na zakupy do sklepu', 'do kina na polski film', 'do piekarni po świeży chleb'].map(v =>
+                      `<option value="${v}" ${sb.went === v ? 'selected' : ''}>${v}</option>`
+                    ).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-900 text-white space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase text-amber-300">Gotowy tekst do przeczytania na głos:</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="playPolishText('story6', buildGeneratedParagraph())"
+                      class="text-xs font-bold px-2.5 py-1 rounded-lg cursor-pointer ${state.playingAudioId === 'story6' ? 'bg-rose-600 text-white' : 'bg-amber-400 text-slate-950 hover:bg-amber-300'}">
+                      ${state.playingAudioId === 'story6' ? '⏹️ Stop' : '🔊 Odsłuchaj'}
+                    </button>
+                    <button type="button" onclick="copyStoryToClipboard()"
+                      class="text-xs font-bold bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg cursor-pointer">
+                      📋 Kopiuj tekst
+                    </button>
+                  </div>
+                </div>
+                <p class="text-sm sm:text-base leading-relaxed font-medium">
+                  ${buildGeneratedParagraph()}
+                </p>
+              </div>
+            </div>
+
+            <!-- Structured Homework Box -->
+            <div class="lg:col-span-5 lesson-card p-5 bg-amber-50/60 flex flex-col justify-between">
+              <div class="space-y-3">
+                <span class="inline-block text-[11px] font-extrabold uppercase bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-md">
+                  Zadanie domowe • Artur i Katia
+                </span>
+                <h3 class="font-serif-heading font-bold text-xl text-slate-900">Co robimy w domu po lekcji?</h3>
+                <ul class="text-xs sm:text-sm text-slate-800 space-y-2 list-disc list-inside">
+                  <li>Każde z Was pisze lub nagrywa głosówkę (5–6 zdań): <strong>„Mój wczorajszy dzień”</strong>.</li>
+                  <li>Użyjcie obowiązkowo:
+                    <br/>1) 2 określeń <strong>KIEDY?</strong> (np. <em>wczoraj, dwa dni temu, w zeszłym tygodniu</em>),
+                    <br/>2) czasownika z alternacją (<em>miałem/miałam, chciałem/chciałam</em>),
+                    <br/>3) formy czasownika <strong>jeść</strong> (<em>jadłem/jadłam/jedliśmy</em>),
+                    <br/>4) formy <strong>poszedłem / poszłam / poszliśmy</strong>.
+                  </li>
+                  <li>Porównajcie swoje końcówki: <strong>-łem</strong> (Artur) vs <strong>-łam</strong> (Katia) oraz wspólną formę <strong>-liśmy</strong>!</li>
+                </ul>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-amber-200 text-xs font-semibold text-amber-950">
+                Powodzenia na kolejnej lekcji!
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 5. EXERCISE CHECKERS & INTERACTION HANDLERS
+    // =========================================================================
+
+    function answerStep1(id, chosen, correct) {
+      state.step1Answers[id] = chosen;
+      if (chosen === correct) registerCorrect(`s1_${id}`);
+      renderLesson();
+    }
+
+    function answerSingleChoice(bucket, id, chosen, correct) {
+      state[bucket][id] = chosen;
+      if (chosen === correct) registerCorrect(`${bucket}_${id}`);
+      renderLesson();
+    }
+
+    function checkBycTable() {
+      state.bycChecked = true;
+      BYC_TABLE_FIELDS.forEach(f => {
+        const val = (state.bycInputs[f.id] || '').trim().toLowerCase();
+        if (val === f.answer) registerCorrect(`byc_${f.id}`);
+      });
+      renderLesson();
+      showToast('Sprawdzono tabelkę BYĆ.');
+    }
+
+    function checkCw6() {
+      state.cw6Checked = true;
+      CW6_EXERCISES.forEach(item => {
+        if (state.cw6Answers[item.id] === item.answer) registerCorrect(`cw6_${item.id}`);
+      });
+      renderLesson();
+      showToast('Sprawdzono Ćwiczenie 6.');
+    }
+
+    function checkStep3Drill() {
+      state.step3Checked = true;
+      STEP3_DRILL.forEach(item => {
+        if (state.step3Answers[item.id] === item.answer) registerCorrect(`s3_${item.id}`);
+      });
+      renderLesson();
+      showToast('Sprawdzono trening alternacji a / e.');
+    }
+
+    function checkCw1() {
+      state.cw1Checked = true;
+      CW1_JESC_ITEMS.forEach(item => {
+        if (state.cw1Answers[item.id] === item.answer) registerCorrect(`cw1_${item.id}`);
+      });
+      renderLesson();
+      showToast('Sprawdzono Ćwiczenie 1 (JEŚĆ).');
+    }
+
+    function checkCw2() {
+      state.cw2Checked = true;
+      CW2_ISC_ITEMS.forEach(item => {
+        const chosen = state.cw2Answers[item.id];
+        if (!chosen) return;
+        if (item.answer.includes('/')) {
+          if (item.answer.split('/').map(s => s.trim()).includes(chosen)) registerCorrect(`cw2_${item.id}`);
+        } else if (chosen === item.answer) {
+          registerCorrect(`cw2_${item.id}`);
+        }
+      });
+      renderLesson();
+      showToast('Sprawdzono Ćwiczenie 2 (IŚĆ / PÓJŚĆ).');
+    }
+
+    // Highlight active step in sticky nav on scroll
+    function setupScrollSpy() {
+      const sections = document.querySelectorAll('.step-anchor');
+      const pills = document.querySelectorAll('.step-pill');
+
+      window.addEventListener('scroll', () => {
+        let currentId = '1';
+        sections.forEach(sec => {
+          const top = sec.getBoundingClientRect().top;
+          if (top <= 165) {
+            currentId = sec.id.replace('step-', '');
+          }
+        });
+
+        pills.forEach(pill => {
+          if (pill.dataset.step === currentId) {
+            pill.className = 'step-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 bg-slate-900 text-white border-slate-900';
+          } else {
+            pill.className = 'step-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 bg-white text-slate-700 border-[#dad6ca] hover:border-slate-900';
+          }
+        });
+      }, { passive: true });
+    }
+
+    function renderLesson() {
+      const canvas = document.getElementById('lesson-canvas');
+      canvas.innerHTML = [
+        renderStep1(),
+        renderStep2(),
+        renderStep3(),
+        renderStep4(),
+        renderStep5(),
+        renderStep6()
+      ].join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      updateScoreBadge();
+      renderLesson();
+      setupScrollSpy();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      stopAudio(true);
+    });
+  </script>
+</body>
+</html>
