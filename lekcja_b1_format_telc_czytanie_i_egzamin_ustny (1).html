@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekcja B1 • Format TELC: Czytanie, Słownictwo i Egzamin Ustny</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f4ef;
+      --surface-card: #ffffff;
+      --ink-primary: #18202c;
+      --border-subtle: #dcd8cc;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .exam-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(24, 32, 44, 0.045);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-stage {
+      animation: fadeSlide 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER: EXAM TIMER, RU HINTS, AUDIO & SCORE -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dcd8cc]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Exam Tag -->
+      <div class="flex items-center gap-3">
+        <span class="bg-rose-800 text-white text-xs font-extrabold tracking-wider px-2.5 py-1.5 rounded-lg shadow-xs">
+          TELC B1 • SYMULACJA
+        </span>
+        <div>
+          <h1 class="font-serif-editorial font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+            Czytanie, Słownictwo i Egzamin Ustny
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+            Leseverstehen (Cz. 1–3) • Sprachbausteine (A–L) • Mündlicher Ausdruck (Cz. 1–3)
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Exam Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Lesson / Exam Countdown Timer -->
+        <div class="flex items-center gap-1.5 bg-[#f2efe8] border border-[#dcd8cc] px-2.5 py-1.5 rounded-xl text-xs font-bold">
+          <span>⏱️</span>
+          <span id="timer-display" class="font-mono text-slate-900 text-sm">60:00</span>
+          <button type="button" onclick="toggleTimer()" id="timer-btn"
+            class="ml-1 px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-700 cursor-pointer">
+            Start
+          </button>
+          <button type="button" onclick="resetTimer()" title="Resetuj zegar"
+            class="px-1.5 py-0.5 rounded-md bg-white border border-slate-300 text-slate-600 text-[11px] hover:bg-slate-100 cursor-pointer">
+            ↺
+          </button>
+        </div>
+
+        <!-- Russian Scaffolding Toggle -->
+        <button type="button" onclick="toggleRu()"
+          class="px-3 py-1.5 rounded-xl border border-[#dcd8cc] bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold transition cursor-pointer">
+          🇷🇺 RU: <span id="ru-badge">WŁ.</span>
+        </button>
+
+        <!-- Total Score Counter -->
+        <div class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs font-extrabold flex items-center gap-1.5">
+          <span>🏆</span>
+          <span id="total-score">0 pkt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 EXAM MODULE TABS (60 MIN TOTAL) -->
+    <div class="bg-[#f6f4ef] border-t border-[#e8e4da]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="nav-tabs">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="lesson-root" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 animate-stage">
+    <!-- Rendered dynamically per module -->
+  </main>
+
+  <!-- TOAST MESSAGE BOX -->
+  <div id="toast-banner" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 max-w-md"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EXAM LESSON STATE & CURRICULUM DATA (TELC B1 FORMAT • 60 MINUTES)
+    // =========================================================================
+
+    const state = {
+      activeTab: 0, // 0: LV1, 1: LV2, 2: LV3, 3: Sprachbausteine (A-L), 4: Oral Exam (3 parts), 5: Summary & Homework
+      showRu: true,
+      score: 0,
+      playingId: null,
+
+      // Timer (strictly 60 minutes = 3600 seconds)
+      secondsLeft: 60 * 60,
+      timerRunning: false,
+      timerInterval: null,
+
+      // Module 1: Leseverstehen Teil 1 (Globalverstehen - Match Headlines A-J to Texts 1-5)
+      lv1Answers: {},
+      lv1Checked: false,
+
+      // Module 2: Leseverstehen Teil 2 (Detailverstehen - Article + Multiple Choice a/b/c)
+      lv2Answers: {},
+      lv2Checked: false,
+      lv2ActiveVocab: null,
+
+      // Module 3: Leseverstehen Teil 3 (Selektives Verstehen - 5 Situations + 6 Ads A-F + X)
+      lv3Answers: {},
+      lv3Checked: false,
+
+      // Module 4: Wortschatz & Sprachbausteine (Classic A-L Word Bank)
+      vocabSaved: {},
+      sbAnswers: {},
+      sbChecked: false,
+
+      // Module 5: Mündlicher Ausdruck (Teil 1, Teil 2, Teil 3)
+      oralPart: 1, // 1, 2, or 3
+      oralPrepSeconds: 180,
+      oralPrepRunning: false,
+      oralPrepInterval: null,
+      oralChecklist: {},
+      oralNotes: {
+        part1: '',
+        part2: '',
+        part3: ''
+      },
+      oralPointsAwarded: {
+        part1: false,
+        part2: false,
+        part3: false
+      }
+    };
+
+    // Total pacing = 7 + 12 + 8 + 11 + 17 + 5 = 60 minutes
+    const TABS = [
+      { id: 0, tag: 'Cz. 1 • 7 min', title: 'Czytanie Cz. 1 (A–J)', icon: '📰' },
+      { id: 1, tag: 'Cz. 2 • 12 min', title: 'Czytanie Cz. 2 (Artykuł)', icon: '📖' },
+      { id: 2, tag: 'Cz. 3 • 8 min', title: 'Czytanie Cz. 3 (Ogłoszenia)', icon: '📌' },
+      { id: 3, tag: 'Cz. 4 • 11 min', title: 'Sprachbausteine (A–L)', icon: '🧩' },
+      { id: 4, tag: 'Cz. 5 • 17 min', title: 'Egzamin ustny (3 cz.)', icon: '🎤' },
+      { id: 5, tag: 'Cz. 6 • 5 min', title: 'Wyniki i zadanie domowe', icon: '📋' }
+    ];
+
+    // -------------------------------------------------------------------------
+    // MODULE 1 DATA: LESEVERSTEHEN TEIL 1 (5 TEXTS + 10 HEADLINES A–J)
+    // -------------------------------------------------------------------------
+    const LV1_HEADLINES = [
+      { code: 'A', text: 'Praca zdalna z kawiarni staje się coraz droższa' },
+      { code: 'B', text: 'Nowy bilet weekendowy zachęca do podróży pociągiem' },
+      { code: 'C', text: 'Bezpłatne warsztaty kulinarne dla seniorów w centrum miasta' },
+      { code: 'D', text: 'Krótszy tydzień pracy w polskich firmach – pierwsze wyniki testów' },
+      { code: 'E', text: 'Jak skutecznie oszczędzać wodę i prąd w wynajmowanym mieszkaniu' },
+      { code: 'F', text: 'Zmiany w rozkładzie jazdy komunikacji miejskiej od poniedziałku' },
+      { code: 'G', text: 'Aplikacja pomaga sąsiadom dzielić się niepotrzebnymi rzeczami' },
+      { code: 'H', text: 'Rekordowa liczba turystów w polskich górach mimo deszczowej pogody' },
+      { code: 'I', text: 'Miejska biblioteka wydłuża godziny otwarcia w sesji egzaminacyjnej' },
+      { code: 'J', text: 'Nowe ścieżki rowerowe połączą przedmieścia z centrum jeszcze w tym roku' }
+    ];
+
+    const LV1_TEXTS = [
+      {
+        num: 1,
+        body: 'Od przyszłego miesiąca przewoźnik kolejowy wprowadza specjalną ofertę dla osób, które lubią zwiedzać Polskę w wolne dni. Za jedną stałą opłatą będzie można podróżować wszystkimi pociągami regionalnymi od piątku wieczorem aż do poniedziałku rano bez limitu kilometrów.',
+        correct: 'B',
+        clue: '„oferta dla osób, które lubią zwiedzać Polskę w wolne dni... od piątku wieczorem do poniedziałku rano” → Nowy bilet weekendowy.'
+      },
+      {
+        num: 2,
+        body: 'Coraz więcej mieszkańców dużych osiedli korzysta z darmowego narzędzia w telefonie, dzięki któremu oddają sprawny sprzęt AGD, książki lub meble osobom z tej samej okolicy. Zamiast wyrzucać przedmioty, można szybko umówić się z kimś z sąsiedniego bloku.',
+        correct: 'G',
+        clue: '„narzędzie w telefonie, dzięki któremu oddają sprzęt... osobom z tej samej okolicy” → Aplikacja pomaga sąsiadom dzielić się rzeczami.'
+      },
+      {
+        num: 3,
+        body: 'Kilka przedsiębiorstw z branży IT i marketingu przetestowało model czterodniowego tygodnia pracy przy zachowaniu pełnego wynagrodzenia. Badania pokazały, że pracownicy byli mniej zmęczeni, rzadziej brali zwolnienia lekarskie, a efektywność projektów nie spadła.',
+        correct: 'D',
+        clue: '„model czterodniowego tygodnia pracy... Badania pokazały, że pracownicy byli mniej zmęczeni” → Krótszy tydzień pracy – pierwsze wyniki.'
+      },
+      {
+        num: 4,
+        body: 'W związku z remontem torowiska na ulicy Długiej linie tramwajowe numer 4 i 11 pojadą trasą objazdową. Pasażerowie muszą przygotować się na dłuższy czas dojazdu do dworca głównego. Na odcinku objętym pracami uruchomiono autobusy zastępcze.',
+        correct: 'F',
+        clue: '„remont torowiska... linie tramwajowe pojadą trasą objazdową... autobusy zastępcze” → Zmiany w rozkładzie jazdy.'
+      },
+      {
+        num: 5,
+        body: 'Właściciele lokali gastronomicznych zauważają, że wiele osób zamawia jedną kawę i przez kilka godzin zajmuje stolik z laptopem. Z tego powodu część lokali wprowadziła specjalne strefy dla osób pracujących, gdzie obowiązuje opłata za każdą rozpoczętą godzinę.',
+        correct: 'A',
+        clue: '„osób pracujących z laptopem... obowiązuje opłata za każdą rozpoczętą godzinę” → Praca zdalna z kawiarni staje się droższa.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // MODULE 2 DATA: LESEVERSTEHEN TEIL 2 (DETAILED ARTICLE + KEY VOCAB + MCQ)
+    // -------------------------------------------------------------------------
+    const LV2_ARTICLE = {
+      category: 'SPOŁECZEŃSTWO I STYL ŻYCIA • ARTYKUŁ EGZAMINACYJNY',
+      title: 'Urlop bez pośpiechu, czyli dlaczego Polacy coraz częściej wybierają „slow travel”',
+      lead: 'Jeszcze kilka lat temu idealne wakacje oznaczały intensywne zwiedzanie pięciu miast w tydzień i setki zdjęć w mediach społecznościowych. Dziś coraz więcej osób rezygnuje z napiętego planu na rzecz spokojnego odpoczynku blisko natury.',
+      paragraphs: [
+        'Z najnowszych badań biur podróży wynika, że turyści z Polski coraz rzadziej kupują wycieczki objazdowe, podczas których codziennie śpi się w innym hotelu. Zamiast tego wybierają wynajem małego domku na wsi, na Mazurach albo w Beskidach, gdzie zostają przez cały tydzień lub dwa. Głównym powodem tej zmiany jest zmęczenie codziennym tempem życia, pracą przy komputerze oraz ciągłym hałasem w dużych miastach.',
+        'Idea „slow travel” (powolnego podróżowania) polega na tym, żeby naprawdę poznać miejsce, do którego się przyjechało. Zamiast stać w długich kolejkach do najpopularniejszych atrakcji turystycznych, podróżni wolą robić zakupy na lokalnym targu, rozmawiać z mieszkańcami i próbować regionalnej kuchni. Dzięki temu nie tylko lepiej odpoczywają, ale także wspierają małe, rodzinne biznesy w regionie.',
+        'Eksperci zwracają również uwagę na aspekt finansowy i ekologiczny. Podróżowanie pociągiem zamiast samochodem lub samolotem oraz gotowanie ze świeżych, lokalnych produktów często okazuje się tańsze niż pobyt w dużym kurorcie. Co więcej, po takim urlopie ludzie wracają do pracy z nową energią i nie potrzebują kolejnych kilku dni, żeby odpocząć po wakacjach.'
+      ]
+    };
+
+    const LV2_GLOSSARY = [
+      { pl: 'napięty plan', ru: 'напряжённый график / плотный план', ex: 'W pracy mam bardzo napięty plan, więc na urlopie chcę odpocząć.' },
+      { pl: 'wycieczka objazdowa', ru: 'экскурсионный тур (с переездами)', ex: 'Wycieczka objazdowa jest ciekawa, ale bywa męcząca.' },
+      { pl: 'stać w długich kolejkach', ru: 'стоять в длинных очередях', ex: 'Nie lubię stać w długich kolejkach do muzeum.' },
+      { pl: 'wspierać lokalne biznesy', ru: 'поддерживать местный бизнес', ex: 'Kupując na targu, wspieramy lokalne biznesy.' },
+      { pl: 'okazać się tańszym', ru: 'оказаться дешевле', ex: 'Wynajem domku okazał się tańszy niż pobyt w hotelu.' },
+      { pl: 'wrócić z nową energią', ru: 'вернуться с новой энергией', ex: 'Po spokojnym weekendzie wróciłam do biura z nową energią.' }
+    ];
+
+    const LV2_QUESTIONS = [
+      {
+        id: 'lv2_q1',
+        q: '1. Jak zmieniły się wakacyjne plany wielu Polaków w porównaniu z sytuacją sprzed kilku lat?',
+        options: [
+          { key: 'a', text: 'Chętniej zwiedzają kilka dużych miast w ciągu jednego tygodnia.' },
+          { key: 'b', text: 'Rezygnują z intensywnego zwiedzania na rzecz spokojnego pobytu w jednym miejscu.' },
+          { key: 'c', text: 'Częściej wyjeżdżają za granicę z dużymi biurami podróży.' }
+        ],
+        correct: 'b',
+        explain: 'W tekście: „coraz więcej osób rezygnuje z napiętego planu na rzecz spokojnego odpoczynku blisko natury... gdzie zostają przez cały tydzień lub dwa”.'
+      },
+      {
+        id: 'lv2_q2',
+        q: '2. Co jest główną przyczyną popularności stylu „slow travel”?',
+        options: [
+          { key: 'a', text: 'Brak miejsc w popularnych hotelach nad morzem.' },
+          { key: 'b', text: 'Zmęczenie szybkim tempem życia i hałasem w miastach.' },
+          { key: 'c', text: 'Zakaz wjazdu samochodów do centrów miast.' }
+        ],
+        correct: 'b',
+        explain: 'W 1. akapicie: „Głównym powodem tej zmiany jest zmęczenie codziennym tempem życia, pracą przy komputerze oraz ciągłym hałasem w dużych miastach”.'
+      },
+      {
+        id: 'lv2_q3',
+        q: '3. Co robią turyści podróżujący zgodnie z ideą „slow travel”?',
+        options: [
+          { key: 'a', text: 'Kupują lokalne produkty i poznają zwyczaje mieszkańców.' },
+          { key: 'b', text: 'Odwiedzają wyłącznie najbardziej znane zabytki z przewodnikiem.' },
+          { key: 'c', text: 'Codziennie zmieniają miejsce noclegu, żeby zobaczyć więcej.' }
+        ],
+        correct: 'a',
+        explain: 'W 2. akapicie: „wolą robić zakupy na lokalnym targu, rozmawiać z mieszkańcami i próbować regionalnej kuchni”.'
+      },
+      {
+        id: 'lv2_q4',
+        q: '4. Jaką zaletę ekonomiczną autor tekstu widzi w powolnym podróżowaniu?',
+        options: [
+          { key: 'a', text: 'Bilety lotnicze są wtedy zawsze bezpłatne.' },
+          { key: 'b', text: 'Własne gotowanie i podróż pociągiem kosztują mniej niż duży kurort.' },
+          { key: 'c', text: 'Właściciele domków nie pobierają opłat za prąd i wodę.' }
+        ],
+        correct: 'b',
+        explain: 'W 3. akapicie: „Podróżowanie pociągiem... oraz gotowanie ze świeżych, lokalnych produktów często okazuje się tańsze niż pobyt w dużym kurorcie”.'
+      },
+      {
+        id: 'lv2_q5',
+        q: '5. Jak ludzie czują się po urlopie w stylu „slow travel”?',
+        options: [
+          { key: 'a', text: 'Potrzebują jeszcze kilku dni wolnego, żeby odpocząć.' },
+          { key: 'b', text: 'Są znudzeni brakiem atrakcji turystycznych.' },
+          { key: 'c', text: 'Mają dużo energii i są gotowi do powrotu do pracy.' }
+        ],
+        correct: 'c',
+        explain: 'Ostatnie zdanie: „ludzie wracają do pracy z nową energią i nie potrzebują kolejnych kilku dni, żeby odpocząć po wakacjach”.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // MODULE 3 DATA: LESEVERSTEHEN TEIL 3 (5 SITUATIONS + 6 ADS A–F + X)
+    // -------------------------------------------------------------------------
+    const LV3_ADS = [
+      {
+        code: 'A',
+        title: 'Domek „Sosnowy Zakątek” – Mazury',
+        body: 'Wynajmiemy drewniany domek dla 4 osób nad jeziorem (200 m do lasu). W pełni wyposażona kuchnia, kominek, rowery w cenie. Cisza i spokój z dala od kurortów. Akceptujemy małe zwierzęta domowe. Rezerwacje tygodniowe.'
+      },
+      {
+        code: 'B',
+        title: 'Ekspresowe Zwiedzanie Europy – Biuro „Globus”',
+        body: '7 stolic w 8 dni! Intensywna wycieczka autokarowa z przewodnikiem: Berlin, Paryż, Bruksela, Amsterdam. Codziennie nowy hotel i bogaty program zwiedzania. Gwarantowane niezapomniane wrażenia!'
+      },
+      {
+        code: 'C',
+        title: 'Warsztaty Kuchni Regionalnej na Podlasiu',
+        body: 'Chcesz nauczyć się piec tradycyjny chleb i robić lokalne sery? Zapraszamy na weekendowe kursy kulinarne w małej grupie (maks. 6 osób). Wszystkie produkty pochodzą od miejscowych rolników.'
+      },
+      {
+        code: 'D',
+        title: 'Pensjonat „Górski Potok” – Beskid Śląski',
+        body: 'Komfortowe pokoje 2-osobowe ze śniadaniem i obiadokolacją w formie bufetu. Idealna baza wypadowa na szlaki piesze. Brak aneksu kuchennego w pokojach. Bezpłatny parking dla gości.'
+      },
+      {
+        code: 'E',
+        title: 'Koleje Regionalne – Bilet „Rower i Ty”',
+        body: 'Podróżuj ekologicznie! Przez cały czerwiec przewóz roweru w naszych pociągach kosztuje tylko 1 zł. Wygodne połączenia z Warszawy i Krakowa prosto w pobliże parków krajobrazowych.'
+      },
+      {
+        code: 'F',
+        title: 'Agroturystyka „Zielone Wzgórze”',
+        body: 'Pokoje gościnne w gospodarstwie ekologicznym. Codziennie świeże mleko, miód i warzywa z własnego ogrodu. Możliwość jazdy konnej. Uwaga: w obiekcie obowiązuje zakaz przywożenia zwierząt.'
+      }
+    ];
+
+    const LV3_SITUATIONS = [
+      {
+        num: 1,
+        text: 'Państwo Kowalscy szukają na tygodniowy urlop spokojnego miejsca blisko natury, gdzie będą mogli sami gotować obiady i zabrać ze sobą swojego małego psa.',
+        correct: 'A',
+        clue: '„tygodniowy urlop... sami gotować (kuchnia)... zabrać małego psa” → Ogłoszenie A.'
+      },
+      {
+        num: 2,
+        text: 'Marek nie ma samochodu, ale chce w weekend wyjechać pociągiem za miasto i zabrać swój rower bez wysokich dopłat.',
+        correct: 'E',
+        clue: '„pociągiem... zabrać swój rower bez wysokich dopłat (1 zł)” → Ogłoszenie E.'
+      },
+      {
+        num: 3,
+        text: 'Anna uwielbia gotować i podczas wolnego weekendu chciałaby poznać tradycyjne przepisy oraz lokalne produkty bezpośrednio od gospodarzy.',
+        correct: 'C',
+        clue: '„weekendowe kursy kulinarne... tradycyjne przepisy i produkty od rolników” → Ogłoszenie C.'
+      },
+      {
+        num: 4,
+        text: 'Piotr i Ewa planują wyjazd w góry, ale na urlopie nie chcą gotować — zależy im na pokoju z pełnym wyżywieniem w cenie.',
+        correct: 'D',
+        clue: '„w góry (Beskid Śląski)... nie chcą gotować (śniadanie i obiadokolacja)” → Ogłoszenie D.'
+      },
+      {
+        num: 5,
+        text: 'Katarzyna szuka na Mazurach hotelu z basenem i strefą SPA, gdzie będzie mogła zarezerwować masaże relaksacyjne na 3 dni.',
+        correct: 'X',
+        clue: 'Żadne ogłoszenie nie oferuje hotelu z basenem, SPA i masażami na Mazurach → Odpowiedź X.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // MODULE 4 DATA: SPRACHBAUSTEINE (CLASSIC TELC A–L WORD BANK, 8 GAPS)
+    // -------------------------------------------------------------------------
+    const SB_WORD_BANK = [
+      { code: 'A', word: 'który' },
+      { code: 'B', word: 'która' },
+      { code: 'C', word: 'ponieważ' },
+      { code: 'D', word: 'chociaż' },
+      { code: 'E', word: 'pociągiem' },
+      { code: 'F', word: 'pociągu' },
+      { code: 'G', word: 'spokojniejszy' },
+      { code: 'H', word: 'spokojniej' },
+      { code: 'I', word: 'kupimy' },
+      { code: 'J', word: 'zwiedzać' },
+      { code: 'K', word: 'Pani Anno' },
+      { code: 'L', word: 'wrócimy' }
+    ];
+
+    const SB_GAPS = [
+      { id: 'g1', correctCode: 'K', correctWord: 'Pani Anno', note: 'Wołacz w zwrocie grzecznościowym → Pani Anno' },
+      { id: 'g2', correctCode: 'A', correctWord: 'który', note: 'Zaimek względny dla r. męskiego (domek) → który' },
+      { id: 'g3', correctCode: 'C', correctWord: 'ponieważ', note: 'Spójnik przyczyny (потому что) → ponieważ' },
+      { id: 'g4', correctCode: 'E', correctWord: 'pociągiem', note: 'Narzędnik środka transportu (czym?) → pociągiem' },
+      { id: 'g5', correctCode: 'G', correctWord: 'spokojniejszy', note: 'Stopień wyższy przymiotnika (odpoczynek) → spokojniejszy' },
+      { id: 'g6', correctCode: 'I', correctWord: 'kupimy', note: 'Czas przyszły prosty (aspekt dokonany) → kupimy' },
+      { id: 'g7', correctCode: 'J', correctWord: 'zwiedzać', note: 'Bezokolicznik niedokonany (proces) → zwiedzać' },
+      { id: 'g8', correctCode: 'L', correctWord: 'wrócimy', note: 'Czas przyszły prosty (rezultat) → wrócimy' }
+    ];
+
+    // -------------------------------------------------------------------------
+    // MODULE 5 DATA: MÜNDLICHER AUSDRUCK (3 PARTS OF TELC B1 ORAL EXAM)
+    // -------------------------------------------------------------------------
+    const ORAL_PARTS = {
+      1: {
+        badge: 'Część 1 • Kontaktaufnahme (ok. 3 min)',
+        title: 'Rozmowa wstępna i poznanie partnera',
+        taskPl: 'Na egzaminie TELC rozmawiasz z egzaminatorem lub drugim kandydatem. Przedstaw się krótko, opowiedz o swoim ulubionym sposobie spędzania wolnego czasu oraz o swoich planach na najbliższy urlop lub weekend.',
+        taskRu: 'На экзамене TELC вы знакомитесь с собеседником. Кратко представьтесь, расскажите о любимом способе отдыха и о планах на ближайший отпуск или выходные.',
+        prompts: [
+          'Skąd pochodzisz i czym się zajmujesz na co dzień?',
+          'Jak najchętniej odpoczywasz po pracy lub w weekend?',
+          'Dokąd pojedziesz na następny urlop i jak ten wyjazd będzie wyglądać?',
+          'Zapytaj egzaminatora / partnera o jego plany wakacyjne!'
+        ],
+        starters: [
+          'Nazywam się..., mieszkam w... i na co dzień pracuję jako...',
+          'W wolnym czasie najbardziej lubię chodzić na spacery / czytać, ponieważ...',
+          'W przyszłym miesiącu pojadę..., gdzie będę odpoczywać i zwiedzać okolicę.',
+          'A jak Pan / Pani najchętniej spędza urlop?'
+        ],
+        checks: [
+          'Użyłem/am poprawnej formy czasu przyszłego (pojadę / będę odpoczywać)',
+          'Uzasadniłem/am swoją opinię spójnikiem (ponieważ / bo / żeby)',
+          'Zadałem/am pytanie rozmówcy na koniec wypowiedzi'
+        ]
+      },
+      2: {
+        badge: 'Część 2 • Gespräch über ein Thema (ok. 6 min)',
+        title: 'Dyskusja na temat artykułu: „Slow travel” czy intensywne zwiedzanie?',
+        taskPl: 'Przeczytałeś/aś w gazecie artykuł o „slow travel”. Porozmawiaj z partnerem: przedstaw krótko treść tekstu, wyraź swoją opinię i porównaj oba sposoby podróżowania (spokojny pobyt w jednym miejscu vs intensywne zwiedzanie wielu miast).',
+        taskRu: 'Вы прочитали статью о «slow travel». Обсудите тему с партнёром: кратко перескажите главную мысль текста, выразите своё мнение и сравните оба стиля путешествий.',
+        opinionA: {
+          who: 'Opinia 1 (Marek, 34 lata)',
+          quote: '„Dla mnie urlop to jedyna okazja w roku, żeby zobaczyć nowe kraje i zabytki. Wolę intensywny plan i zwiedzanie niż siedzenie przez tydzień w jednym domku na wsi.”'
+        },
+        opinionB: {
+          who: 'Opinia 2 (Karolina, 29 lat)',
+          quote: '„W pracy ciągle gdzieś się spieszę, dlatego na wakacjach nie chcę zegarka ani napiętego planu. Wynajmuję domek blisko lasu, chodzę na targ i naprawdę odpoczywam.”'
+        },
+        prompts: [
+          'Co jest głównym tematem artykułu, który czytaliśmy?',
+          'Z którą opinią (Marka czy Karoliny) bardziej się zgadzasz i dlaczego?',
+          'Jakie są plusy i minusy obu sposobów spędzania urlopu?',
+          'Jakie masz własne doświadczenia z podróży (udany lub męczący wyjazd)?'
+        ],
+        starters: [
+          'W artykule przeczytałem/am, że coraz więcej osób wybiera spokojny odpoczynek zamiast...',
+          'Zgadzam się raczej z Karoliną / Markiem, ponieważ uważam, że...',
+          'Z jednej strony intensywne zwiedzanie jest ciekawsze, ale z drugiej strony jest bardziej męczące.',
+          'Kiedy ostatnio byłem/am na urlopie, pojechałem/am do... i...'
+        ],
+        checks: [
+          'Streściłem/am główną myśl tekstu własnymi słowami (2–3 zdania)',
+          'Porównałem/am dwie opinie (z jednej strony... z drugiej strony...)',
+          'Podałem/am przykład z własnego życia w czasie przeszłym'
+        ]
+      },
+      3: {
+        badge: 'Część 3 • Gemeinsam etwas planen (ok. 6 min)',
+        title: 'Wspólne planowanie: Weekendowy wyjazd ze znajomymi',
+        taskPl: 'Razem z partnerem (egzaminatorem) chcecie zorganizować dwudniowy wyjazd weekendowy dla grupy znajomych zgodnie z ideą „slow travel”. Ustalcie wspólnie wszystkie szczegóły i dojdźcie do porozumienia!',
+        taskRu: 'Вместе с партнёром (экзаменатором) организуйте двухдневную поездку на выходные для друзей в стиле «slow travel». Договоритесь обо всех деталях!',
+        prompts: [
+          '1. Dokąd pojedziemy? (Mazury, góry, małe miasteczko blisko natury?)',
+          '2. Czym pojedziemy? (pociąg, wspólny samochód — argumenty czasu i kosztów)',
+          '3. Gdzie będziemy spać? (domek z kuchnią czy pensjonat ze śniadaniem?)',
+          '4. Co zrobimy na miejscu i kto za co będzie odpowiedzialny? (zakupy, jedzenie, trasa)'
+        ],
+        starters: [
+          'Może pojedziemy pociągiem na Mazury? Tam jest spokojniej niż nad morzem.',
+          'To świetny pomysł, ale co zrobimy, jeśli będzie padać deszcz?',
+          'Proponuję, żebyśmy wynajęli domek, bo wtedy sami ugotujemy kolację.',
+          'Zgoda! Ja kupię bilety i zarezerwuję nocleg, a Ty przygotujesz listę zakupów.'
+        ],
+        checks: [
+          'Zaproponowałem/am konkretne rozwiązania i reagowałem/am na pomysły partnera',
+          'Użyłem/am trybu przypuszczającego lub konstrukcji z „żeby” (Proponuję, żebyśmy...)',
+          'Podzieliliśmy zadania między sobą (kto co zrobi przed wyjazdem)'
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. TIMER, AUDIO, SCORING & HELPERS
+    // =========================================================================
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = 'Start';
+      } else {
+        state.timerRunning = true;
+        btn.textContent = 'Pauza';
+        state.timerInterval = setInterval(() => {
+          if (state.secondsLeft > 0) {
+            state.secondsLeft--;
+            document.getElementById('timer-display').textContent = formatTime(state.secondsLeft);
+          } else {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            btn.textContent = 'Koniec';
+            showToast('Czas lekcji / egzaminu (60 min) dobiegł końca!');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.secondsLeft = 60 * 60;
+      document.getElementById('timer-display').textContent = '60:00';
+      document.getElementById('timer-btn').textContent = 'Start';
+    }
+
+    function toggleOralPrepTimer() {
+      if (state.oralPrepRunning) {
+        clearInterval(state.oralPrepInterval);
+        state.oralPrepRunning = false;
+        renderLesson();
+      } else {
+        state.oralPrepRunning = true;
+        renderLesson();
+        state.oralPrepInterval = setInterval(() => {
+          if (state.oralPrepSeconds > 0) {
+            state.oralPrepSeconds--;
+            const el = document.getElementById('oral-prep-clock');
+            if (el) el.textContent = formatTime(state.oralPrepSeconds);
+          } else {
+            clearInterval(state.oralPrepInterval);
+            state.oralPrepRunning = false;
+            showToast('Czas przygotowania (3 min) minął! Zaczynamy rozmowę.');
+            renderLesson();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetOralPrepTimer() {
+      clearInterval(state.oralPrepInterval);
+      state.oralPrepRunning = false;
+      state.oralPrepSeconds = 180;
+      renderLesson();
+    }
+
+    function toggleRu() {
+      state.showRu = !state.showRu;
+      document.getElementById('ru-badge').textContent = state.showRu ? 'WŁ.' : 'WYŁ.';
+      renderLesson();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._telcToast);
+      window._telcToast = setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+
+    function playPolish(id, text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Twoja przeglądarka nie obsługuje syntezatora mowy.');
+        return;
+      }
+      if (state.playingId === id) {
+        window.speechSynthesis.cancel();
+        state.playingId = null;
+        renderLesson();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      state.playingId = id;
+      renderLesson();
+
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'pl-PL';
+      utt.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const plVoice = voices.find(v => v.lang.toLowerCase().startsWith('pl'));
+      if (plVoice) utt.voice = plVoice;
+
+      utt.onend = () => {
+        state.playingId = null;
+        renderLesson();
+      };
+      utt.onerror = () => {
+        state.playingId = null;
+        renderLesson();
+      };
+      window.speechSynthesis.speak(utt);
+    }
+
+    function recalculateScore() {
+      let total = 0;
+
+      // LV1: 5 texts x 2 pts = 10 pts
+      LV1_TEXTS.forEach(t => {
+        if (state.lv1Answers[t.num] === t.correct) total += 2;
+      });
+
+      // LV2: 5 questions x 2 pts = 10 pts
+      LV2_QUESTIONS.forEach(q => {
+        if (state.lv2Answers[q.id] === q.correct) total += 2;
+      });
+
+      // LV3: 5 situations x 2 pts = 10 pts
+      LV3_SITUATIONS.forEach(s => {
+        if (state.lv3Answers[s.num] === s.correct) total += 2;
+      });
+
+      // Sprachbausteine: 8 gaps x 1 pt = 8 pts
+      SB_GAPS.forEach(g => {
+        if (state.sbAnswers[g.id] === g.correctCode) total += 1;
+      });
+
+      // Oral Exam: 3 parts x 10 pts = 30 pts
+      if (state.oralPointsAwarded.part1) total += 10;
+      if (state.oralPointsAwarded.part2) total += 10;
+      if (state.oralPointsAwarded.part3) total += 10;
+
+      state.score = total;
+      document.getElementById('total-score').textContent = `${total} / 68 pkt`;
+      return total;
+    }
+
+    function switchTab(idx) {
+      state.activeTab = idx;
+      renderTabs();
+      renderLesson();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('nav-tabs');
+      container.innerHTML = TABS.map(tab => {
+        const active = state.activeTab === tab.id;
+        return `
+          <button type="button" onclick="switchTab(${tab.id})"
+            class="shrink-0 px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer flex items-center gap-2
+            ${active
+              ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+              : 'bg-white text-slate-700 border-[#dcd8cc] hover:border-slate-900'}">
+            <span>${tab.icon}</span>
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider ${active ? 'text-rose-300' : 'text-slate-400'}">${tab.tag}</div>
+              <div>${tab.title}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3. RENDER EACH MODULE
+    // =========================================================================
+
+    function renderLesson() {
+      const root = document.getElementById('lesson-root');
+
+      // -----------------------------------------------------------------------
+      // TAB 0: LESEVERSTEHEN TEIL 1 (GLOBALVERSTEHEN - HEADLINES A-J)
+      // -----------------------------------------------------------------------
+      if (state.activeTab === 0) {
+        root.innerHTML = `
+          <div class="space-y-5">
+            <!-- Exam Instructions Box -->
+            <div class="exam-card p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="bg-rose-100 text-rose-900 text-xs font-extrabold uppercase px-3 py-1 rounded-lg">
+                  Leseverstehen • Część 1 (Rozumienie ogólne • 7 min)
+                </span>
+                <span class="text-xs font-bold text-slate-500">5 tekstów • 10 nagłówków A–J (5 zbędnych) • 10 pkt</span>
+              </div>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-slate-900">
+                Dopasuj nagłówki (A–J) do krótkich wiadomości prasowych (1–5)
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                <strong>Standard egzaminacyjny TELC B1:</strong> Masz do wyboru <strong>10 nagłówków (A–J)</strong>, z których aż 5 nie pasuje do żadnego tekstu. Szukaj <em>słów kluczy i synonimów</em>.
+              </p>
+              ${state.showRu ? `
+                <p class="text-xs text-slate-500 mt-1">
+                  🇷🇺 <strong>Стандарт TELC (Часть 1):</strong> Как и на настоящем экзамене, здесь 10 заголовков (A–J) на 5 текстов — 5 дистракторов лишние. Опирайтесь на синонимы.
+                </p>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Left 7 Cols: 5 Short Texts -->
+              <div class="lg:col-span-7 space-y-3.5">
+                ${LV1_TEXTS.map(t => {
+                  const chosen = state.lv1Answers[t.num] || '';
+                  const isCorrect = chosen === t.correct;
+                  let cardBorder = 'border-[#dcd8cc]';
+                  if (state.lv1Checked) {
+                    cardBorder = isCorrect ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-rose-400 ring-1 ring-rose-400';
+                  }
+                  return `
+                    <div class="exam-card p-4 sm:p-5 border ${cardBorder} space-y-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">
+                          Tekst ${t.num}
+                        </span>
+                        <div class="flex items-center gap-2">
+                          <button type="button" onclick="playPolish('lv1_${t.num}', '${t.body.replace(/'/g, "\\'")}')"
+                            class="px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold cursor-pointer">
+                            ${state.playingId === 'lv1_' + t.num ? '⏹️ Stop' : '🔊 Posłuchaj'}
+                          </button>
+                          <select onchange="state.lv1Answers[${t.num}] = this.value; recalculateScore(); renderLesson();"
+                            class="px-3 py-1.5 rounded-lg border-2 border-slate-900 bg-amber-50 text-xs font-extrabold text-slate-900 cursor-pointer">
+                            <option value="">Wybierz (A–J)...</option>
+                            ${LV1_HEADLINES.map(h => `
+                              <option value="${h.code}" ${chosen === h.code ? 'selected' : ''}>Nagłówek ${h.code}</option>
+                            `).join('')}
+                          </select>
+                        </div>
+                      </div>
+
+                      <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                        ${t.body}
+                      </p>
+
+                      ${state.lv1Checked ? `
+                        <div class="text-xs font-semibold px-3 py-2 rounded-xl ${isCorrect ? 'bg-emerald-50 text-emerald-950 border border-emerald-200' : 'bg-rose-50 text-rose-950 border border-rose-200'}">
+                          ${isCorrect ? `✅ Poprawnie (${t.correct})!` : `❌ Poprawny nagłówek to: ${t.correct}.`} ${t.clue}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Right 5 Cols: Sticky Headlines List A-J -->
+              <aside class="lg:col-span-5 exam-card p-4 sm:p-5 sticky top-28 space-y-2.5 bg-[#fcfbf8]">
+                <div class="flex items-center justify-between border-b border-[#e8e4da] pb-2">
+                  <h3 class="font-serif-editorial text-lg font-bold text-slate-900">Lista nagłówków (A–J)</h3>
+                  <span class="text-[11px] font-bold text-slate-500">5 zbędnych</span>
+                </div>
+
+                <div class="space-y-1.5 max-h-[58vh] overflow-y-auto pr-1">
+                  ${LV1_HEADLINES.map(h => {
+                    const usedBy = Object.entries(state.lv1Answers).find(([k, v]) => v === h.code);
+                    return `
+                      <div class="p-2 rounded-xl border text-xs flex items-start gap-2 transition
+                        ${usedBy ? 'bg-slate-100 border-slate-300 text-slate-500' : 'bg-white border-[#dcd8cc] text-slate-900'}">
+                        <span class="font-black text-rose-800 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded-md shrink-0">
+                          ${h.code}
+                        </span>
+                        <div class="flex-1 font-medium leading-snug">
+                          ${h.text}
+                          ${usedBy ? `<span class="ml-1 text-[11px] font-bold text-indigo-700">(Tekst ${usedBy[0]})</span>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="pt-2 flex flex-col gap-2">
+                  <button type="button" onclick="state.lv1Checked = true; recalculateScore(); renderLesson(); showToast('Sprawdzono Część 1 czytania!');"
+                    class="w-full py-2.5 px-4 rounded-xl bg-rose-800 hover:bg-rose-900 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                    Sprawdź odpowiedzi (Część 1)
+                  </button>
+                  <button type="button" onclick="switchTab(1)"
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                    Dalej: Czytanie Część 2 (Artykuł) →
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 1: LESEVERSTEHEN TEIL 2 (DETAILED ARTICLE + VOCAB + MCQ)
+      // -----------------------------------------------------------------------
+      else if (state.activeTab === 1) {
+        const fullArticleText = [LV2_ARTICLE.title, LV2_ARTICLE.lead, ...LV2_ARTICLE.paragraphs].join(' ');
+
+        root.innerHTML = `
+          <div class="space-y-5">
+            <div class="exam-card p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="bg-indigo-100 text-indigo-950 text-xs font-extrabold uppercase px-3 py-1 rounded-lg">
+                  Leseverstehen • Część 2 (Rozumienie szczegółowe)
+                </span>
+                <span class="text-xs font-bold text-slate-500">Artykuł + 5 pytań (a / b / c) • 10 pkt</span>
+              </div>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-slate-900">
+                Przeczytaj artykuł i wybierz właściwą odpowiedź (a, b lub c)
+              </h2>
+              ${state.showRu ? `
+                <p class="text-xs text-slate-500 mt-1">
+                  🇷🇺 <strong>Стратегия TELC (Часть 2):</strong> Вопросы 1–5 идут строго по порядку абзацев текста. Найдите в тексте подтверждение каждому варианту и отбросьте ловушки.
+                </p>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Left 7 Cols: Newspaper Article -->
+              <article class="lg:col-span-7 exam-card p-5 sm:p-7 space-y-4 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e4da] pb-3">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800">
+                    ${LV2_ARTICLE.category}
+                  </span>
+                  <button type="button" onclick="playPolish('lv2_full', '${fullArticleText.replace(/'/g, "\\'")}')"
+                    class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                    ${state.playingId === 'lv2_full' ? '⏹️ Zatrzymaj nagranie' : '🔊 Posłuchaj całego artykułu'}
+                  </button>
+                </div>
+
+                <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-slate-950 leading-snug">
+                  ${LV2_ARTICLE.title}
+                </h3>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed bg-[#f8f6f1] p-4 rounded-xl border-l-4 border-rose-800">
+                  ${LV2_ARTICLE.lead}
+                </p>
+
+                <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                  ${LV2_ARTICLE.paragraphs.map((p, i) => `
+                    <p><span class="text-xs font-extrabold text-slate-400 mr-1.5">[${i + 1}]</span>${p}</p>
+                  `).join('')}
+                </div>
+
+                <!-- Interactive Key Vocabulary Bar inside Article -->
+                <div class="pt-4 border-t border-[#e8e4da]">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                    📘 Słownictwo z tekstu (kliknij, aby zobaczyć znaczenie i przykład):
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${LV2_GLOSSARY.map((item, idx) => `
+                      <button type="button" onclick="state.lv2ActiveVocab = ${idx}; renderLesson();"
+                        class="px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer transition
+                        ${state.lv2ActiveVocab === idx ? 'bg-indigo-800 text-white border-indigo-800' : 'bg-indigo-50 text-indigo-950 border-indigo-200 hover:bg-indigo-100'}">
+                        ${item.pl}
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  ${state.lv2ActiveVocab !== null ? `
+                    <div class="mt-2.5 p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs space-y-1">
+                      <div class="font-extrabold text-indigo-950">
+                        ${LV2_GLOSSARY[state.lv2ActiveVocab].pl} — <span class="text-slate-700 font-semibold">${LV2_GLOSSARY[state.lv2ActiveVocab].ru}</span>
+                      </div>
+                      <div class="text-slate-700 italic">„${LV2_GLOSSARY[state.lv2ActiveVocab].ex}”</div>
+                    </div>
+                  ` : ''}
+                </div>
+              </article>
+
+              <!-- Right 5 Cols: 5 Multiple Choice Exam Questions -->
+              <div class="lg:col-span-5 space-y-3.5">
+                ${LV2_QUESTIONS.map(qItem => {
+                  const chosen = state.lv2Answers[qItem.id];
+                  const isOk = chosen === qItem.correct;
+                  return `
+                    <div class="exam-card p-4 space-y-2.5">
+                      <div class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                        ${qItem.q}
+                      </div>
+
+                      <div class="space-y-1.5">
+                        ${qItem.options.map(opt => {
+                          let cls = 'bg-[#faf9f6] hover:bg-slate-100 text-slate-800 border-[#dcd8cc]';
+                          if (state.lv2Checked) {
+                            if (opt.key === qItem.correct) cls = 'bg-emerald-700 text-white border-emerald-700 font-bold';
+                            else if (opt.key === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                          } else if (chosen === opt.key) {
+                            cls = 'bg-slate-900 text-white border-slate-900 font-semibold';
+                          }
+                          return `
+                            <button type="button" onclick="state.lv2Answers['${qItem.id}'] = '${opt.key}'; recalculateScore(); renderLesson();"
+                              class="w-full text-left px-3 py-2 rounded-xl border text-xs leading-snug transition cursor-pointer flex items-start gap-2 ${cls}">
+                              <span class="font-black uppercase">${opt.key})</span>
+                              <span>${opt.text}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      ${state.lv2Checked ? `
+                        <div class="text-xs px-3 py-2 rounded-xl ${isOk ? 'bg-emerald-50 text-emerald-950 border border-emerald-200' : 'bg-rose-50 text-rose-950 border border-rose-200'}">
+                          ${isOk ? '✅ Dobrze!' : `❌ Poprawna odpowiedź: ${qItem.correct})`} ${qItem.explain}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+
+                <div class="exam-card p-4 flex flex-col gap-2 bg-[#fcfbf8]">
+                  <button type="button" onclick="state.lv2Checked = true; recalculateScore(); renderLesson(); showToast('Sprawdzono Część 2 czytania!');"
+                    class="w-full py-2.5 px-4 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                    Sprawdź odpowiedzi (Część 2)
+                  </button>
+                  <button type="button" onclick="switchTab(2)"
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                    Dalej: Czytanie Część 3 (Ogłoszenia) →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 2: LESEVERSTEHEN TEIL 3 (SELECTIVE READING - SITUATIONS & ADS A-F + X)
+      // -----------------------------------------------------------------------
+      else if (state.activeTab === 2) {
+        root.innerHTML = `
+          <div class="space-y-5">
+            <div class="exam-card p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="bg-sky-100 text-sky-950 text-xs font-extrabold uppercase px-3 py-1 rounded-lg">
+                  Leseverstehen • Część 3 (Rozumienie selektywne • 8 min)
+                </span>
+                <span class="text-xs font-bold text-slate-500">5 sytuacji • 6 ogłoszeń (A–F) + brak ogłoszenia (X) • 10 pkt</span>
+              </div>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-slate-900">
+                Dopasuj ogłoszenia (A–F) do potrzeb osób (1–5)
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                <strong>Zasada egzaminu TELC:</strong> Każde ogłoszenie może pasować tylko do jednej osoby. Jeśli dla danej sytuacji <strong>nie ma odpowiedniego ogłoszenia</strong>, wybierz literę <strong>X</strong>.
+              </p>
+              ${state.showRu ? `
+                <p class="text-xs text-slate-500 mt-1">
+                  🇷🇺 <strong>Правило TELC (Часть 3):</strong> Если ни одно из объявлений A–F не подходит под все условия в ситуации, выберите вариант <strong>X (Brak pasującego ogłoszenia)</strong>.
+                </p>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Left 6 Cols: 5 Situations -->
+              <div class="lg:col-span-6 space-y-3.5">
+                ${LV3_SITUATIONS.map(sit => {
+                  const chosen = state.lv3Answers[sit.num] || '';
+                  const isOk = chosen === sit.correct;
+                  let borderCls = 'border-[#dcd8cc]';
+                  if (state.lv3Checked) {
+                    borderCls = isOk ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-rose-400 ring-1 ring-rose-400';
+                  }
+                  return `
+                    <div class="exam-card p-4 border ${borderCls} space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="bg-sky-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">
+                          Sytuacja ${sit.num}
+                        </span>
+                        <select onchange="state.lv3Answers[${sit.num}] = this.value; recalculateScore(); renderLesson();"
+                          class="px-3 py-1.5 rounded-lg border-2 border-slate-900 bg-amber-50 text-xs font-extrabold text-slate-900 cursor-pointer">
+                          <option value="">Wybierz (A–F lub X)...</option>
+                          ${LV3_ADS.map(ad => `<option value="${ad.code}" ${chosen === ad.code ? 'selected' : ''}>Ogłoszenie ${ad.code}</option>`).join('')}
+                          <option value="X" ${chosen === 'X' ? 'selected' : ''}>X — Brak ogłoszenia</option>
+                        </select>
+                      </div>
+
+                      <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
+                        ${sit.text}
+                      </p>
+
+                      ${state.lv3Checked ? `
+                        <div class="text-xs font-semibold px-3 py-2 rounded-xl ${isOk ? 'bg-emerald-50 text-emerald-950 border border-emerald-200' : 'bg-rose-50 text-rose-950 border border-rose-200'}">
+                          ${isOk ? `✅ Dobrze (${sit.correct})!` : `❌ Poprawna odpowiedź: ${sit.correct}.`} ${sit.clue}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+
+                <div class="exam-card p-4 flex flex-col sm:flex-row gap-2 bg-[#fcfbf8]">
+                  <button type="button" onclick="state.lv3Checked = true; recalculateScore(); renderLesson(); showToast('Sprawdzono Część 3 czytania!');"
+                    class="flex-1 py-2.5 px-4 rounded-xl bg-sky-900 hover:bg-sky-950 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                    Sprawdź odpowiedzi (Część 3)
+                  </button>
+                  <button type="button" onclick="switchTab(3)"
+                    class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                    Dalej: Sprachbausteine (A–L) →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right 6 Cols: 6 Classified Ads A-F -->
+              <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${LV3_ADS.map(ad => {
+                  const usedBy = Object.entries(state.lv3Answers).find(([k, v]) => v === ad.code);
+                  return `
+                    <div class="exam-card p-3.5 flex flex-col justify-between gap-2 transition
+                      ${usedBy ? 'bg-slate-100 border-slate-300 opacity-80' : 'bg-white border-[#dcd8cc]'}">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                          <span class="font-black text-xs text-sky-900 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-md">
+                            Ogłoszenie ${ad.code}
+                          </span>
+                          ${usedBy ? `<span class="text-[10px] font-bold text-indigo-700">Sytuacja ${usedBy[0]}</span>` : ''}
+                        </div>
+                        <h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1">${ad.title}</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">${ad.body}</p>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 3: TEXT ELABORATION & SPRACHBAUSTEINE (CLASSIC A–L WORD BANK)
+      // -----------------------------------------------------------------------
+      else if (state.activeTab === 3) {
+        root.innerHTML = `
+          <div class="space-y-6">
+            <div class="exam-card p-5 sm:p-6">
+              <span class="bg-amber-100 text-amber-950 text-xs font-extrabold uppercase px-3 py-1 rounded-lg">
+                Opracowanie tekstu + Sprachbausteine (Klasyczny format TELC A–L • 11 min)
+              </span>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
+                Aktywacja słownictwa i uzupełnianie luk z listy A–L
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Uzupełnij luki (1–8) w liście, wybierając odpowiednią literę <strong>(A–L)</strong> ze wspólnego banku wyrazów poniżej (4 słowa w tabeli są zbędne).
+              </p>
+            </div>
+
+            <!-- Part A: Active Vocabulary Flashcards from Reading -->
+            <div class="exam-card p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif-editorial text-xl font-bold text-slate-900">
+                  1. Opracowanie tekstu: 6 kluczowych zwrotów do wypowiedzi ustnej
+                </h3>
+                <span class="text-xs text-slate-500">Zaznacz zwroty, których użyjesz na egzaminie ustnym</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${LV2_GLOSSARY.map((item, idx) => {
+                  const isSaved = !!state.vocabSaved[idx];
+                  return `
+                    <div class="p-4 rounded-2xl border transition flex flex-col justify-between gap-2.5
+                      ${isSaved ? 'bg-emerald-50/70 border-emerald-400' : 'bg-[#faf9f6] border-[#dcd8cc]'}">
+                      <div class="space-y-1">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="font-extrabold text-sm text-slate-900">${item.pl}</div>
+                          <button type="button" onclick="playPolish('voc_${idx}', '${item.pl}. ${item.ex.replace(/'/g, "\\'")}')"
+                            class="px-2 py-0.5 rounded bg-white border border-slate-300 text-xs cursor-pointer" title="Posłuchaj">
+                            ${state.playingId === 'voc_' + idx ? '⏹️' : '🔊'}
+                          </button>
+                        </div>
+                        ${state.showRu ? `<div class="text-xs font-semibold text-indigo-800">🇷🇺 ${item.ru}</div>` : ''}
+                        <p class="text-xs text-slate-600 italic pt-1">„${item.ex}”</p>
+                      </div>
+
+                      <button type="button" onclick="state.vocabSaved[${idx}] = !state.vocabSaved[${idx}]; renderLesson();"
+                        class="w-full py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition
+                        ${isSaved ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'}">
+                        ${isSaved ? '✓ W mojej ściągawce do mówienia' : '+ Dodaj do planu wypowiedzi'}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Part B: Sprachbausteine Cloze Test with Unified A-L Bank -->
+            <div class="exam-card p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e4da] pb-3">
+                <div>
+                  <span class="text-xs font-extrabold uppercase text-rose-800">Sprachbausteine • Lista A–L (8 pkt)</span>
+                  <h3 class="font-serif-editorial text-xl font-bold text-slate-900">
+                    2. Wybierz właściwą literę (A–L) dla każdej luki (1–8)
+                  </h3>
+                </div>
+                <button type="button" onclick="state.sbChecked = true; recalculateScore(); renderLesson(); showToast('Sprawdzono Sprachbausteine!');"
+                  class="px-4 py-2 rounded-xl bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold cursor-pointer">
+                  Sprawdź luki (1–8)
+                </button>
+              </div>
+
+              <!-- Email Letter with A-L Dropdowns -->
+              <div class="bg-[#fcfbf8] border border-[#dcd8cc] rounded-2xl p-5 sm:p-6 text-sm sm:text-base text-slate-800 leading-loose">
+                <p class="font-bold text-slate-900 mb-2">
+                  Szanowna ${renderSbSelect('g1', 1)},
+                </p>
+                <p class="mb-3">
+                  piszę do Pani w sprawie naszego wspólnego wyjazdu weekendowego. Przeczytałam dzisiaj ciekawy artykuł o „slow travel” i znalazłam mały, drewniany domek na Mazurach, ${renderSbSelect('g2', 2)} jest położony tuż przy lesie. Wybrałam to miejsce, ${renderSbSelect('g3', 3)} wszyscy jesteśmy już bardzo zmęczeni hałasem w mieście i napiętym planem w pracy.
+                </p>
+                <p class="mb-3">
+                  Proponuję, żebyśmy pojechali tam ${renderSbSelect('g4', 4)} w piątek po południu — dzięki temu unikniemy korków, a nasz odpoczynek będzie o wiele ${renderSbSelect('g5', 5)} niż w dużym kurorcie. W sobotę rano razem ${renderSbSelect('g6', 6)} świeże warzywa i owoce na lokalnym targu, a po południu będziemy ${renderSbSelect('g7', 7)} okolicę pieszo i robić zdjęcia.
+                </p>
+                <p>
+                  Jestem pewna, że w niedzielę wieczorem ${renderSbSelect('g8', 8)} do domu z nową energią! Proszę dać znać, czy ten plan Pani odpowiada.
+                </p>
+                <p class="mt-3 font-semibold text-slate-900">
+                  Serdecznie pozdrawiam,<br/>Ania
+                </p>
+              </div>
+
+              <!-- Classic TELC Unified A-L Word Bank Grid -->
+              <div class="bg-slate-50 border border-[#dcd8cc] rounded-2xl p-4">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">
+                  Bank wyrazów do wyboru (A–L) — 4 słowa zbędne:
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                  ${SB_WORD_BANK.map(item => {
+                    const isUsed = Object.values(state.sbAnswers).includes(item.code);
+                    return `
+                      <div class="px-3 py-2 rounded-xl border text-xs flex items-center gap-2 transition
+                        ${isUsed ? 'bg-slate-200/70 border-slate-300 text-slate-500 line-through' : 'bg-white border-[#dcd8cc] text-slate-900 font-semibold'}">
+                        <span class="font-black text-rose-800 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded no-underline">
+                          ${item.code}
+                        </span>
+                        <span>${item.word}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              ${state.sbChecked ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
+                  ${SB_GAPS.map((g, idx) => {
+                    const userCode = state.sbAnswers[g.id];
+                    const ok = userCode === g.correctCode;
+                    return `
+                      <div class="p-2.5 rounded-xl border text-xs ${ok ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'}">
+                        <div class="font-extrabold">
+                          Luka ${idx + 1}: ${ok ? `✓ ${g.correctCode} (${g.correctWord})` : `✗ ${userCode || 'brak'} → ${g.correctCode} (${g.correctWord})`}
+                        </div>
+                        <div class="text-[11px] opacity-85 mt-0.5">${g.note}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex justify-between items-center">
+              <button type="button" onclick="switchTab(2)" class="text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer">
+                ← Wróć do Czytania Cz. 3
+              </button>
+              <button type="button" onclick="switchTab(4)"
+                class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                Dalej: Symulacja Egzaminu Ustnego (3 części) →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 4: MÜNDLICHER AUSDRUCK (FULL 3-PART ORAL EXAM SIMULATION • 17 MIN)
+      // -----------------------------------------------------------------------
+      else if (state.activeTab === 4) {
+        const pNum = state.oralPart;
+        const part = ORAL_PARTS[pNum];
+        const savedVocabList = LV2_GLOSSARY.filter((_, idx) => state.vocabSaved[idx]);
+
+        root.innerHTML = `
+          <div class="space-y-5">
+            <!-- Top Oral Exam Control Bar -->
+            <div class="exam-card p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div>
+                  <span class="bg-emerald-100 text-emerald-950 text-xs font-extrabold uppercase px-3 py-1 rounded-lg">
+                    Mündlicher Ausdruck • Egzamin ustny TELC B1 (30 pkt)
+                  </span>
+                  <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">
+                    Symulacja egzaminu ustnego (Część 1, 2 i 3)
+                  </h2>
+                </div>
+
+                <!-- 3-Minute Preparation Timer (Authentic TELC rule) -->
+                <div class="bg-[#f6f4ef] border border-[#dcd8cc] rounded-2xl px-3.5 py-2 flex items-center gap-2.5">
+                  <div>
+                    <div class="text-[10px] font-extrabold uppercase text-slate-500">Czas na notatki (TELC)</div>
+                    <div id="oral-prep-clock" class="font-mono font-extrabold text-base text-slate-900">${formatTime(state.oralPrepSeconds)}</div>
+                  </div>
+                  <button type="button" onclick="toggleOralPrepTimer()"
+                    class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                    ${state.oralPrepRunning ? 'Pauza' : 'Start 3 min'}
+                  </button>
+                  <button type="button" onclick="resetOralPrepTimer()"
+                    class="px-2 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold cursor-pointer">
+                    ↺
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3 Part Selector Buttons -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                <button type="button" onclick="state.oralPart = 1; renderLesson();"
+                  class="p-3 rounded-xl border text-left transition cursor-pointer
+                  ${pNum === 1 ? 'bg-slate-900 text-white border-slate-900' : 'bg-[#faf9f6] text-slate-800 border-[#dcd8cc] hover:border-slate-900'}">
+                  <div class="text-[11px] font-bold uppercase ${pNum === 1 ? 'text-emerald-300' : 'text-slate-400'}">Część 1 • ok. 3 min</div>
+                  <div class="text-xs sm:text-sm font-extrabold">Kontakt i poznanie się</div>
+                </button>
+
+                <button type="button" onclick="state.oralPart = 2; renderLesson();"
+                  class="p-3 rounded-xl border text-left transition cursor-pointer
+                  ${pNum === 2 ? 'bg-slate-900 text-white border-slate-900' : 'bg-[#faf9f6] text-slate-800 border-[#dcd8cc] hover:border-slate-900'}">
+                  <div class="text-[11px] font-bold uppercase ${pNum === 2 ? 'text-emerald-300' : 'text-slate-400'}">Część 2 • ok. 6 min</div>
+                  <div class="text-xs sm:text-sm font-extrabold">Dyskusja o artykule</div>
+                </button>
+
+                <button type="button" onclick="state.oralPart = 3; renderLesson();"
+                  class="p-3 rounded-xl border text-left transition cursor-pointer
+                  ${pNum === 3 ? 'bg-slate-900 text-white border-slate-900' : 'bg-[#faf9f6] text-slate-800 border-[#dcd8cc] hover:border-slate-900'}">
+                  <div class="text-[11px] font-bold uppercase ${pNum === 3 ? 'text-emerald-300' : 'text-slate-400'}">Część 3 • ok. 6 min</div>
+                  <div class="text-xs sm:text-sm font-extrabold">Wspólne planowanie</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Oral Part Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Left 7 Cols: Exam Prompt Card (Karta egzaminacyjna) -->
+              <div class="lg:col-span-7 exam-card p-5 sm:p-6 space-y-4 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e4da] pb-3">
+                  <span class="text-xs font-extrabold uppercase text-rose-800">${part.badge}</span>
+                  <button type="button" onclick="playPolish('oral_task_${pNum}', '${part.taskPl.replace(/'/g, "\\'")}')"
+                    class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold cursor-pointer">
+                    ${state.playingId === 'oral_task_' + pNum ? '⏹️ Stop' : '🔊 Posłuchaj polecenia'}
+                  </button>
+                </div>
+
+                <h3 class="font-serif-editorial text-xl sm:text-2xl font-bold text-slate-900">
+                  ${part.title}
+                </h3>
+
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed bg-[#f8f6f1] p-4 rounded-xl border border-[#e3dfd4]">
+                  ${part.taskPl}
+                </p>
+                ${state.showRu ? `<p class="text-xs text-slate-500">🇷🇺 ${part.taskRu}</p>` : ''}
+
+                ${pNum === 2 ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs space-y-1">
+                      <div class="font-extrabold text-amber-950">${part.opinionA.who}</div>
+                      <p class="text-slate-800 italic leading-relaxed">${part.opinionA.quote}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs space-y-1">
+                      <div class="font-extrabold text-emerald-950">${part.opinionB.who}</div>
+                      <p class="text-slate-800 italic leading-relaxed">${part.opinionB.quote}</p>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- Key Speaking Points -->
+                <div class="space-y-2">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                    📌 Punkty do omówienia w rozmowie:
+                  </div>
+                  <ul class="space-y-1.5 text-xs sm:text-sm text-slate-800">
+                    ${part.prompts.map(pr => `
+                      <li class="flex items-start gap-2 bg-[#faf9f6] px-3 py-2 rounded-lg border border-[#e8e4da]">
+                        <span class="text-rose-800 font-bold">•</span>
+                        <span>${pr}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <!-- Student Prep Notes Scratchpad -->
+                <div class="space-y-1.5 pt-2">
+                  <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                    ✏️ Twoje krótkie notatki (hasła, nie całe zdania!):
+                  </label>
+                  <textarea rows="3"
+                    placeholder="Wpisz 4–5 słów kluczy, np. Mazury, pociągiem, lokalny targ, spokojniejszy..."
+                    oninput="state.oralNotes['part${pNum}'] = this.value"
+                    class="w-full p-3 rounded-xl bg-[#faf9f6] border border-[#dcd8cc] text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:border-slate-900">${state.oralNotes['part' + pNum]}</textarea>
+                </div>
+              </div>
+
+              <!-- Right 5 Cols: Speaking Bank, Saved Vocab & Tutor Assessment -->
+              <aside class="lg:col-span-5 space-y-4">
+                <!-- Ready Phrases Bank -->
+                <div class="exam-card p-4 sm:p-5 space-y-3 bg-[#fcfbf8]">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">
+                    💬 Bank zwrotów egzaminacyjnych (Redemittel)
+                  </div>
+                  <div class="space-y-2">
+                    ${part.starters.map((st, sIdx) => `
+                      <div class="p-2.5 rounded-xl bg-white border border-[#dcd8cc] text-xs text-slate-800 flex items-start justify-between gap-2">
+                        <span class="italic leading-snug">„${st}”</span>
+                        <button type="button" onclick="playPolish('st_${pNum}_${sIdx}', '${st.replace(/'/g, "\\'")}')"
+                          class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] shrink-0 cursor-pointer">
+                          ${state.playingId === `st_${pNum}_${sIdx}` ? '⏹️' : '🔊'}
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  ${savedVocabList.length > 0 ? `
+                    <div class="pt-2 border-t border-[#e8e4da]">
+                      <div class="text-[11px] font-bold text-emerald-900 mb-1.5">Wybrane słownictwo z artykułu:</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${savedVocabList.map(v => `
+                          <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-950 text-[11px] font-bold">${v.pl}</span>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Tutor / Self-Assessment Checklist -->
+                <div class="exam-card p-4 sm:p-5 space-y-3 bg-white">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                    ✅ Kryteria oceny TELC (Część ${pNum})
+                  </div>
+
+                  <div class="space-y-2">
+                    ${part.checks.map((chk, cIdx) => {
+                      const key = `p${pNum}_c${cIdx}`;
+                      const checked = !!state.oralChecklist[key];
+                      return `
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-[#e5e2d9] bg-[#faf9f6] text-xs cursor-pointer hover:bg-slate-100">
+                          <input type="checkbox" ${checked ? 'checked' : ''}
+                            onchange="state.oralChecklist['${key}'] = this.checked; renderLesson();"
+                            class="mt-0.5 w-4 h-4 accent-emerald-700" />
+                          <span class="font-medium text-slate-800">${chk}</span>
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <button type="button" onclick="awardOralPart(${pNum})"
+                    class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm cursor-pointer transition
+                    ${state.oralPointsAwarded['part' + pNum]
+                      ? 'bg-emerald-700 text-white'
+                      : 'bg-amber-400 hover:bg-amber-300 text-slate-950'}">
+                    ${state.oralPointsAwarded['part' + pNum]
+                      ? `✓ Zaliczono Część ${pNum} (+10 pkt)`
+                      : `⭐ Zalicz Część ${pNum} egzaminu ustnego (+10 pkt)`}
+                  </button>
+                </div>
+              </aside>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <button type="button" onclick="switchTab(2)" class="text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer">
+                ← Wróć do Sprachbausteine
+              </button>
+              <button type="button" onclick="switchTab(4)"
+                class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                Zakończ i zobacz podsumowanie →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 4: FINAL EXAM SCORE REPORT & HOMEWORK
+      // -----------------------------------------------------------------------
+      else if (state.activeTab === 4) {
+        const total = recalculateScore();
+        const pct = Math.round((total / 58) * 100);
+        const passed = pct >= 60;
+
+        root.innerHTML = `
+          <div class="space-y-6">
+            <div class="exam-card p-6 sm:p-8 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e8e4da] pb-5">
+                <div>
+                  <span class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase ${passed ? 'bg-emerald-100 text-emerald-950' : 'bg-amber-100 text-amber-950'}">
+                    ${passed ? '🎉 Wynik pozytywny (Poziom TELC B1 zaliczony!)' : '📚 Dobry trening — powtórz zaznaczone punkty'}
+                  </span>
+                  <h2 class="font-serif-editorial text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
+                    Podsumowanie symulacji egzaminacyjnej
+                  </h2>
+                </div>
+
+                <div class="px-5 py-3 rounded-2xl bg-slate-900 text-white text-right">
+                  <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Twój wynik łączny</div>
+                  <div class="text-2xl sm:text-3xl font-black text-amber-300">${total} / 58 pkt (${pct}%)</div>
+                </div>
+              </div>
+
+              <!-- Breakdown Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5">
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Czytanie • Część 1</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${LV1_TEXTS.filter(t => state.lv1Answers[t.num] === t.correct).length * 2} / 10 pkt
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Czytanie • Część 2</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${LV2_QUESTIONS.filter(q => state.lv2Answers[q.id] === q.correct).length * 2} / 10 pkt
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Sprachbausteine</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${SB_GAPS.filter(g => state.sbAnswers[g.id] === g.correct).length} / 8 pkt
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Egzamin ustny (3 cz.)</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${(state.oralPointsAwarded.part1 ? 10 : 0) + (state.oralPointsAwarded.part2 ? 10 : 0) + (state.oralPointsAwarded.part3 ? 10 : 0)} / 30 pkt
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Homework Assignment (Writing TELC B1 format) -->
+            <div class="exam-card p-6 space-y-4 bg-[#fcfbf8]">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-extrabold uppercase text-indigo-800">Zadanie domowe • Schriftlicher Ausdruck (TELC B1)</span>
+                  <h3 class="font-serif-editorial text-xl sm:text-2xl font-bold text-slate-900">
+                    Napisz wiadomość e-mail do znajomego (ok. 100–120 słów)
+                  </h3>
+                </div>
+                <button type="button" onclick="copyHomeworkPrompt()"
+                  class="px-4 py-2 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white text-xs font-bold cursor-pointer">
+                  📋 Kopiuj polecenie zadania domowego
+                </button>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Wróciłeś/aś właśnie z weekendowego wyjazdu w stylu „slow travel”. Napisz wiadomość do kolegi lub koleżanki z Polski i uwzględnij wszystkie 4 punkty:
+              </p>
+
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800">
+                <li class="p-3 rounded-xl bg-white border border-[#dcd8cc]">1. Gdzie byłeś/aś i dlaczego wybrałeś/aś to miejsce?</li>
+                <li class="p-3 rounded-xl bg-white border border-[#dcd8cc]">2. Jak spędziłeś/aś czas na miejscu (proces i konkretne rezultaty)?</li>
+                <li class="p-3 rounded-xl bg-white border border-[#dcd8cc]">3. Co najbardziej Ci się podobało w takim spokojnym odpoczynku?</li>
+                <li class="p-3 rounded-xl bg-white border border-[#dcd8cc]">4. Zaproponuj wspólny wyjazd w przyszłym miesiącu!</li>
+              </ul>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <button type="button" onclick="switchTab(3)" class="text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer">
+                ← Wróć do Sprachbausteine
+              </button>
+              <button type="button" onclick="switchTab(5)"
+                class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                Zakończ i zobacz podsumowanie →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 5: FINAL EXAM SCORE REPORT & HOMEWORK (5 MIN)
+      // -----------------------------------------------------------------------
+      else if (state.activeTab === 5) {
+        const total = recalculateScore();
+        const pct = Math.round((total / 68) * 100);
+        const passed = pct >= 60;
+
+        root.innerHTML = `
+          <div class="space-y-6">
+            <div class="exam-card p-6 sm:p-8 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e8e4da] pb-5">
+                <div>
+                  <span class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase ${passed ? 'bg-emerald-100 text-emerald-950' : 'bg-amber-100 text-amber-950'}">
+                    ${passed ? '🎉 Wynik pozytywny (Poziom TELC B1 zaliczony!)' : '📚 Dobry trening — powtórz zaznaczone punkty'}
+                  </span>
+                  <h2 class="font-serif-editorial text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
+                    Podsumowanie symulacji egzaminacyjnej (60 min)
+                  </h2>
+                </div>
+
+                <div class="px-5 py-3 rounded-2xl bg-slate-900 text-white text-right">
+                  <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Twój wynik łączny</div>
+                  <div class="text-2xl sm:text-3xl font-black text-amber-300">${total} / 68 pkt (${pct}%)</div>
+                </div>
+              </div>
+
+              <!-- Breakdown Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-5">
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Czytanie • Cz. 1 (A–J)</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${LV1_TEXTS.filter(t => state.lv1Answers[t.num] === t.correct).length * 2} / 10 pkt
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Czytanie • Cz. 2</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${LV2_QUESTIONS.filter(q => state.lv2Answers[q.id] === q.correct).length * 2} / 10 pkt
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Czytanie • Cz. 3</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${LV3_SITUATIONS.filter(s => state.lv3Answers[s.num] === s.correct).length * 2} / 10 pkt
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Sprachbausteine</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${SB_GAPS.filter(g => state.sbAnswers[g.id] === g.correctCode).length} / 8 pkt
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#dcd8cc]">
+                  <div class="text-xs font-bold text-slate-500">Egzamin ustny (3 cz.)</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-1">
+                    ${(state.oralPointsAwarded.part1 ? 10 : 0) + (state.oralPointsAwarded.part2 ? 10 : 0) + (state.oralPointsAwarded.part3 ? 10 : 0)} / 30 pkt
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Homework Assignment (Writing TELC B1 format) -->
+            <div class="exam-card p-6 space-y-4 bg-[#fcfbf8]">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-extrabold uppercase text-indigo-800">Zadanie domowe • Schriftlicher Ausdruck (TELC B1)</span>
+                  <h3 class="font-serif-editorial text-xl sm:text-2xl font-bold text-slate-900">
+                    Napisz wiadomość e-mail do znajomego (ok. 100–120 słów)
+                  </h3>
+                </div>
+                <button type="button" onclick="copyHomeworkPrompt()"
+                  class="px-4 py-2 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white text-xs font-bold cursor-pointer">
+                  📋 Kopiuj polecenie zadania domowego
+                </button>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Wróciłeś/aś właśnie z weekendowego wyjazdu w stylu „slow travel”. Napisz wiadomość do kolegi lub koleżanki z Polski i uwzględnij wszystkie 4 punkty:
+              </p>
+
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800">
+                <li class="p-3 rounded-xl bg-white border border-[#dcd8cc]">1. Gdzie byłeś/aś i dlaczego wybrałeś/aś to miejsce?</li>
+                <li class="p-3 rounded-xl bg-white border border-[#dcd8cc]">2. Jak spędziłeś/aś czas na miejscu (proces i konkretne rezultaty)?</li>
+                <li class="p-3 rounded-xl bg-white border border-[#dcd8cc]">3. Co najbardziej Ci się podobało w takim spokojnym odpoczynku?</li>
+                <li class="p-3 rounded-xl bg-white border border-[#dcd8cc]">4. Zaproponuj wspólny wyjazd w przyszłym miesiącu!</li>
+              </ul>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <button type="button" onclick="switchTab(4)" class="text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer">
+                ← Wróć do Egzaminu ustnego
+              </button>
+              <button type="button" onclick="switchTab(0)"
+                class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                🔄 Zacznij symulację od początku
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderSbSelect(gapId, num) {
+      const gap = SB_GAPS.find(g => g.id === gapId);
+      const val = state.sbAnswers[gapId] || '';
+      let style = 'border-slate-900 bg-amber-50 text-slate-900';
+      if (state.sbChecked) {
+        style = val === gap.correctCode
+          ? 'border-emerald-700 bg-emerald-100 text-emerald-950'
+          : 'border-rose-700 bg-rose-100 text-rose-950';
+      }
+      return `
+        <select onchange="state.sbAnswers['${gapId}'] = this.value; recalculateScore(); renderLesson();"
+          class="mx-1 px-2.5 py-0.5 rounded-lg border-2 font-extrabold text-xs sm:text-sm cursor-pointer ${style}">
+          <option value="">[ ${num} ]</option>
+          ${SB_WORD_BANK.map(item => `<option value="${item.code}" ${val === item.code ? 'selected' : ''}>${item.code} (${item.word})</option>`).join('')}
+        </select>
+      `;
+    }
+
+    function awardOralPart(partNum) {
+      state.oralPointsAwarded['part' + partNum] = !state.oralPointsAwarded['part' + partNum];
+      recalculateScore();
+      renderLesson();
+      if (state.oralPointsAwarded['part' + partNum]) {
+        showToast(`Brawo! Zaliczono Część ${partNum} egzaminu ustnego (+10 pkt).`);
+      }
+    }
+
+    function copyHomeworkPrompt() {
+      const text = [
+        'Zadanie domowe B1 (Format TELC) — Wiadomość e-mail (100–120 słów):',
+        'Wróciłeś/aś z weekendowego wyjazdu w stylu „slow travel”. Napisz wiadomość do znajomego z Polski:',
+        '1. Gdzie byłeś/aś i dlaczego wybrałeś/aś to miejsce?',
+        '2. Jak spędziłeś/aś czas na miejscu?',
+        '3. Co najbardziej Ci się podobało w spokojnym odpoczynku?',
+        '4. Zaproponuj wspólny wyjazd w przyszłym miesiącu.'
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Skopiowano treść zadania domowego!');
+      } catch (e) {
+        showToast('Nie udało się skopiować automatycznie.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      recalculateScore();
+      renderTabs();
+      renderLesson();
+    });
+  </script>
+</body>
+</html>
