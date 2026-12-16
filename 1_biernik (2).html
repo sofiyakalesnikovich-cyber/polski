@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Урок 1 · Ритм дня и привычки • Польский для Алины</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4efe6;
+      --bg-card: #fffdf9;
+      --bg-soft: #f7f3ea;
+      --ink-main: #18222f;
+      --ink-muted: #526071;
+      --border-main: #18222f;
+      --shadow-main: 4px 4px 0px #18222f;
+    }
+
+    html.dark {
+      --bg-page: #0f141a;
+      --bg-card: #161e27;
+      --bg-soft: #1d2733;
+      --ink-main: #f0f4f8;
+      --ink-muted: #9fb3c8;
+      --border-main: #334e68;
+      --shadow-main: 4px 4px 0px #090d11;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .lesson-card {
+      background-color: var(--bg-card);
+      color: var(--ink-main);
+      border: 2px solid var(--border-main);
+      border-radius: 18px;
+      box-shadow: var(--shadow-main);
+    }
+
+    .soft-box {
+      background-color: var(--bg-soft);
+      color: var(--ink-main);
+      border: 1px solid rgba(128, 128, 128, 0.24);
+      border-radius: 14px;
+    }
+
+    .muted-text {
+      color: var(--ink-muted);
+    }
+
+    .stage-pill.is-active {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & 60-MIN LESSON TIMER -->
+  <header class="sticky top-0 z-40 border-b-2 border-[var(--border-main)] bg-[var(--bg-card)]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-blue-700 text-white text-xs font-black uppercase tracking-wide">
+          УРОК 1 • 60 МИН
+        </span>
+        <div>
+          <h1 class="font-display font-bold text-lg sm:text-xl leading-tight">
+            Урок 1 · Ритм дня и привычки
+          </h1>
+          <p class="text-xs muted-text">
+            Логика Biernika без таблиц • Чистка речи (oglądać, pomysł, dzwonić) • Рассказ о дне и выходных
+          </p>
+        </div>
+      </div>
+
+      <!-- TIMER + MODE & THEME CONTROLS -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-400 text-xs font-extrabold">
+          <span>⏱️</span>
+          <span id="timer-display">10:00</span>
+          <button type="button" onclick="toggleTimer()" id="btn-timer-toggle"
+            class="px-2 py-0.5 rounded-md bg-amber-900 text-white text-[11px] font-bold cursor-pointer">
+            Старт
+          </button>
+          <button type="button" onclick="resetStageTimer()"
+            class="px-1.5 py-0.5 rounded-md bg-white text-amber-950 border border-amber-300 text-[11px] font-bold cursor-pointer"
+            title="Сбросить таймер текущего этапа">
+            ↺
+          </button>
+        </div>
+
+        <button type="button" onclick="cyclePracticeMode()"
+          class="px-3 py-1.5 rounded-xl soft-box text-xs font-extrabold cursor-pointer">
+          🎓 <span id="mode-label">Для Алины</span>
+        </button>
+
+        <button type="button" onclick="toggleTheme()"
+          class="px-3 py-1.5 rounded-xl soft-box text-xs font-extrabold cursor-pointer">
+          <span id="theme-label">🌙 Тёмная</span>
+        </button>
+
+        <button type="button" onclick="resetAllLesson()"
+          class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold cursor-pointer">
+          🔄 Сброс
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 STAGES OF THE 60-MINUTE LESSON + OVERALL PROGRESS BAR -->
+    <nav aria-label="4 этапа урока на 60 минут" class="max-w-6xl mx-auto px-4 pb-3 space-y-2">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2" id="stage-nav"></div>
+      <div class="w-full h-2 rounded-full bg-slate-300/50 dark:bg-slate-700/60 overflow-hidden">
+        <div id="stage-progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 25%;"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="lesson-root" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6"></main>
+
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl border-2 border-amber-400 shadow-xl"></div>
+
+  <script>
+    const STORAGE_KEY = 'alina_polski_lekcja_1_v2';
+
+    const STAGES = [
+      {
+        id: 'warmup',
+        num: '10\'',
+        shortTitle: 'Rozgrzewka i rytm dnia',
+        title: 'Rozgrzewka i rytm dnia',
+        minutes: 10,
+        goal: 'Настраиваемся на польский ритм утра и вечера, ловим вопросы «кого? что?» (kogo? co?) и «куда?» (dokąd?).'
+      },
+      {
+        id: 'biernik',
+        num: '20\'',
+        shortTitle: 'Logika Biernika w akcji',
+        title: 'Logika Biernika w akcji',
+        minutes: 20,
+        goal: 'Видим живую закономерность: как меняется слово, когда становится объектом действия или точкой движения.'
+      },
+      {
+        id: 'cleanup',
+        num: '15\'',
+        shortTitle: 'Czysty polski: minus 3 pułapki',
+        title: 'Czysty polski: minus 3 pułapki',
+        minutes: 15,
+        goal: 'Убираем три частые бытовые ловушки: oglądać, pomysł и dzwonić — с живыми примерами и озвучкой.'
+      },
+      {
+        id: 'speaking',
+        num: '15\'',
+        shortTitle: 'Mówię o swoim dniu i weekendzie',
+        title: 'Mówię o swoim dniu i weekendzie',
+        minutes: 15,
+        goal: 'Собираем свой рассказ о дне и выходных из готовых и собственных фрагментов с проверкой элементов.'
+      }
+    ];
+
+    const ROLE_DETECTOR_CASES = [
+      {
+        id: 'r1',
+        sentence: 'Rano piję dobrą kawę i czytam nową książkę.',
+        ru: 'Утром я пью хороший кофе и читаю новую книгу.',
+        role: 'kogo? co? (объект действия)',
+        rule: 'Женский род на -a меняет окончание на -ę: kawa → kawę, książka → książkę (и прилагательное согласуется: dobrą kawę, nową książkę).'
+      },
+      {
+        id: 'r2',
+        sentence: 'Wieczorem oglądam serial i sprzątam mieszkanie.',
+        ru: 'Вечером я смотрю сериал и убираю квартиру.',
+        role: 'kogo? co? (объект действия)',
+        rule: 'Мужской род неживой (serial) и средний род (mieszkanie, okno) в Biernik выглядят так же, как в начальной форме — без сдвига окончания.'
+      },
+      {
+        id: 'r3',
+        sentence: 'Głaszczę naszego kota i wyprowadzam psa na spacer.',
+        ru: 'Я глажу нашего кота и вывожу пса на прогулку.',
+        role: 'kogo? co? (живой объект м.р.)',
+        rule: 'Одушевлённый мужской род (kot, pies) в Biernik берёт форму как в Dopełniacz: kota, psa (а «na spacer» — куда/зачем идти).'
+      },
+      {
+        id: 'r4',
+        sentence: 'Po pracy idę na siłownię albo szybko wracam do domu.',
+        ru: 'После работы я иду в зал или быстро возвращаюсь домой.',
+        role: 'dokąd? (направление движения)',
+        rule: '«Na siłownię» — куда идти на занятие (na + Biernik ж.р.). «Do domu / do sklepu» — движение к месту/внутрь (do + Dopełniacz).'
+      }
+    ];
+
+    const PATTERN_CARDS = [
+      {
+        id: 'p_fem',
+        badge: 'Женский род (-a → -ę)',
+        title: 'Поворот на -ę в бытовом действии',
+        pairs: [
+          { from: 'kawa', to: 'piję tę nową kawę', ru: 'пью этот новый кофе' },
+          { from: 'książka', to: 'czytam ciekawą książkę', ru: 'читаю интересную книгу' },
+          { from: 'siłownia', to: 'idę na siłownię', ru: 'иду в зал' }
+        ],
+        note: 'Закономерность: если слово женского рода заканчивается на -a, в Biernik оно чаще всего получает -ę (siłownia → siłownię).'
+      },
+      {
+        id: 'p_neut',
+        badge: 'Средний род (-o / -e / -um → без сдвига)',
+        title: 'Форма не меняется — меньше работы',
+        pairs: [
+          { from: 'mieszkanie', to: 'sprzątam nowe mieszkanie', ru: 'убираю новую квартиру' },
+          { from: 'okno', to: 'otwieram okno rano', ru: 'открываю окно утром' },
+          { from: 'piwo / wino', to: 'biorę zimne piwo', ru: 'беру холодное пиво' }
+        ],
+        note: 'Закономерность: средний род (-o, -e, -um) в Biernik совпадает с начальной формой — не нужно придумывать новое окончание.'
+      },
+      {
+        id: 'p_masc',
+        badge: 'Мужской род (неживое vs живое)',
+        title: 'Предмет остаётся, живое берёт форму Dopełniacza',
+        pairs: [
+          { from: 'telefon / serial', to: 'sprawdzam telefon / oglądam serial', ru: 'проверяю телефон / смотрю сериал' },
+          { from: 'kot', to: 'głaszczę kota', ru: 'глажу кота' },
+          { from: 'pies', to: 'wyprowadzam psa', ru: 'вывожу пса' }
+        ],
+        note: 'Закономерность: неживые вещи (telefon, serial) остаются как есть; одушевлённые существа мужского рода (kot, pies) выглядят как в Dopełniacz.'
+      }
+    ];
+
+    const GENDER_DETECTOR_PAIRS = [
+      {
+        id: 'gd1',
+        pairLabel: 'nowa książka',
+        adjBase: 'nowy / nowa / nowe',
+        nounBase: 'książka',
+        ru: 'новая книга (бытовой вечерний ритуал)',
+        gender: 'żeński',
+        genderTitle: 'Rodzaj żeński (ten → ta, dobry → dobra)',
+        patternHint: 'Окончание -a у существительного и -a у прилагательного в начальной форме — классический женский род.',
+        biernikExample: 'Czytam nową książkę przed snem.',
+        biernikRu: 'Читаю новую книгу перед сном.',
+        biernikRule: 'В Biernik «nowa książka» переходит в «nową książkę»: прилагательное получает -ą, а существительное -ę.'
+      },
+      {
+        id: 'gd2',
+        pairLabel: 'ciekawy serial',
+        adjBase: 'ciekawy / ciekawa / ciekawe',
+        nounBase: 'serial',
+        ru: 'интересный сериал (вечерний отдых)',
+        gender: 'męski',
+        genderTitle: 'Rodzaj męski (ten, dobry — nieżywotny)',
+        patternHint: 'Существительное заканчивается на согласную и не называет живое существо → мужской род (ten ciekawy serial).',
+        biernikExample: 'Wieczorem oglądam ciekawy serial.',
+        biernikRu: 'Вечером я смотрю интересный сериал.',
+        biernikRule: 'Для неживого мужского рода («serial») форма в Biernik совпадает с начальной: «oglądam ciekawy serial».'
+      },
+      {
+        id: 'gd3',
+        pairLabel: 'mały kot',
+        adjBase: 'mały / mała / małe',
+        nounBase: 'kot',
+        ru: 'маленький кот (домашний питомец)',
+        gender: 'męski',
+        genderTitle: 'Rodzaj męski (ten, dobry — żywotny)',
+        patternHint: 'Существительное «kot» заканчивается на согласную и обозначает живое существо → мужской род одушевлённый.',
+        biernikExample: 'Rano głaszczę małego kota.',
+        biernikRu: 'Утром я глажу маленького кота.',
+        biernikRule: 'У живого мужского рода в Biernik появляется окончание -a и у прилагательного (-ego), и у существительного (-a): «małego kota».'
+      },
+      {
+        id: 'gd4',
+        pairLabel: 'czyste mieszkanie',
+        adjBase: 'czysty / czysta / czyste',
+        nounBase: 'mieszkanie',
+        ru: 'чистая квартира (уборка и порядок)',
+        gender: 'nijaki',
+        genderTitle: 'Rodzaj nijaki (to, dobre)',
+        patternHint: 'Окончание -e у существительного и -e у прилагательного указывает на средний род (to czyste mieszkanie).',
+        biernikExample: 'W sobotę sprzątam czyste mieszkanie i wietrzę pokój.',
+        biernikRu: 'В субботу я убираю чистую квартиру и проветриваю комнату.',
+        biernikRule: 'Средний род в Biernik не меняет форму: «sprzątam czyste mieszkanie» звучит так же, как в именительном падеже.'
+      },
+      {
+        id: 'gd5',
+        pairLabel: 'dobry dentysta',
+        adjBase: 'dobry / dobra / dobre',
+        nounBase: 'dentysta',
+        ru: 'хороший стоматолог (исключение на -a / -ista)',
+        gender: 'męski',
+        genderTitle: 'Rodzaj męski (wyjątek: końcówka -a / -ista, ale to mężczyzna)',
+        patternHint: 'Ловушка по окончанию: «dentysta» кончается на -a, но обозначает мужчину (ten dobry dentysta, jak kierowca czy turysta).',
+        biernikExample: 'Zapisuję się na wizytę do dobrego dentysty / widzę dobrego dentystę.',
+        biernikRu: 'Записываюсь на визит / вижу хорошего стоматолога.',
+        biernikRule: 'Поскольку «dentysta» — одушевлённый мужской род, в Biernik он ведёт себя как живой мужской род: «dobrego dentystę».'
+      },
+      {
+        id: 'gd6',
+        pairLabel: 'nocna podróż',
+        adjBase: 'nocny / nocna / nocne',
+        nounBase: 'podróż',
+        ru: 'ночная поездка (исключение ж.р. на мягкую согласную)',
+        gender: 'żeński',
+        genderTitle: 'Rodzaj żeński (wyjątek: kończy się na spółgłoskę, ale to „ta podróż”)',
+        patternHint: 'Ловушка без -a на конце: «podróż» заканчивается на согласную, но по-польски это «ta nocna podróż» (женский род).',
+        biernikExample: 'Planuję spokojną nocną podróż pociągiem.',
+        biernikRu: 'Планирую спокойную ночную поездку на поезде.',
+        biernikRule: 'В Biernik у этой связки женского рода прилагательные получают -ą («spokojną nocną»), а «podróż» остаётся «podróż».'
+      },
+      {
+        id: 'gd7',
+        pairLabel: 'nowe muzeum',
+        adjBase: 'nowy / nowa / nowe',
+        nounBase: 'muzeum',
+        ru: 'новый музей (исключение ср.р. на -um)',
+        gender: 'nijaki',
+        genderTitle: 'Rodzaj nijaki (wyjątek: nieodmienne -um, ale to „to muzeum”)',
+        patternHint: 'Слово «muzeum» оканчивается на -um — это средний род («to nowe muzeum»), который не склоняется по падежам.',
+        biernikExample: 'W niedzielę zwiedzam nowe muzeum w centrum.',
+        biernikRu: 'В воскресенье я осматриваю новый музей в центре.',
+        biernikRule: 'Формы на -um неизменны, а прилагательное стоит в форме Biernik неживого среднего рода: «zwiedzam nowe muzeum».'
+      }
+    ];
+
+    const DRILL_ITEMS = [
+      {
+        id: 'd1',
+        tag: 'Biernik • Женский род',
+        prompt: 'Rano piję _______ i czytam krótką notatkę.',
+        ru: 'Утром я пью кофе и читаю короткую заметку. (kawa → ?)',
+        options: ['kawę', 'kawa', 'kawy'],
+        answer: 'kawę',
+        reason: 'Слово kawa (ж.р.) в роли объекта «что пью?» получает окончание -ę → kawę.'
+      },
+      {
+        id: 'd2',
+        tag: 'Biernik • Мужской неживой',
+        prompt: 'Wieczorem włączam _______ i odpoczywam po pracy.',
+        ru: 'Вечером я включаю сериал и отдыхаю после работы. (serial → ?)',
+        options: ['serial', 'seriala', 'serialowi'],
+        answer: 'serial',
+        reason: 'Serial — мужской род неживой: в Biernik форма совпадает с начальной (oglądam / włączam serial).'
+      },
+      {
+        id: 'd3',
+        tag: 'Biernik • Мужской живой',
+        prompt: 'Przed wyjściem z domu głaszczę _______ i biorę klucze.',
+        ru: 'Перед выходом из дома я глажу кота и беру ключи. (kot → ?)',
+        options: ['kota', 'kot', 'kotu'],
+        answer: 'kota',
+        reason: 'Kot — одушевлённый мужской род, поэтому в Biernik берёт форму как в Dopełniacz: kota.'
+      },
+      {
+        id: 'd4',
+        tag: 'Dokąd? • Направление',
+        prompt: 'We wtorki i czwartki po południu idę _______ .',
+        ru: 'По вторникам и четвергам днём я иду в спортзал.',
+        options: ['na siłownię', 'w siłownię', 'do siłownię'],
+        answer: 'na siłownię',
+        reason: 'Для посещения зала/тренировки в польском устойчиво используется «na + Biernik»: na siłownię.'
+      },
+      {
+        id: 'd5',
+        tag: 'Dokąd? • Место',
+        prompt: 'W drodze powrotnej często zachodzę _______ po chleb.',
+        ru: 'По дороге обратно я часто заглядываю в магазин за хлебом.',
+        options: ['do sklepu', 'na sklep', 'w sklep'],
+        answer: 'do sklepu',
+        reason: '«Do + Dopełniacz» показывает движение в сторону места/магазина: do sklepu (а «po chleb» — за чем).'
+      },
+      {
+        id: 'd6',
+        tag: 'Чистка речи • pomysł',
+        prompt: 'Wpadłam na świetny _______ na ten weekend!',
+        ru: 'Мне пришла отличная идея на эти выходные!',
+        options: ['pomysł', 'pomnik', 'pomysłu'],
+        answer: 'pomysł',
+        reason: '«Pomysł» (идея, задумка) — не путаем с «pomnik» (памятник). В фразе «wpaść na pomysł» (или «mieć pomysł») стоит Biernik: pomysł.'
+      },
+      {
+        id: 'd7',
+        tag: 'Чистка речи • dzwonić',
+        prompt: 'Wieczorem na pewno _______ do siostry.',
+        ru: 'Вечером я обязательно позвоню сестре.',
+        options: ['zadzwonię', 'dzwonię', 'zadzwoń'],
+        answer: 'zadzwonię',
+        reason: 'Глагол «zadzwonić» (совершённый вид — позвонить один раз в будущем) + «do kogoś» (do siostry).'
+      },
+      {
+        id: 'd8',
+        tag: 'Чистка речи • oglądać',
+        prompt: 'Zamiast mieszania języków mówię: „Wieczorem _______ film”.',
+        ru: 'Вместо смешения языков говорю: «Вечером я смотрю фильм».',
+        options: ['oglądam', 'patrzę', 'widzę'],
+        answer: 'oglądam',
+        reason: 'Для просмотра фильма или сериала естественный польский глагол — «oglądać» (oglądam film / serial).'
+      }
+    ];
+
+    const TRAPS_SPOTLIGHT = [
+      {
+        id: 'trap_ogl',
+        word: 'oglądać',
+        badge: 'Путаница «смотреть / patrzeć / кальки»',
+        trap: 'Смешивать с русским/белорусским «смотреть / глядзець» или говорить «patrzę film / smotru serial».',
+        natural: 'Wieczorem oglądam ciekawy film lub serial.',
+        ruNatural: 'Вечером я смотрю интересный фильм или сериал.',
+        tip: 'Если речь о фильме, сериале или видео — выбираем «oglądać» + Biernik (film, serial).'
+      },
+      {
+        id: 'trap_pom',
+        word: 'pomysł',
+        badge: 'Ложный друг «pomysł vs pomnik» и «mieć / wpaść na pomysł»',
+        trap: 'Путать «pomysł» (идея/задумка) и «pomnik» (памятник) или говорить калькированно «mam ideę» в бытовом контексте.',
+        natural: 'Mam super pomysł — wpadnijmy na kawę albo zróbmy plan na weekend.',
+        ruNatural: 'У меня супер-идея — давай заглянем на кофе или составим план на выходные.',
+        tip: 'В живой польской речи «mieć pomysł» / «wpaść na pomysł» звучит естественно и точно.'
+      },
+      {
+        id: 'trap_dzw',
+        word: 'dzwonić',
+        badge: '«dzwonić do kogoś» vs неверные предлоги/формы',
+        trap: 'Говорить по привычке «dzwonię mamie / dzwonię do mamy na telefon» без нужного предлога.',
+        natural: 'Po pracy dzwonię do mamy i pytam, jak minął jej dzień.',
+        ruNatural: 'После работы я звоню маме и спрашиваю, как прошёл её день.',
+        tip: 'В польском языке звонят «do kogoś»: dzwonić / zadzwonić do mamy, do koleżanki, do lekarza.'
+      }
+    ];
+
+    const defaultState = () => ({
+      stageIdx: 0,
+      secondsLeft: STAGES[0].minutes * 60,
+      timerRunning: false,
+      practiceMode: 'alina', // 'alina' | 'tutor'
+      grammarTab: 'logic', // 'logic' | 'cheat'
+      activeRoleIdx: 0,
+      genderIdx: 0,
+      genderGuesses: {},
+      genderRevealed: {},
+      drillAnswers: {},
+      drillChecked: {},
+      drillRevealWhy: {},
+      builder: {
+        timeAnchor: 'W zwykły dzień rano',
+        biernikAction: 'piję dobrą kawę i czytam książkę',
+        destination: 'idę do pracy',
+        cleanPhrase: 'wieczorem oglądam serial, mam pomysł na weekend i dzwonię do przyjaciółki',
+        customNote: ''
+      }
+    });
+
+    let state = loadSavedState();
+    let timerInterval = null;
+    let playingId = null;
+
+    function loadSavedState() {
+      const base = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          timerRunning: false,
+          genderIdx: Number.isInteger(parsed.genderIdx)
+            ? Math.max(0, Math.min(GENDER_DETECTOR_PAIRS.length - 1, parsed.genderIdx))
+            : 0,
+          genderGuesses: parsed.genderGuesses && typeof parsed.genderGuesses === 'object' ? parsed.genderGuesses : {},
+          genderRevealed: parsed.genderRevealed && typeof parsed.genderRevealed === 'object' ? parsed.genderRevealed : {},
+          drillAnswers: parsed.drillAnswers && typeof parsed.drillAnswers === 'object' ? parsed.drillAnswers : {},
+          drillChecked: parsed.drillChecked && typeof parsed.drillChecked === 'object' ? parsed.drillChecked : {},
+          drillRevealWhy: parsed.drillRevealWhy && typeof parsed.drillRevealWhy === 'object' ? parsed.drillRevealWhy : {},
+          builder: { ...base.builder, ...(parsed.builder || {}) }
+        };
+      } catch (e) {
+        return base;
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stageIdx: state.stageIdx,
+          secondsLeft: state.secondsLeft,
+          practiceMode: state.practiceMode,
+          grammarTab: state.grammarTab,
+          activeRoleIdx: state.activeRoleIdx,
+          genderIdx: state.genderIdx,
+          genderGuesses: state.genderGuesses,
+          genderRevealed: state.genderRevealed,
+          drillAnswers: state.drillAnswers,
+          drillChecked: state.drillChecked,
+          drillRevealWhy: state.drillRevealWhy,
+          builder: state.builder
+        }));
+      } catch (e) {
+        // Ignore storage quota or private mode issues
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._l1Toast);
+      window._l1Toast = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function speakPl(id, text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка pl-PL не поддерживается в этом браузере.');
+        return;
+      }
+      if (playingId === id) {
+        window.speechSynthesis.cancel();
+        playingId = null;
+        renderLesson();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      playingId = id;
+      renderLesson();
+
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'pl-PL';
+      utt.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const plVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('pl'));
+      if (plVoice) utt.voice = plVoice;
+
+      utt.onend = () => {
+        playingId = null;
+        renderLesson();
+      };
+      utt.onerror = () => {
+        playingId = null;
+        renderLesson();
+        showToast('Не удалось воспроизвести польскую озвучку.');
+      };
+      window.speechSynthesis.speak(utt);
+    }
+
+    function formatClock(sec) {
+      const safe = Math.max(0, Number(sec) || 0);
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('timer-display');
+      if (el) el.textContent = formatClock(state.secondsLeft);
+    }
+
+    function stopTimer() {
+      state.timerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      const btn = document.getElementById('btn-timer-toggle');
+      if (btn) btn.textContent = 'Старт';
+    }
+
+    function toggleTimer() {
+      if (state.timerRunning) {
+        stopTimer();
+        persistState();
+        return;
+      }
+      state.timerRunning = true;
+      const btn = document.getElementById('btn-timer-toggle');
+      if (btn) btn.textContent = 'Пауза';
+
+      timerInterval = setInterval(() => {
+        if (state.secondsLeft > 0) {
+          state.secondsLeft -= 1;
+          updateTimerDisplay();
+          if (state.secondsLeft % 10 === 0) persistState();
+        } else {
+          stopTimer();
+          persistState();
+          showToast('Время этапа вышло! Можно перейти к следующему блоку.');
+        }
+      }, 1000);
+    }
+
+    function resetStageTimer() {
+      stopTimer();
+      state.secondsLeft = STAGES[state.stageIdx].minutes * 60;
+      updateTimerDisplay();
+      persistState();
+      showToast(`Таймер этапа сброшен (${STAGES[state.stageIdx].minutes} мин).`);
+    }
+
+    function selectStage(idx) {
+      stopTimer();
+      state.stageIdx = Math.max(0, Math.min(STAGES.length - 1, idx));
+      state.secondsLeft = STAGES[state.stageIdx].minutes * 60;
+      persistState();
+      renderLesson();
+      updateTimerDisplay();
+    }
+
+    function cyclePracticeMode() {
+      state.practiceMode = state.practiceMode === 'alina' ? 'tutor' : 'alina';
+      document.getElementById('mode-label').textContent =
+        state.practiceMode === 'alina' ? 'Для Алины' : 'Заметки репетитора';
+      persistState();
+      renderLesson();
+    }
+
+    function syncThemeFromSystemOrStorage() {
+      let isDark = false;
+      try {
+        const savedTheme = localStorage.getItem('alina_lesson_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          isDark = savedTheme === 'dark';
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          isDark = true;
+        }
+      } catch (e) {
+        isDark = false;
+      }
+      document.documentElement.classList.toggle('dark', isDark);
+      const lbl = document.getElementById('theme-label');
+      if (lbl) lbl.textContent = isDark ? '☀️ Светлая' : '🌙 Тёмная';
+    }
+
+    function toggleTheme() {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', nextDark);
+      try {
+        localStorage.setItem('alina_lesson_theme', nextDark ? 'dark' : 'light');
+      } catch (e) {}
+      const lbl = document.getElementById('theme-label');
+      if (lbl) lbl.textContent = nextDark ? '☀️ Светлая' : '🌙 Тёмная';
+    }
+
+    function resetAllLesson() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopTimer();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      state = defaultState();
+      renderLesson();
+      updateTimerDisplay();
+      showToast('Прогресс урока сброшен.');
+    }
+
+    function checkSingleDrill(id) {
+      if (!state.drillAnswers[id]) {
+        showToast('Сначала выбери вариант ответа.');
+        return;
+      }
+      state.drillChecked[id] = true;
+      persistState();
+      renderLesson();
+    }
+
+    function toggleDrillWhy(id) {
+      state.drillRevealWhy[id] = !state.drillRevealWhy[id];
+      persistState();
+      renderLesson();
+    }
+
+    function assembleMonologue() {
+      const b = state.builder;
+      const baseLine = `${b.timeAnchor} ${b.biernikAction}, a potem ${b.destination}. W weekend ${b.cleanPhrase}.`;
+      const extra = (b.customNote || '').trim();
+      return extra ? `${baseLine} ${extra}` : baseLine;
+    }
+
+    function copyMonologue() {
+      const text = assembleMonologue();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Рассказ скопирован!');
+      } catch (e) {
+        showToast('Не удалось скопировать текст.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderStageNav() {
+      const nav = document.getElementById('stage-nav');
+      nav.innerHTML = STAGES.map((st, idx) => {
+        const active = idx === state.stageIdx;
+        return `
+          <button type="button" onclick="selectStage(${idx})"
+            class="stage-pill px-3 py-2 rounded-xl border-2 text-left transition cursor-pointer ${
+              active ? 'is-active' : 'soft-box hover:border-blue-500'
+            }">
+            <div class="flex items-center justify-between text-[11px] font-black uppercase opacity-85">
+              <span>${st.shortTitle}</span>
+              <span>${st.num}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const pct = ((state.stageIdx + 1) / STAGES.length) * 100;
+      const bar = document.getElementById('stage-progress-bar');
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function renderTutorNote(text) {
+      if (state.practiceMode !== 'tutor') return '';
+      return `
+        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-400 text-xs sm:text-sm text-amber-950 dark:text-amber-100">
+          <strong>Репетитору:</strong> ${text}
+        </div>
+      `;
+    }
+
+    function renderStage1Warmup() {
+      const prompts = [
+        {
+          id: 'warm1',
+          pl: 'Jak wygląda Twój poranek, kiedy masz zwykły dzień roboczy?',
+          ru: 'Как выглядит твоё утро в обычный рабочий день?',
+          focus: 'Поймай: что делаешь сразу после пробуждения (co?) и куда направляешься (dokąd?).'
+        },
+        {
+          id: 'warm2',
+          pl: 'Co najchętniej oglądasz lub czytasz wieczorem, żeby odpocząć?',
+          ru: 'Что ты охотнее всего смотришь или читаешь вечером, чтобы отдохнуть?',
+          focus: 'Обрати внимание на объект действия: serial, film, książkę.'
+        },
+        {
+          id: 'warm3',
+          pl: 'Jakie masz plany na najbliższy weekend — spokojne czy aktywne?',
+          ru: 'Какие у тебя планы на ближайшие выходные — спокойные или активные?',
+          focus: 'Попробуй назвать 2–3 действия без калек с русского или белорусского.'
+        }
+      ];
+
+      return `
+        <section class="lesson-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-300/40 pb-4">
+            <div>
+              <span class="text-xs font-black uppercase text-blue-700 dark:text-blue-400">Этап 1 · 10' Rozgrzewka i rytm dnia</span>
+              <h2 class="font-display text-2xl font-bold mt-0.5">Настраиваемся на ритм дня и привычек</h2>
+              <p class="text-sm muted-text mt-1">${STAGES[0].goal}</p>
+            </div>
+            <button type="button" onclick="selectStage(1)"
+              class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
+              Перейти к логике Biernika →
+            </button>
+          </div>
+
+          ${renderTutorNote('Дайте Алине 6–7 минут поговорить о своём дне и выходных в комфортном темпе, отмечая естественные удачные фразы и 2–3 места для чистки речи.')}
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${prompts.map(p => `
+              <div class="soft-box p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-black uppercase text-blue-700 dark:text-blue-300">Вопрос</span>
+                    <button type="button" onclick="speakPl('${p.id}', '${p.pl.replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                      ${playingId === p.id ? '⏹️ Стоп' : '🔊 pl-PL'}
+                    </button>
+                  </div>
+                  <p class="text-base font-bold leading-snug">${p.pl}</p>
+                  <p class="text-xs muted-text">${p.ru}</p>
+                </div>
+                <p class="text-xs p-2.5 rounded-lg bg-blue-500/10 text-blue-900 dark:text-blue-200 font-medium">
+                  ${p.focus}
+                </p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStage2Biernik() {
+      const currentRole = ROLE_DETECTOR_CASES[state.activeRoleIdx] || ROLE_DETECTOR_CASES[0];
+      const gd = GENDER_DETECTOR_PAIRS[state.genderIdx] || GENDER_DETECTOR_PAIRS[0];
+      const chosenGender = state.genderGuesses[gd.id];
+      const isGenderRevealed = !!state.genderRevealed[gd.id];
+      const isGenderCorrect = chosenGender === gd.gender;
+
+      return `
+        <section class="lesson-card p-5 sm:p-6 space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-300/40 pb-4">
+            <div>
+              <span class="text-xs font-black uppercase text-emerald-700 dark:text-emerald-400">Этап 2 · 20' Logika Biernika w akcji</span>
+              <h2 class="font-display text-2xl font-bold mt-0.5">Сначала род пары, затем Biernik: закономерность вместо таблицы</h2>
+              <p class="text-sm muted-text mt-1">${STAGES[1].goal}</p>
+            </div>
+
+            <!-- LOGIC / CHEAT-SHEET TOGGLE -->
+            <div class="flex items-center gap-1.5 p-1 rounded-xl soft-box">
+              <button type="button" onclick="state.grammarTab = 'logic'; persistState(); renderLesson();"
+                class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${
+                  state.grammarTab === 'logic' ? 'bg-emerald-700 text-white' : ''
+                }">
+                Логика
+              </button>
+              <button type="button" onclick="state.grammarTab = 'cheat'; persistState(); renderLesson();"
+                class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${
+                  state.grammarTab === 'cheat' ? 'bg-emerald-700 text-white' : ''
+                }">
+                Справочник
+              </button>
+            </div>
+          </div>
+
+          ${renderTutorNote('Начните с детектора рода: пусть Алина сначала определит rodzaj (męski / żeński / nijaki) у связки прилагательное + существительное, заметит исключения и только после этого перейдёт к сдвигу в Biernik.')}
+
+          <!-- STEP A: NOUN + ADJECTIVE GENDER DETECTOR BEFORE BIERNIK PRACTICE -->
+          <div class="soft-box p-4 sm:p-5 border-2 border-blue-600/35 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-md bg-blue-700 text-white">
+                  Шаг 1 перед Biernikiem · Detektor rodzaju
+                </span>
+                <h3 class="font-bold text-base sm:text-lg mt-1">
+                  Определи род связки «прилагательное + существительное»
+                </h3>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${GENDER_DETECTOR_PAIRS.map((item, idx) => {
+                  const active = idx === state.genderIdx;
+                  const solved = state.genderGuesses[item.id] === item.gender;
+                  return `
+                    <button type="button" onclick="state.genderIdx = ${idx}; persistState(); renderLesson();"
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+                        active
+                          ? 'bg-blue-700 text-white'
+                          : solved
+                            ? 'bg-emerald-600/15 text-emerald-900 dark:text-emerald-200 border border-emerald-600/40'
+                            : 'bg-[var(--bg-card)] border border-slate-300/40'
+                      }">
+                      ${idx + 1}. ${item.nounBase}${solved ? ' ✓' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--bg-card)] border border-slate-300/40 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-lg sm:text-xl font-black">${gd.pairLabel}</div>
+                  <div class="text-xs muted-text">${gd.ru}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg soft-box">${gd.adjBase}</span>
+                  <button type="button" onclick="speakPl('gd_pair_${gd.id}', '${gd.pairLabel.replace(/'/g, "\\'")}')"
+                    class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                    ${playingId === 'gd_pair_' + gd.id ? '⏹️ Стоп' : '🔊'}
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm font-medium">${gd.patternHint}</p>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                ${[
+                  { key: 'męski', label: 'Rodzaj męski (ten / dobry)' },
+                  { key: 'żeński', label: 'Rodzaj żeński (ta / dobra)' },
+                  { key: 'nijaki', label: 'Rodzaj nijaki (to / dobre)' }
+                ].map(opt => {
+                  let cls = 'soft-box hover:border-blue-600';
+                  if (chosenGender === opt.key) {
+                    if (opt.key === gd.gender) cls = 'bg-emerald-700 text-white border-emerald-700';
+                    else cls = 'bg-rose-700 text-white border-rose-700';
+                  }
+                  return `
+                    <button type="button"
+                      onclick="state.genderGuesses['${gd.id}'] = '${opt.key}'; state.genderRevealed['${gd.id}'] = true; persistState(); renderLesson();"
+                      class="px-3 py-2 rounded-xl border text-xs font-extrabold cursor-pointer ${cls}">
+                      ${opt.label}
+                    </button>
+                  `;
+                }).join('')}
+
+                <button type="button"
+                  onclick="state.genderRevealed['${gd.id}'] = !state.genderRevealed['${gd.id}']; persistState(); renderLesson();"
+                  class="ml-auto px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                  ${isGenderRevealed ? 'Скрыть переход в Biernik' : 'Показать переход в Biernik'}
+                </button>
+              </div>
+
+              ${chosenGender ? `
+                <div class="text-xs font-bold ${isGenderCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
+                  ${
+                    isGenderCorrect
+                      ? `✓ Верно! Это ${gd.genderTitle}.`
+                      : `✗ Не совсем: правильный род для «${gd.pairLabel}» — ${gd.genderTitle}.`
+                  }
+                </div>
+              ` : ''}
+
+              ${isGenderRevealed ? `
+                <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-600/30 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black uppercase text-emerald-800 dark:text-emerald-300">
+                      Шаг 2 · Переход этой пары в Biernik
+                    </span>
+                    <button type="button" onclick="speakPl('gd_biernik_${gd.id}', '${gd.biernikExample.replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                      ${playingId === 'gd_biernik_' + gd.id ? '⏹️ Стоп' : '🔊 Послушать фразу'}
+                    </button>
+                  </div>
+                  <p class="text-sm font-extrabold">${gd.biernikExample}</p>
+                  <p class="text-xs muted-text">${gd.biernikRu}</p>
+                  <p class="text-xs leading-relaxed pt-0.5">${gd.biernikRule}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          ${state.grammarTab === 'logic' ? `
+            <!-- ROLE DETECTOR -->
+            <div class="soft-box p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-black uppercase text-emerald-800 dark:text-emerald-300">
+                  Интерактивный детектор роли в предложении
+                </span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${ROLE_DETECTOR_CASES.map((rc, idx) => `
+                    <button type="button" onclick="state.activeRoleIdx = ${idx}; persistState(); renderLesson();"
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+                        idx === state.activeRoleIdx ? 'bg-slate-900 text-white dark:bg-blue-600' : 'bg-[var(--bg-card)] border border-slate-300/40'
+                      }">
+                      Фраза ${idx + 1}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <p class="text-base sm:text-lg font-extrabold">${currentRole.sentence}</p>
+                <button type="button" onclick="speakPl('role_${currentRole.id}', '${currentRole.sentence.replace(/'/g, "\\'")}')"
+                  class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                  ${playingId === 'role_' + currentRole.id ? '⏹️ Стоп' : '🔊 Послушать'}
+                </button>
+              </div>
+              <p class="text-xs muted-text">${currentRole.ru}</p>
+
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-emerald-600/30 space-y-1">
+                <div class="text-xs font-black uppercase text-emerald-700 dark:text-emerald-400">
+                  Роль: ${currentRole.role}
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed">${currentRole.rule}</p>
+              </div>
+            </div>
+
+            <!-- PATTERN CARDS -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              ${PATTERN_CARDS.map((card, cIdx) => `
+                <div class="soft-box p-4 space-y-3">
+                  <span class="inline-block text-[11px] font-black uppercase px-2.5 py-0.5 rounded-md bg-emerald-700 text-white">
+                    ${card.badge}
+                  </span>
+                  <h3 class="font-bold text-base">${card.title}</h3>
+                  <div class="space-y-2">
+                    ${card.pairs.map((pr, pIdx) => `
+                      <div class="p-2.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/30 flex items-center justify-between gap-2">
+                        <div>
+                          <div class="text-xs font-semibold muted-text">${pr.from} →</div>
+                          <div class="text-xs sm:text-sm font-extrabold">${pr.to}</div>
+                          <div class="text-[11px] muted-text">${pr.ru}</div>
+                        </div>
+                        <button type="button" onclick="speakPl('pat_${cIdx}_${pIdx}', '${pr.to.replace(/'/g, "\\'")}')"
+                          class="px-2.5 py-1.5 rounded-lg soft-box text-xs font-bold cursor-pointer shrink-0">
+                          🔊
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <p class="text-xs muted-text leading-relaxed">${card.note}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <!-- CALM OPTIONAL CHEAT-SHEET -->
+            <div class="soft-box p-4 sm:p-5 space-y-4">
+              <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-400/40 text-xs sm:text-sm">
+                <strong>Спокойная шпаргалка (не для зубрёжки наизусть):</strong> это короткая подсказка для сверки в сомнительных случаях, когда важнее всего понимать смысл и роль слова.
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/30 space-y-1.5">
+                  <div class="font-extrabold text-emerald-700 dark:text-emerald-400">Женский род (co? / dokąd?)</div>
+                  <p>• <strong>-a → -ę</strong>: kawa → kawę, książka → książkę, siłownia → siłownię.</p>
+                  <p>• Прилагательное и указательное слово: <strong>tę nową kawę</strong>, <strong>tę książkę</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/30 space-y-1.5">
+                  <div class="font-extrabold text-blue-700 dark:text-blue-400">Мужской род (co? / kogo?)</div>
+                  <p>• Неживое (co?): <strong>nowy serial</strong>, <strong>telefon</strong> — без сдвига.</p>
+                  <p>• Живое (kogo?): <strong>kota</strong>, <strong>psa</strong>, <strong>kolegę</strong> — как в Dopełniacz.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/30 space-y-1.5">
+                  <div class="font-extrabold text-purple-700 dark:text-purple-400">Средний род и направления</div>
+                  <p>• Средний род (co?): <strong>nowe mieszkanie</strong>, <strong>okno</strong> — без сдвига.</p>
+                  <p>• Направление: <strong>na siłownię</strong> (на занятие/в зал), <strong>do sklepu / do pracy</strong> (в место).</p>
+                </div>
+              </div>
+            </div>
+          `}
+
+          <!-- DRILL BLOCK INSIDE STAGE 2 -->
+          ${renderDrillsSection('Подставь по логике: Biernik и направления', ['d1', 'd2', 'd3', 'd4', 'd5'])}
+        </section>
+      `;
+    }
+
+    function renderStage3Cleanup() {
+      return `
+        <section class="lesson-card p-5 sm:p-6 space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-300/40 pb-4">
+            <div>
+              <span class="text-xs font-black uppercase text-purple-700 dark:text-purple-400">Этап 3 · 15' Czysty polski: minus 3 pułapki</span>
+              <h2 class="font-display text-2xl font-bold mt-0.5">Чистка речи: oglądać, pomysł и dzwonić</h2>
+              <p class="text-sm muted-text mt-1">${STAGES[2].goal}</p>
+            </div>
+            <button type="button" onclick="selectStage(3)"
+              class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold cursor-pointer">
+              К конструктору речи →
+            </button>
+          </div>
+
+          ${renderTutorNote('Попросите Алину прослушать каждую естественную фразу и повторить её за озвучкой с интонацией живого разговора.')}
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            ${TRAPS_SPOTLIGHT.map(tr => `
+              <div class="soft-box p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-purple-700 text-white text-xs font-black uppercase">
+                      ${tr.word}
+                    </span>
+                    <button type="button" onclick="speakPl('${tr.id}', '${tr.natural.replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                      ${playingId === tr.id ? '⏹️ Стоп' : '🔊 pl-PL'}
+                    </button>
+                  </div>
+                  <div class="text-xs font-bold muted-text">${tr.badge}</div>
+                  <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs">
+                    <div class="font-extrabold text-rose-800 dark:text-rose-300">Ловушка / калька:</div>
+                    <p class="mt-0.5">${tr.trap}</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
+                    <div class="font-extrabold text-emerald-800 dark:text-emerald-300">Естественный польский:</div>
+                    <p class="font-bold mt-0.5">${tr.natural}</p>
+                    <p class="muted-text mt-0.5">${tr.ruNatural}</p>
+                  </div>
+                </div>
+                <p class="text-xs muted-text leading-relaxed">${tr.tip}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          ${renderDrillsSection('Подставь по логике: чистка речи без ловушек', ['d6', 'd7', 'd8'])}
+        </section>
+      `;
+    }
+
+    function renderDrillsSection(heading, ids) {
+      const items = DRILL_ITEMS.filter(d => ids.includes(d.id));
+
+      return `
+        <div class="space-y-3 pt-2">
+          <h3 class="font-display text-xl font-bold">${heading}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${items.map((d, idx) => {
+              const chosen = state.drillAnswers[d.id];
+              const isChecked = !!state.drillChecked[d.id];
+              const isCorrect = chosen === d.answer;
+              const showWhy = !!state.drillRevealWhy[d.id];
+
+              return `
+                <div class="soft-box p-4 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-black uppercase text-blue-700 dark:text-blue-300">${idx + 1}. ${d.tag}</span>
+                    <button type="button" onclick="toggleDrillWhy('${d.id}')"
+                      class="px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-slate-300/40 text-[11px] font-bold cursor-pointer">
+                      ${showWhy ? 'Скрыть разбор' : 'Объяснение ошибки / Разбор'}
+                    </button>
+                  </div>
+
+                  <p class="text-sm font-bold">
+                    ${d.prompt.replace('_______', `<span class="px-2 py-0.5 rounded bg-amber-200/80 text-slate-900 font-extrabold">${chosen || '......'}</span>`)}
+                  </p>
+                  <p class="text-xs muted-text">${d.ru}</p>
+
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    ${d.options.map(opt => {
+                      let cls = 'bg-[var(--bg-card)] border-slate-300/50 hover:border-blue-600';
+                      if (isChecked) {
+                        if (opt === d.answer) cls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (opt === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === opt) {
+                        cls = 'bg-blue-700 text-white border-blue-700';
+                      }
+                      return `
+                        <button type="button" onclick="state.drillAnswers['${d.id}']='${opt.replace(/'/g, "\\'")}'; state.drillChecked['${d.id}']=false; persistState(); renderLesson();"
+                          class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+
+                    <button type="button" onclick="checkSingleDrill('${d.id}')"
+                      class="ml-auto px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                      Проверить
+                    </button>
+                  </div>
+
+                  ${isChecked ? `
+                    <div class="text-xs font-bold ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
+                      ${isCorrect ? '✓ Отлично! Форма подобрана точно.' : `✗ Пока не так. Правильно: «${d.answer}».`}
+                    </div>
+                  ` : ''}
+
+                  ${showWhy ? `
+                    <div class="p-2.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/40 text-xs leading-relaxed">
+                      <strong>Разбор:</strong> ${d.reason}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage4Speaking() {
+      const b = state.builder;
+      const fullText = assembleMonologue();
+
+      const hasAnchor = (b.timeAnchor || '').trim().length > 0;
+      const hasBiernik = /(kawę|książkę|siłownię|serial|film|okno|mieszkanie|kota|psa)/i.test(`${b.biernikAction} ${b.customNote}`);
+      const hasCleanTrap = /(oglądam|pomysł|dzwonię|zadzwonię)/i.test(`${b.cleanPhrase} ${b.customNote}`);
+
+      return `
+        <section class="lesson-card p-5 sm:p-6 space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-300/40 pb-4">
+            <div>
+              <span class="text-xs font-black uppercase text-amber-700 dark:text-amber-400">Этап 4 · 15' Mówię o swoim dniu i weekendzie</span>
+              <h2 class="font-display text-2xl font-bold mt-0.5">Свободная речь: мой день и выходные</h2>
+              <p class="text-sm muted-text mt-1">${STAGES[3].goal}</p>
+            </div>
+            <button type="button" onclick="copyMonologue()"
+              class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
+              📋 Копировать рассказ
+            </button>
+          </div>
+
+          ${renderTutorNote('Пусть Алина сначала соберёт опору, прослушает её, а затем расскажет вслух от себя, заменив хотя бы 2 фрагмента на свои реальные привычки.')}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- BUILDER CONTROLS -->
+            <div class="lg:col-span-6 soft-box p-4 space-y-3">
+              <h3 class="font-bold text-base">Конструктор рассказа</h3>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">1. Якорь времени / дня</label>
+                <select onchange="state.builder.timeAnchor = this.value; persistState(); renderLesson();"
+                  class="w-full p-2.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/50 text-xs sm:text-sm font-semibold">
+                  <option value="W zwykły dzień rano" ${b.timeAnchor === 'W zwykły dzień rano' ? 'selected' : ''}>W zwykły dzień rano (В обычный день утром)</option>
+                  <option value="Od poniedziałku do piątku rano" ${b.timeAnchor === 'Od poniedziałku do piątku rano' ? 'selected' : ''}>Od poniedziałku do piątku rano</option>
+                  <option value="Kiedy mam wolny poranek," ${b.timeAnchor === 'Kiedy mam wolny poranek,' ? 'selected' : ''}>Kiedy mam wolny poranek,</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">2. Действие с объектом в Biernik</label>
+                <select onchange="state.builder.biernikAction = this.value; persistState(); renderLesson();"
+                  class="w-full p-2.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/50 text-xs sm:text-sm font-semibold">
+                  <option value="piję dobrą kawę i czytam książkę" ${b.biernikAction === 'piję dobrą kawę i czytam książkę' ? 'selected' : ''}>piję dobrą kawę i czytam książkę</option>
+                  <option value="piję kawę i sprzątam mieszkanie" ${b.biernikAction === 'piję kawę i sprzątam mieszkanie' ? 'selected' : ''}>piję kawę i sprzątam mieszkanie</option>
+                  <option value="głaszczę kota i piję kawę" ${b.biernikAction === 'głaszczę kota i piję kawę' ? 'selected' : ''}>głaszczę kota i piję kawę</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">3. Куда иду (dokąd?)</label>
+                <select onchange="state.builder.destination = this.value; persistState(); renderLesson();"
+                  class="w-full p-2.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/50 text-xs sm:text-sm font-semibold">
+                  <option value="idę do pracy" ${b.destination === 'idę do pracy' ? 'selected' : ''}>idę do pracy</option>
+                  <option value="idę na siłownię" ${b.destination === 'idę na siłownię' ? 'selected' : ''}>idę na siłownię</option>
+                  <option value="idę do biura" ${b.destination === 'idę do biura' ? 'selected' : ''}>idę do biura</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">4. Чистая фраза (oglądać / pomysł / dzwonić)</label>
+                <select onchange="state.builder.cleanPhrase = this.value; persistState(); renderLesson();"
+                  class="w-full p-2.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/50 text-xs sm:text-sm font-semibold">
+                  <option value="wieczorem oglądam serial, mam pomysł na weekend i dzwonię do przyjaciółki" ${b.cleanPhrase.includes('oglądam serial') ? 'selected' : ''}>wieczorem oglądam serial, mam pomysł na weekend i dzwonię do przyjaciółki</option>
+                  <option value="oglądam dobry film, mam ciekawy pomysł na wycieczkę i dzwonię do rodziny" ${b.cleanPhrase.includes('oglądam dobry film') ? 'selected' : ''}>oglądam dobry film, mam ciekawy pomysł na wycieczkę i dzwonię do rodziny</option>
+                  <option value="wieczorem oglądam serial i dzwonię do mamy, bo mam pomysł na sobotę" ${b.cleanPhrase.includes('dzwonię do mamy') ? 'selected' : ''}>wieczorem oglądam serial i dzwonię do mamy, bo mam pomysł na sobotę</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">5. Своё предложение от Алины (опционально)</label>
+                <input type="text" value="${(b.customNote || '').replace(/"/g, '&quot;')}"
+                  placeholder="Np. W niedzielę idę na spacer i czytam książkę."
+                  oninput="state.builder.customNote = this.value; persistState(); renderLesson();"
+                  class="w-full p-2.5 rounded-xl bg-[var(--bg-card)] border border-slate-300/50 text-xs sm:text-sm font-medium outline-none" />
+              </div>
+            </div>
+
+            <!-- ASSEMBLED MONOLOGUE + LIVE CHECKLIST -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="soft-box p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black uppercase text-blue-700 dark:text-blue-300">Собранный текст рассказа</span>
+                  <button type="button" onclick="speakPl('monologue_out', '${fullText.replace(/'/g, "\\'")}')"
+                    class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                    ${playingId === 'monologue_out' ? '⏹️ Стоп' : '🔊 Прослушать'}
+                  </button>
+                </div>
+                <p class="text-sm sm:text-base font-bold leading-relaxed">${fullText}</p>
+              </div>
+
+              <div class="soft-box p-4 space-y-2.5">
+                <h3 class="font-bold text-sm">Живой чек-лист элементов рассказа</h3>
+                <div class="text-xs sm:text-sm space-y-1.5">
+                  <div class="font-semibold ${hasAnchor ? 'text-emerald-700 dark:text-emerald-400' : 'muted-text'}">
+                    ${hasAnchor ? '✓' : '○'} Якорь времени/дня задан
+                  </div>
+                  <div class="font-semibold ${hasBiernik ? 'text-emerald-700 dark:text-emerald-400' : 'muted-text'}">
+                    ${hasBiernik ? '✓' : '○'} Есть форма Biernik (kawę, książkę, siłownię, serial и т.д.)
+                  </div>
+                  <div class="font-semibold ${hasCleanTrap ? 'text-emerald-700 dark:text-emerald-400' : 'muted-text'}">
+                    ${hasCleanTrap ? '✓' : '○'} Использована чистая формула (oglądać / pomysł / dzwonić)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLesson() {
+      renderStageNav();
+      const root = document.getElementById('lesson-root');
+      const current = STAGES[state.stageIdx].id;
+
+      if (current === 'warmup') root.innerHTML = renderStage1Warmup();
+      else if (current === 'biernik') root.innerHTML = renderStage2Biernik();
+      else if (current === 'cleanup') root.innerHTML = renderStage3Cleanup();
+      else root.innerHTML = renderStage4Speaking();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeFromSystemOrStorage();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      updateTimerDisplay();
+      renderLesson();
+    });
+  </script>
+</body>
+</html>
