@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praca domowa • Polski Monopol: Miasto i Mieszkanie (A2/B1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ece8dc;
+      background-image: radial-gradient(#c9c2ad 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #18202c;
+    }
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .hw-card {
+      background: #fffdf8;
+      border: 2px solid #18202c;
+      border-radius: 18px;
+      box-shadow: 4px 4px 0px #18202c;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#fffdf8]/95 backdrop-blur-md border-b-2 border-slate-900">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-red-700 text-white text-xs font-black uppercase px-2.5 py-1.5 rounded-lg border-2 border-slate-900">
+          PRACA DOMOWA • A2/B1
+        </span>
+        <div>
+          <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+            Polski Monopol: Miasto i Mieszkanie
+          </h1>
+          <p class="text-xs text-slate-600">
+            Słownictwo • Stopniowanie, ruch i zdania podrzędne • 4 bloki audiowania
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="cycleRate()"
+          class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-slate-900 text-xs font-extrabold text-slate-900 cursor-pointer">
+          🎧 Tempo: <span id="rate-label">0.92x</span>
+        </button>
+
+        <button type="button" onclick="toggleRu()"
+          class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border-2 border-slate-900 text-xs font-extrabold text-indigo-950 cursor-pointer">
+          🇷🇺 RU: <span id="ru-label">WŁ.</span>
+        </button>
+
+        <div class="px-3 py-1.5 rounded-xl bg-emerald-100 border-2 border-slate-900 text-xs font-black text-emerald-950">
+          ⭐ <span id="score-badge">0 / 24 pkt</span>
+        </div>
+
+        <button type="button" onclick="resetHomework()"
+          class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-900 text-xs font-bold cursor-pointer">
+          🔄 Wyczyść
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="hw-root" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-8"></main>
+
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl border-2 border-amber-400 shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & DATA FROM "POLSKI MONOPOL: WYBIERAMY MIASTO I MIESZKANIE"
+    // =========================================================================
+    const state = {
+      rate: 0.92,
+      showRu: true,
+      playingId: null,
+      checked: {
+        vocab: false,
+        grammar: false,
+        audio1: false,
+        audio2: false,
+        audio3: false,
+        audio4: false
+      },
+      vocabAnswers: {},
+      grammarAnswers: {},
+      audio1Answers: {},
+      audio2Answers: {},
+      audio3Answers: {},
+      audio4Answers: {},
+      studentNote: ''
+    };
+
+    const VOCAB_TASKS = [
+      {
+        id: 'v1',
+        phrase: 'czynsz administracyjny',
+        clueRu: 'ежемесячный взнос за содержание дома/управление (кроме аренды)',
+        options: ['opłaty licznikowe', 'czynsz administracyjny', 'kaucja zwrotna'],
+        answer: 'czynsz administracyjny',
+        ex: 'Oprócz ceny najmu trzeba płacić czynsz administracyjny.'
+      },
+      {
+        id: 'v2',
+        phrase: 'kaucja zwrotna',
+        clueRu: 'возвратный залог при съёме жилья',
+        options: ['kaucja zwrotna', 'ukryte koszty', 'ogrzewanie miejskie'],
+        answer: 'kaucja zwrotna',
+        ex: 'Właściciel poprosił o kaucję zwrotną w wysokości jednego czynszu.'
+      },
+      {
+        id: 'v3',
+        phrase: 'infrastruktura w zasięgu ręki',
+        clueRu: 'магазины, услуги и транспорт в шаговой доступности',
+        options: ['sypialnia miasta', 'infrastruktura w zasięgu ręki', 'tempo życia'],
+        answer: 'infrastruktura w zasięgu ręki',
+        ex: 'Zależy mi na tym, żeby cała infrastruktura była w zasięgu ręki.'
+      },
+      {
+        id: 'v4',
+        phrase: 'stosunek ceny do jakości',
+        clueRu: 'соотношение цены и качества',
+        options: ['stosunek ceny do jakości', 'opłaty licznikowe', 'rynek pracy'],
+        answer: 'stosunek ceny do jakości',
+        ex: 'To mieszkanie ma najlepszy stosunek ceny do jakości.'
+      },
+      {
+        id: 'v5',
+        phrase: 'iść na kompromis',
+        clueRu: 'пойти на компромисс',
+        options: ['przeludnione miasto', 'iść na kompromis', 'dojazd do centrum'],
+        answer: 'iść na kompromis',
+        ex: 'Muszę iść na kompromis, żeby zmieścić się w budżecie.'
+      },
+      {
+        id: 'v6',
+        phrase: 'ogrzewanie miejskie',
+        clueRu: 'центральное городское отопление',
+        options: ['ogrzewanie miejskie', 'tereny zielone', 'korki w godzinach szczytu'],
+        answer: 'ogrzewanie miejskie',
+        ex: 'Mieszkanie, które ma ogrzewanie miejskie, jest tańsze zimą.'
+      }
+    ];
+
+    const GRAMMAR_TASKS = [
+      {
+        id: 'g1',
+        tag: 'Stopniowanie',
+        prompt: 'W Gdańsku tempo życia jest _______ niż w Warszawie.',
+        ru: 'В Гданьске темп жизни спокойнее, чем в Варшаве.',
+        options: ['spokojniejszy', 'bardziej spokojnie', 'najspokojniejszy'],
+        answer: 'spokojniejszy',
+        why: 'Porównanie dwóch miejsc z „niż” → stopień wyższy przymiotnika: spokojniejszy.'
+      },
+      {
+        id: 'g2',
+        tag: 'Czasownik ruchu',
+        prompt: 'Codziennie rano _______ z domu o 7:30 i _______ pieszo na przystanek.',
+        ru: 'Каждое утро я выхожу из дома в 7:30 и иду пешком на остановку.',
+        options: ['wychodzę / chodzę', 'wyjeżdżam / jadę', 'idę / jeżdżę'],
+        answer: 'wychodzę / chodzę',
+        why: 'Wychodzić z domu + chodzić pieszo (regularny ruch pieszy).'
+      },
+      {
+        id: 'g3',
+        tag: 'Zdanie podrzędne',
+        prompt: 'Wybieram tę dzielnicę, _______ szybko dojeżdżać do pracy tramwajem.',
+        ru: 'Я выбираю этот район, чтобы быстро доезжать на работу на трамвае.',
+        options: ['że', 'żeby', 'kiedy'],
+        answer: 'żeby',
+        why: 'Cel działania + bezokolicznik (dojeżdżać) → spójnik „żeby”.'
+      },
+      {
+        id: 'g4',
+        tag: 'Zdanie podrzędne',
+        prompt: 'Szukam mieszkania, _______ ma ogrzewanie miejskie i dobry rozkład.',
+        ru: 'Ищу квартиру, которая имеет центральное отопление и хорошую планировку.',
+        options: ['które', 'kiedy', 'ponieważ'],
+        answer: 'które',
+        why: 'Rzeczownik rodzaju nijakiego „mieszkanie” → zaimek względny „które”.'
+      },
+      {
+        id: 'g5',
+        tag: 'Zdanie podrzędne',
+        prompt: '_______ koszty życia będą zbyt wysokie, rozważę spokojniejszą dzielnicę.',
+        ru: 'Если стоимость жизни окажется слишком высокой, я рассмотрю более спокойный район.',
+        options: ['Jeśli', 'Żeby', 'Który'],
+        answer: 'Jeśli',
+        why: 'Warunek w przyszłości → spójnik „Jeśli”.'
+      },
+      {
+        id: 'g6',
+        tag: 'Stopniowanie + ruch',
+        prompt: 'Kiedy wracam z pracy w godzinach szczytu, _______ jeździć tramwajem niż stać w korkach.',
+        ru: 'Когда я возвращаюсь с работы в час пик, я предпочитаю ездить на трамвае, чем стоять в пробках.',
+        options: ['wolę', 'bardziej woleć', 'najlepiej wolę'],
+        answer: 'wolę',
+        why: 'Forma „wolę” (od wołać / woleć — tu: wolę + bezokolicznik).'
+      }
+    ];
+
+    // AUDIO 1: 4 short announcements about cities & districts (True/False)
+    const AUDIO_1_CLIPS = [
+      {
+        id: 'a1_1',
+        label: 'Nagranie 1 • Miasto',
+        script: 'Wybieram Gdańsk, ponieważ tempo życia jest tu spokojniejsze niż w Warszawie, a komunikacja między miastami działa bardzo sprawnie.',
+        statement: 'Rozmówca uważa, że w Gdańsku jest szybkie tempo życia jak w stolicy.',
+        ru: 'Собеседник считает, что в Гданьске быстрый темп жизни, как в столице.',
+        answer: 'Fałsz',
+        note: 'W nagraniu: „tempo życia jest tu spokojniejsze niż w Warszawie”.'
+      },
+      {
+        id: 'a1_2',
+        label: 'Nagranie 2 • Dzielnica',
+        script: 'Ta dzielnica to typowa sypialnia miasta — w nocy jest cicho, ale rano trzeba wychodzić wcześniej, bo w godzinach szczytu są korki.',
+        statement: 'W tej dzielnicy rano bywają korki, dlatego trzeba wychodzić wcześniej.',
+        ru: 'В этом районе по утрам бывают пробки, поэтому нужно выходить раньше.',
+        answer: 'Prawda',
+        note: 'W nagraniu: „trzeba wychodzić wcześniej, bo w godzinach szczytu są korki”.'
+      },
+      {
+        id: 'a1_3',
+        label: 'Nagranie 3 • Rynek pracy',
+        script: 'Wrocław ma dynamiczny rynek pracy i dużo zieleni, ale znalezienie taniego mieszkania blisko centrum bywa trudne.',
+        statement: 'W nagraniu powiedziano, że w centrum Wrocławia łatwo znaleźć tanie mieszkanie.',
+        ru: 'В записи сказано, что в центре Вроцлава легко найти дешёвую квартиру.',
+        answer: 'Fałsz',
+        note: 'W nagraniu: „znalezienie taniego mieszkania blisko centrum bywa trudne”.'
+      },
+      {
+        id: 'a1_4',
+        label: 'Nagranie 4 • Spacer',
+        script: 'Kiedy mam wolny czas, chodzę pieszo po terenach zielonych, ponieważ cała infrastruktura jest w zasięgu ręki.',
+        statement: 'Rozmówca lubi chodzić pieszo po zielonych okolicach w wolnym czasie.',
+        ru: 'Собеседник любит ходить пешком по зелёным местам в свободное время.',
+        answer: 'Prawda',
+        note: 'W nagraniu: „Kiedy mam wolny czas, chodzę pieszo po terenach zielonych”.'
+      }
+    ];
+
+    // AUDIO 2: Apartment comparison (Mieszkanie A vs B)
+    const AUDIO_2_CLIPS = [
+      {
+        id: 'a2_1',
+        label: 'Nagranie A • Mieszkanie kompaktowe',
+        script: 'Mieszkanie ma trzydzieści sześć metrów kwadratowych, ogrzewanie miejskie i świetny rozkład. Kaucja zwrotna wynosi trzy tysiące złotych.',
+        q: 'Jaki jest główny plus tego mieszkania wspomniany w nagraniu?',
+        options: ['Duży balkon i trzy pokoje', 'Ogrzewanie miejskie i dobry rozkład', 'Niska kaucja zwrotna'],
+        answer: 'Ogrzewanie miejskie i dobry rozkład'
+      },
+      {
+        id: 'a2_2',
+        label: 'Nagranie B • Opłaty i metraż',
+        script: 'Większy lokal ma pięćdziesiąt cztery metry i jest bardzo nasłoneczniony, ale zimą opłaty licznikowe są wyższe, a dojazd zajmuje więcej czasu.',
+        q: 'Co jest wadą tego większego mieszkania?',
+        options: ['Wyższe opłaty licznikowe zimą i dłuższy dojazd', 'Brak słońca i mały metraż', 'Brak czynszu administracyjnego'],
+        answer: 'Wyższe opłaty licznikowe zimą i dłuższy dojazd'
+      }
+    ];
+
+    // AUDIO 3: Chance Cards (Karty Szansy)
+    const AUDIO_3_CLIPS = [
+      {
+        id: 'a3_1',
+        label: 'Karta Szansy • Remont',
+        script: 'Rozpoczął się remont torowiska i dojazd do centrum trwa o dwadzieścia pięć minut dłużej. Musisz iść na kompromis albo zmienić środek transportu.',
+        q: 'Jaka sytuacja pojawiła się w nagraniu?',
+        options: ['Obniżka czynszu za roczną umowę', 'Remont torowiska i dłuższy dojazd', 'Nowa linia metra do parku'],
+        answer: 'Remont torowiska i dłuższy dojazd'
+      },
+      {
+        id: 'a3_2',
+        label: 'Karta Szansy • Umowa i koszty',
+        script: 'Właściciel obniża czynsz o trzysta złotych, ale jest ogrzewanie elektryczne. Sprawdź ukryte koszty, żeby ocenić, czy to się opłaca.',
+        q: 'Na co trzeba uważać w tej ofercie?',
+        options: ['Na ukryte koszty i ogrzewanie elektryczne', 'Na hałas w nocy w centrum', 'Na brak ścieżek rowerowych'],
+        answer: 'Na ukryte koszty i ogrzewanie elektryczne'
+      }
+    ];
+
+    // AUDIO 4: Dictation / Missing phrase from audio
+    const AUDIO_4_DICTATION = [
+      {
+        id: 'a4_1',
+        prefix: 'Ważne jest dla mnie, żeby cała',
+        suffix: 'była w zasięgu ręki.',
+        full: 'Ważne jest dla mnie, żeby cała infrastruktura była w zasięgu ręki.',
+        options: ['infrastruktura', 'kaucja', 'sypialnia'],
+        answer: 'infrastruktura'
+      },
+      {
+        id: 'a4_2',
+        prefix: 'Podpiszę umowę pod warunkiem, że właściciel obniży',
+        suffix: '.',
+        full: 'Podpiszę umowę pod warunkiem, że właściciel obniży kaucję.',
+        options: ['kaucję', 'tramwaj', 'metraż'],
+        answer: 'kaucję'
+      },
+      {
+        id: 'a4_3',
+        prefix: 'W dłuższej perspektywie ten wybór będzie bardziej',
+        suffix: '.',
+        full: 'W dłuższej perspektywie ten wybór będzie bardziej opłacalny.',
+        options: ['opłacalny', 'przeludniony', 'licznikowy'],
+        answer: 'opłacalny'
+      },
+      {
+        id: 'a4_4',
+        prefix: 'Jeśli pojedziesz samochodem, utkniesz w',
+        suffix: 'w godzinach szczytu.',
+        full: 'Jeśli pojedziesz samochodem, utkniesz w korkach w godzinach szczytu.',
+        options: ['korkach', 'parkach', 'pokojach'],
+        answer: 'korkach'
+      }
+    ];
+
+    // =========================================================================
+    // 2. AUDIO & UTILITY FUNCTIONS
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._hwToast);
+      window._hwToast = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function playPl(id, text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Przeglądarka nie obsługuje syntezatora mowy.');
+        return;
+      }
+      if (state.playingId === id) {
+        window.speechSynthesis.cancel();
+        state.playingId = null;
+        renderHomework();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      state.playingId = id;
+      renderHomework();
+
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'pl-PL';
+      utt.rate = state.rate;
+      const voices = window.speechSynthesis.getVoices();
+      const plVoice = voices.find(v => v.lang.toLowerCase().startsWith('pl'));
+      if (plVoice) utt.voice = plVoice;
+
+      utt.onend = () => {
+        state.playingId = null;
+        renderHomework();
+      };
+      utt.onerror = () => {
+        state.playingId = null;
+        renderHomework();
+      };
+      window.speechSynthesis.speak(utt);
+    }
+
+    function cycleRate() {
+      const rates = [0.8, 0.92, 1.05];
+      state.rate = rates[(rates.indexOf(state.rate) + 1) % rates.length];
+      document.getElementById('rate-label').textContent = `${state.rate}x`;
+      showToast(`Tempo lektora: ${state.rate}x`);
+    }
+
+    function toggleRu() {
+      state.showRu = !state.showRu;
+      document.getElementById('ru-label').textContent = state.showRu ? 'WŁ.' : 'WYŁ.';
+      renderHomework();
+    }
+
+    function calcScore() {
+      let pts = 0;
+      VOCAB_TASKS.forEach(t => { if (state.vocabAnswers[t.id] === t.answer) pts += 1; });
+      GRAMMAR_TASKS.forEach(t => { if (state.grammarAnswers[t.id] === t.answer) pts += 1; });
+      AUDIO_1_CLIPS.forEach(c => { if (state.audio1Answers[c.id] === c.answer) pts += 1; });
+      AUDIO_2_CLIPS.forEach(c => { if (state.audio2Answers[c.id] === c.answer) pts += 1; });
+      AUDIO_3_CLIPS.forEach(c => { if (state.audio3Answers[c.id] === c.answer) pts += 1; });
+      AUDIO_4_DICTATION.forEach(d => { if (state.audio4Answers[d.id] === d.answer) pts += 1; });
+
+      // Total possible = 6 + 6 + 4 + 2 + 2 + 4 = 24
+      document.getElementById('score-badge').textContent = `${pts} / 24 pkt`;
+      return pts;
+    }
+
+    function checkSection(key) {
+      state.checked[key] = true;
+      calcScore();
+      renderHomework();
+      showToast('Sprawdzono sekcję!');
+    }
+
+    function copySummary() {
+      const pts = calcScore();
+      const text = [
+        `Praca domowa: Polski Monopol (Miasto i Mieszkanie) — wynik testowy: ${pts}/24 pkt`,
+        `Komentarz / wybór: ${state.studentNote || '(brak wpisu)'}`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Skopiowano podsumowanie dla lektora!');
+      } catch (e) {
+        showToast('Nie udało się skopiować automatycznie.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function resetHomework() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.playingId = null;
+      state.checked = { vocab: false, grammar: false, audio1: false, audio2: false, audio3: false, audio4: false };
+      state.vocabAnswers = {};
+      state.grammarAnswers = {};
+      state.audio1Answers = {};
+      state.audio2Answers = {};
+      state.audio3Answers = {};
+      state.audio4Answers = {};
+      state.studentNote = '';
+      calcScore();
+      renderHomework();
+      showToast('Zadanie domowe wyczyszczone.');
+    }
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+    function renderHomework() {
+      const root = document.getElementById('hw-root');
+
+      root.innerHTML = `
+        <!-- SECTION 1: VOCABULARY -->
+        <section class="hw-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-xs font-black uppercase text-indigo-800">Zadanie 1 • Słownictwo z gry (6 pkt)</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                Dopasuj pojęcie z lekcji do znaczenia i przykładu
+              </h2>
+            </div>
+            <button type="button" onclick="checkSection('vocab')"
+              class="px-4 py-2 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white text-xs font-bold cursor-pointer">
+              Sprawdź Zadanie 1
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${VOCAB_TASKS.map((t, idx) => {
+              const chosen = state.vocabAnswers[t.id];
+              const ok = chosen === t.answer;
+              return `
+                <div class="p-4 rounded-xl bg-[#faf8f2] border border-slate-300 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black text-slate-500">#${idx + 1}</span>
+                    <button type="button" onclick="playPl('v_${t.id}', '${t.phrase}. ${t.ex.replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer">
+                      ${state.playingId === 'v_' + t.id ? '⏹️ Stop' : '🔊 Posłuchaj'}
+                    </button>
+                  </div>
+                  ${state.showRu ? `<div class="text-xs font-semibold text-indigo-900">🇷🇺 ${t.clueRu}</div>` : ''}
+                  <div class="text-xs text-slate-600 italic">Przykład: „${t.ex}”</div>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${t.options.map(opt => {
+                      let cls = 'bg-white text-slate-800 border-slate-300 hover:border-slate-900';
+                      if (state.checked.vocab) {
+                        if (opt === t.answer) cls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (opt === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === opt) {
+                        cls = 'bg-slate-900 text-white border-slate-900';
+                      }
+                      return `
+                        <button type="button" onclick="state.vocabAnswers['${t.id}']='${opt.replace(/'/g, "\\'")}'; calcScore(); renderHomework();"
+                          class="px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${state.checked.vocab ? `
+                    <div class="text-xs font-bold ${ok ? 'text-emerald-800' : 'text-rose-800'}">
+                      ${ok ? '✓ Poprawnie!' : `✗ Poprawnie: ${t.answer}`}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- SECTION 2: GRAMMAR -->
+        <section class="hw-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-xs font-black uppercase text-emerald-800">Zadanie 2 • Gramatyka (6 pkt)</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                Stopniowanie, czasowniki ruchu i zdania podrzędne
+              </h2>
+            </div>
+            <button type="button" onclick="checkSection('grammar')"
+              class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+              Sprawdź Zadanie 2
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${GRAMMAR_TASKS.map((g, idx) => {
+              const chosen = state.grammarAnswers[g.id];
+              const ok = chosen === g.answer;
+              return `
+                <div class="p-4 rounded-xl bg-[#faf8f2] border border-slate-300 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase bg-emerald-100 text-emerald-950 px-2 py-0.5 rounded">
+                      ${idx + 1}. ${g.tag}
+                    </span>
+                  </div>
+                  <p class="text-sm font-bold text-slate-900">
+                    ${g.prompt.replace(/_______/g, `<span class="px-2 py-0.5 rounded bg-amber-100 border border-amber-400 text-amber-950">${chosen || '......'}</span>`)}
+                  </p>
+                  ${state.showRu ? `<div class="text-xs text-slate-600">🇷🇺 ${g.ru}</div>` : ''}
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${g.options.map(opt => {
+                      let cls = 'bg-white text-slate-800 border-slate-300 hover:border-slate-900';
+                      if (state.checked.grammar) {
+                        if (opt === g.answer) cls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (opt === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === opt) {
+                        cls = 'bg-slate-900 text-white border-slate-900';
+                      }
+                      return `
+                        <button type="button" onclick="state.grammarAnswers['${g.id}']='${opt.replace(/'/g, "\\'")}'; calcScore(); renderHomework();"
+                          class="px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${state.checked.grammar ? `
+                    <div class="text-xs font-semibold ${ok ? 'text-emerald-800' : 'text-rose-800'}">
+                      ${ok ? '✓ Dobrze!' : `✗ Poprawnie: ${g.answer}.`} ${g.why}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- AUDIO BLOCK 1: PRAWDA / FAŁSZ (4 PTS) -->
+        <section class="hw-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-xs font-black uppercase text-purple-800">Audiowanie 1 • Miasta i dzielnice (4 pkt)</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                Posłuchaj nagrań i oceń zdania: Prawda czy Fałsz?
+              </h2>
+            </div>
+            <button type="button" onclick="checkSection('audio1')"
+              class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold cursor-pointer">
+              Sprawdź Audiowanie 1
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${AUDIO_1_CLIPS.map(c => {
+              const chosen = state.audio1Answers[c.id];
+              const ok = chosen === c.answer;
+              return `
+                <div class="p-4 rounded-xl bg-[#faf8f2] border border-slate-300 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-purple-900">${c.label}</span>
+                    <button type="button" onclick="playPl('${c.id}', '${c.script.replace(/'/g, "\\'")}')"
+                      class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                      ${state.playingId === c.id ? '⏹️ Stop' : '🎧 Odtwórz'}
+                    </button>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900">Zdanie: „${c.statement}”</div>
+                  ${state.showRu ? `<div class="text-xs text-slate-600">🇷🇺 ${c.ru}</div>` : ''}
+                  <div class="flex gap-2 pt-1">
+                    ${['Prawda', 'Fałsz'].map(val => {
+                      let cls = 'bg-white text-slate-800 border-slate-300';
+                      if (state.checked.audio1) {
+                        if (val === c.answer) cls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (val === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === val) {
+                        cls = 'bg-purple-700 text-white border-purple-700';
+                      }
+                      return `
+                        <button type="button" onclick="state.audio1Answers['${c.id}']='${val}'; calcScore(); renderHomework();"
+                          class="flex-1 py-1.5 rounded-lg border text-xs font-extrabold cursor-pointer ${cls}">
+                          ${val}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${state.checked.audio1 ? `
+                    <div class="text-xs font-semibold ${ok ? 'text-emerald-800' : 'text-rose-800'}">
+                      ${ok ? '✓ Świetnie!' : `✗ Odpowiedź: ${c.answer}.`} ${c.note}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- AUDIO BLOCK 2 & 3: APARTMENTS + CHANCE CARDS (4 PTS) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Audio 2 -->
+          <div class="hw-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span class="text-xs font-black uppercase text-sky-900">Audiowanie 2 • Mieszkanie (2 pkt)</span>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900">Wybór lokalu ze słuchu</h3>
+              </div>
+              <button type="button" onclick="checkSection('audio2')"
+                class="px-3 py-1.5 rounded-xl bg-sky-900 text-white text-xs font-bold cursor-pointer">
+                Sprawdź
+              </button>
+            </div>
+
+            ${AUDIO_2_CLIPS.map(c => {
+              const chosen = state.audio2Answers[c.id];
+              const ok = chosen === c.answer;
+              return `
+                <div class="p-3.5 rounded-xl bg-[#faf8f2] border border-slate-300 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-sky-950">${c.label}</span>
+                    <button type="button" onclick="playPl('${c.id}', '${c.script.replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                      ${state.playingId === c.id ? '⏹️ Stop' : '🎧 Słuchaj'}
+                    </button>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900">${c.q}</div>
+                  <div class="space-y-1">
+                    ${c.options.map(opt => {
+                      let cls = 'bg-white text-slate-800 border-slate-300';
+                      if (state.checked.audio2) {
+                        if (opt === c.answer) cls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (opt === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === opt) {
+                        cls = 'bg-sky-900 text-white border-sky-900';
+                      }
+                      return `
+                        <button type="button" onclick="state.audio2Answers['${c.id}']='${opt.replace(/'/g, "\\'")}'; calcScore(); renderHomework();"
+                          class="w-full text-left px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${state.checked.audio2 ? `<div class="text-xs font-bold ${ok ? 'text-emerald-800' : 'text-rose-800'}">${ok ? '✓ Dobrze!' : `✗ Poprawnie: ${c.answer}`}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Audio 3 -->
+          <div class="hw-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span class="text-xs font-black uppercase text-amber-800">Audiowanie 3 • Karty Szansy (2 pkt)</span>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900">Niespodzianki na rynku</h3>
+              </div>
+              <button type="button" onclick="checkSection('audio3')"
+                class="px-3 py-1.5 rounded-xl bg-amber-700 text-white text-xs font-bold cursor-pointer">
+                Sprawdź
+              </button>
+            </div>
+
+            ${AUDIO_3_CLIPS.map(c => {
+              const chosen = state.audio3Answers[c.id];
+              const ok = chosen === c.answer;
+              return `
+                <div class="p-3.5 rounded-xl bg-[#faf8f2] border border-slate-300 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-amber-950">${c.label}</span>
+                    <button type="button" onclick="playPl('${c.id}', '${c.script.replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                      ${state.playingId === c.id ? '⏹️ Stop' : '🎧 Słuchaj'}
+                    </button>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900">${c.q}</div>
+                  <div class="space-y-1">
+                    ${c.options.map(opt => {
+                      let cls = 'bg-white text-slate-800 border-slate-300';
+                      if (state.checked.audio3) {
+                        if (opt === c.answer) cls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (opt === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === opt) {
+                        cls = 'bg-amber-700 text-white border-amber-700';
+                      }
+                      return `
+                        <button type="button" onclick="state.audio3Answers['${c.id}']='${opt.replace(/'/g, "\\'")}'; calcScore(); renderHomework();"
+                          class="w-full text-left px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${state.checked.audio3 ? `<div class="text-xs font-bold ${ok ? 'text-emerald-800' : 'text-rose-800'}">${ok ? '✓ Dobrze!' : `✗ Poprawnie: ${c.answer}`}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- AUDIO BLOCK 4: DICTATION / MISSING KEYWORD FROM AUDIO (4 PTS) -->
+        <section class="hw-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-xs font-black uppercase text-rose-800">Audiowanie 4 • Dyktando ze słuchu (4 pkt)</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                Wysłuchaj pełnego zdania i wybierz brakujące słowo kluczowe
+              </h2>
+            </div>
+            <button type="button" onclick="checkSection('audio4')"
+              class="px-4 py-2 rounded-xl bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold cursor-pointer">
+              Sprawdź Audiowanie 4
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${AUDIO_4_DICTATION.map((d, idx) => {
+              const chosen = state.audio4Answers[d.id];
+              const ok = chosen === d.answer;
+              return `
+                <div class="p-4 rounded-xl bg-[#faf8f2] border border-slate-300 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-slate-500">Zdanie ${idx + 1}</span>
+                    <button type="button" onclick="playPl('${d.id}', '${d.full.replace(/'/g, "\\'")}')"
+                      class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                      ${state.playingId === d.id ? '⏹️ Stop' : '🎧 Wysłuchaj zdania'}
+                    </button>
+                  </div>
+                  <div class="text-sm font-bold text-slate-900">
+                    ${d.prefix} <span class="px-2 py-0.5 rounded bg-amber-100 border border-amber-400">${chosen || '......'}</span>${d.suffix}
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${d.options.map(opt => {
+                      let cls = 'bg-white text-slate-800 border-slate-300';
+                      if (state.checked.audio4) {
+                        if (opt === d.answer) cls = 'bg-emerald-700 text-white border-emerald-700';
+                        else if (opt === chosen) cls = 'bg-rose-700 text-white border-rose-700';
+                      } else if (chosen === opt) {
+                        cls = 'bg-slate-900 text-white border-slate-900';
+                      }
+                      return `
+                        <button type="button" onclick="state.audio4Answers['${d.id}']='${opt}'; calcScore(); renderHomework();"
+                          class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${state.checked.audio4 ? `<div class="text-xs font-bold ${ok ? 'text-emerald-800' : 'text-rose-800'}">${ok ? '✓ Poprawnie!' : `✗ Poprawnie: ${d.answer}`}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- SECTION 5: WRITTEN / SPEAKING PREP NOTE FOR TUTOR -->
+        <section class="hw-card p-5 sm:p-6 space-y-3">
+          <h2 class="font-display text-xl font-bold text-slate-900">
+            Zadanie otwarte: Uzasadnij swój wybór (3–4 zdania po polsku)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Napisz, które miasto i mieszkanie wybierasz w grze „Polski Monopol”. Użyj przynajmniej <strong>1 formy stopniowania</strong>, <strong>1 czasownika ruchu</strong> i <strong>1 zdania podrzędnego</strong> (<em>że, żeby, ponieważ/bo, kiedy, jeśli, który/które</em>).
+          </p>
+          <textarea rows="3" placeholder="Np. Wybieram Gdańsk, ponieważ tempo życia jest tam spokojniejsze niż w Warszawie..."
+            oninput="state.studentNote = this.value"
+            class="w-full p-3 rounded-xl bg-white border-2 border-slate-300 focus:border-slate-900 text-sm outline-none">${state.studentNote}</textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <span class="text-xs font-semibold text-slate-600">
+              Możesz skopiować swój wynik testowy i notatkę, aby wysłać lektorowi.
+            </span>
+            <button type="button" onclick="copySummary()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              📋 Kopiuj wynik dla lektora
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      calcScore();
+      renderHomework();
+    });
+  </script>
+</body>
+</html>
