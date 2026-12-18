@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Экзаменационный урок B1 — Полный тренажёр (6 вопросов, Cloze, разбор)</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --text: #16191f;
+      --muted: #5a6270;
+      --border: #dce2ea;
+      --accent: #1e3a5f;
+      --accent-soft: #e6eff8;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --err: #991b1b;
+      --err-bg: #fee2e2;
+      --hint: #854d0e;
+      --hint-bg: #fef9c3;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .app {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 18px 72px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    header h1 { margin: 0 0 3px; font-size: 1.28rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .header-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-display { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 62px; }
+    .timer-display.overtime { color: var(--err); }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      font-size: 0.85rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover { background: var(--surface-soft); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.active-pill { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1080px) { .tabs { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 600px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+
+    .tab-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tab-btn .meta { font-size: 0.74rem; color: var(--muted); }
+    .tab-btn .name { font-weight: 600; font-size: 0.85rem; }
+    .tab-btn.is-active { background: var(--accent-soft); border-color: var(--accent); }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .panel.is-active { display: block; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 { margin: 0; font-size: 1.14rem; }
+    .badge { font-size: 0.78rem; color: var(--muted); background: var(--surface-soft); padding: 3px 10px; border-radius: 999px; }
+
+    .prompt-card {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+
+    .exam-frame {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      border: 1px solid #9aa4b2;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+
+    .exam-frame-num {
+      border-right: 1px solid #9aa4b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 14px;
+      background: #f8fafc;
+    }
+
+    .exam-frame-body {
+      padding: 14px 18px;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .q-card, .task-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .opt-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .opt-label.is-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-label.is-err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .chip { border-radius: 999px; font-size: 0.84rem; padding: 5px 10px; }
+    .chip.used { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+
+    .passage-box {
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 1.03rem;
+      line-height: 2.25;
+      margin-bottom: 14px;
+    }
+
+    .passage-box p { margin: 0 0 12px; }
+    .passage-box p:last-child { margin-bottom: 0; }
+
+    select.inline-gap, input[type="text"], textarea {
+      font: inherit;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    select.inline-gap {
+      padding: 3px 8px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    select.inline-gap.is-ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    select.inline-gap.is-err { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+
+    .gap-inspector { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+
+    .box-msg {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      white-space: pre-line;
+    }
+
+    .box-msg.open { display: block; }
+    .box-msg.hint { background: var(--hint-bg); color: var(--hint); border: 1px solid #fde047; }
+    .box-msg.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    .box-msg.err { background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .stats-bar { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    textarea { width: 100%; min-height: 185px; padding: 10px 12px; resize: vertical; }
+
+    .rubric-list { display: flex; flex-direction: column; gap: 8px; }
+    .rubric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    .self-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.9rem; }
+    .self-table th, .self-table td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    .self-table th { background: var(--surface-soft); }
+
+    .mark-group { display: flex; gap: 5px; }
+    .mark-btn.active-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .mark-btn.active-mid { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .mark-btn.active-gap { background: var(--err-bg); border-color: var(--err); color: var(--err); font-weight: 700; }
+
+    .summary-box {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 15px;
+      white-space: pre-line;
+      font-size: 0.9rem;
+    }
+
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Экзаменационный урок B1 — Полный тренажёр</h1>
+        <p>90 минут · Rozumienie tekstów (2 текста, 6 вопросов) · Cloze · Грамматика · Письмо · Говорение</p>
+      </div>
+      <div class="header-controls">
+        <div class="timer-box">
+          <span id="stageLabel">Этап 1 (10 мин):</span>
+          <span class="timer-display" id="stageTimer">10:00</span>
+          <button class="primary" id="toggleTimerBtn" type="button">Старт</button>
+          <button id="resetStageTimerBtn" type="button">Сброс</button>
+        </div>
+        <button id="clearStorageBtn" type="button">Очистить прогресс</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Этапы урока">
+      <button class="tab-btn is-active" data-panel="s1" data-sec="600" data-name="Этап 1 (10 мин)" type="button">
+        <span class="meta">0–10 мин</span>
+        <span class="name">1. Warm-up</span>
+      </button>
+      <button class="tab-btn" data-panel="s_read" data-sec="720" data-name="Rozumienie (12 мин)" type="button">
+        <span class="meta">10–22 мин</span>
+        <span class="name">2. Понимание текста</span>
+      </button>
+      <button class="tab-btn" data-panel="s2" data-sec="780" data-name="Cloze (13 мин)" type="button">
+        <span class="meta">22–35 мин</span>
+        <span class="name">3. Текст (Cloze)</span>
+      </button>
+      <button class="tab-btn" data-panel="s3" data-sec="1500" data-name="Грамматика (25 мин)" type="button">
+        <span class="meta">35–60 мин</span>
+        <span class="name">4. Грамматика</span>
+      </button>
+      <button class="tab-btn" data-panel="s4" data-sec="1080" data-name="Письмо (18 мин)" type="button">
+        <span class="meta">60–78 мин</span>
+        <span class="name">5. Письмо B1</span>
+      </button>
+      <button class="tab-btn" data-panel="s5" data-sec="480" data-name="Говорение (8 мин)" type="button">
+        <span class="meta">78–86 мин</span>
+        <span class="name">6. Говорение</span>
+      </button>
+      <button class="tab-btn" data-panel="s6" data-sec="240" data-name="Debrief (4 мин)" type="button">
+        <span class="meta">86–90 мин</span>
+        <span class="name">7. Debrief</span>
+      </button>
+    </nav>
+
+    <!-- ЭТАП 1 -->
+    <section class="panel is-active" id="s1">
+      <div class="section-head">
+        <h2>1. Warm-up и «Активное поле» связок</h2>
+        <span class="badge">10 минут</span>
+      </div>
+      <div class="prompt-card">
+        <strong>Вопрос:</strong> «Wyobraź sobie, że masz przez miesiąc mieszkać i pracować w innym mieście. Jakie 2–3 kwestie sprawdziłabyś najpierw i dlaczego?»
+      </div>
+      <div class="chips" id="connectorsChips"></div>
+      <label><strong>Заметки преподавателя («Точка А»):</strong></label>
+      <textarea id="warmupNotes" style="min-height:120px;" placeholder="Дословные фразы, темп, кальки..."></textarea>
+    </section>
+
+    <!-- ЭТАП 2: РОЗУМИЕНИЕ ТЕКСТОВ (2 ТЕКСТА, 6 ВОПРОСОВ) -->
+    <section class="panel" id="s_read">
+      <div class="section-head">
+        <h2>2. Rozumienie tekstów (формат экзамена B1)</h2>
+        <span class="badge">12 минут · 2 текста · 6 вопросов</span>
+      </div>
+
+      <div class="exam-frame">
+        <div class="exam-frame-num">1.</div>
+        <div class="exam-frame-body">
+          Według Amerykańskiej Akademii Medycyny Snu zmiany czasu przyczyniają się do rozbieżności między dobowym zegarem biologicznym a cyklem światła i ciemności, który reguluje nasz wewnętrzny zegar. W rezultacie dochodzi do zaburzeń w organizmie, które mogą być groźne. Zachodzą zmiany hormonalne związane ze skróceniem ekspozycji na światło dzienne oraz nagłego zakłócenia czasu snu i czuwania.
+        </div>
+      </div>
+
+      <div class="exam-frame">
+        <div class="exam-frame-num">2.</div>
+        <div class="exam-frame-body">
+          251 lat temu — dokładnie 16 grudnia 1775 roku — na świat przyszła jedna z najważniejszych postaci literatury angielskiej. Jej powieści od ponad dwóch stuleci zachwycają kolejne pokolenia czytelników i wciąż inspirują filmowców. Mowa o Jane Austen, pisarce, której twórczość ponownie znalazła się w centrum zainteresowania za sprawą nowej adaptacji „Dumy i uprzedzenia”.
+        </div>
+      </div>
+
+      <div id="readingQuestionsContainer"></div>
+      <div class="controls">
+        <button class="primary" id="checkReadingBtn" type="button">Проверить все 6 вопросов</button>
+      </div>
+      <div class="box-msg" id="readingSummaryBox"></div>
+    </section>
+
+    <!-- ЭТАП 3 (CLOZE) -->
+    <section class="panel" id="s2">
+      <div class="section-head">
+        <h2>3. Сплошной текст с пустыми местами (Cloze)</h2>
+        <span class="badge">13 минут</span>
+      </div>
+      <div class="passage-box">
+        <p><strong>Szanowni Państwo,</strong></p>
+        <p>
+          Od poniedziałku w naszym biurze zmienia się organizacja pracy. Nowy system rezerwacji
+          <select class="inline-gap" data-id="c1">
+            <option value="">[1: выберите]</option>
+            <option value="został wdrożony">został wdrożony</option>
+            <option value="wdrożył">wdrożył</option>
+          </select>
+          w zeszłym tygodniu, a dokumenty
+          <select class="inline-gap" data-id="c2">
+            <option value="">[2: выберите]</option>
+            <option value="są podpisywane">są podpisywane</option>
+            <option value="podpisują się">podpisują się</option>
+          </select>
+          teraz elektronicznie. W strefie wspólnej
+          <select class="inline-gap" data-id="c3">
+            <option value="">[3: выберите]</option>
+            <option value="nie pali się">nie pali się</option>
+            <option value="nie palą">nie palą</option>
+          </select>
+          papierosów, a paczki kurierskie należy odbierać do godziny 17:00.
+        </p>
+        <p>
+          W razie opóźnienia pociągu prosimy
+          <select class="inline-gap" data-id="c4">
+            <option value="">[4: выберите]</option>
+            <option value="o kontakt">o kontakt</option>
+            <option value="do kontaktu">do kontaktu</option>
+          </select>
+          z sekretariatem. Osoby, które
+          <select class="inline-gap" data-id="c5">
+            <option value="">[5: выберите]</option>
+            <option value="przyszły">przyszły</option>
+            <option value="przyszli">przyszli</option>
+          </select>
+          na spotkanie bez wcześniejszego zgłoszenia, prosimy o poczekanie w holu.
+          <select class="inline-gap" data-id="c6">
+            <option value="">[6: выберите]</option>
+            <option value="Wobec tego">Wobec tego</option>
+            <option value="Z kolei">Z kolei</option>
+          </select>
+          wszelkie pytania dotyczące umowy prosimy kierować bezpośrednio do Pani Dyrektor.
+        </p>
+      </div>
+      <div class="gap-inspector" id="gapInspector"></div>
+      <div class="controls">
+        <button class="primary" id="checkPassageBtn" type="button">Проверить весь текст</button>
+        <button id="showAllPassageExplainBtn" type="button">Показать разбор всех пропусков</button>
+      </div>
+      <div class="box-msg hint" id="passageHintBox"></div>
+      <div class="box-msg" id="passageExplainBox"></div>
+    </section>
+
+    <!-- ЭТАП 4 (ГРАММАТИКА) -->
+    <section class="panel" id="s3">
+      <div class="section-head">
+        <h2>4. Poprawność językowa — 4 формата с подсказками и ключами</h2>
+        <span class="badge">25 минут</span>
+      </div>
+      <div class="sub-tabs" id="gramSubTabs"></div>
+      <div class="stats-bar" id="gramStatsBar">Проверено: 0 · Верно: 0 · Ошибок: 0</div>
+      <div id="gramTasksContainer"></div>
+    </section>
+
+    <!-- ЭТАП 5 (ПИСЬМО) -->
+    <section class="panel" id="s4">
+      <div class="section-head">
+        <h2>5. Wypowiedź pisemna (120–150 слов) + рубрика B1</h2>
+        <span class="badge">18 минут</span>
+      </div>
+      <div class="prompt-card">
+        <strong>Ситуация:</strong> арендовала квартиру / оплатила услугу, но условия не совпали с договором.
+      </div>
+      <div class="grid-2">
+        <div>
+          <textarea id="letterDraft" placeholder="Szanowni Państwo,&#10;Zwracam się w sprawie..."></textarea>
+          <div class="controls">
+            <span class="muted" id="wordCount">Слов: 0</span>
+            <button id="checkLetterBtn" type="button">Проверить регистр и связки</button>
+          </div>
+          <div class="box-msg" id="letterFeedback"></div>
+        </div>
+        <div class="rubric-list" id="rubricList"></div>
+      </div>
+    </section>
+
+    <!-- ЭТАП 6 (ГОВОРЕНИЕ) -->
+    <section class="panel" id="s5">
+      <div class="section-head">
+        <h2>6. Mówienie — экзаменационные карточки</h2>
+        <span class="badge">8 минут</span>
+      </div>
+      <div class="grid-2">
+        <div class="prompt-card">
+          <strong>Карточка 1: Перенос встречи</strong>
+          <div class="muted">Опоздание из-за транспорта. Опоры: <em>przepraszam za opóźnienie, czy moglibyśmy przełożyć</em>.</div>
+        </div>
+        <div class="prompt-card">
+          <strong>Карточка 2: Монолог</strong>
+          <div class="muted">«Praca zdalna daje wolność, ale osłabia relacje w zespole.»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭТАП 7 (DEBRIEF) -->
+    <section class="panel" id="s6">
+      <div class="section-head">
+        <h2>7. Debrief и карта 9 тем B1</h2>
+        <span class="badge">4 минуты</span>
+      </div>
+      <table class="self-table" id="selfTable">
+        <thead>
+          <tr><th>Тема B1</th><th>Самооценка Дарьи</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="controls">
+        <button class="primary" id="buildReportBtn" type="button">Сформировать отчёт</button>
+        <button id="copyReportBtn" type="button">Скопировать отчёт</button>
+      </div>
+      <div class="summary-box" id="reportBox">Нажми «Сформировать отчёт», чтобы собрать итоги.</div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "egzamin_b1_reading_v2";
+
+    const READING_QUESTIONS = [
+      {
+        id: "rq1",
+        stem: "1. (Tekst 1 — Sen) Z tego tekstu wynika, że",
+        hint: "Посмотри на первое и второе предложение: к чему ведёт расхождение с циклом света и темноты.",
+        correct: "b",
+        options: [
+          { key: "a", text: "zmiana czasu nie ma żadnego wpływu na codzienne funkcjonowanie człowieka." },
+          { key: "b", text: "rozbieżność między zegarem biologicznym a cyklem światła może wywoływać groźne zaburzenia." },
+          { key: "c", text: "Amerykańska Akademia Medycyny Snu zaleca całkowite zrezygnowanie ze snu po zmianie czasu." }
+        ],
+        explain: "Правильный вариант — b. В тексте прямо сказано о rozbieżności и zaburzeniach w organizmie, które mogą być groźne."
+      },
+      {
+        id: "rq2",
+        stem: "2. (Tekst 1 — Sen) Na podstawie fragmentu można stwierdzić, że zmiany hormonalne wiążą się m.in. z:",
+        hint: "Найди в третьем предложении причину изменений гормонального фона.",
+        correct: "b",
+        options: [
+          { key: "a", text: "wydłużeniem dnia i brakiem jakichkolwiek zakłóceń snu." },
+          { key: "b", text: "krótszym dostępem do światła dziennego oraz nagłym zaburzeniem rytmu snu i czuwania." },
+          { key: "c", text: "wyłącznie z dietą stosowaną po zmianie czasu." }
+        ],
+        explain: "Правильный вариант — b: «skrócenie ekspozycji na światło dzienne» соответствует krótszemu dostępowi do światła, а «nagłe zakłócenie czasu snu i czuwania» — zaburzeniu rytmu."
+      },
+      {
+        id: "rq3",
+        stem: "3. (Tekst 1 — Sen) W tekście głównym problemem wywołanym przez zmianę czasu jest:",
+        hint: "Сверься с тем, какой именно механизм регулирует «nasz wewnętrzny zegar».",
+        correct: "c",
+        options: [
+          { key: "a", text: "brak zgody między instytucjami medycznymi co do definicji snu." },
+          { key: "b", text: "zbyt długi sen w okresie zimowym." },
+          { key: "c", text: "rozregulowanie wewnętrznego zegara organizmu." }
+        ],
+        explain: "Правильный вариант — c. Разногласий между институтами в тексте нет, а проблема касается именно wewnętrznego zegara."
+      },
+      {
+        id: "rq4",
+        stem: "4. (Tekst 2 — Jane Austen) Z tego tekstu wynika, że",
+        hint: "Обрати внимание на глаголы «zachwycają» и «wciąż inspirują».",
+        correct: "b",
+        options: [
+          { key: "a", text: "twórczość Jane Austen przestała być aktualna po XIX wieku." },
+          { key: "b", text: "powieści autorki nadal przyciągają czytelników i twórców filmowych." },
+          { key: "c", text: "„Duma i uprzedzenie” to pierwsza ekranizacja napisana przez Jane Austen." }
+        ],
+        explain: "Правильный вариант — b. Текст прямо говорит, что романы по-прежнему восхищают читателей и вдохновляют кинематографистов."
+      },
+      {
+        id: "rq5",
+        stem: "5. (Tekst 2 — Jane Austen) Co w tym fragmencie wiąże się z ponownym wzrostem zainteresowania pisarką?",
+        hint: "Посмотри на конец последнего предложения («za sprawą...»).",
+        correct: "b",
+        options: [
+          { key: "a", text: "odkrycie jej nieznanych listów w archiwum." },
+          { key: "b", text: "kolejna adaptacja „Dumy i uprzedzenia”." },
+          { key: "c", text: "zmiana daty jej urodzin w kalendarzu." }
+        ],
+        explain: "Правильный вариант — b: «ponownie znalazła się w centrum zainteresowania za sprawą nowej adaptacji „Dumy i uprzedzenia”»."
+      },
+      {
+        id: "rq6",
+        stem: "6. (Tekst 2 — Jane Austen) Na podstawie tekstu można stwierdzić, że",
+        hint: "Соотнеси год 1775 с веком.",
+        correct: "a",
+        options: [
+          { key: "a", text: "Jane Austen urodziła się w drugiej połowie XVIII wieku." },
+          { key: "b", text: "pisarka żyła krócej niż sto lat." },
+          { key: "c", text: "tekst skupia się wyłącznie na biografii jej rodziny." }
+        ],
+        explain: "Правильный вариант — a. 1775 год относится ко второй половине XVIII века; о продолжительности жизни и семье в отрывке нет данных."
+      }
+    ];
+
+    const CONNECTORS = [
+      "z jednej strony… z drugiej strony…", "ponadto", "mimo że",
+      "chociaż", "natomiast", "w każdym razie", "zależy od tego, czy…"
+    ];
+
+    const CLOZE_META = {
+      c1: { label: "Пропуск 1", correct: "został wdrożony", hint: "Пассивный результат в прошлом.", reasons: { "został wdrożony": "Верно.", "wdrożył": "Нужен одушевлённый субъект." } },
+      c2: { label: "Пропуск 2", correct: "są podpisywane", hint: "Регулярный процесс.", reasons: { "są podpisywane": "Верно.", "podpisują się": "Разговорный сдвиг." } },
+      c3: { label: "Пропуск 3", correct: "nie pali się", hint: "Безличный запрет.", reasons: { "nie pali się": "Верно.", "nie palą": "Нужно подлежащее мн. ч." } },
+      c4: { label: "Пропуск 4", correct: "o kontakt", hint: "prosić o coś.", reasons: { "o kontakt": "Верно.", "do kontaktu": "Неверное управление." } },
+      c5: { label: "Пропуск 5", correct: "przyszły", hint: "osoby → -ły.", reasons: { "przyszły": "Верно.", "przyszli": "Только м.р. личн." } },
+      c6: { label: "Пропуск 6", correct: "Wobec tego", hint: "Вывод.", reasons: { "Wobec tego": "Верно.", "Z kolei": "Переключение/контраст." } }
+    };
+
+    const GRAM_FORMATS = [
+      {
+        id: "gap", label: "1. Пропуски",
+        items: [
+          { q: "Rano ___ do urzędu, ale tramwaj ___ minutę wcześniej.", hint: "we- / od-", answers: ["weszłam odjechał", "weszłam, odjechał"], correctDisplay: "weszłam, odjechał", explanation: "Вход внутрь и отъезд." },
+          { q: "Proszę, ___ tego okna — w sali jest duszno.", hint: "Запрет Ndk.", answers: ["nie otwieraj"], correctDisplay: "nie otwieraj", explanation: "Отрицание в императиве." }
+        ]
+      },
+      {
+        id: "transform", label: "2. Трансформация",
+        items: [
+          { q: "Ten budynek ___ przez architekta.", hint: "zostać + imiesłów.", answers: ["został zaprojektowany"], correctDisplay: "został zaprojektowany", explanation: "Strona bierna." },
+          { q: "Gdybym miała czas, ___.", hint: "-ł- + -bym.", answers: ["pomogłabym"], correctDisplay: "pomogłabym", explanation: "Tryb przypuszczający." }
+        ]
+      },
+      {
+        id: "numerals", label: "3. Числительные",
+        items: [
+          { q: "W zespole pracuje ___ studentów i ___ dzieci.", hint: "pięciu, troje.", answers: ["pięciu troje", "pięciu, troje"], correctDisplay: "pięciu, troje", explanation: "Мужско-личный род и собирательное." }
+        ]
+      },
+      {
+        id: "fix", label: "4. Исправь ошибку",
+        items: [
+          { q: "«Pani Kowalska, czy mogłabyś wysłać fakturę?» →", hint: "Без -ś.", answers: ["czy mogłaby pani", "czy mogłaby pani wysłać"], correctDisplay: "czy mogłaby Pani", explanation: "Официальный регистр." }
+        ]
+      }
+    ];
+
+    const RUBRIC = [
+      { id: "r1", label: "Регистр Pan/Pani/Państwo (1 балл)" },
+      { id: "r2", label: "Выполнены все пункты задания (1 балл)" },
+      { id: "r3", label: "Логические связки и абзацы (1 балл)" },
+      { id: "r4", label: "Грамматика B1 без грубых сбоев (1 балл)" }
+    ];
+
+    const TOPICS_9 = [
+      "1. Aspekt", "2. Глаголы движения", "3. Rodzaj męskoosobowy/niemęskoosobowy",
+      "4. Tryb przypuszczający", "5. Celownik", "6. Strona bierna / się",
+      "7. Числительные", "8. Союзы и связки", "9. Регистр Pan/Pani/Państwo"
+    ];
+
+    const state = {
+      connectors: [],
+      warmupNotes: "",
+      reading: {},
+      cloze: {},
+      gramInputs: {},
+      gramChecked: {},
+      letterDraft: "",
+      rubric: {},
+      selfMarks: {}
+    };
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) Object.assign(state, JSON.parse(raw));
+    } catch (_) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    // Timer
+    let remaining = 600;
+    let currentStageSec = 600;
+    let timerId = null;
+    const timerEl = document.getElementById("stageTimer");
+    const stageLabelEl = document.getElementById("stageLabel");
+    const toggleTimerBtn = document.getElementById("toggleTimerBtn");
+
+    function renderTimer() {
+      const sign = remaining < 0 ? "-" : "";
+      const abs = Math.abs(remaining);
+      timerEl.textContent = `${sign}${String(Math.floor(abs / 60)).padStart(2, "0")}:${String(abs % 60).padStart(2, "0")}`;
+      timerEl.classList.toggle("overtime", remaining < 0);
+    }
+
+    toggleTimerBtn.addEventListener("click", () => {
+      if (timerId) { clearInterval(timerId); timerId = null; toggleTimerBtn.textContent = "Старт"; }
+      else { timerId = setInterval(() => { remaining -= 1; renderTimer(); }, 1000); toggleTimerBtn.textContent = "Пауза"; }
+    });
+
+    document.getElementById("resetStageTimerBtn").addEventListener("click", () => {
+      clearInterval(timerId); timerId = null; toggleTimerBtn.textContent = "Старт";
+      remaining = currentStageSec; renderTimer();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("is-active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        document.getElementById(btn.dataset.panel).classList.add("is-active");
+        currentStageSec = Number(btn.dataset.sec);
+        remaining = currentStageSec;
+        stageLabelEl.textContent = `${btn.dataset.name}:`;
+        renderTimer();
+      });
+    });
+
+    // Stage 1
+    const chipsWrap = document.getElementById("connectorsChips");
+    const connSet = new Set(state.connectors);
+    CONNECTORS.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (connSet.has(c) ? " used" : "");
+      btn.textContent = c;
+      btn.addEventListener("click", () => {
+        if (connSet.has(c)) connSet.delete(c); else connSet.add(c);
+        btn.classList.toggle("used", connSet.has(c));
+        state.connectors = [...connSet]; saveState();
+      });
+      chipsWrap.appendChild(btn);
+    });
+
+    const warmupNotes = document.getElementById("warmupNotes");
+    warmupNotes.value = state.warmupNotes || "";
+    warmupNotes.addEventListener("input", () => { state.warmupNotes = warmupNotes.value; saveState(); });
+
+    // Reading comprehension (6 questions)
+    const rqContainer = document.getElementById("readingQuestionsContainer");
+    const rqCheckers = [];
+
+    READING_QUESTIONS.forEach((q) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.innerHTML = `<div><strong>${q.stem}</strong></div>`;
+
+      const optList = document.createElement("div");
+      optList.className = "opt-list";
+      const labels = {};
+      const savedVal = state.reading[q.id]?.value || "";
+
+      q.options.forEach((o) => {
+        const lbl = document.createElement("label");
+        lbl.className = "opt-label";
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = q.id;
+        radio.value = o.key;
+        radio.checked = savedVal === o.key;
+        radio.addEventListener("change", () => {
+          state.reading[q.id] = { value: o.key, ok: o.key === q.correct };
+          saveState();
+        });
+        lbl.append(radio, document.createTextNode(`${o.key}) ${o.text}`));
+        optList.appendChild(lbl);
+        labels[o.key] = lbl;
+      });
+
+      const controls = document.createElement("div");
+      controls.className = "controls";
+
+      const hintBtn = document.createElement("button");
+      hintBtn.type = "button";
+      hintBtn.textContent = "Подсказка";
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "primary";
+      checkBtn.textContent = "Проверить";
+
+      const hintBox = document.createElement("div");
+      hintBox.className = "box-msg hint";
+      hintBox.textContent = `Подсказка: ${q.hint}`;
+
+      const fb = document.createElement("div");
+      fb.className = "box-msg";
+
+      function checkQuestion() {
+        const checked = card.querySelector(`input[name="${q.id}"]:checked`);
+        const val = checked ? checked.value : "";
+        Object.values(labels).forEach((l) => l.classList.remove("is-ok", "is-err"));
+        labels[q.correct].classList.add("is-ok");
+
+        if (!val) {
+          fb.className = "box-msg open err";
+          fb.textContent = `Ответ не выбран. Правильная опция: ${q.correct}). ${q.explain}`;
+          return false;
+        }
+        const ok = val === q.correct;
+        if (!ok) labels[val].classList.add("is-err");
+        state.reading[q.id] = { value: val, ok };
+        saveState();
+        fb.className = "box-msg open " + (ok ? "ok" : "err");
+        fb.textContent = (ok ? "Верно! " : `Неверно (выбрано ${val})). Правильная опция: ${q.correct}). `) + q.explain;
+        return ok;
+      }
+
+      rqCheckers.push(checkQuestion);
+      if (savedVal) checkQuestion();
+
+      hintBtn.addEventListener("click", () => hintBox.classList.toggle("open"));
+      checkBtn.addEventListener("click", checkQuestion);
+
+      controls.append(hintBtn, checkBtn);
+      card.append(optList, controls, hintBox, fb);
+      rqContainer.appendChild(card);
+    });
+
+    document.getElementById("checkReadingBtn").addEventListener("click", () => {
+      const okCount = rqCheckers.map((fn) => fn()).filter(Boolean).length;
+      const box = document.getElementById("readingSummaryBox");
+      box.className = "box-msg open " + (okCount === READING_QUESTIONS.length ? "ok" : "err");
+      box.textContent = `Понимание текста: ${okCount} из ${READING_QUESTIONS.length}.`;
+    });
+
+    // Cloze
+    const selects = [...document.querySelectorAll("select.inline-gap")];
+    const inspector = document.getElementById("gapInspector");
+    const hintBox = document.getElementById("passageHintBox");
+    const explainBox = document.getElementById("passageExplainBox");
+
+    selects.forEach((sel) => {
+      const id = sel.dataset.id;
+      const saved = state.cloze[id];
+      if (saved?.value) sel.value = saved.value;
+      if (saved && "ok" in saved) sel.classList.add(saved.ok ? "is-ok" : "is-err");
+      sel.addEventListener("change", () => {
+        state.cloze[id] = { value: sel.value, ok: sel.value === CLOZE_META[id].correct };
+        saveState();
+      });
+      const hb = document.createElement("button");
+      hb.type = "button";
+      hb.textContent = `Подсказка ${id.slice(1)}`;
+      hb.addEventListener("click", () => {
+        hintBox.className = "box-msg open hint";
+        hintBox.textContent = `${CLOZE_META[id].label}: ${CLOZE_META[id].hint}`;
+      });
+      inspector.appendChild(hb);
+    });
+
+    function buildPassageExplanation(showAll) {
+      let okCount = 0;
+      const lines = [];
+      selects.forEach((sel) => {
+        const id = sel.dataset.id;
+        const meta = CLOZE_META[id];
+        const val = sel.value;
+        const ok = val === meta.correct;
+        if (ok) okCount += 1;
+        sel.classList.remove("is-ok", "is-err");
+        if (val) sel.classList.add(ok ? "is-ok" : "is-err");
+        state.cloze[id] = { value: val, ok };
+        if (showAll || !ok) {
+          lines.push(`${meta.label}: «${val || "—"}» → правильно «${meta.correct}» (${meta.reasons[meta.correct]})`);
+        }
+      });
+      saveState();
+      explainBox.className = "box-msg open " + (okCount === selects.length ? "ok" : "err");
+      explainBox.textContent = `Cloze: ${okCount} / ${selects.length}` + (lines.length ? "\n" + lines.join("\n") : "");
+    }
+
+    document.getElementById("checkPassageBtn").addEventListener("click", () => buildPassageExplanation(false));
+    document.getElementById("showAllPassageExplainBtn").addEventListener("click", () => buildPassageExplanation(true));
+
+    // Grammar
+    const gramSubTabs = document.getElementById("gramSubTabs");
+    const gramContainer = document.getElementById("gramTasksContainer");
+    const gramStatsBar = document.getElementById("gramStatsBar");
+    let activeFormat = GRAM_FORMATS[0].id;
+    const norm = (s) => s.trim().toLowerCase().replace(/[.,!?]/g, "").replace(/\s+/g, " ");
+
+    function updateGramStats() {
+      const vals = Object.values(state.gramChecked);
+      const ok = vals.filter(Boolean).length;
+      gramStatsBar.textContent = `Проверено: ${vals.length} · Верно: ${ok} · Ошибок: ${vals.length - ok}`;
+    }
+
+    function renderGramTabs() {
+      gramSubTabs.innerHTML = "";
+      GRAM_FORMATS.forEach((f) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = f.id === activeFormat ? "active-pill" : "";
+        b.textContent = f.label;
+        b.addEventListener("click", () => { activeFormat = f.id; renderGramTabs(); renderGramTasks(); });
+        gramSubTabs.appendChild(b);
+      });
+    }
+
+    function renderGramTasks() {
+      const f = GRAM_FORMATS.find((x) => x.id === activeFormat);
+      gramContainer.innerHTML = "";
+      f.items.forEach((it, idx) => {
+        const key = `${f.id}-${idx}`;
+        const card = document.createElement("div");
+        card.className = "task-card";
+        card.innerHTML = `<div><strong>${it.q}</strong></div>`;
+        const input = document.createElement("input");
+        input.type = "text";
+        input.style.width = "100%";
+        input.style.marginTop = "8px";
+        input.value = state.gramInputs[key] || "";
+        const controls = document.createElement("div");
+        controls.className = "controls";
+        const hintBtn = document.createElement("button");
+        hintBtn.type = "button";
+        hintBtn.textContent = "Подсказка";
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "primary";
+        checkBtn.textContent = "Проверить";
+        const hintBox = document.createElement("div");
+        hintBox.className = "box-msg hint";
+        hintBox.textContent = `Подсказка: ${it.hint}`;
+        const fb = document.createElement("div");
+        fb.className = "box-msg";
+
+        function checkNow() {
+          const match = it.answers.some((a) => norm(a) === norm(input.value));
+          state.gramInputs[key] = input.value;
+          state.gramChecked[key] = match;
+          saveState(); updateGramStats();
+          fb.className = "box-msg open " + (match ? "ok" : "err");
+          fb.textContent = match ? `Верно! ${it.explanation}` : `Правильно: «${it.correctDisplay}». ${it.explanation}`;
+        }
+
+        if (key in state.gramChecked) checkNow();
+        input.addEventListener("input", () => { state.gramInputs[key] = input.value; saveState(); });
+        hintBtn.addEventListener("click", () => hintBox.classList.toggle("open"));
+        checkBtn.addEventListener("click", checkNow);
+        controls.append(hintBtn, checkBtn);
+        card.append(input, controls, hintBox, fb);
+        gramContainer.appendChild(card);
+      });
+    }
+
+    renderGramTabs(); renderGramTasks(); updateGramStats();
+
+    // Letter
+    const letterDraft = document.getElementById("letterDraft");
+    const wordCount = document.getElementById("wordCount");
+    letterDraft.value = state.letterDraft || "";
+    function updateWordCount() {
+      const words = letterDraft.value.trim().split(/\s+/).filter(Boolean);
+      wordCount.textContent = `Слов: ${words.length} (цель B1: 120–150)`;
+    }
+    updateWordCount();
+    letterDraft.addEventListener("input", () => { state.letterDraft = letterDraft.value; saveState(); updateWordCount(); });
+
+    document.getElementById("checkLetterBtn").addEventListener("click", () => {
+      const txt = letterDraft.value.toLowerCase();
+      const hasFormal = /szanowni państwo|szanowna pani|szanowny pan|uprzejmie/i.test(txt);
+      const hasTy = /\b(twoje|twój|zrobiłaś|chcesz|masz)\b/i.test(txt);
+      const fb = document.getElementById("letterFeedback");
+      fb.className = "box-msg open " + (hasFormal && !hasTy ? "ok" : "err");
+      fb.textContent = `${hasFormal ? "Обращение есть." : "Добавь Szanowni Państwo."} ${hasTy ? "Есть формы «ty»." : "Перехода на «ty» нет."}`;
+    });
+
+    const rubricList = document.getElementById("rubricList");
+    RUBRIC.forEach((r) => {
+      const row = document.createElement("label");
+      row.className = "rubric-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = Boolean(state.rubric[r.id]);
+      cb.addEventListener("change", () => { state.rubric[r.id] = cb.checked; saveState(); });
+      row.append(document.createTextNode(r.label), cb);
+      rubricList.appendChild(row);
+    });
+
+    // Debrief
+    const tbody = document.querySelector("#selfTable tbody");
+    TOPICS_9.forEach((topic, i) => {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.textContent = topic;
+      const td2 = document.createElement("td");
+      const grp = document.createElement("div"); grp.className = "mark-group";
+      [["✓", "active-ok"], ["~", "active-mid"], ["?", "active-gap"]].forEach(([sym, cls]) => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "mark-btn" + (state.selfMarks[i] === sym ? ` ${cls}` : "");
+        b.textContent = sym;
+        b.addEventListener("click", () => {
+          grp.querySelectorAll("button").forEach((x) => x.classList.remove("active-ok", "active-mid", "active-gap"));
+          b.classList.add(cls); state.selfMarks[i] = sym; saveState();
+        });
+        grp.appendChild(b);
+      });
+      td2.appendChild(grp); tr.append(td1, td2); tbody.appendChild(tr);
+    });
+
+    const reportBox = document.getElementById("reportBox");
+    document.getElementById("buildReportBtn").addEventListener("click", () => {
+      const readOk = READING_QUESTIONS.filter((q) => state.reading[q.id]?.ok).length;
+      const clozeOk = Object.keys(CLOZE_META).filter((id) => state.cloze[id]?.ok).length;
+      const gramVals = Object.values(state.gramChecked);
+      const gramOk = gramVals.filter(Boolean).length;
+      const gaps = TOPICS_9.filter((_, i) => state.selfMarks[i] === "?");
+      reportBox.textContent = [
+        "ИТОГОВЫЙ ОТЧЁТ B1",
+        `Rozumienie tekstów: ${readOk} / ${READING_QUESTIONS.length}`,
+        `Cloze: ${clozeOk} / ${Object.keys(CLOZE_META).length}`,
+        `Грамматика: ${gramOk} / ${gramVals.length}`,
+        `Темы с «?»: ${gaps.length ? gaps.join(", ") : "нет"}`
+      ].join("\n");
+    });
+
+    document.getElementById("copyReportBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(reportBox.textContent);
+        const btn = document.getElementById("copyReportBtn");
+        const old = btn.textContent; btn.textContent = "Скопировано";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch (_) {}
+    });
+
+    document.getElementById("clearStorageBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY); location.reload();
+    });
+
+    renderTimer();
+  </script>
+</body>
+</html>
