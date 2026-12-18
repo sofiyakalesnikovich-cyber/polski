@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rozumienie ze słuchu — Poziom B1 (luty 2024)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --accent: #1e293b;
+      --accent-soft: #eef2f6;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fecaca;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .header-meta {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .total-pill {
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: var(--accent);
+    }
+
+    /* Global Audio Bar */
+    .audio-card {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    .audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .audio-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .audio-file-name {
+      font-size: 0.82rem;
+      color: var(--muted);
+      flex: 1;
+      min-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--surface-subtle); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #334155; }
+    .audio-card input[type="file"] { display: none; }
+    .audio-player {
+      width: 100%;
+      margin-top: 12px;
+      height: 36px;
+      display: none;
+    }
+    .audio-player.active { display: block; }
+
+    /* Task Cards */
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .task-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .task-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .task-pts {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .task-desc {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: #374151;
+    }
+    .task-sub {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* Example */
+    .example {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+    .example-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Grid for Task I */
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) { .q-grid { grid-template-columns: 1fr; } }
+
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-stem {
+      font-size: 0.93rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #374151;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .opt-btn:hover { background: var(--surface-subtle); }
+    .opt-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .opt-btn.is-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .opt-btn.is-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err);
+    }
+
+    /* Tables for IV & V */
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .clean-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .clean-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .clean-table tr:last-child td { border-bottom: none; }
+    .center { text-align: center !important; }
+
+    .tf-btn {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-width: 56px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tf-btn:hover { background: var(--surface-subtle); color: var(--text); }
+    .tf-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .tf-btn.is-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .tf-btn.is-err {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .person-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .person-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+    }
+    .person-btn:hover { background: var(--surface-subtle); }
+    .person-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .person-btn.is-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .person-btn.is-err {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .source-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* Footer */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 24px;
+    }
+    .result-card {
+      display: none;
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .result-card.open { display: block; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .result-stat {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+    .result-stat strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>ROZUMIENIE ZE SŁUCHU</h1>
+        <p class="header-meta">Poziom B1 · luty 2024 · 5 zadań</p>
+      </div>
+      <div class="total-pill">Liczba punktów: 30</div>
+    </header>
+
+    <!-- JEDEN WSPÓLNY PLIK AUDIO NA WSZYSTKIE ZADANIA -->
+    <div class="audio-card">
+      <div class="audio-row">
+        <span class="audio-label">Nagranie do wszystkich zadań (I–V):</span>
+        <span class="audio-file-name" id="fileName">Nie wybrano pliku audio</span>
+        <label class="btn btn-primary">
+          Wgraj plik audio
+          <input type="file" id="globalAudioInput" accept="audio/*" />
+        </label>
+        <button class="btn" type="button" id="playPauseBtn" style="display:none;">▶ Odtwórz</button>
+      </div>
+      <audio class="audio-player" id="globalAudio" controls></audio>
+    </div>
+
+    <!-- ZADANIE I -->
+    <section class="task-card">
+      <div class="task-head">
+        <h2 class="task-title">Zadanie I</h2>
+        <span class="task-pts"><span id="score1">—</span> / 7 p. (14 × 0,5 p.)</span>
+      </div>
+      <p class="task-desc">I. Proszę uważnie słuchać tego nagrania i wykonywać zadanie zgodnie z podanym przykładem. Uwaga! Nagranie zostanie odtworzone <u>tylko jeden raz</u>.</p>
+      <p class="task-sub">Proszę zaznaczyć właściwe odpowiedzi.</p>
+      <div class="example">
+        <div class="example-tag">Przykład</div>
+        <div>Ta wypowiedź oznacza: <strong>a) <u>komplement.</u></strong> &nbsp;·&nbsp; b) porównanie. &nbsp;·&nbsp; c) dezaprobatę.</div>
+      </div>
+      <div class="q-grid" id="gridTask1"></div>
+    </section>
+
+    <!-- ZADANIE II -->
+    <section class="task-card">
+      <div class="task-head">
+        <h2 class="task-title">Zadanie II</h2>
+        <span class="task-pts"><span id="score2">—</span> / 6 p. (6 × 1 p.)</span>
+      </div>
+      <p class="task-desc">II. Proszę uważnie słuchać tego nagrania i wykonywać zadanie zgodnie z podanym przykładem. Uwaga! Nagranie zostanie odtworzone <u>dwa razy</u>.</p>
+      <p class="task-sub">Proszę wysłuchać dialogów i zaznaczyć właściwe odpowiedzi.</p>
+      <div class="example">
+        <div class="example-tag">Przykład</div>
+        <div>Z tego dialogu wynika, że: a) oni pójdą do teatru dziś wieczorem. &nbsp;·&nbsp; b) ona proponuje pójść do kina na film. &nbsp;·&nbsp; <strong>c) <u>on teraz nie chce iść do teatru.</u></strong></div>
+      </div>
+      <div class="q-list" id="listTask2"></div>
+    </section>
+
+    <!-- ZADANIE III -->
+    <section class="task-card">
+      <div class="task-head">
+        <h2 class="task-title">Zadanie III</h2>
+        <span class="task-pts"><span id="score3">—</span> / 5 p. (5 × 1 p.)</span>
+      </div>
+      <p class="task-desc">III. Proszę uważnie słuchać tego nagrania i wykonywać zadanie zgodnie z podanym przykładem. Uwaga! Nagranie zostanie odtworzone <u>dwa razy</u>.</p>
+      <p class="task-sub">Proszę wysłuchać wywiadu na temat firmy zajmującej się niepotrzebnymi ubraniami i zaznaczyć właściwe odpowiedzi.</p>
+      <div class="example">
+        <div class="example-tag">Przykład</div>
+        <div>Firma Wtórpol zbiera ubrania: a) z pomocą wolontariuszy. &nbsp;·&nbsp; <strong>b) <u>do specjalnych kontenerów.</u></strong> &nbsp;·&nbsp; c) dzięki podróżowaniu po Polsce.</div>
+      </div>
+      <div class="q-list" id="listTask3"></div>
+      <div class="source-note">Na podstawie: https://casbeg.com/pl/blog/nietypowe-branze-wtorpol/</div>
+    </section>
+
+    <!-- ZADANIE IV -->
+    <section class="task-card">
+      <div class="task-head">
+        <h2 class="task-title">Zadanie IV</h2>
+        <span class="task-pts"><span id="score4">—</span> / 6 p. (6 × 1 p.)</span>
+      </div>
+      <p class="task-desc">IV. Proszę uważnie słuchać tego nagrania i wykonywać zadanie zgodnie z podanym przykładem. Uwaga! Nagranie zostanie odtworzone <u>dwa razy</u>.</p>
+      <p class="task-sub">Proszę posłuchać informacji na temat aplikacji Pola i zaznaczyć: TAK – gdy zdanie jest zgodne z tekstem; NIE – gdy nie jest zgodne z tekstem.</p>
+      <table class="clean-table" id="tableTask4">
+        <thead>
+          <tr>
+            <th style="width:42px;">#</th>
+            <th>Zdanie</th>
+            <th class="center" style="width:82px;">TAK</th>
+            <th class="center" style="width:82px;">NIE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background: var(--surface-subtle);">
+            <td><strong>PRZ.</strong></td>
+            <td><em>Aplikację skanujemy przy kasie.</em></td>
+            <td class="center"></td>
+            <td class="center"><strong>X</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="source-note">Na podstawie: https://jedynka.polskieradio.pl/artykul/2671258,Kod-590-aplikacja-Pola-Jak-%C5%9Bwiadomie-kupowa%C4%87-polskie-produkty</div>
+    </section>
+
+    <!-- ZADANIE V -->
+    <section class="task-card">
+      <div class="task-head">
+        <h2 class="task-title">Zadanie V</h2>
+        <span class="task-pts"><span id="score5">—</span> / 6 p. (6 × 1 p.)</span>
+      </div>
+      <p class="task-desc">V. Proszę uważnie słuchać tego nagrania i wykonywać zadanie zgodnie z podanym przykładem. Nagranie zostanie odtworzone <u>dwa razy</u>.</p>
+      <p class="task-sub">Proszę wysłuchać wypowiedzi dotyczących uczestnictwa w wydarzeniach kulturalnych (1-5) i dopasować do ich opinie (A-D). Uwaga! Jedna osoba może wypowiadać więcej niż jedną opinię.</p>
+      <div class="example">
+        <div class="example-tag">Przykład</div>
+        <div><em>chodzi na premiery kinowe.</em> → <strong>[ 3 ]</strong> &nbsp;&nbsp;(Proszę zdecydować, kto: osoba 1, 2, 3, 4, 5)</div>
+      </div>
+      <table class="clean-table" id="tableTask5">
+        <thead>
+          <tr>
+            <th class="center" style="width:48px;">#</th>
+            <th>Opinia</th>
+            <th class="center" style="width:230px;">O tym mówi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="checkAllBtn" type="button">Sprawdź odpowiedzi</button>
+      <button class="btn" id="resetAllBtn" type="button">Wyczyść odpowiedzi</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div style="font-weight:700;font-size:1.05rem;">Wynik: <span id="totalScore">0</span> / 30 p.</div>
+      <div class="result-grid" id="resultGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "b1_luty_2024_listening_v2";
+
+    const TASK1 = [
+      { n: 1, stem: "Ta wypowiedź oznacza", opts: { a: "zgodę na propozycję.", b: "odrzucenie propozycji.", c: "brak decyzji." }, key: "b" },
+      { n: 8, stem: "Ta wypowiedź oznacza, że", opts: { a: "pakiet jest dodatkowo płatny.", b: "abonament jest darmowy.", c: "pakiet jest wliczony w opłaty." }, key: "c" },
+      { n: 2, stem: "Ta wypowiedź jest pytaniem o", opts: { a: "czas.", b: "drogę.", c: "transport." }, key: "b" },
+      { n: 9, stem: "Ta wypowiedź oznacza", opts: { a: "prośbę.", b: "zaproszenie.", c: "gratulacje." }, key: "a" },
+      { n: 3, stem: "Ta wypowiedź oznacza, że pociąg", opts: { a: "przyjedzie niezgodnie z rozkładem.", b: "będzie dokładnie o czasie.", c: "będzie kwadrans stał na stacji." }, key: "a" },
+      { n: 10, stem: "Ta wypowiedź jest typowa", opts: { a: "w czasie podróży.", b: "w czasie wizyty u lekarza.", c: "w sklepie turystycznym." }, key: "a" },
+      { n: 4, stem: "Ta wypowiedź oznacza", opts: { a: "zadowolenie.", b: "zainteresowanie.", c: "krytykę." }, key: "c" },
+      { n: 11, stem: "Ta wypowiedź oznacza", opts: { a: "obojętność.", b: "znudzenie.", c: "zaciekawienie." }, key: "c" },
+      { n: 5, stem: "Ta wypowiedź oznacza, że podczas wykładu", opts: { a: "można korzystać z telefonów.", b: "nie wolno używać telefonów.", c: "trzeba włączyć telefon." }, key: "b" },
+      { n: 12, stem: "Ta wypowiedź to fragment", opts: { a: "prognozy pogody.", b: "porady lekarskiej.", c: "audycji sportowej." }, key: "b" },
+      { n: 6, stem: "Ta wypowiedź jest typowa", opts: { a: "u szewca.", b: "u fryzjera.", c: "u krawca." }, key: "c" },
+      { n: 13, stem: "Ta wypowiedź oznacza, że klient chce", opts: { a: "zestaw z rybą.", b: "potrawę z mięsem.", c: "danie wegetariańskie." }, key: "c" },
+      { n: 7, stem: "Ta wypowiedź jest typowa dla", opts: { a: "rodzica.", b: "nauczyciela.", c: "brata." }, key: "a" },
+      { n: 14, stem: "Ta wypowiedź oznacza, że kurs jest dla osób", opts: { a: "które mają co najmniej 18 lat.", b: "które mają mniej niż 18 lat.", c: "bez względu na wiek." }, key: "a" }
+    ];
+
+    const TASK2 = [
+      { n: 1, stem: "Z tego dialogu wynika, że komputer", opts: { a: "należy naprawić.", b: "jest sprawny.", c: "trzeba sprzedać." }, key: "a" },
+      { n: 2, stem: "Z tego dialogu wynika, że kobieta", opts: { a: "zachęca do kupowania w tym sklepie.", b: "informuje o wysokich cenach w sklepie.", c: "poleca pracę w sklepie." }, key: "b" },
+      { n: 3, stem: "Z tego dialogu wynika, że", opts: { a: "para wyszła za wcześnie z domu.", b: "kobieta bardzo się spieszy na zakupy.", c: "na parkingu nie ma wolnych miejsc." }, key: "c" },
+      { n: 4, stem: "Z tego dialogu dowiadujemy się, że", opts: { a: "autobus przyjedzie za kilka minut.", b: "mężczyzna nie wie, o której był autobus.", c: "kobieta przyszła za późno na przystanek." }, key: "c" },
+      { n: 5, stem: "Z tego dialogu dowiadujemy się, że", opts: { a: "kobieta jeszcze nic nie kupiła.", b: "prezent dla Basi to sekret.", c: "Basia nie chce prezentu na urodziny." }, key: "b" },
+      { n: 6, stem: "Z tego dialogu dowiadujemy się, że", opts: { a: "potrawa była trochę za zimna.", b: "klient jest bardzo niezadowolony.", c: "mężczyzna chwali potrawę." }, key: "a" }
+    ];
+
+    const TASK3 = [
+      { n: 1, stem: "Kontenery na ubrania znajdują się", opts: { a: "przy każdej większej szkole w Polsce.", b: "w największych miastach w Polsce.", c: "zarówno w małych, jak i dużych miastach w Polsce." }, key: "c" },
+      { n: 2, stem: "Firma Wtórpol", opts: { a: "produkuje ubrania z odpadów.", b: "zajmuje się recyklingiem polskich ubrań.", c: "importuje ubrania z Zachodu i sprzedaje w Polsce." }, key: "b" },
+      { n: 3, stem: "Najlepsze ubrania, które ma firma Wtórpol, są", opts: { a: "wysyłane za granicę do biedniejszych krajów.", b: "sprzedawane w sklepach w Polsce.", c: "oddawane do miejsc dla bezdomnych psów lub kotów." }, key: "b" },
+      { n: 4, stem: "Podczas akcji „Zrób porządek w szafie” uczniowie", opts: { a: "zajmują się w firmie Wtórpol sortowaniem ubrań.", b: "robią prezentacje i uczą się o recyclingu.", c: "pomagają sprzątać w schroniskach." }, key: "b" },
+      { n: 5, stem: "Ubrania, których uczniowie już nie potrzebują,", opts: { a: "powinny być oddane firmie Wtórpol.", b: "muszą zostać wrzucone do specjalnego kontenera.", c: "mogą być przekazane biedniejszym." }, key: "c" }
+    ];
+
+    const TASK4 = [
+      { n: 1, text: "Dzięki aplikacji możemy sprawdzić, z jakiego kraju pochodzi produkt.", key: "NIE" },
+      { n: 2, text: "Aplikacja jest łatwa w obsłudze.", key: "TAK" },
+      { n: 3, text: "Każdy produkt może otrzymać maksymalnie 5 punktów.", key: "NIE" },
+      { n: 4, text: "Aplikacja jest darmowa dla klientów i producentów.", key: "TAK" },
+      { n: 5, text: "Czasami z paragonu można dowiedzieć się, czy kupiliśmy jakieś polskie produkty.", key: "TAK" },
+      { n: 6, text: "Początek kodu 590 oznacza, że firma produkuje towar w Polsce.", key: "NIE" }
+    ];
+
+    const TASK5 = [
+      { code: "A", text: "korzysta z darmowych ofert.", key: [1, 4] },
+      { code: "B", text: "chodzi na spotkania z pisarzami.", key: [5] },
+      { code: "C", text: "dzieli swoją pasję z bliskimi.", key: [1, 3] },
+      { code: "D", text: "uczestniczy w zagranicznych wydarzeniach kulturalnych.", key: [2] }
+    ];
+
+    const state = { t1: {}, t2: {}, t3: {}, t4: {}, t5: { A: [], B: [], C: [], D: [] } };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved) Object.assign(state, saved);
+    } catch (_) {}
+
+    const save = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    };
+
+    // Single Global Audio Player
+    const audioInput = document.getElementById("globalAudioInput");
+    const audioEl = document.getElementById("globalAudio");
+    const fileNameEl = document.getElementById("fileName");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+
+    audioInput.addEventListener("change", () => {
+      const file = audioInput.files?.[0];
+      if (!file) return;
+      audioEl.src = URL.createObjectURL(file);
+      audioEl.classList.add("active");
+      fileNameEl.textContent = file.name;
+      playPauseBtn.style.display = "inline-flex";
+      playPauseBtn.textContent = "▶ Odtwórz";
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    });
+
+    audioEl.addEventListener("play", () => { playPauseBtn.textContent = "⏸ Pauza"; });
+    audioEl.addEventListener("pause", () => { playPauseBtn.textContent = "▶ Odtwórz"; });
+
+    // Render MCQ Groups
+    function renderMcqGroup(container, items, bucket) {
+      items.forEach((it) => {
+        const card = document.createElement("div");
+        card.className = "q-item";
+        card.innerHTML = `<div class="q-stem">${it.n}. ${it.stem}</div>`;
+        const opts = document.createElement("div");
+        opts.className = "opts";
+        ["a", "b", "c"].forEach((k) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn" + (bucket[it.n] === k ? " selected" : "");
+          btn.dataset.q = it.n;
+          btn.dataset.opt = k;
+          btn.textContent = `${k}) ${it.opts[k]}`;
+          btn.addEventListener("click", () => {
+            opts.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("selected", "is-ok", "is-err"));
+            btn.classList.add("selected");
+            bucket[it.n] = k;
+            save();
+          });
+          opts.appendChild(btn);
+        });
+        card.appendChild(opts);
+        container.appendChild(card);
+      });
+    }
+
+    renderMcqGroup(document.getElementById("gridTask1"), TASK1, state.t1);
+    renderMcqGroup(document.getElementById("listTask2"), TASK2, state.t2);
+    renderMcqGroup(document.getElementById("listTask3"), TASK3, state.t3);
+
+    // Render Task IV
+    const tbody4 = document.querySelector("#tableTask4 tbody");
+    TASK4.forEach((it) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${it.n}.</td><td>${it.text}</td><td class="center"></td><td class="center"></td>`;
+      ["TAK", "NIE"].forEach((val, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tf-btn" + (state.t4[it.n] === val ? " selected" : "");
+        btn.textContent = val;
+        btn.addEventListener("click", () => {
+          tr.querySelectorAll(".tf-btn").forEach((b) => b.classList.remove("selected", "is-ok", "is-err"));
+          btn.classList.add("selected");
+          state.t4[it.n] = val;
+          save();
+        });
+        tr.children[idx + 2].appendChild(btn);
+      });
+      tbody4.appendChild(tr);
+    });
+
+    // Render Task V
+    const tbody5 = document.querySelector("#tableTask5 tbody");
+    TASK5.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td class="center"><strong>${row.code}</strong></td><td>${row.text}</td><td></td>`;
+      const pills = document.createElement("div");
+      pills.className = "person-pills";
+      const chosen = new Set(state.t5[row.code] || []);
+      [1, 2, 3, 4, 5].forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "person-btn" + (chosen.has(p) ? " selected" : "");
+        btn.dataset.code = row.code;
+        btn.dataset.p = p;
+        btn.textContent = p;
+        btn.addEventListener("click", () => {
+          if (chosen.has(p)) chosen.delete(p);
+          else chosen.add(p);
+          state.t5[row.code] = [...chosen].sort((a, b) => a - b);
+          btn.classList.toggle("selected", chosen.has(p));
+          btn.classList.remove("is-ok", "is-err");
+          save();
+        });
+        pills.appendChild(btn);
+      });
+      tr.children[2].appendChild(pills);
+      tbody5.appendChild(tr);
+    });
+
+    // Check All
+    document.getElementById("checkAllBtn").addEventListener("click", () => {
+      let pts1 = 0;
+      TASK1.forEach((it) => {
+        const chosen = state.t1[it.n];
+        if (chosen === it.key) pts1 += 0.5;
+        document.querySelectorAll(`#gridTask1 .opt-btn[data-q="${it.n}"]`).forEach((b) => {
+          b.classList.remove("is-ok", "is-err");
+          if (b.dataset.opt === it.key) b.classList.add("is-ok");
+          else if (b.dataset.opt === chosen) b.classList.add("is-err");
+        });
+      });
+
+      let pts2 = 0;
+      TASK2.forEach((it) => {
+        const chosen = state.t2[it.n];
+        if (chosen === it.key) pts2 += 1;
+        document.querySelectorAll(`#listTask2 .opt-btn[data-q="${it.n}"]`).forEach((b) => {
+          b.classList.remove("is-ok", "is-err");
+          if (b.dataset.opt === it.key) b.classList.add("is-ok");
+          else if (b.dataset.opt === chosen) b.classList.add("is-err");
+        });
+      });
+
+      let pts3 = 0;
+      TASK3.forEach((it) => {
+        const chosen = state.t3[it.n];
+        if (chosen === it.key) pts3 += 1;
+        document.querySelectorAll(`#listTask3 .opt-btn[data-q="${it.n}"]`).forEach((b) => {
+          b.classList.remove("is-ok", "is-err");
+          if (b.dataset.opt === it.key) b.classList.add("is-ok");
+          else if (b.dataset.opt === chosen) b.classList.add("is-err");
+        });
+      });
+
+      let pts4 = 0;
+      TASK4.forEach((it, idx) => {
+        const tr = tbody4.children[idx + 1];
+        const chosen = state.t4[it.n];
+        if (chosen === it.key) pts4 += 1;
+        tr.querySelectorAll(".tf-btn").forEach((b) => {
+          b.classList.remove("is-ok", "is-err");
+          if (b.textContent === it.key) b.classList.add("is-ok");
+          else if (b.textContent === chosen) b.classList.add("is-err");
+        });
+      });
+
+      let pts5 = 0;
+      TASK5.forEach((row) => {
+        const chosen = state.t5[row.code] || [];
+        const keySet = new Set(row.key);
+        const chosenSet = new Set(chosen);
+        const exact = keySet.size === chosenSet.size && [...keySet].every((x) => chosenSet.has(x));
+        if (exact) pts5 += (row.key.length === 2 ? 2 : 1);
+        document.querySelectorAll(`#tableTask5 .person-btn[data-code="${row.code}"]`).forEach((b) => {
+          const p = Number(b.dataset.p);
+          b.classList.remove("is-ok", "is-err");
+          if (keySet.has(p)) b.classList.add("is-ok");
+          else if (chosenSet.has(p)) b.classList.add("is-err");
+        });
+      });
+
+      document.getElementById("score1").textContent = String(pts1).replace(".", ",");
+      document.getElementById("score2").textContent = String(pts2);
+      document.getElementById("score3").textContent = String(pts3);
+      document.getElementById("score4").textContent = String(pts4);
+      document.getElementById("score5").textContent = String(pts5);
+
+      const sum = pts1 + pts2 + pts3 + pts4 + pts5;
+      document.getElementById("totalScore").textContent = String(sum).replace(".", ",");
+      document.getElementById("resultGrid").innerHTML = `
+        <div class="result-stat">Zadanie I<strong>${String(pts1).replace(".", ",")} / 7 p.</strong></div>
+        <div class="result-stat">Zadanie II<strong>${pts2} / 6 p.</strong></div>
+        <div class="result-stat">Zadanie III<strong>${pts3} / 5 p.</strong></div>
+        <div class="result-stat">Zadanie IV<strong>${pts4} / 6 p.</strong></div>
+        <div class="result-stat">Zadanie V<strong>${pts5} / 6 p.</strong></div>
+      `;
+      document.getElementById("resultCard").classList.add("open");
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+  </script>
+</body>
+</html>
