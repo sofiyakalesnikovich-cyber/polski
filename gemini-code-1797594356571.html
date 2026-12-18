@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тренажёр 60 мин для Ани — Tryb rozkazujący (v4)</title>
+  <style>
+    :root {
+      --bg: #f4f5f8;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #161922;
+      --muted: #5a6375;
+      --border: #d9e0ea;
+      --accent: #1f3d63;
+      --accent-soft: #e6eff9;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --err: #991b1b;
+      --err-bg: #fee2e2;
+      --hint: #854d0e;
+      --hint-bg: #fef9c3;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .app { max-width: 1240px; margin: 0 auto; padding: 20px 18px 72px; }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    header h1 { margin: 0 0 4px; font-size: 1.28rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .header-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-display { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 62px; }
+    .timer-display.overtime { color: var(--err); }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover { background: var(--surface-soft); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.active-pill { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1020px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 580px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+
+    .tab-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tab-btn .meta { font-size: 0.75rem; color: var(--muted); }
+    .tab-btn .name { font-weight: 600; font-size: 0.86rem; }
+    .tab-btn.is-active { background: var(--accent-soft); border-color: var(--accent); }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .panel.is-active { display: block; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.16rem; }
+    .badge { font-size: 0.8rem; color: var(--muted); background: var(--surface-soft); padding: 3px 10px; border-radius: 999px; }
+
+    .rule-grid, .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 820px) { .rule-grid, .grid-2 { grid-template-columns: 1fr; } }
+
+    .rule-card, .task-card, .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .rule-card { background: #fcfdff; }
+    .rule-card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--accent); }
+    .rule-card ul { margin: 6px 0 0 18px; padding: 0; }
+    .rule-card li { margin-bottom: 5px; }
+
+    table.forms-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 0.9rem;
+    }
+    table.forms-table th, table.forms-table td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.forms-table th { background: var(--surface-soft); }
+
+    .exam-frame {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      border: 1px solid #9aa4b2;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .exam-frame-num {
+      border-right: 1px solid #9aa4b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+    .exam-frame-body { padding: 12px 16px; }
+
+    .passage-box {
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 1.02rem;
+      line-height: 2.3;
+      margin-bottom: 14px;
+    }
+    .passage-box p { margin: 0 0 12px; }
+    .passage-box p:last-child { margin-bottom: 0; }
+
+    input.inline-input, input.ex-input, textarea {
+      font: inherit;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input.inline-input {
+      width: 165px;
+      padding: 2px 8px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    input.ex-input {
+      padding: 4px 8px;
+      min-width: 150px;
+      margin: 2px 4px;
+    }
+    input.is-ok { border-color: var(--ok) !important; background: var(--ok-bg) !important; color: var(--ok) !important; }
+    input.is-err { border-color: var(--err) !important; background: var(--err-bg) !important; color: var(--err) !important; }
+
+    .ex-row { margin: 8px 0; line-height: 1.9; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+
+    .box-msg {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      white-space: pre-line;
+    }
+    .box-msg.open { display: block; }
+    .box-msg.hint { background: var(--hint-bg); color: var(--hint); border: 1px solid #fde047; }
+    .box-msg.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    .box-msg.err { background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+
+    .audio-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .transcript {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+    .transcript.open { display: block; }
+
+    textarea { width: 100%; min-height: 150px; padding: 10px 12px; resize: vertical; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chip { border-radius: 999px; font-size: 0.83rem; padding: 4px 10px; }
+    .chip.used { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Тренажёр 60 минут для Ани — Tryb rozkazujący</h1>
+        <p>Правило · Задания 279–282 (обновлённые слова) · Тексты и вопросы · Говорение · Аудирование в конце (6 мин)</p>
+      </div>
+      <div class="header-controls">
+        <div class="timer-box">
+          <span id="stageLabel">Блок 1 (8 мин):</span>
+          <span class="timer-display" id="stageTimer">08:00</span>
+          <button class="primary" id="toggleTimerBtn" type="button">Старт</button>
+          <button id="resetStageBtn" type="button">Сброс</button>
+        </div>
+        <button id="clearBtn" type="button">Очистить прогресс</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Этапы урока">
+      <button class="tab-btn is-active" data-panel="b1" data-sec="480" data-name="Блок 1 (8 мин)" type="button">
+        <span class="meta">0–8 мин</span>
+        <span class="name">1. Правило и формы</span>
+      </button>
+      <button class="tab-btn" data-panel="b2" data-sec="900" data-name="Блок 2 (15 мин)" type="button">
+        <span class="meta">8–23 мин</span>
+        <span class="name">2. Тексты и вопросы</span>
+      </button>
+      <button class="tab-btn" data-panel="b3" data-sec="1320" data-name="Блок 3 (22 мин)" type="button">
+        <span class="meta">23–45 мин</span>
+        <span class="name">3. Задания 279–282</span>
+      </button>
+      <button class="tab-btn" data-panel="b4" data-sec="420" data-name="Блок 4 (7 мин)" type="button">
+        <span class="meta">45–52 мин</span>
+        <span class="name">4. Текст (150+ слов)</span>
+      </button>
+      <button class="tab-btn" data-panel="b5" data-sec="120" data-name="Блок 5 (2 мин)" type="button">
+        <span class="meta">52–54 мин</span>
+        <span class="name">5. Говорение</span>
+      </button>
+      <button class="tab-btn" data-panel="b6" data-sec="360" data-name="Аудирование (6 мин)" type="button">
+        <span class="meta">54–60 мин</span>
+        <span class="name">6. Аудирование (6 мин)</span>
+      </button>
+    </nav>
+
+    <!-- БЛОК 1: ПРАВИЛО -->
+    <section class="panel is-active" id="b1">
+      <div class="section-head">
+        <h2>1. Исчерпывающее правило: Tryb rozkazujący</h2>
+        <span class="badge">8 минут</span>
+      </div>
+      <div class="rule-grid">
+        <div class="rule-card">
+          <h3>А. Простые формы (<em>ty</em>)</h3>
+          <ul>
+            <li>Основа 3-го лица ед. ч. настоящего времени: <em>czytać → czytaj!</em>, <em>pisać → pisz!</em></li>
+            <li>Смягчение конечного согласного: <em>robić → rób!</em>, <em>mówić → mów!</em>, <em>pomóc → pomóż!</em></li>
+            <li>Исключения: <em>być → bądź!</em>, <em>mieć → miej!</em>, <em>wiedzieć → wiedz!</em>, <em>jeść → jedz!</em>, <em>dać → daj!</em></li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h3>Б. Сложные формы с <em>-ij / -yj</em></h3>
+          <ul>
+            <li>Если основа 3-го лица мн. ч. оканчивается на 2+ согласных (кроме части сочетаний): <strong>-ij</strong> или <strong>-yj</strong>.</li>
+            <li><strong>-yj</strong> — после твёрдых шипящих/основ в рамках нормы: <em>użyć → użyj!</em>, <em>odkryć → odkryj!</em></li>
+            <li><strong>-ij</strong> — после мягких основ и гласных: <em>zamknąć → zamknij!</em>, <em>odpocząć → odpocznij!</em></li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h3>В. Множественное число (<em>my</em> и <em>wy</em>)</h3>
+          <ul>
+            <li><strong>my (-my):</strong> форма <em>ty</em> + <em>-my</em>: <em>czytajmy</em>, <em>zamknijmy</em>.</li>
+            <li><strong>wy (-cie):</strong> форма <em>ty</em> + <em>-cie</em>: <em>czytajcie</em>, <em>zamknijcie</em>.</li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h3>Г. 3-е лицо (<em>niech</em>) и запреты</h3>
+          <ul>
+            <li><strong>3-е лицо:</strong> <em>niech + 3-е лицо наст. времени</em>: <em>Niech pani zamówi! Niech panowie usiądą!</em></li>
+            <li><strong>Запрет:</strong> чаще всего <em>nie + Ndk</em>: <em>Nie otwieraj! Nie krzycz!</em></li>
+          </ul>
+        </div>
+      </div>
+      <table class="forms-table">
+        <thead>
+          <tr><th>Bezokolicznik</th><th>ty</th><th>my / wy</th><th>niech (3 os.)</th><th>Запрет (Ndk)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><em>zamknąć</em></td><td>zamknij</td><td>zamknijmy / zamknijcie</td><td>niech zamknie / zamkną</td><td>nie zamykaj</td></tr>
+          <tr><td><em>pisać</em></td><td>pisz</td><td>piszmy / piszcie</td><td>niech napisze / napiszą</td><td>nie pisz</td></tr>
+          <tr><td><em>być</em></td><td>bądź</td><td>bądźmy / bądźcie</td><td>niech będzie / będą</td><td>nie bądź</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- БЛОК 2: ТЕКСТЫ И ВОПРОСЫ (ПЕРЕПИСАННЫЕ ПО СКРИНШОТУ 2) -->
+    <section class="panel" id="b2">
+      <div class="section-head">
+        <h2>2. Понимание текстов (обновлённые слова, суть сохранена)</h2>
+        <span class="badge">15 минут · 3 текста</span>
+      </div>
+
+      <div class="exam-frame">
+        <div class="exam-frame-num">3.</div>
+        <div class="exam-frame-body">
+          Opiekunowie często zastanawiają się, kiedy najlepiej odwiedzić z dzieckiem muzeum. Najprostsza odpowiedź brzmi: jak najwcześniej, ale program musi pasować do etapu rozwoju. Dzisiejsze placówki przygotowują wystawy nawet dla maluchów, które nie skończyły jeszcze roku.
+        </div>
+      </div>
+
+      <div class="exam-frame">
+        <div class="exam-frame-num">4.</div>
+        <div class="exam-frame-body">
+          Od października do biblioteki miejskiej w Lidzbarku codziennie zagląda kot o imieniu Leo. Towarzyszy czytelnikom podczas warsztatów. Pomysłodawczynią spotkania jest nauczycielka języka polskiego i edukatorka, Marta Kowalska. Uczniowie byli bardziej skupieni, otwarci, spokojniejsi i sprawniej kończyli zadania, gdy Leo siedział na sali.
+        </div>
+      </div>
+
+      <div class="exam-frame">
+        <div class="exam-frame-num">5.</div>
+        <div class="exam-frame-body">
+          Najbardziej owocny dzień w roku to trzeci wtorek maja. Hasło <em>Green Tuesday</em> w 2011 roku zaproponował kanadyjski badacz David Hall. Wziął pod uwagę trzy elementy: przyjemną pogodę wiosną, stabilny budżet po majówce i wysoki zapał do nauki. Wielu ekspertów podważa jednak sensowność takich zestawień.
+        </div>
+      </div>
+
+      <div id="readingQuestions"></div>
+    </section>
+
+    <!-- БЛОК 3: ЗАДАНИЯ 279–282 (ПЕРЕПИСАННЫЕ СЛОВА) -->
+    <section class="panel" id="b3">
+      <div class="section-head">
+        <h2>3. Практикум по заданиям 279–282 (обновлённые слова)</h2>
+        <span class="badge">22 минуты</span>
+      </div>
+
+      <!-- ZADANIE 279 -->
+      <div class="task-card">
+        <strong>Zadanie 279 (3. osoba z <em>niech</em> — переписано по образцу):</strong>
+        <div class="ex-row">1. Nie mamy czasu. <u>Zamów</u> kawę! → <input class="ex-input" data-ex="z279_1a" placeholder="niech pani też" /> zamówi <input class="ex-input" data-ex="z279_1b" placeholder="niech panie też" /> zamówią!</div>
+        <div class="ex-row">2. Proszę <u>pokazać</u> mi wyjście! → <input class="ex-input" data-ex="z279_2a" placeholder="niech on" /> pokaże <input class="ex-input" data-ex="z279_2b" placeholder="niech te panie" /> pokażą!</div>
+        <div class="ex-row">3. <u>Narysujcie</u> plan! → <input class="ex-input" data-ex="z279_3a" placeholder="niech pani" /> narysuje <input class="ex-input" data-ex="z279_3b" placeholder="niech panowie" /> narysują!</div>
+        <div class="controls">
+          <button class="primary" id="check279Btn" type="button">Проверить 279</button>
+        </div>
+        <div class="box-msg" id="fb279"></div>
+      </div>
+
+      <!-- ZADANIE 280 -->
+      <div class="task-card">
+        <strong>Zadanie 280 (<em>ty / wy</em> — переписано по образцу):</strong>
+        <div class="ex-row">1. (ty) Tomku, <input class="ex-input" data-ex="z280_1" placeholder="wziąć" /> ładowarkę!</div>
+        <div class="ex-row">2. (wy) Kochani, <input class="ex-input" data-ex="z280_2" placeholder="być" /> gotowi!</div>
+        <div class="ex-row">3. (wy) Goście, <input class="ex-input" data-ex="z280_3" placeholder="wejść" /> do sali!</div>
+        <div class="ex-row">4. (ty) Kasiu, <input class="ex-input" data-ex="z280_4" placeholder="zamknąć" /> okno!</div>
+        <div class="ex-row">5. (wy) Koledzy, nie <input class="ex-input" data-ex="z280_5" placeholder="krzyczeć" />!</div>
+        <div class="controls">
+          <button class="primary" id="check280Btn" type="button">Проверить 280</button>
+        </div>
+        <div class="box-msg" id="fb280"></div>
+      </div>
+
+      <!-- ZADANIE 281 -->
+      <div class="task-card">
+        <strong>Zadanie 281 (Wołacz + tryb rozkazujący — переписано по образцу):</strong>
+        <div class="ex-row">1. Ola powinna napisać e-mail. → <input class="ex-input" data-ex="z281_1a" placeholder="Wołacz" />, <input class="ex-input" data-ex="z281_1b" placeholder="forma" /> e-mail!</div>
+        <div class="ex-row">2. Mateusz powinien wyłączyć lampę. → <input class="ex-input" data-ex="z281_2a" placeholder="Wołacz" />, <input class="ex-input" data-ex="z281_2b" placeholder="forma" /> lampę!</div>
+        <div class="ex-row">3. Babcia powinna zdjąć szalik. → <input class="ex-input" data-ex="z281_3a" placeholder="Wołacz" />, <input class="ex-input" data-ex="z281_3b" placeholder="forma" /> szalik!</div>
+        <div class="controls">
+          <button class="primary" id="check281Btn" type="button">Проверить 281</button>
+        </div>
+        <div class="box-msg" id="fb281"></div>
+      </div>
+
+      <!-- ZADANIE 282 -->
+      <div class="task-card">
+        <strong>Zadanie 282 (Мини-диалог — переписано по образцу):</strong>
+        <div class="ex-row">1. Kamilu, <input class="ex-input" data-ex="z282_1" placeholder="posprzątać" /> biurko!</div>
+        <div class="ex-row">2. Nie <input class="ex-input" data-ex="z282_2" placeholder="hałasować" /> tak głośno!</div>
+        <div class="ex-row">3. <input class="ex-input" data-ex="z282_3" placeholder="umyć" /> ręce przed kolacją!</div>
+        <div class="ex-row">4. Nie <input class="ex-input" data-ex="z282_4" placeholder="powtarzać" /> tego w kółko!</div>
+        <div class="controls">
+          <button class="primary" id="check282Btn" type="button">Проверить 282</button>
+        </div>
+        <div class="box-msg" id="fb282"></div>
+      </div>
+    </section>
+
+    <!-- БЛОК 4: СПЛОШНОЙ ТЕКСТ 150+ СЛОВ -->
+    <section class="panel" id="b4">
+      <div class="section-head">
+        <h2>4. Сплошной текст (150+ слов) с пропусками и вопросами</h2>
+        <span class="badge">7 минут · ~175 слов</span>
+      </div>
+      <div class="passage-box">
+        <p>
+          Drodzy uczestnicy wyjazdu studyjnego, przed wejściem do autokaru <input class="inline-input" data-gap="g1" placeholder="sprawdzić (wy)" /> (wy), czy macie przy sobie dokumenty tożsamości oraz bilety. Jeśli ktoś jeszcze nie odebrał identyfikatora, <input class="inline-input" data-gap="g2" placeholder="niech + zgłosić" /> się do koordynatora na stanowisku informacyjnym. Proszę, <input class="inline-input" data-gap="g3" placeholder="nie + blokować (wy)" /> przejścia między fotelami i <input class="inline-input" data-gap="g4" placeholder="zapiąć (wy)" /> pasy bezpieczeństwa.
+        </p>
+        <p>
+          Podczas postoju na stacji benzynowej <input class="inline-input" data-gap="g5" placeholder="wrócić (my)" /> do pojazdu najpóźniej po kwadransie, żeby nie opóźnić przyjazdu do hotelu. W razie pytań o program warsztatów <input class="inline-input" data-gap="g6" placeholder="niech + odpowiedzieć" /> opiekunka grupy, a na sali konferencyjnej <input class="inline-input" data-gap="g7" placeholder="nie + włączać (wy)" /> głośnego dźwięku w telefonach. Na koniec dnia <input class="inline-input" data-gap="g8" placeholder="podsumować (my)" /> najważniejsze wnioski i <input class="inline-input" data-gap="g9" placeholder="przesłać (ty)" /> krótki raport.
+        </p>
+      </div>
+      <div class="controls">
+        <button class="primary" id="checkGapTextBtn" type="button">Проверить текст</button>
+        <button id="showGapKeysBtn" type="button">Показать ключи</button>
+      </div>
+      <div class="box-msg" id="gapTextFeedback"></div>
+      <div id="textQuestionsContainer" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- БЛОК 5: ГОВОРЕНИЕ -->
+    <section class="panel" id="b5">
+      <div class="section-head">
+        <h2>5. Говорение: ролевая ситуация «20 минут до такси»</h2>
+        <span class="badge">2 минуты · speaking</span>
+      </div>
+      <div class="task-card">
+        <strong>Ситуация:</strong> до выезда 20 минут. В квартире открыто окно, бейджи не готовы, курьер у домофона, а соседка обиделась на «слишком резкие приказы».
+        <div class="chips" id="debateChips"></div>
+      </div>
+      <textarea id="debateText" placeholder="Реплики для чата (wy), делегирование (niech) и ответ соседке..."></textarea>
+      <div class="controls">
+        <span class="muted" id="debateCount">Слов: 0</span>
+        <button class="primary" id="checkDebateBtn" type="button">Проверить набор форм</button>
+      </div>
+      <div class="box-msg" id="debateFeedback"></div>
+    </section>
+
+    <!-- БЛОК 6: АУДИРОВАНИЕ В КОНЦЕ (6 МИНУТ) -->
+    <section class="panel" id="b6">
+      <div class="section-head">
+        <h2>6. Аудирование (финальный блок)</h2>
+        <span class="badge">6 минут · listening</span>
+      </div>
+      <div class="audio-box">
+        <strong>Запись:</strong>
+        <div class="controls">
+          <button class="primary" id="playAudioBtn" type="button">▶ Прослушать (pl-PL)</button>
+          <button id="stopAudioBtn" type="button">⏹ Стоп</button>
+          <button id="toggleTranscriptBtn" type="button">Показать расшифровку</button>
+        </div>
+        <div class="transcript" id="audioTranscript">
+          „Cześć! Zanim wyjdziecie z biura, zamknijcie okna i wyłączcie klimatyzację. Nie zostawiajcie kubków na biurku. Jeśli kurier zadzwoni, niech odbierze paczkę Piotr. A ty, Aniu, sprawdź jeszcze harmonogram na jutro.”
+        </div>
+      </div>
+      <div id="audioQuestionsContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ania_imperative_60m_v4";
+    const norm = (s) => s.trim().toLowerCase().replace(/[.,!?]/g, "").replace(/\s+/g, " ");
+
+    const READING_Q = [
+      { id: "rq3", q: "3. Z tego tekstu (o muzeum) wynika, że", opts: ["a) opiekunowie rzadko chodzą do muzeów.", "b) placówki oferują programy dla różnych grup wiekowych.", "c) wizyty są możliwe tylko rano."], ok: "b" },
+      { id: "rq4", q: "4. Z tego tekstu (o kocie Leo) wynika, że", opts: ["a) kot przeszkadza podczas warsztatów.", "b) pomysł nauczycielki przynosi dobre efekty.", "c) Leo odwiedza bibliotekę tylko w weekendy."], ok: "b" },
+      { id: "rq5", q: "5. Z tego tekstu (o Green Tuesday) wynika, że", opts: ["a) badacze jednogłośnie potwierdzają tę teorię.", "b) hasło dotyczy wyłącznie pogody zimą.", "c) nie wszyscy eksperci zgadzają się z takimi zestawieniami."], ok: "c" }
+    ];
+
+    const EX_KEYS = {
+      z279_1a: ["niech pani też"], z279_1b: ["niech panie też"],
+      z279_2a: ["niech on"], z279_2b: ["niech te panie"],
+      z279_3a: ["niech pani"], z279_3b: ["niech panowie"],
+      z280_1: ["weź"], z280_2: ["bądźcie"], z280_3: ["wejdźcie"], z280_4: ["zamknij"], z280_5: ["nie krzyczcie"],
+      z281_1a: ["olu"], z281_1b: ["napisz"], z281_2a: ["mateuszu"], z281_2b: ["wyłącz"], z281_3a: ["babciu"], z281_3b: ["zdejmij"],
+      z282_1: ["posprzątaj"], z282_2: ["nie hałasuj"], z282_3: ["umyj"], z282_4: ["nie powtarzaj"]
+    };
+
+    const GAP_KEYS = {
+      g1: ["sprawdźcie"], g2: ["niech zgłosi się", "niech się zgłosi"], g3: ["nie blokujcie"],
+      g4: ["zapnijcie"], g5: ["wróćmy"], g6: ["niech odpowie"],
+      g7: ["nie włączajcie"], g8: ["podsumujmy"], g9: ["prześlij"]
+    };
+
+    const TEXT_QUESTIONS = [
+      { id: "tq1", q: "1. Które formy oznaczają wspólne działanie (my)?", opts: ["a) wróćmy, podsumujmy", "b) sprawdźcie, zapnijcie", "c) prześlij"], ok: "a" },
+      { id: "tq2", q: "2. Która forma jest skierowana do jednej osoby (ty)?", opts: ["a) niech odpowie", "b) prześlij", "c) nie włączajcie"], ok: "b" }
+    ];
+
+    const AUDIO_QUESTIONS = [
+      { id: "aq1", q: "1. Które formy należą do liczby mnogiej (wy)?", opts: ["a) zamknijcie, wyłączcie, nie zostawiajcie", "b) sprawdź, zamknijcie, odbierze"], ok: "a" },
+      { id: "aq2", q: "2. Komu polecono sprawdzić harmonogram?", opts: ["a) Piotrowi", "b) Ani"], ok: "b" }
+    ];
+
+    const DEBATE_CHIPS = ["Zamknijcie…", "Nie zostawiajcie…", "Niech Tomek…", "Zróbmy to…", "Proszę o…"];
+
+    const state = { ex: {}, gaps: {}, rq: {}, tq: {}, aq: {}, chips: [], debateText: "" };
+    try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) Object.assign(state, JSON.parse(raw)); } catch (_) {}
+    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
+
+    // Timer
+    let remaining = 480, currentSec = 480, timerId = null;
+    const timerEl = document.getElementById("stageTimer");
+    const stageLabelEl = document.getElementById("stageLabel");
+    const toggleTimerBtn = document.getElementById("toggleTimerBtn");
+    const renderTimer = () => {
+      const sign = remaining < 0 ? "-" : "", abs = Math.abs(remaining);
+      timerEl.textContent = `${sign}${String(Math.floor(abs / 60)).padStart(2, "0")}:${String(abs % 60).padStart(2, "0")}`;
+      timerEl.classList.toggle("overtime", remaining < 0);
+    };
+    toggleTimerBtn.addEventListener("click", () => {
+      if (timerId) { clearInterval(timerId); timerId = null; toggleTimerBtn.textContent = "Старт"; }
+      else { timerId = setInterval(() => { remaining -= 1; renderTimer(); }, 1000); toggleTimerBtn.textContent = "Пауза"; }
+    });
+    document.getElementById("resetStageBtn").addEventListener("click", () => { clearInterval(timerId); timerId = null; toggleTimerBtn.textContent = "Старт"; remaining = currentSec; renderTimer(); });
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("is-active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        document.getElementById(btn.dataset.panel).classList.add("is-active");
+        currentSec = Number(btn.dataset.sec); remaining = currentSec; stageLabelEl.textContent = `${btn.dataset.name}:`; renderTimer();
+      });
+    });
+
+    function renderMcq(container, list, bucket) {
+      list.forEach((it) => {
+        const card = document.createElement("div"); card.className = "q-card";
+        card.innerHTML = `<div><strong>${it.q}</strong></div>`;
+        const fb = document.createElement("div"); fb.className = "box-msg";
+        const saved = bucket[it.id];
+        it.opts.forEach((opt) => {
+          const key = opt[0];
+          const b = document.createElement("button"); b.type = "button"; b.style.margin = "8px 6px 0 0"; b.textContent = opt;
+          if (saved === key) b.classList.add("active-pill");
+          b.addEventListener("click", () => {
+            card.querySelectorAll("button").forEach((x) => x.classList.remove("active-pill"));
+            b.classList.add("active-pill"); bucket[it.id] = key; saveState();
+            const ok = key === it.ok;
+            fb.className = "box-msg open " + (ok ? "ok" : "err");
+            fb.textContent = ok ? "Poprawnie!" : `Niepoprawnie. Poprawna odpowiedź: ${it.ok}).`;
+          });
+          card.appendChild(b);
+        });
+        card.appendChild(fb); container.appendChild(card);
+      });
+    }
+    renderMcq(document.getElementById("readingQuestions"), READING_Q, state.rq);
+    renderMcq(document.getElementById("textQuestionsContainer"), TEXT_QUESTIONS, state.tq);
+    renderMcq(document.getElementById("audioQuestionsContainer"), AUDIO_QUESTIONS, state.aq);
+
+    const exInputs = [...document.querySelectorAll("input.ex-input")];
+    exInputs.forEach((inp) => { inp.value = state.ex[inp.dataset.ex] || ""; inp.addEventListener("input", () => { state.ex[inp.dataset.ex] = inp.value; saveState(); }); });
+    function checkExGroup(prefix, fbId) {
+      const grp = exInputs.filter((i) => i.dataset.ex.startsWith(prefix));
+      let ok = 0;
+      grp.forEach((i) => {
+        const hit = EX_KEYS[i.dataset.ex].some((a) => norm(a) === norm(i.value));
+        i.classList.remove("is-ok", "is-err"); i.classList.add(hit ? "is-ok" : "is-err");
+        if (hit) ok += 1;
+      });
+      const fb = document.getElementById(fbId);
+      fb.className = "box-msg open " + (ok === grp.length ? "ok" : "err");
+      fb.textContent = `Wynik: ${ok} / ${grp.length}`;
+    }
+    document.getElementById("check279Btn").addEventListener("click", () => checkExGroup("z279", "fb279"));
+    document.getElementById("check280Btn").addEventListener("click", () => checkExGroup("z280", "fb280"));
+    document.getElementById("check281Btn").addEventListener("click", () => checkExGroup("z281", "fb281"));
+    document.getElementById("check282Btn").addEventListener("click", () => checkExGroup("z282", "fb282"));
+
+    const gapInputs = [...document.querySelectorAll("input.inline-input")];
+    gapInputs.forEach((inp) => { inp.value = state.gaps[inp.dataset.gap] || ""; inp.addEventListener("input", () => { state.gaps[inp.dataset.gap] = inp.value; saveState(); }); });
+    document.getElementById("checkGapTextBtn").addEventListener("click", () => {
+      let ok = 0;
+      gapInputs.forEach((inp) => {
+        const hit = GAP_KEYS[inp.dataset.gap].some((a) => norm(a) === norm(inp.value));
+        inp.classList.remove("is-ok", "is-err"); inp.classList.add(hit ? "is-ok" : "is-err");
+        if (hit) ok += 1;
+      });
+      const fb = document.getElementById("gapTextFeedback");
+      fb.className = "box-msg open " + (ok === gapInputs.length ? "ok" : "err");
+      fb.textContent = `Tekst: ${ok} / ${gapInputs.length}`;
+    });
+    document.getElementById("showGapKeysBtn").addEventListener("click", () => {
+      const fb = document.getElementById("gapTextFeedback");
+      fb.className = "box-msg open hint";
+      fb.textContent = Object.entries(GAP_KEYS).map(([k, v]) => `${k}=${v[0]}`).join(" · ");
+    });
+
+    const chipsWrap = document.getElementById("debateChips");
+    const chipSet = new Set(state.chips);
+    DEBATE_CHIPS.forEach((c) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (chipSet.has(c) ? " used" : ""); b.textContent = c;
+      b.addEventListener("click", () => { chipSet.has(c) ? chipSet.delete(c) : chipSet.add(c); b.classList.toggle("used", chipSet.has(c)); state.chips = [...chipSet]; saveState(); });
+      chipsWrap.appendChild(b);
+    });
+    const debateText = document.getElementById("debateText"), debateCount = document.getElementById("debateCount");
+    debateText.value = state.debateText || "";
+    const updCount = () => { debateCount.textContent = `Слов: ${debateText.value.trim().split(/\s+/).filter(Boolean).length}`; };
+    updCount();
+    debateText.addEventListener("input", () => { state.debateText = debateText.value; saveState(); updCount(); });
+    document.getElementById("checkDebateBtn").addEventListener("click", () => {
+      const txt = debateText.value.toLowerCase(), fb = document.getElementById("debateFeedback");
+      fb.className = "box-msg open ok";
+      fb.textContent = [/(cie|ajcie|ijcie|yjcie)\b/.test(txt) ? "✓ wy" : "• wy", /(my|ajmy|ijmy|yjmy)\b/.test(txt) ? "✓ my" : "• my", /\bniech\b/.test(txt) ? "✓ niech" : "• niech"].join(" · ");
+    });
+
+    const transcriptEl = document.getElementById("audioTranscript");
+    document.getElementById("toggleTranscriptBtn").addEventListener("click", () => transcriptEl.classList.toggle("open"));
+    document.getElementById("playAudioBtn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(transcriptEl.textContent.trim()); u.lang = "pl-PL"; u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    });
+    document.getElementById("stopAudioBtn").addEventListener("click", () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); });
+    document.getElementById("clearBtn").addEventListener("click", () => { localStorage.removeItem(STORAGE_KEY); location.reload(); });
+    renderTimer();
+  </script>
+</body>
+</html>
