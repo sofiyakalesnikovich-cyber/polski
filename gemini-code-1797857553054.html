@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Урок 7 (расширенный). Zaimki w dialogu — для Ани</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f3f7;
+      --text: #151821;
+      --muted: #5c6475;
+      --border: #e2e6ee;
+      --accent: #1e293b;
+      --accent-text: #ffffff;
+      --ok-bg: #ecfdf3;
+      --ok-border: #86efac;
+      --ok-text: #166534;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --bad-text: #991b1b;
+      --hl-bg: #fef08a;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 18px 76px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-box {
+      min-width: 220px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 8px;
+      background: #dce1ea;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab.is-active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.is-active { display: block; }
+
+    h2 { margin: 0 0 12px; font-size: 1.28rem; }
+    h3 { margin: 20px 0 8px; font-size: 1.06rem; }
+
+    .note {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 20px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--surface-2); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .dialog-card, .text-card, .speak-card, .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .line { margin: 0 0 10px; font-size: 1rem; }
+    .line:last-child { margin-bottom: 0; }
+    .speaker { font-weight: 700; color: var(--accent); margin-right: 6px; }
+
+    .hl {
+      background: var(--hl-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .tr {
+      display: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .show-tr .tr { display: block; }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .q-meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .q-prompt { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .opt {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .opt.is-right {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .opt.is-wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+
+    .feedback { margin-top: 10px; font-size: 0.9rem; display: none; }
+    .feedback.is-visible { display: block; }
+
+    .input-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .input-row input[type="text"] { flex: 1 1 240px; height: 40px; padding: 0 12px; }
+
+    .speak-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .checklist label {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      font-size: 0.93rem;
+      cursor: pointer;
+    }
+
+    .timer-badge {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .footer-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="pill">Урок 7 · Расширенный модуль для Ани</span>
+        <h1>Местоимения в польском: теория, текст и речь</h1>
+        <p class="subtitle">Ударные/безударные формы · притяжательные и swój · siebie/sobie · текст ~250 слов · говорение</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-top">
+          <span>Прогресс заданий</span>
+          <span id="progressText">0 / 20</span>
+        </div>
+        <div class="bar"><i id="progressBar"></i></div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="rules">1. Полное правило</button>
+      <button class="tab" data-tab="text">2. Текст + вопросы</button>
+      <button class="tab" data-tab="dialogs">3. Диалоги</button>
+      <button class="tab" data-tab="quiz">4. Грамматика (10)</button>
+      <button class="tab" data-tab="rewrite">5. Убираем повторы (5)</button>
+      <button class="tab" data-tab="speaking">6. Говорение</button>
+    </nav>
+
+    <!-- 1. ПОЛНОЕ ПРАВИЛО -->
+    <section id="rules" class="panel is-active">
+      <h2>Подробный разбор всех групп местоимений</h2>
+      <div class="note">
+        <strong>Правило выбора формы в речи:</strong> в польском две ключевые оси — <strong>ударность</strong> (короткая enclityka внутри фразы vs полная форма в начале, после предлога или для контраста) и <strong>референция</strong> (совпадает ли владелец/объект с подлежащим предложения).
+      </div>
+
+      <h3>А. Личные местоимения (ударные и безударные формы)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Лицо</th>
+            <th>Biernik (кого? что?)</th>
+            <th>Celownik (кому? чему?)</th>
+            <th>Dopełniacz / po przyimku</th>
+            <th>Где что ставить</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ja</strong></td>
+            <td>mnie</td>
+            <td><strong>mi</strong> / mnie</td>
+            <td>mnie (do mnie, dla mnie)</td>
+            <td><code>mi</code> — безударное «мне». <code>mnie</code> — ударное, контраст, предлог.</td>
+          </tr>
+          <tr>
+            <td><strong>ty</strong></td>
+            <td>cię / <strong>ciebie</strong></td>
+            <td><strong>ci</strong> / tobie</td>
+            <td>ciebie (od ciebie, o tobie)</td>
+            <td><code>ci</code> — нейтральное «тебе». <code>ciebie</code> — акцент, начало фразы, предлог.</td>
+          </tr>
+          <tr>
+            <td><strong>on</strong></td>
+            <td><strong>go</strong> / jego / niego</td>
+            <td><strong>mu</strong> / jemu / niemu</td>
+            <td>jego / go / niego</td>
+            <td><code>go/mu</code> — внутри. <code>jego/jemu</code> — контраст/начало. <code>niego/niemu</code> — после предлога.</td>
+          </tr>
+          <tr>
+            <td><strong>ona</strong></td>
+            <td>ją / nią</td>
+            <td>jej / niej</td>
+            <td>jej / niej</td>
+            <td>После предлога чаще <code>nią/niej</code> (<em>dla niej, z nią</em>).</td>
+          </tr>
+          <tr>
+            <td><strong>my / wy</strong></td>
+            <td>nas / was</td>
+            <td>nam / wam</td>
+            <td>nas / was</td>
+            <td>Отдельных безударных форм нет, но в фразе обычно стоят после глагола.</td>
+          </tr>
+          <tr>
+            <td><strong>oni / one</strong></td>
+            <td>ich / je / nich / nie</td>
+            <td><strong>im</strong> / nim</td>
+            <td>ich / nich</td>
+            <td>После предлога — формы на <code>n-</code> (<em>do nich, z nimi</em>).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Б. Притяжательные местоимения и <code>swój</code></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Форма</th>
+            <th>Когда использовать</th>
+            <th>Пример</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>mój, twój, nasz, wasz</strong></td>
+            <td>Принадлежность 1-му или 2-му лицу (согласуются в роде, числе, падеже).</td>
+            <td><em>To jest <strong>mój</strong> kubek, a tam stoi <strong>twój</strong>.</em></td>
+          </tr>
+          <tr>
+            <td><strong>jego, jej, ich</strong></td>
+            <td>Владелец — третье лицо, <strong>не совпадающее</strong> с подлежащим (или нейтрально в разговорной речи).</td>
+            <td><em>Ania pożyczyła <strong>jego</strong> ładowarkę.</em></td>
+          </tr>
+          <tr>
+            <td><strong>swój (swoja, swoje)</strong></td>
+            <td>Владелец = <strong>подлежащее</strong> текущего предложения (особенно в 3-м лице, чтобы не было двусмысленности).</td>
+            <td><em>Tomek szuka <strong>swoich</strong> kluczy.</em> (своих — Томека, не чужих).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>В. Возвратные местоимения (<code>siebie / sobie / się</code>)</h3>
+      <ul>
+        <li><strong><code>sobie</code></strong> (Celownik — кому? для себя): <em>Naleję sobie herbaty. Weź sobie jabłko.</em></li>
+        <li><strong><code>siebie</code></strong> (Biernik / Dopełniacz / Miejscownik — кого? о себе): <em>Dbaj o siebie. Nie widzę siebie w tej roli.</em></li>
+        <li><strong><code>się</code></strong> — частица/возвратный показатель при глаголе (<em>ubrać się, spieszyć się</em>), не заменяет полноценное <code>sobie</code> в значении «для себя».</li>
+      </ul>
+
+      <h3>Г. Указательные и вопросительные (связка без повторов)</h3>
+      <p class="subtitle">
+        В диалоге вместо повтора предмета удобно использовать <code>ten / ta / to / ci / te</code> (<em>Ten przepis działa lepiej</em>) и вопросительные <code>kto, co, czyj, jaki</code> для уточнения.
+      </p>
+    </section>
+
+    <!-- 2. ТЕКСТ + ВОПРОСЫ -->
+    <section id="text" class="panel">
+      <h2>Текст для чтения и анализа (~250 слов)</h2>
+      <div class="toolbar">
+        <button class="btn primary" id="toggleTextHl">Подсветить местоимения в тексте</button>
+        <button class="btn" id="toggleTextTr">Показать/скрыть перевод</button>
+        <span class="subtitle" id="wordCountLabel"></span>
+      </div>
+
+      <div class="text-card" id="storyCard">
+        <p id="storyPl" class="line">
+          W niedzielę rano Ania zadzwoniła do mamy, bo chciała zapytać o obiad. Mama akurat robiła zakupy i poprosiła: „Jeśli możesz, odbierz <span class="z">mi</span> paczkę z punktu, a potem wpadnij do domu”. Ania zgodziła się od razu, ponieważ i tak miała po drodze <span class="z">swoje</span> sprawy. Po drodze spotkała brata. Tomek niósł torby i zawołał: „Dobrze, że cię widzę! Pomóż <span class="z">mi</span> z tym plecakiem, bo <span class="z">mnie</span> już bolą ramiona”. Ania wzięła od <span class="z">niego</span> cięższą torbę i zapytała, czy tata już wrócił. „Nie wiem, nie dzwoniłem do <span class="z">niego</span> — odparł Tomek. — Może został u <span class="z">swojego</span> kolegi, żeby naprawić rower”.
+          Kiedy rodzeństwo weszło do kuchni, na stole leżała kartka. Mama napisała, że zostawiła dla <span class="z">nich</span> zupę i prosi, żeby nie czekali na <span class="z">nią</span> z kolacją. „Zrób <span class="z">sobie</span> herbatę i odpocznij — powiedział Tomek do siostry. — Ja zaraz zadzwonię do mamy i upewnię się, czy <span class="z">jej</span> czegoś nie brakuje”. Ania uśmiechnęła się: „Zawsze myślisz o <span class="z">sobie</span> w ostatniej kolejności, ale tym razem masz rację. Najpierw zadzwoń do <span class="z">niej</span>, a potem usiądziemy razem”. Po kwadrze telefon zadzwonił. Mama powiedziała, że wraca za dziesięć minut i przypomniała, żeby nikt nie zapomniał o <span class="z">swoich</span> rzeczach przed poniedziałkiem.
+        </p>
+        <p class="tr">
+          В воскресенье утром Аня позвонила маме, потому что хотела спросить про обед. Мама как раз делала покупки и попросила: «Если можешь, забери мне посылку из пункта, а потом загляни домой». Аня согласилась сразу, потому что у неё всё равно по пути были свои дела. По дороге она встретила брата. Томек нёс сумки и крикнул: «Хорошо, что тебя вижу! Помоги мне с этим рюкзаком, а то у меня уже болят плечи». Аня взяла у него более тяжёлую сумку и спросила, вернулся ли уже папа. «Не знаю, я ему не звонил, — ответил Томек. — Может, остался у своего друга починить велосипед».
+          Когда брат с сестрой вошли на кухню, на столе лежала записка. Мама написала, что оставила для них суп и просит не ждать её с ужином. «Сделай себе чай и отдохни, — сказал Томек сестре. — Я сейчас позвоню маме и уточню, не не хватает ли ей чего-нибудь». Аня улыбнулась: «Ты всегда думаешь о себе в последнюю очередь, но на этот раз ты прав. Сначала позвони ей, а потом сядем вместе». Через четверть часа зазвонил телефон. Мама сказала, что возвращается через десять минут, и напомнила, чтобы никто не забыл о своих вещах перед понедельником.
+        </p>
+      </div>
+
+      <h3>Вопросы к тексту</h3>
+      <div id="textQuizContainer"></div>
+    </section>
+
+    <!-- 3. ДИАЛОГИ -->
+    <section id="dialogs" class="panel">
+      <h2>Диалоги: бытовые и семейные ситуации</h2>
+      <div class="toolbar">
+        <button class="btn primary" id="toggleDialogHl">Подсветить местоимения</button>
+        <button class="btn" id="toggleDialogTr">Показать/скрыть перевод</button>
+      </div>
+
+      <div class="dialog-card" data-dialog>
+        <p class="line"><span class="speaker">Аня:</span> Mamo, podasz <span class="z">mi</span> ten nóż? A <span class="z">sobie</span> weź większy talerz. <span class="tr">Мам, подашь мне этот нож? А себе возьми тарелку побольше.</span></p>
+        <p class="line"><span class="speaker">Мама:</span> Proszę. Widziałaś tatę? Nie słyszałam <span class="z">go</span> od godziny. <span class="tr">Пожалуйста. Видела папу? Я не слышала его уже час.</span></p>
+        <p class="line"><span class="speaker">Аня:</span> Poszedł po <span class="z">swój</span> notes. Pytał też o <span class="z">ciebie</span>, ale mówiłam, że jesteś w sklepie. <span class="tr">Он пошёл за своим блокнотом. Спрашивал и о тебе, но я сказала, что ты в магазине.</span></p>
+        <p class="line"><span class="speaker">Мама:</span> Nie do <span class="z">mnie</span> dzwonił, tylko do brata. Właśnie <span class="z">jego</span> prosił o pomoc. <span class="tr">Не мне он звонил, а брату. Именно его он просил о помощи.</span></p>
+      </div>
+
+      <div class="dialog-card" data-dialog>
+        <p class="line"><span class="speaker">Брат:</span> Jeśli nie masz siły, nie musisz pomagać <span class="z">mi</span> z naczyniami. <span class="tr">Если нет сил, не обязательно помогать мне с посудой.</span></p>
+        <p class="line"><span class="speaker">Аня:</span> Obiecuję <span class="z">ci</span>, że pomogę. Tylko najpierw schowam <span class="z">swoje</span> buty do szafki. <span class="tr">Обещаю тебе, что помогу. Только сначала уберу свои ботинки в шкаф.</span></p>
+        <p class="line"><span class="speaker">Брат:</span> A <span class="z">jej</span> kurtka leży na krześle — oddasz <span class="z">ją</span> mamie? <span class="tr">А её куртка лежит на стуле — отдашь её маме?</span></p>
+        <p class="line"><span class="speaker">Аня:</span> Tak, zadbam o to. Ty też pomyśl o <span class="z">sobie</span> i zrób przerwę. <span class="tr">Да, позабочусь об этом. Ты тоже подумай о себе и сделай перерыв.</span></p>
+      </div>
+    </section>
+
+    <!-- 4. ГРАММАТИКА (10) -->
+    <section id="quiz" class="panel">
+      <h2>Тренажёр грамматики (10 заданий)</h2>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- 5. УБИРАЕМ ПОВТОРЫ (5) -->
+    <section id="rewrite" class="panel">
+      <h2>Убираем повторы существительных (5 заданий)</h2>
+      <div id="rewriteContainer"></div>
+    </section>
+
+    <!-- 6. ГОВОРЕНЕ -->
+    <section id="speaking" class="panel">
+      <h2>Задания на говорение</h2>
+      <div class="toolbar">
+        <button class="btn primary" id="timerBtn">Старт 5:00</button>
+        <button class="btn" id="timerReset">Сброс</button>
+        <span class="timer-badge" id="timerDisplay">05:00</span>
+      </div>
+
+      <div class="speak-grid">
+        <div class="speak-card">
+          <div class="meta-row"><strong>Карточка 1 · Кухня и быт</strong><span>40–60 сек</span></div>
+          <p class="line">Попроси маму/брата передать вещи, уточни кому что принадлежит и скажи, что ты сделаешь для себя.</p>
+          <p class="subtitle">Опоры: <em>Podaj mi…, Zrób sobie…, Ja wezmę swój…, A jego…</em></p>
+        </div>
+
+        <div class="speak-card">
+          <div class="meta-row"><strong>Карточка 2 · Контраст и уточнение</strong><span>40–60 сек</span></div>
+          <p class="line">Исправь недопонимание: кто кому звонил, кто чью вещь взял, кого не было дома.</p>
+          <p class="subtitle">Опоры: <em>Nie do mnie, tylko do niego… / To nie jego, tylko swój…</em></p>
+        </div>
+
+        <div class="speak-card">
+          <div class="meta-row"><strong>Карточка 3 · Пересказ без повторов</strong><span>60–90 сек</span></div>
+          <p class="line">Перескажи текст «Niedziela u rodziców», не повторяя имена «Ania», «Tomek», «mama» дважды в соседних фразах.</p>
+          <p class="subtitle">Опоры: <em>od niego, do niej, dla nich, o swoich rzeczach.</em></p>
+        </div>
+
+        <div class="speak-card">
+          <div class="meta-row"><strong>Карточка 4 · Забота о себе</strong><span>40 сек</span></div>
+          <p class="line">Дай 3 совета другу перед экзаменом или поездкой с <code>sobie</code> и <code>o siebie</code>.</p>
+          <p class="subtitle">Опоры: <em>Zrób sobie…, Nie bierz na siebie…, Pamiętaj o sobie.</em></p>
+        </div>
+      </div>
+
+      <div class="speak-card">
+        <h3>Черновик реплик для урока с Аней</h3>
+        <textarea id="speakingNotes" rows="4" placeholder="Запиши сюда 3–4 фразы, которые хочешь проговорить вслух..."></textarea>
+      </div>
+
+      <div class="speak-card checklist">
+        <h3>Чек-лист самопроверки после ответа</h3>
+        <label><input type="checkbox" /> Я не начинала фразу с безударных <code>mi / ci / go / mu</code>.</label>
+        <label><input type="checkbox" /> После предлогов использовала формы с <code>n-</code> (<code>do niego, dla niej, o nich</code>) или ударные (<code>do mnie, dla ciebie</code>).</label>
+        <label><input type="checkbox" /> Там, где владелец = подлежащее, поставила <code>swój</code>.</label>
+        <label><input type="checkbox" /> Убрала лишние повторы существительных.</label>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <span class="subtitle">Прогресс сохраняется локально в браузере.</span>
+      <button class="btn" id="resetProgress">Сбросить прогресс</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ania_lesson7_extended_v1';
+
+    const textQuizData = [
+      {
+        id: 't1',
+        meta: 'Понимание текста',
+        prompt: '1. Кому мама просит забрать посылку в фразе „odbierz mi paczkę”?',
+        options: ['Себе (маме)', 'Ане', 'Томеку'],
+        answer: 'Себе (маме)',
+        explain: 'Безударное mi в речи мамы обозначает саму говорящую («мне»).'
+      },
+      {
+        id: 't2',
+        meta: 'Референция swój',
+        prompt: '2. Чей велосипед чинит папа в фразе „został u swojego kolegi”?',
+        options: ['Друга папы', 'Папы (подлежащее)', 'Томека'],
+        answer: 'Папы (подлежащее)',
+        explain: 'В придаточном предложении подлежащее — папа, поэтому swój указывает на него.'
+      },
+      {
+        id: 't3',
+        meta: 'Трансформация',
+        prompt: '3. Замени „do mamy” в предложении „zadzwonię do mamy” на местоимение:',
+        options: ['do niej', 'do jej', 'do nią'],
+        answer: 'do niej',
+        explain: 'После предлога do с женским родом используется niej.'
+      }
+    ];
+
+    const quizData = [
+      { id: 'q1', meta: 'mnie / mi', prompt: '„___ nie było w domu, gdy dzwoniłeś.” (контраст)', options: ['Mi', 'Mnie'], answer: 'Mnie', explain: 'В начале фразы и с акцентом ставим ударное Mnie.' },
+      { id: 'q2', meta: 'ci / ciebie', prompt: '„Zawsze mogę ___ zaufać.”', options: ['ci', 'ciebie'], answer: 'ci', explain: 'Нейтральная безударная форма при глаголе.' },
+      { id: 'q3', meta: 'go / jego', prompt: '„___ zaprosiłam, a nie jego kolegę.”', options: ['Go', 'Jego'], answer: 'Jego', explain: 'Контраст и начальная позиция требуют Jego.' },
+      { id: 'q4', meta: 'go / niego', prompt: '„Nie mam dzisiaj czasu dla ___.”', options: ['go', 'niego'], answer: 'niego', explain: 'После предлога dla используется форма niego.' },
+      { id: 'q5', meta: 'swój / jego', prompt: '„Kasia szuka ___ telefonu, bo zostawiła swój w domu.”', options: ['swojego', 'jego'], answer: 'swojego', explain: 'Владелец — подлежащее Kasia → swojego.' },
+      { id: 'q6', meta: 'jej / swój', prompt: '„Widziałam Marka z ___ nową dziewczyną.” (девушкой Марка)', options: ['jego', 'swoją'], answer: 'jego', explain: 'Владелец — не подлежащее (я), а Marek → jego.' },
+      { id: 'q7', meta: 'sobie / siebie', prompt: '„Kupię ___ jeszcze jedną kawę.”', options: ['sobie', 'siebie'], answer: 'sobie', explain: '«Для себя» (кому?) — sobie.' },
+      { id: 'q8', meta: 'siebie / sobie', prompt: '„Musisz bardziej zadbać o ___.”', options: ['sobie', 'siebie'], answer: 'siebie', explain: 'После предлога o в значении «о себе» — siebie.' },
+      { id: 'q9', meta: 'im / nich', prompt: '„Oddam ___ klucze jutro rano.”', options: ['im', 'nich'], answer: 'im', explain: 'Дательный падеж множественного числа «им» — im.' },
+      { id: 'q10', meta: 'jej / nią', prompt: '„Rozmawiałam wczoraj z ___ o planach.”', options: ['nią', 'jej'], answer: 'nią', explain: 'С предлогом z в творительном падеже — nią.' }
+    ];
+
+    const rewriteData = [
+      { id: 'r1', meta: 'Повтор: мне', prompt: '„Brat kupił bilet, ale nie kupił biletu dla Ani.” → одно слово:', accepted: ['mnie'], hint: 'dla ___' },
+      { id: 'r2', meta: 'Повтор: его', prompt: '„Znam Piotra i lubię Piotra.” → одно слово:', accepted: ['go'], hint: 'lubię ___' },
+      { id: 'r3', meta: 'Повтор: ей', prompt: '„Daj książkę mamie, bo książka należy do mamy.” → два слова:', accepted: ['do niej'], hint: 'do ___' },
+      { id: 'r4', meta: 'Повтор: свой', prompt: '„Ola zgubiła Oli klucze.” → одно слово:', accepted: ['swoje'], hint: 'Владелец = Ola, множественное число: ___ klucze' },
+      { id: 'r5', meta: 'Повтор: себе', prompt: '„Kuba przygotował kolację dla Kuby.” → одно слово:', accepted: ['sobie'], hint: 'Кому? Для себя: ___' }
+    ];
+
+    const allTasks = [...textQuizData, ...quizData, ...rewriteData];
+    let state = loadState();
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { solved: {} }; }
+      catch { return { solved: {} }; }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderProgress();
+    }
+
+    function renderProgress() {
+      const count = Object.keys(state.solved).length;
+      document.getElementById('progressText').textContent = `${count} / ${allTasks.length}`;
+      document.getElementById('progressBar').style.width = `${(count / allTasks.length) * 100}%`;
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((t) => t.classList.remove('is-active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        document.getElementById(tab.dataset.tab).classList.add('is-active');
+      });
+    });
+
+    // Word count for story
+    const storyWords = document.getElementById('storyPl').textContent.trim().split(/\s+/).length;
+    document.getElementById('wordCountLabel').textContent = `Объём текста: ~${storyWords} слов`;
+
+    // Toggles
+    let textHl = false;
+    document.getElementById('toggleTextHl').addEventListener('click', () => {
+      textHl = !textHl;
+      document.querySelectorAll('#storyPl .z').forEach((el) => el.classList.toggle('hl', textHl));
+    });
+    document.getElementById('toggleTextTr').addEventListener('click', () => {
+      document.getElementById('storyCard').classList.toggle('show-tr');
+    });
+
+    let dialogHl = false;
+    document.getElementById('toggleDialogHl').addEventListener('click', () => {
+      dialogHl = !dialogHl;
+      document.querySelectorAll('[data-dialog] .z').forEach((el) => el.classList.toggle('hl', dialogHl));
+    });
+    document.getElementById('toggleDialogTr').addEventListener('click', () => {
+      document.querySelectorAll('[data-dialog]').forEach((el) => el.classList.toggle('show-tr'));
+    });
+
+    function mountMcq(list, containerId) {
+      const container = document.getElementById(containerId);
+      list.forEach((q, i) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-meta">${i + 1}. ${q.meta}</div>
+          <div class="q-prompt">${q.prompt}</div>
+          <div class="opts"></div>
+          <div class="feedback" id="fb-${q.id}"></div>
+        `;
+        const opts = card.querySelector('.opts');
+        const fb = card.querySelector('.feedback');
+
+        q.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            opts.querySelectorAll('.opt').forEach((b) => b.classList.remove('is-right', 'is-wrong'));
+            if (opt === q.answer) {
+              btn.classList.add('is-right');
+              fb.textContent = 'Верно! ' + q.explain;
+              fb.style.color = 'var(--ok-text)';
+              state.solved[q.id] = true;
+              saveState();
+            } else {
+              btn.classList.add('is-wrong');
+              fb.textContent = 'Пока не так. ' + q.explain;
+              fb.style.color = 'var(--bad-text)';
+            }
+            fb.classList.add('is-visible');
+          });
+          opts.appendChild(btn);
+        });
+
+        if (state.solved[q.id]) {
+          const rightBtn = Array.from(opts.children).find((b) => b.textContent === q.answer);
+          if (rightBtn) rightBtn.classList.add('is-right');
+          fb.textContent = 'Верно! ' + q.explain;
+          fb.style.color = 'var(--ok-text)';
+          fb.classList.add('is-visible');
+        }
+        container.appendChild(card);
+      });
+    }
+
+    mountMcq(textQuizData, 'textQuizContainer');
+    mountMcq(quizData, 'quizContainer');
+
+    const rewriteContainer = document.getElementById('rewriteContainer');
+    rewriteData.forEach((r, i) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `
+        <div class="q-meta">${i + 1}. ${r.meta}</div>
+        <div class="q-prompt">${r.prompt}</div>
+        <div class="input-row">
+          <input type="text" id="in-${r.id}" placeholder="Впиши форму..." autocomplete="off" />
+          <button class="btn primary" id="chk-${r.id}">Проверить</button>
+          <button class="btn" id="hnt-${r.id}">Подсказка</button>
+        </div>
+        <div class="feedback" id="fb-${r.id}"></div>
+      `;
+      rewriteContainer.appendChild(card);
+      const input = card.querySelector(`#in-${r.id}`);
+      const fb = card.querySelector(`#fb-${r.id}`);
+
+      if (state.solved[r.id]) {
+        input.value = r.accepted[0];
+        fb.textContent = `Зачтено: ${r.accepted[0]}`;
+        fb.style.color = 'var(--ok-text)';
+        fb.classList.add('is-visible');
+      }
+
+      card.querySelector(`#chk-${r.id}`).addEventListener('click', () => {
+        const val = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (r.accepted.includes(val)) {
+          fb.textContent = `Отлично! Подходит «${r.accepted[0]}».`;
+          fb.style.color = 'var(--ok-text)';
+          state.solved[r.id] = true;
+          saveState();
+        } else {
+          fb.textContent = 'Проверь форму. ' + r.hint;
+          fb.style.color = 'var(--bad-text)';
+        }
+        fb.classList.add('is-visible');
+      });
+
+      card.querySelector(`#hnt-${r.id}`).addEventListener('click', () => {
+        fb.textContent = r.hint;
+        fb.style.color = 'var(--muted)';
+        fb.classList.add('is-visible');
+      });
+    });
+
+    // Speaking notes & timer
+    const notesEl = document.getElementById('speakingNotes');
+    notesEl.value = state.notes || '';
+    notesEl.addEventListener('input', () => {
+      state.notes = notesEl.value;
+      saveState();
+    });
+
+    let secLeft = 300;
+    let timerId = null;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerBtn = document.getElementById('timerBtn');
+
+    function drawTimer() {
+      const m = String(Math.floor(secLeft / 60)).padStart(2, '0');
+      const s = String(secLeft % 60).padStart(2, '0');
+      timerDisplay.textContent = `${m}:${s}`;
+    }
+
+    timerBtn.addEventListener('click', () => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        timerBtn.textContent = 'Продолжить';
+        return;
+      }
+      timerBtn.textContent = 'Пауза';
+      timerId = setInterval(() => {
+        if (secLeft > 0) {
+          secLeft -= 1;
+          drawTimer();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+          timerBtn.textContent = 'Старт 5:00';
+        }
+      }, 1000);
+    });
+
+    document.getElementById('timerReset').addEventListener('click', () => {
+      clearInterval(timerId);
+      timerId = null;
+      secLeft = 300;
+      timerBtn.textContent = 'Старт 5:00';
+      drawTimer();
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      state = { solved: {}, notes: '' };
+      saveState();
+      location.reload();
+    });
+
+    drawTimer();
+    renderProgress();
+  </script>
+</body>
+</html>

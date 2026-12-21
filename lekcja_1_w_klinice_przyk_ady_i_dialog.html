@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lekcja 1 · W klinice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            sand: '#F6F3EC',
+            paper: '#FFFDF9',
+            ink: '#2A2825',
+            muted: '#5E5A54',
+            hairline: '#E5DFD5',
+            blueAnchor: '#2D5A7B',
+            blueTint: '#EEF4F8',
+            blueBorder: '#C5D8E6',
+            redAnchor: '#9E3B33',
+            redTint: '#F9EFEE',
+            redBorder: '#E4C4C1',
+            greenAnchor: '#3A6B4C',
+            greenTint: '#EEF5F0',
+            greenBorder: '#C2D9C9',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      background-color: #F6F3EC;
+      color: #2A2825;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .editorial-card {
+      background-color: #FFFDF9;
+      border: 1px solid #E5DFD5;
+      box-shadow: 0 1px 2px rgba(42, 40, 37, 0.04), 0 10px 28px -18px rgba(42, 40, 37, 0.16);
+    }
+    .tab-pill[aria-selected="true"] {
+      background-color: #2A2825;
+      color: #FFFDF9;
+      border-color: #2A2825;
+      box-shadow: 0 6px 16px -8px rgba(42, 40, 37, 0.45);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .drop-target {
+      border-style: dashed !important;
+      border-color: #2A2825 !important;
+      background-color: #F3EFE6 !important;
+    }
+    .sticky-note {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 328px;
+      max-width: calc(100vw - 24px);
+      z-index: 50;
+      background-color: #FFF7DC;
+      border: 1px solid #DFCA86;
+      box-shadow: 0 18px 40px -14px rgba(42, 40, 37, 0.28);
+      touch-action: none;
+    }
+    .sticky-note.collapsed {
+      width: auto;
+    }
+    .col-selected {
+      border-color: #2A2825 !important;
+      background-color: #F6F3EC !important;
+      box-shadow: 0 0 0 2px rgba(42, 40, 37, 0.12);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-blueTint selection:text-blueAnchor">
+
+  <!-- Editorial Top Bar -->
+  <header class="sticky top-0 z-30 bg-sand/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+            <span>Scenariusz · Przychodnia</span>
+            <span class="w-1 h-1 rounded-full bg-stone-400"></span>
+            <span id="headerPathLabel">Ścieżka: Planowa wizyta</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-ink mt-0.5">
+            Lekcja 1 · W klinice
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Slow pl-PL speed presets & fine slider -->
+          <div class="flex items-center gap-1.5 bg-paper border border-hairline rounded-2xl px-2.5 py-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted px-1">pl-PL</span>
+            <button type="button" data-rate="0.65" class="rate-preset px-2.5 py-1 rounded-xl text-xs font-semibold text-muted hover:text-ink cursor-pointer">0.65x</button>
+            <button type="button" data-rate="0.78" class="rate-preset px-2.5 py-1 rounded-xl text-xs font-semibold bg-ink text-paper cursor-pointer">0.78x</button>
+            <button type="button" data-rate="0.9" class="rate-preset px-2.5 py-1 rounded-xl text-xs font-semibold text-muted hover:text-ink cursor-pointer">0.9x</button>
+            <input
+              id="rateSlider"
+              type="range"
+              min="0.65"
+              max="0.9"
+              step="0.01"
+              value="0.78"
+              aria-label="Precyzyjne tempo pl-PL"
+              class="w-16 sm:w-20 accent-[#2A2825] cursor-pointer ml-1"
+            />
+            <span id="rateValue" class="text-xs font-bold tabular-nums text-ink w-10 text-right">0.78x</span>
+          </div>
+
+          <!-- Top Pause Timer Trigger -->
+          <button
+            id="topPauseBtn"
+            type="button"
+            class="px-4 py-2 rounded-2xl bg-paper hover:bg-stone-100 border border-hairline text-sm font-semibold text-ink cursor-pointer transition-colors"
+          >
+            ☕ Pauza 5 min
+          </button>
+
+          <!-- Quiet Reset -->
+          <button
+            id="quietResetBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-2xl text-sm font-medium text-muted hover:text-ink hover:bg-paper/80 border border-transparent hover:border-hairline cursor-pointer transition-colors"
+          >
+            Oczyść notatki
+          </button>
+        </div>
+      </div>
+
+      <!-- Color Anchors Strip -->
+      <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="flex items-center gap-2.5 rounded-xl bg-blueTint border border-blueBorder px-3.5 py-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-blueAnchor shrink-0"></span>
+          <span class="text-xs sm:text-sm font-medium text-blueAnchor">Mam · fakt · teraz</span>
+        </div>
+        <div class="flex items-center gap-2.5 rounded-xl bg-redTint border border-redBorder px-3.5 py-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-redAnchor shrink-0"></span>
+          <span class="text-xs sm:text-sm font-medium text-redAnchor">Nie mam · brak · odmowa</span>
+        </div>
+        <div class="flex items-center gap-2.5 rounded-xl bg-greenTint border border-greenBorder px-3.5 py-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-greenAnchor shrink-0"></span>
+          <span class="text-xs sm:text-sm font-medium text-greenAnchor">Wczoraj · już zrobione</span>
+        </div>
+      </div>
+
+      <!-- Active Pause Timer Bar -->
+      <div
+        id="pauseBar"
+        class="hidden mt-3 rounded-2xl bg-ink text-paper px-5 py-3 flex flex-wrap items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-lg">☕</span>
+          <div>
+            <p class="text-sm font-semibold">Spokojna pauza dla głowy</p>
+            <p class="text-xs text-stone-300">Woda, rozluźnione ramiona, wzrok poza ekranem</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="pauseClock" class="font-serif text-2xl font-semibold tabular-nums mr-1">05:00</span>
+          <button
+            id="pauseToggleBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-stone-700 hover:bg-stone-600 text-xs font-semibold cursor-pointer"
+          >
+            Pauza
+          </button>
+          <button
+            id="pauseResetBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-stone-700 hover:bg-stone-600 text-xs font-semibold cursor-pointer"
+          >
+            Reset
+          </button>
+          <button
+            id="pauseStopBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-600 border border-stone-600 text-xs font-semibold cursor-pointer"
+          >
+            Zamknij
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 7-Tab Editorial Navigation -->
+  <nav class="border-b border-hairline bg-sand/70" aria-label="Etapy lekcji">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="words" class="tab-pill whitespace-nowrap px-4 py-2.5 rounded-full border border-hairline bg-paper text-ink text-sm font-semibold cursor-pointer transition-all">
+        1. Słowa z początku
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="examples" class="tab-pill whitespace-nowrap px-4 py-2.5 rounded-full border border-hairline bg-paper text-ink text-sm font-semibold cursor-pointer transition-all">
+        2. Przykłady (3 dialogi)
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="dialogue" class="tab-pill whitespace-nowrap px-4 py-2.5 rounded-full border border-hairline bg-paper text-ink text-sm font-semibold cursor-pointer transition-all">
+        3. Scenariusz i dialog
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="builder" class="tab-pill whitespace-nowrap px-4 py-2.5 rounded-full border border-hairline bg-paper text-ink text-sm font-semibold cursor-pointer transition-all">
+        4. Konstruktor zdań
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="connectors" class="tab-pill whitespace-nowrap px-4 py-2.5 rounded-full border border-hairline bg-paper text-ink text-sm font-semibold cursor-pointer transition-all">
+        5. Łączenie w pary
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="tree" class="tab-pill whitespace-nowrap px-4 py-2.5 rounded-full border border-hairline bg-paper text-ink text-sm font-semibold cursor-pointer transition-all">
+        6. Drzewo Tak / Nie
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="final" class="tab-pill whitespace-nowrap px-4 py-2.5 rounded-full border border-hairline bg-paper text-ink text-sm font-semibold cursor-pointer transition-all">
+        7. Pauza i podsumowanie
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Editorial Canvas -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-8 flex-1 w-full">
+
+    <div
+      id="speechNotice"
+      class="hidden mb-6 rounded-2xl bg-amber-50 border border-amber-300 px-5 py-3.5 text-sm text-amber-950"
+    >
+      Odsłuch <strong>pl-PL</strong> nie jest jeszcze dostępny w tym oknie. Możesz czytać repliki na głos lub otworzyć lekcję w Chrome, Edge albo Safari.
+    </div>
+
+    <!-- TAB 1: SŁOWA Z POCZĄTKU -->
+    <section id="panel-words" class="tab-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Rozgrzewka · 0–5 min</p>
+          <h2 class="font-serif text-3xl font-semibold text-ink mt-1">Słowa z początku</h2>
+          <p class="text-muted mt-1 max-w-2xl">
+            Najpierw przypomnij sobie słowa z pamięci, a potem przenieś do swojego zestawu tylko te, których naprawdę użyjesz w rozmowie.
+          </p>
+        </div>
+
+        <button
+          id="recallToggleBtn"
+          type="button"
+          class="self-start px-5 py-2.5 rounded-2xl border border-ink bg-paper hover:bg-stone-100 text-sm font-semibold text-ink cursor-pointer transition-colors"
+        >
+          Ukryj słowa · Sprawdź pamięć
+        </button>
+      </div>
+
+      <!-- Live Tray: Twój zestaw na rozmowę -->
+      <div class="editorial-card rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-blueAnchor">Aktywny zasób</p>
+            <h3 class="font-serif text-xl font-semibold text-ink">Twój zestaw na rozmowę</h3>
+          </div>
+          <span id="trayCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-sand border border-hairline text-muted">
+            0 wybranych
+          </span>
+        </div>
+        <div id="trayChips" class="flex flex-wrap gap-2 min-h-[42px] items-center"></div>
+      </div>
+
+      <!-- Word Cards Grid -->
+      <div id="wordsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: PRZYKŁADY (3 DIALOGI REFERENCYJNE) -->
+    <section id="panel-examples" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Odsłuch wzorcowy · Przed dialogiem</p>
+          <h2 class="font-serif text-3xl font-semibold text-ink mt-1">Przykłady (3 dialogi)</h2>
+          <p class="text-muted mt-1 max-w-2xl">
+            Najpierw posłuchaj spokojnych rozmów w przychodni. Tłumaczenia są domyślnie zwinięte, aby ucho najpierw złapało rytm.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="examplesTranslationToggle"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl border border-hairline bg-paper hover:bg-stone-100 text-sm font-semibold text-ink cursor-pointer"
+          >
+            Pokaż tłumaczenia
+          </button>
+          <button
+            id="examplesStopSeqBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl border border-hairline bg-sand hover:bg-stone-200/70 text-sm font-semibold text-ink cursor-pointer"
+          >
+            ⏹ Zatrzymaj odsłuch
+          </button>
+        </div>
+      </div>
+
+      <div id="referenceDialoguesGrid" class="space-y-5"></div>
+
+      <!-- Bridge Card: Od przykładu do twojego scenariusza -->
+      <div class="editorial-card rounded-3xl p-6 sm:p-7 space-y-5 border-l-4 border-l-[#8A6A4B]">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6A4B]">Most do własnej mowy</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink mt-0.5">Od przykładu do twojego scenariusza</h3>
+            <p class="text-sm text-muted mt-1">
+              Wybierz krótki wzór, aby wstawić jego początek do swojego pola odpowiedzi — resztę dopisz własnymi słowami.
+            </p>
+          </div>
+          <button
+            id="goToScenarioBtn"
+            type="button"
+            class="shrink-0 px-5 py-3 rounded-2xl bg-ink hover:bg-stone-800 text-paper text-sm font-semibold cursor-pointer"
+          >
+            Przejdź do swojego scenariusza →
+          </button>
+        </div>
+
+        <div id="bridgePatternChips" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCENARIUSZ I ŻYWY DIALOG -->
+    <section id="panel-dialogue" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Praktyka w ruchu</p>
+          <h2 class="font-serif text-3xl font-semibold text-ink mt-1">Scenariusz i żywy dialog</h2>
+          <p class="text-muted mt-1 max-w-2xl">
+            Wybierz sytuację w przychodni, odsłuchaj replikę lekarza lub rejestracji i ułóż własną odpowiedź — bez gotowych podpowiedzi.
+          </p>
+        </div>
+        <div id="scenarioSwitcher" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Incoming Prompt & Live Reply Composer -->
+        <div class="lg:col-span-7 space-y-5">
+          <div id="scenarioContextCard" class="editorial-card rounded-3xl p-6 space-y-5"></div>
+
+          <div class="editorial-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <label for="dialogueReplyInput" class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                Twoja odpowiedź po polsku
+              </label>
+              <span class="text-xs text-muted">Możesz wstawiać słowa ze стикера</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" id="dialogueChecks">
+              <button type="button" data-check="fact" class="check-chip px-3.5 py-1.5 rounded-full border border-blueBorder bg-blueTint text-blueAnchor text-xs font-semibold cursor-pointer">
+                ✓ fakt / mam
+              </button>
+              <button type="button" data-check="absence" class="check-chip px-3.5 py-1.5 rounded-full border border-redBorder bg-redTint text-redAnchor text-xs font-semibold cursor-pointer">
+                ✓ brak / nie mam
+              </button>
+              <button type="button" data-check="past" class="check-chip px-3.5 py-1.5 rounded-full border border-greenBorder bg-greenTint text-greenAnchor text-xs font-semibold cursor-pointer">
+                ✓ wczoraj / już
+              </button>
+              <button type="button" data-check="question" class="check-chip px-3.5 py-1.5 rounded-full border border-hairline bg-sand text-ink text-xs font-semibold cursor-pointer">
+                ✓ pytanie / reakcja
+              </button>
+            </div>
+
+            <!-- Quick-insert chips from live tray + 3 reference patterns -->
+            <div class="rounded-2xl bg-sand/70 border border-hairline p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Szybkie wstawki z zestawu i wzorów</span>
+              </div>
+              <div id="dialogueQuickChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                id="dialogueSendBtn"
+                type="button"
+                class="px-5 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-paper text-sm font-semibold cursor-pointer transition-colors"
+              >
+                Wyślij do rozmowy
+              </button>
+              <button
+                id="dialogueSpeakBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-2xl bg-sand hover:bg-stone-200/70 border border-hairline text-sm font-semibold text-ink cursor-pointer"
+              >
+                🔊 Odsłuchaj moją replikę
+              </button>
+              <button
+                id="dialogueNextTurnBtn"
+                type="button"
+                class="ml-auto px-4 py-2.5 rounded-2xl border border-hairline bg-paper hover:bg-stone-100 text-sm font-semibold text-ink cursor-pointer"
+              >
+                Następna tura →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Dialogue Log -->
+        <div class="lg:col-span-5 editorial-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-hairline pb-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Zapis spotkania</p>
+              <h3 class="font-serif text-xl font-semibold text-ink">Dziennik dialogu</h3>
+            </div>
+            <button
+              id="dialoguePlayAllBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-sand hover:bg-stone-200/70 border border-hairline text-xs font-semibold text-ink cursor-pointer"
+            >
+              🔊 Całość
+            </button>
+          </div>
+          <div id="dialogueLogList" class="space-y-3 max-h-[500px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: KONSTRUKTOR ZDAŃ -->
+    <section id="panel-builder" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Aktywne składanie</p>
+          <h2 class="font-serif text-3xl font-semibold text-ink mt-1">Konstruktor zdań</h2>
+          <p class="text-muted mt-1 max-w-2xl">
+            Przeciągnij kafelki na pasek albo kliknij je, aby ułożyć replikę. W puli są też drobne pułapki — odrzuć je świadomie.
+          </p>
+        </div>
+        <button
+          id="builderShuffleBtn"
+          type="button"
+          class="self-start px-4 py-2.5 rounded-2xl border border-hairline bg-paper hover:bg-stone-100 text-sm font-semibold text-ink cursor-pointer"
+        >
+          Wymieszaj kafelki
+        </button>
+      </div>
+
+      <!-- Slot Bar -->
+      <div class="editorial-card rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Pasek budowy repliki</span>
+          <button
+            id="builderClearBtn"
+            type="button"
+            class="text-xs font-semibold text-muted hover:text-ink cursor-pointer"
+          >
+            Wyczyść pasek
+          </button>
+        </div>
+
+        <div
+          id="builderSlotBar"
+          class="min-h-[76px] rounded-2xl border-2 border-hairline bg-sand/70 p-3 flex flex-wrap items-center gap-2 transition-colors"
+        ></div>
+
+        <input
+          id="builderFreeInput"
+          type="text"
+          placeholder="Dopisz własne słowo lub popraw szyk bezpośrednio tutaj…"
+          class="w-full rounded-2xl border border-hairline bg-paper px-4 py-3 text-lg text-ink placeholder:text-stone-400 focus:outline-none focus:border-ink"
+        />
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="builderSpeakBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-sand hover:bg-stone-200/70 border border-hairline text-sm font-semibold text-ink cursor-pointer"
+          >
+            🔊 Odsłuchaj
+          </button>
+          <button
+            id="builderSendBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-paper text-sm font-semibold cursor-pointer"
+          >
+            Wyślij do dialogu
+          </button>
+          <span id="builderStatus" class="hidden text-sm font-semibold text-greenAnchor">✓ Dodano do dziennika</span>
+        </div>
+      </div>
+
+      <!-- Scrambled Bank -->
+      <div class="editorial-card rounded-3xl p-6 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Pula fragmentów (z pułapkami)</p>
+        <div id="builderBank" class="flex flex-wrap gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ŁĄCZENIE W PARY -->
+    <section id="panel-connectors" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Dwukolumnowy warsztat</p>
+          <h2 class="font-serif text-3xl font-semibold text-ink mt-1">Łączenie w pary</h2>
+          <p class="text-muted mt-1 max-w-2xl">
+            Połącz początek z kolumny A i ciąg dalszy z kolumny B — kliknięciem albo przeciągnięciem — i dobierz spójnik.
+          </p>
+        </div>
+        <button
+          id="connResetBtn"
+          type="button"
+          class="self-start px-4 py-2.5 rounded-2xl border border-hairline bg-paper hover:bg-stone-100 text-sm font-semibold text-ink cursor-pointer"
+        >
+          Wyczyść parę
+        </button>
+      </div>
+
+      <div class="editorial-card rounded-3xl p-6 space-y-6">
+        <!-- Connector Pills -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Wybierz spójnik</span>
+            <span id="connCueText" class="text-xs font-medium text-muted">ale · kontrast / „но”</span>
+          </div>
+          <div id="connectorPills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 2 Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-sand/75 border border-hairline p-4 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-bold uppercase tracking-[0.12em] text-ink">Kolumna A · Początek</h3>
+              <span class="text-xs text-muted">przeciągnij lub kliknij</span>
+            </div>
+            <div id="connColA" class="space-y-2"></div>
+          </div>
+
+          <div class="rounded-2xl bg-sand/75 border border-hairline p-4 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-bold uppercase tracking-[0.12em] text-ink">Kolumna B · Ciąg dalszy</h3>
+              <span class="text-xs text-muted">upuść lub kliknij</span>
+            </div>
+            <div id="connColB" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Live Preview & Actions -->
+        <div class="rounded-2xl bg-greenTint/65 border border-greenBorder p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="connPreviewInput" class="text-xs font-bold uppercase tracking-[0.12em] text-greenAnchor">
+              Podgląd połączonej repliki (możesz dopisać swoje słowo)
+            </label>
+            <span id="connSummaryTag" class="text-xs font-semibold text-greenAnchor">A + ale + B</span>
+          </div>
+          <input
+            id="connPreviewInput"
+            type="text"
+            class="w-full rounded-xl border border-greenBorder bg-paper px-4 py-3 font-serif text-xl sm:text-2xl text-ink focus:outline-none focus:border-greenAnchor"
+          />
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="connSpeakBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-2xl bg-paper hover:bg-stone-50 border border-hairline text-sm font-semibold text-ink cursor-pointer"
+            >
+              🔊 Odsłuchaj
+            </button>
+            <button
+              id="connSendBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-paper text-sm font-semibold cursor-pointer"
+            >
+              Wyślij do dialogu
+            </button>
+            <span id="connSentNotice" class="hidden text-sm font-semibold text-greenAnchor">✓ Dodano do dziennika</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: DRZEWO TAK / NIE -->
+    <section id="panel-tree" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Rozgałęziona decyzja</p>
+          <h2 class="font-serif text-3xl font-semibold text-ink mt-1">Drzewo Tak / Nie</h2>
+          <p class="text-muted mt-1 max-w-2xl">
+            Cztery kroki rozmowy z lekarzem. Wybierz <strong>Tak</strong> albo <strong>Nie</strong>, sformułuj odpowiedź po swojemu i zapisz turę.
+          </p>
+        </div>
+        <button
+          id="treeRestartBtn"
+          type="button"
+          class="self-start px-4 py-2.5 rounded-2xl border border-hairline bg-paper hover:bg-stone-100 text-sm font-semibold text-ink cursor-pointer"
+        >
+          Od początku
+        </button>
+      </div>
+
+      <!-- Breadcrumbs -->
+      <div id="treeBreadcrumbs" class="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted"></div>
+
+      <!-- Active Node Card -->
+      <div id="treeNodeHost" class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6"></div>
+    </section>
+
+    <!-- TAB 7: PAUZA I FINAŁ -->
+    <section id="panel-final" class="tab-panel hidden space-y-6">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Domknięcie · 84–90 min</p>
+        <h2 class="font-serif text-3xl font-semibold text-ink mt-1">Pauza i podsumowanie</h2>
+        <p class="text-muted mt-1 max-w-2xl">
+          Krótka pauza, 3 naturalne szkielety i gotowe podsumowanie do skopiowania po rozmowie.
+        </p>
+      </div>
+
+      <!-- Pause control card -->
+      <div class="editorial-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A6A4B]">Regeneracja uwagi</p>
+          <h3 class="font-serif text-xl font-semibold text-ink mt-0.5">Stoper pauzy · 5 minut</h3>
+          <p class="text-sm text-muted">Włącz w górnym pasku lub tutaj, aby zamknąć etap bez pośpiechu.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="startPauseTimer()" class="px-4 py-2.5 rounded-2xl bg-ink text-paper text-sm font-semibold cursor-pointer">
+            Start 05:00
+          </button>
+          <button type="button" onclick="togglePauseRunning()" class="px-4 py-2.5 rounded-2xl bg-sand border border-hairline text-sm font-semibold text-ink cursor-pointer">
+            Pauza / Wznów
+          </button>
+          <button type="button" onclick="resetPauseTimer()" class="px-4 py-2.5 rounded-2xl bg-paper border border-hairline text-sm font-semibold text-ink cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Pause & 3 Skeletons -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="editorial-card rounded-3xl p-5 space-y-2">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blueTint text-blueAnchor">
+            Szkielet 1 · Ja
+          </span>
+          <p class="font-serif text-xl font-semibold text-ink pt-1">mam · nie mam · dzwoniłam</p>
+          <p class="text-sm text-muted">Fakt, brak albo wczorajszy telefon — bez tabel.</p>
+          <button type="button" onclick="speakPl('mam. nie mam. dzwoniłam.')" class="mt-2 px-3.5 py-1.5 rounded-xl bg-sand border border-hairline text-xs font-semibold text-ink cursor-pointer">
+            🔊 Odsłuchaj
+          </button>
+        </div>
+
+        <div class="editorial-card rounded-3xl p-5 space-y-2">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-redTint text-redAnchor">
+            Szkielet 2 · Rozmówca
+          </span>
+          <p class="font-serif text-xl font-semibold text-ink pt-1">mówi · czeka · pyta</p>
+          <p class="text-sm text-muted">Spokojne punkty zaczepienia w gabinecie.</p>
+          <button type="button" onclick="speakPl('mówi. czeka. pyta.')" class="mt-2 px-3.5 py-1.5 rounded-xl bg-sand border border-hairline text-xs font-semibold text-ink cursor-pointer">
+            🔊 Odsłuchaj
+          </button>
+        </div>
+
+        <div class="editorial-card rounded-3xl p-5 space-y-2">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-greenTint text-greenAnchor">
+            Szkielet 3 · Razem
+          </span>
+          <p class="font-serif text-xl font-semibold text-ink pt-1">czekamy · idziemy</p>
+          <p class="text-sm text-muted">Wspólny rytm w kolejce i na korytarzu.</p>
+          <button type="button" onclick="speakPl('czekamy. idziemy.')" class="mt-2 px-3.5 py-1.5 rounded-xl bg-sand border border-hairline text-xs font-semibold text-ink cursor-pointer">
+            🔊 Odsłuchaj
+          </button>
+        </div>
+      </div>
+
+      <!-- Copyable Summary -->
+      <div class="editorial-card rounded-3xl p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Notatka do wysłania</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink">Podsumowanie lekcji</h3>
+          </div>
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-paper text-sm font-semibold cursor-pointer"
+          >
+            Kopiuj podsumowanie
+          </button>
+        </div>
+
+        <pre
+          id="summaryPreview"
+          class="rounded-2xl bg-sand border border-hairline p-5 text-sm sm:text-base text-ink whitespace-pre-wrap font-sans leading-relaxed"
+        ></pre>
+        <p id="copyStatus" class="hidden text-sm font-semibold text-greenAnchor">✓ Skopiowano do schowka</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Movable, Collapsible Sticky Note -->
+  <aside
+    id="stickyNote"
+    class="sticky-note rounded-3xl overflow-hidden"
+    aria-label="Słowa-klucze na lekcję"
+  >
+    <div
+      id="stickyHandle"
+      class="px-4 py-2.5 bg-[#F2DF9E] border-b border-[#DFCA86] flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing select-none"
+    >
+      <span class="text-sm font-bold text-ink truncate">📌 Słowa-klucze na lekcję</span>
+      <div class="flex items-center gap-1 shrink-0">
+        <button
+          id="stickySnapBtn"
+          type="button"
+          title="Przywróć do rogu"
+          class="px-2 py-0.5 rounded-lg bg-paper/80 hover:bg-paper text-xs font-bold text-ink cursor-pointer"
+        >
+          ↺
+        </button>
+        <button
+          id="stickyCollapseBtn"
+          type="button"
+          aria-expanded="true"
+          title="Zwiń lub rozwiń"
+          class="px-2.5 py-0.5 rounded-lg bg-paper/90 hover:bg-paper text-xs font-bold text-ink cursor-pointer"
+        >
+          —
+        </button>
+      </div>
+    </div>
+
+    <div id="stickyBody" class="p-3.5 space-y-2.5 max-h-[54vh] overflow-y-auto">
+      <p class="text-xs text-stone-700 leading-snug">
+        Kliknij słowo, aby wstawić je w aktywne pole, lub <strong>🔊</strong>, aby posłuchać.
+      </p>
+      <div id="stickyChips" class="flex flex-wrap gap-1.5"></div>
+    </div>
+  </aside>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-8 py-6 text-center text-xs text-muted border-t border-hairline w-full">
+    Lekcja 1 · W klinice · Edycja robocza bez tabel i terminologii
+  </footer>
+
+  <script>
+    // ===== DATA =====
+    const starterWords = [
+      { id: 'w1', pl: 'rejestracja', ru: 'регистратура', anchor: 'neutral' },
+      { id: 'w2', pl: 'wizyta', ru: 'приём', anchor: 'neutral' },
+      { id: 'w3', pl: 'termin', ru: 'запись', anchor: 'neutral' },
+      { id: 'w4', pl: 'recepta', ru: 'рецепт', anchor: 'neutral' },
+      { id: 'w5', pl: 'badanie', ru: 'анализ', anchor: 'neutral' },
+      { id: 'w6', pl: 'gabinet', ru: 'кабинет', anchor: 'neutral' },
+      { id: 'w7', pl: 'kolejka', ru: 'очередь', anchor: 'neutral' },
+      { id: 'w8', pl: 'numer', ru: 'номер', anchor: 'neutral' },
+      { id: 'w9', pl: 'telefon', ru: 'телефон', anchor: 'neutral' },
+      { id: 'w10', pl: 'lekarz / lekarka', speak: 'lekarz. lekarka', ru: 'врач', anchor: 'neutral' },
+      { id: 'w11', pl: 'mam', ru: 'есть / факт', anchor: 'blue' },
+      { id: 'w12', pl: 'nie mam', ru: 'нет / отказ', anchor: 'red' },
+      { id: 'w13', pl: 'dzwoniłam', ru: 'звонила вчера', anchor: 'green' },
+    ];
+
+    const referenceDialogues = [
+      {
+        id: 'ref-a',
+        code: 'Dialog A',
+        title: 'Rejestracja i brak skierowania',
+        context: 'Spokojny fakt „mam” i rzeczowy brak „nie mam skierowania”.',
+        scenarioTarget: 'planned',
+        turns: [
+          { speaker: 'Rejestracja', pl: 'Dzień dobry, czy ma pani dzisiaj wizytę?', ru: 'Добрый день, у вас сегодня приём?', anchor: 'neutral' },
+          { speaker: 'Pacjentka', pl: 'Dzień dobry. Mam wizytę u lekarki, ale nie mam skierowania.', ru: 'Добрый день. У меня приём у врача, но нет направления.', anchor: 'blue' },
+          { speaker: 'Rejestracja', pl: 'Rozumiem. Proszę pokazać numer w telefonie.', ru: 'Понятно. Покажите, пожалуйста, номер в телефоне.', anchor: 'neutral' },
+        ],
+      },
+      {
+        id: 'ref-b',
+        code: 'Dialog B',
+        title: 'Przeniesienie wizyty i wczorajszy telefon',
+        context: 'Oparcie na przeszłości „wczoraj dzwoniłam” i spójniku „ale”.',
+        scenarioTarget: 'reschedule',
+        turns: [
+          { speaker: 'Rejestracja', pl: 'Przepraszam, lekarka jest dziś chora. Termin trzeba przenieść.', ru: 'Извините, врач сегодня болеет. Запись нужно перенести.', anchor: 'red' },
+          { speaker: 'Pacjentka', pl: 'Wczoraj dzwoniłam do rejestracji, ale nikt nie odebrał.', ru: 'Вчера я звонила в регистратуру, но никто не ответил.', anchor: 'green' },
+          { speaker: 'Rejestracja', pl: 'Zapiszemy panią na wtorek. Pasuje ten termin?', ru: 'Запишем вас на вторник. Подходит этот срок?', anchor: 'neutral' },
+        ],
+      },
+      {
+        id: 'ref-c',
+        code: 'Dialog C',
+        title: 'W gabinecie — recepta i badanie',
+        context: 'Krótkie doprecyzowanie potrzeb bez długich zdań.',
+        scenarioTarget: 'prescription',
+        turns: [
+          { speaker: 'Lekarka', pl: 'Dzień dobry. Czy ma pani aktualne badanie?', ru: 'Добрый день. Есть ли у вас актуальный анализ?', anchor: 'neutral' },
+          { speaker: 'Pacjentka', pl: 'Nie mam badania, ale mam receptę z zeszłego miesiąca.', ru: 'Анализа нет, но у меня есть рецепт с прошлого месяца.', anchor: 'red' },
+          { speaker: 'Lekarka', pl: 'Dobrze, proszę usiąść. Zaraz wystawię skierowanie.', ru: 'Хорошо, присаживайтесь. Сейчас выпишу направление.', anchor: 'green' },
+        ],
+      },
+    ];
+
+    const bridgePatterns = [
+      {
+        label: 'Wzór z Dialogu A · Fakt + brak',
+        starter: 'Mam wizytę, ale nie mam ',
+        note: 'Dopisz: skierowania / numeru',
+        scenarioId: 'planned',
+      },
+      {
+        label: 'Wzór z Dialogu B · Wczoraj + kontrast',
+        starter: 'Wczoraj dzwoniłam, ale ',
+        note: 'Dopisz: termin jest inny',
+        scenarioId: 'reschedule',
+      },
+      {
+        label: 'Wzór z Dialogu C · Brak + oparcie',
+        starter: 'Nie mam badania, ale mam ',
+        note: 'Dopisz: receptę / telefon',
+        scenarioId: 'prescription',
+      },
+    ];
+
+    const scenariosData = [
+      {
+        id: 'planned',
+        title: 'Planowa wizyta',
+        setting: 'Okienko rejestracji · poniedziałek rano',
+        turns: [
+          { speaker: 'Rejestracja', pl: 'Dzień dobry, czy ma pani dzisiaj termin?', ru: 'Добрый день, у вас сегодня есть запись?' },
+          { speaker: 'Rejestracja', pl: 'Proszę pokazać numer albo receptę w telefonie.', ru: 'Покажите, пожалуйста, номер или рецепт в телефоне.' },
+          { speaker: 'Lekarka', pl: 'Zapraszam do gabinetu. Z czym pani przychodzi?', ru: 'Проходите в кабинет. С чем вы пришли?' },
+        ],
+      },
+      {
+        id: 'reschedule',
+        title: 'Zmiana terminu',
+        setting: 'Rozmowa telefoniczna · wczorajsza próba',
+        turns: [
+          { speaker: 'Rejestracja', pl: 'Słucham, lekarka jest dziś chora. Możemy przenieść wizytę.', ru: 'Слушаю, врач сегодня болеет. Можем перенести приём.' },
+          { speaker: 'Rejestracja', pl: 'Czy pasuje pani przyszły wtorek?', ru: 'Подходит ли вам следующий вторник?' },
+        ],
+      },
+      {
+        id: 'prescription',
+        title: 'Brak recepty',
+        setting: 'Korytarz przy gabinecie · kolejka',
+        turns: [
+          { speaker: 'Lekarka', pl: 'Widzę, że nie ma pani aktualnego badania.', ru: 'Вижу, что у вас нет актуального анализа.' },
+          { speaker: 'Lekarka', pl: 'Czy dzwoniła pani wczoraj do rejestracji?', ru: 'Звонили ли вы вчера в регистратуру?' },
+        ],
+      },
+    ];
+
+    const builderTiles = [
+      { id: 't1', text: 'Mam', anchor: 'blue', trap: false },
+      { id: 't2', text: 'Nie mam', anchor: 'red', trap: false },
+      { id: 't3', text: 'wizytę', anchor: 'blue', trap: false },
+      { id: 't4', text: 'recepty', anchor: 'red', trap: false },
+      { id: 't5', text: 'w kolejce', anchor: 'neutral', trap: false },
+      { id: 't6', text: 'dzwoniłam wczoraj', anchor: 'green', trap: false },
+      { id: 't7', text: 'zrobić termin', anchor: 'red', trap: true },
+      { id: 't8', text: 'za kolejką', anchor: 'red', trap: true },
+    ];
+
+    const connectorList = [
+      { id: 'a', label: 'a', cue: 'a · сопоставление («а»)', comma: false },
+      { id: 'ale', label: 'ale', cue: 'ale · контраст («но»)', comma: true },
+      { id: 'chociaż', label: 'chociaż', cue: 'chociaż · уступка («хотя»)', comma: true },
+      { id: 'bo / ponieważ', label: 'bo / ponieważ', cue: 'bo / ponieważ · причина («потому что»)', comma: true },
+    ];
+
+    const colAData = [
+      { id: 'a1', text: 'Mam wizytę u lekarki', ru: 'У меня приём у врача', anchor: 'blue' },
+      { id: 'a2', text: 'Nie mam terminu na dziś', ru: 'Нет записи на сегодня', anchor: 'red' },
+      { id: 'a3', text: 'Dzwoniłam wczoraj do rejestracji', ru: 'Вчера звонила в регистратуру', anchor: 'green' },
+      { id: 'a4', text: 'Czekam w kolejce na numer', ru: 'Жду номер в очереди', anchor: 'blue' },
+      { id: 'a5', text: 'Nie widzę gabinetu', ru: 'Не вижу кабинет', anchor: 'red' },
+    ];
+
+    const colBData = [
+      { id: 'b1', text: 'nie mam recepty w telefonie', ru: 'нет рецепта в телефоне', anchor: 'red' },
+      { id: 'b2', text: 'mam numer i dokument', ru: 'есть номер и документ', anchor: 'blue' },
+      { id: 'b3', text: 'nikt jeszcze nie odebrał', ru: 'никто ещё не ответил', anchor: 'green' },
+      { id: 'b4', text: 'chcę zrobić badanie', ru: 'хочу сделать анализ', anchor: 'blue' },
+      { id: 'b5', text: 'lekarka jest dziś chora', ru: 'врач сегодня болеет', anchor: 'red' },
+    ];
+
+    const treeNodes = {
+      root: {
+        step: 'Krok 1 z 4',
+        prompt: 'Czy ma pani dzisiaj termin w przychodni?',
+        ru: 'Есть ли у вас сегодня запись в клинике?',
+        hint: 'mam / nie mam · wizyta · termin',
+        yes: 'has_term',
+        no: 'no_term',
+      },
+      has_term: {
+        step: 'Krok 2 z 4',
+        prompt: 'Czy ma pani przy sobie receptę albo skierowanie?',
+        ru: 'Есть ли у вас при себе рецепт или направление?',
+        hint: 'mam · nie mam · recepta · numer',
+        yes: 'ready_visit',
+        no: 'missing_doc',
+      },
+      no_term: {
+        step: 'Krok 2 z 4',
+        prompt: 'Czy dzwoniła pani wczoraj do rejestracji?',
+        ru: 'Звонили ли вы вчера в регистратуру?',
+        hint: 'dzwoniłam · telefon · rejestracja',
+        yes: 'called_yesterday',
+        no: 'book_now',
+      },
+      ready_visit: {
+        step: 'Krok 3 z 4 · Finał ścieżki',
+        prompt: 'Świetnie. Który gabinet pani szuka?',
+        ru: 'Отлично. Какой кабинет вы ищете?',
+        hint: 'gabinet · kolejka · numer',
+        end: true,
+      },
+      missing_doc: {
+        step: 'Krok 3 z 4 · Finał ścieżki',
+        prompt: 'Rozumiem. Czy numer jest w telefonie?',
+        ru: 'Понятно. Номер есть в телефоне?',
+        hint: 'mam · nie mam · telefon',
+        end: true,
+      },
+      called_yesterday: {
+        step: 'Krok 3 z 4 · Finał ścieżki',
+        prompt: 'Sprawdzimy wpis. Proszę poczekać w kolejce.',
+        ru: 'Проверим запись. Подождите, пожалуйста, в очереди.',
+        hint: 'czekam · kolejka · recepta',
+        end: true,
+      },
+      book_now: {
+        step: 'Krok 3 z 4 · Finał ścieżki',
+        prompt: 'Możemy zapisać wizytę na przyszły tydzień.',
+        ru: 'Можем записать приём на следующую неделю.',
+        hint: 'termin · telefon · mam',
+        end: true,
+      },
+    };
+
+    // ===== STATE =====
+    let speechRate = 0.78;
+    let recallHidden = false;
+    const selectedTrayIds = new Set(['w2', 'w4', 'w11', 'w12']);
+    let activeScenarioId = 'planned';
+    let activeTurnIdx = 0;
+    const activeChecks = new Set();
+    let dialogueLog = [
+      { speaker: 'Rejestracja', text: 'Dzień dobry, czy ma pani dzisiaj termin?' },
+    ];
+
+    let bankOrder = builderTiles.map((t) => t.id);
+    let slotTileIds = ['t1', 't3'];
+    let connId = 'ale';
+    let colAId = 'a1';
+    let colBId = 'b1';
+    let connManual = false;
+
+    let treePath = ['root'];
+    let treeHintVisible = false;
+
+    let lastFocusedInput = null;
+    let pauseInterval = null;
+    let pauseSeconds = 300;
+    let pauseRunning = false;
+    let stickyCollapsed = false;
+
+    let examplesShowRu = false;
+    let seqTimer = null;
+    let seqActive = { dialogueId: null, turnIdx: -1 };
+
+    // ===== SPEECH (pl-PL) =====
+    function stopSequentialPlayback() {
+      if (seqTimer) {
+        clearTimeout(seqTimer);
+        seqTimer = null;
+      }
+      seqActive = { dialogueId: null, turnIdx: -1 };
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {
+        // Ignore synthesis cancel errors
+      }
+      renderReferenceDialogues();
+    }
+
+    function speakPl(text, onDone) {
+      const cleaned = String(text || '').replace(/\s*\/\s*lekarka/gi, '. lekarka');
+      if (!cleaned.trim()) return;
+      try {
+        if (!('speechSynthesis' in window)) {
+          document.getElementById('speechNotice').classList.remove('hidden');
+          if (onDone) onDone();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(cleaned);
+        utt.lang = 'pl-PL';
+        utt.rate = speechRate;
+        const voices = window.speechSynthesis.getVoices();
+        const pl = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('pl'));
+        if (pl) utt.voice = pl;
+        utt.onend = () => {
+          if (onDone) onDone();
+        };
+        utt.onerror = () => {
+          document.getElementById('speechNotice').classList.remove('hidden');
+          if (onDone) onDone();
+        };
+        window.speechSynthesis.speak(utt);
+      } catch (e) {
+        document.getElementById('speechNotice').classList.remove('hidden');
+        if (onDone) onDone();
+      }
+    }
+
+    function playDialogueSequentially(dialogueId) {
+      const dlg = referenceDialogues.find((d) => d.id === dialogueId);
+      if (!dlg) return;
+      stopSequentialPlayback();
+      seqActive = { dialogueId, turnIdx: 0 };
+      renderReferenceDialogues();
+
+      const step = (idx) => {
+        if (seqActive.dialogueId !== dialogueId) return;
+        if (idx >= dlg.turns.length) {
+          seqActive = { dialogueId: null, turnIdx: -1 };
+          renderReferenceDialogues();
+          return;
+        }
+        seqActive = { dialogueId, turnIdx: idx };
+        renderReferenceDialogues();
+        speakPl(dlg.turns[idx].pl, () => {
+          if (seqActive.dialogueId !== dialogueId) return;
+          seqTimer = setTimeout(() => step(idx + 1), 520);
+        });
+      };
+      step(0);
+    }
+
+    function esc(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // ===== HEADER CONTROLS =====
+    function syncRateUI(val) {
+      speechRate = Math.min(0.9, Math.max(0.65, Number(val) || 0.78));
+      document.getElementById('rateSlider').value = speechRate.toFixed(2);
+      document.getElementById('rateValue').textContent = speechRate.toFixed(2) + 'x';
+      document.querySelectorAll('.rate-preset').forEach((btn) => {
+        const preset = parseFloat(btn.getAttribute('data-rate'));
+        const active = Math.abs(preset - speechRate) < 0.03;
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-paper', active);
+        btn.classList.toggle('text-muted', !active);
+      });
+    }
+
+    document.getElementById('rateSlider').addEventListener('input', (e) => {
+      syncRateUI(parseFloat(e.target.value));
+    });
+
+    document.querySelectorAll('.rate-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        syncRateUI(parseFloat(btn.getAttribute('data-rate')));
+      });
+    });
+
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function tickPauseTimer() {
+      if (pauseInterval) clearInterval(pauseInterval);
+      pauseRunning = true;
+      document.getElementById('pauseToggleBtn').textContent = 'Pauza';
+      pauseInterval = setInterval(() => {
+        if (!pauseRunning) return;
+        pauseSeconds -= 1;
+        if (pauseSeconds <= 0) {
+          pauseSeconds = 0;
+          pauseRunning = false;
+          clearInterval(pauseInterval);
+          pauseInterval = null;
+          document.getElementById('pauseClock').textContent = '00:00';
+          document.getElementById('pauseToggleBtn').textContent = 'Wznów';
+        } else {
+          document.getElementById('pauseClock').textContent = formatClock(pauseSeconds);
+        }
+      }, 1000);
+    }
+
+    function startPauseTimer() {
+      pauseSeconds = 300;
+      document.getElementById('pauseClock').textContent = formatClock(pauseSeconds);
+      document.getElementById('pauseBar').classList.remove('hidden');
+      tickPauseTimer();
+    }
+
+    function togglePauseRunning() {
+      if (document.getElementById('pauseBar').classList.contains('hidden')) {
+        startPauseTimer();
+        return;
+      }
+      if (pauseSeconds === 0) {
+        startPauseTimer();
+        return;
+      }
+      pauseRunning = !pauseRunning;
+      document.getElementById('pauseToggleBtn').textContent = pauseRunning ? 'Pauza' : 'Wznów';
+      if (pauseRunning && !pauseInterval) tickPauseTimer();
+    }
+
+    function resetPauseTimer() {
+      if (pauseInterval) {
+        clearInterval(pauseInterval);
+        pauseInterval = null;
+      }
+      pauseRunning = false;
+      pauseSeconds = 300;
+      document.getElementById('pauseClock').textContent = '05:00';
+      document.getElementById('pauseBar').classList.remove('hidden');
+      document.getElementById('pauseToggleBtn').textContent = 'Start';
+    }
+
+    document.getElementById('topPauseBtn').addEventListener('click', startPauseTimer);
+    document.getElementById('pauseToggleBtn').addEventListener('click', togglePauseRunning);
+    document.getElementById('pauseResetBtn').addEventListener('click', resetPauseTimer);
+    document.getElementById('pauseStopBtn').addEventListener('click', () => {
+      if (pauseInterval) clearInterval(pauseInterval);
+      pauseInterval = null;
+      pauseRunning = false;
+      document.getElementById('pauseBar').classList.add('hidden');
+    });
+
+    document.getElementById('quietResetBtn').addEventListener('click', () => {
+      dialogueLog = [];
+      activeChecks.clear();
+      document.querySelectorAll('.check-chip').forEach((c) => c.classList.remove('ring-2', 'ring-ink'));
+      document.getElementById('dialogueReplyInput').value = '';
+      renderDialogueTab();
+      renderSummary();
+    });
+
+    // ===== TABS =====
+    function switchToTab(target) {
+      stopSequentialPlayback();
+      document.querySelectorAll('.tab-pill').forEach((b) => {
+        b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === target));
+      });
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('hidden', p.id !== 'panel-' + target);
+      });
+      if (target === 'dialogue') renderDialogueQuickChips();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-pill').forEach((btn) => {
+      btn.addEventListener('click', () => switchToTab(btn.getAttribute('data-tab')));
+    });
+
+    // ===== TAB 1: WORDS & TRAY =====
+    function renderWordsTab() {
+      const trayHost = document.getElementById('trayChips');
+      const countEl = document.getElementById('trayCount');
+      const gridHost = document.getElementById('wordsGrid');
+
+      const chosen = starterWords.filter((w) => selectedTrayIds.has(w.id));
+      countEl.textContent = `${chosen.length} wybranych`;
+
+      trayHost.innerHTML = chosen.length
+        ? chosen
+            .map(
+              (w) => `
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-sand border border-hairline px-3.5 py-1.5 text-sm font-semibold text-ink">
+                <button type="button" onclick="insertIntoActive('${esc(w.pl)}')" class="cursor-pointer hover:underline">${w.pl}</button>
+                <button type="button" onclick="toggleTrayWord('${w.id}')" class="text-muted hover:text-redAnchor cursor-pointer" title="Usuń">×</button>
+              </span>
+            `
+            )
+            .join('')
+        : `<span class="text-sm text-muted">Kliknij słowo poniżej, aby dodać je do zestawu na rozmowę.</span>`;
+
+      gridHost.innerHTML = starterWords
+        .map((w) => {
+          const inTray = selectedTrayIds.has(w.id);
+          const anchorClasses =
+            w.anchor === 'blue'
+              ? 'border-blueBorder bg-blueTint/50'
+              : w.anchor === 'red'
+              ? 'border-redBorder bg-redTint/50'
+              : w.anchor === 'green'
+              ? 'border-greenBorder bg-greenTint/50'
+              : 'border-hairline bg-paper';
+
+          return `
+            <div class="rounded-3xl border p-5 flex flex-col justify-between gap-4 ${anchorClasses} ${inTray ? 'ring-1 ring-ink/25' : ''}">
+              <div>
+                <p class="font-serif text-2xl font-semibold text-ink">
+                  ${recallHidden ? '<span class="italic text-muted">••••••</span>' : w.pl}
+                </p>
+                <p class="text-sm text-muted mt-1">${w.ru}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="toggleTrayWord('${w.id}')"
+                  class="flex-1 px-3.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer ${
+                    inTray ? 'bg-ink text-paper border-ink' : 'bg-paper text-ink border-hairline hover:bg-stone-100'
+                  }"
+                >
+                  ${inTray ? '✓ W zestawie' : '+ Do zestawu'}
+                </button>
+                <button
+                  type="button"
+                  onclick="speakPl('${esc(w.speak || w.pl)}')"
+                  class="px-3 py-2 rounded-xl bg-paper border border-hairline text-xs font-semibold cursor-pointer hover:bg-stone-100"
+                  title="Odsłuchaj"
+                >
+                  🔊
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleTrayWord(id) {
+      if (selectedTrayIds.has(id)) selectedTrayIds.delete(id);
+      else selectedTrayIds.add(id);
+      renderWordsTab();
+    }
+
+    document.getElementById('recallToggleBtn').addEventListener('click', (e) => {
+      recallHidden = !recallHidden;
+      e.target.textContent = recallHidden ? 'Pokaż słowa' : 'Ukryj słowa · Sprawdź pamięć';
+      renderWordsTab();
+    });
+
+    // ===== TAB 2: SCENARIO & DIALOGUE =====
+    function appendDialogueLog(speaker, text) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      dialogueLog.push({ speaker, text: clean });
+      renderDialogueLog();
+      renderSummary();
+    }
+
+    function renderDialogueLog() {
+      const host = document.getElementById('dialogueLogList');
+      if (!dialogueLog.length) {
+        host.innerHTML = `<p class="text-sm text-muted py-6 text-center">Dziennik jest pusty. Wyślij pierwszą replikę po lewej.</p>`;
+        return;
+      }
+      host.innerHTML = dialogueLog
+        .map((entry) => {
+          const isElena = entry.speaker.toLowerCase().includes('elena');
+          return `
+            <div class="rounded-2xl border p-4 ${isElena ? 'bg-blueTint/60 border-blueBorder ml-4' : 'bg-sand border-hairline mr-4'}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider ${isElena ? 'text-blueAnchor' : 'text-muted'}">${entry.speaker}</span>
+                <button type="button" onclick="speakPl('${esc(entry.text)}')" class="text-xs font-semibold text-ink cursor-pointer">🔊</button>
+              </div>
+              <p class="text-base font-medium text-ink">${entry.text}</p>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderDialogueTab() {
+      const switcher = document.getElementById('scenarioSwitcher');
+      const card = document.getElementById('scenarioContextCard');
+      const scenario = scenariosData.find((s) => s.id === activeScenarioId) || scenariosData[0];
+      const turn = scenario.turns[activeTurnIdx % scenario.turns.length];
+
+      document.getElementById('headerPathLabel').textContent = `Ścieżka: ${scenario.title}`;
+
+      switcher.innerHTML = scenariosData
+        .map(
+          (s) => `
+          <button
+            type="button"
+            onclick="selectScenario('${s.id}')"
+            class="px-4 py-2 rounded-full border text-xs font-semibold cursor-pointer ${
+              s.id === scenario.id ? 'bg-ink text-paper border-ink' : 'bg-paper text-ink border-hairline hover:bg-stone-100'
+            }"
+          >
+            ${s.title}
+          </button>
+        `
+        )
+        .join('');
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-[0.12em] text-muted">${scenario.setting}</span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-sand border border-hairline text-muted">
+            Tura ${(activeTurnIdx % scenario.turns.length) + 1} / ${scenario.turns.length}
+          </span>
+        </div>
+        <div class="rounded-2xl bg-sand border border-hairline p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-muted">${turn.speaker}</p>
+            <p class="font-serif text-2xl font-semibold text-ink mt-1">${turn.pl}</p>
+            <p class="text-sm text-muted mt-1">${turn.ru}</p>
+          </div>
+          <button
+            type="button"
+            onclick="speakPl('${esc(turn.pl)}')"
+            class="shrink-0 px-4 py-2.5 rounded-2xl bg-paper hover:bg-stone-100 border border-hairline text-sm font-semibold text-ink cursor-pointer"
+          >
+            🔊 Odsłuchaj
+          </button>
+        </div>
+      `;
+
+      renderDialogueLog();
+      renderDialogueQuickChips();
+    }
+
+    function renderDialogueQuickChips() {
+      const host = document.getElementById('dialogueQuickChips');
+      if (!host) return;
+      const trayWords = starterWords.filter((w) => selectedTrayIds.has(w.id)).map((w) => w.pl);
+      const starters = bridgePatterns.map((p) => p.starter.trim());
+      const items = [...new Set([...trayWords, ...starters])];
+
+      host.innerHTML = items
+        .map(
+          (phrase) => `
+          <button
+            type="button"
+            onclick="insertIntoActive('${esc(phrase)}')"
+            class="px-3 py-1 rounded-full bg-paper hover:bg-stone-100 border border-hairline text-xs font-semibold text-ink cursor-pointer"
+          >
+            + ${phrase}
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    // ===== TAB 2: REFERENCE DIALOGUES & BRIDGE =====
+    function renderReferenceDialogues() {
+      const grid = document.getElementById('referenceDialoguesGrid');
+      const bridge = document.getElementById('bridgePatternChips');
+      if (!grid || !bridge) return;
+
+      grid.innerHTML = referenceDialogues
+        .map((dlg) => {
+          const isPlayingWhole = seqActive.dialogueId === dlg.id;
+          return `
+            <article class="editorial-card rounded-3xl p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-hairline pb-4">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-[0.12em] text-[#8A6A4B]">${dlg.code}</span>
+                    <span class="text-xs text-muted">·</span>
+                    <h3 class="font-serif text-xl font-semibold text-ink">${dlg.title}</h3>
+                  </div>
+                  <p class="text-sm text-muted mt-0.5">${dlg.context}</p>
+                </div>
+                <button
+                  type="button"
+                  onclick="playDialogueSequentially('${dlg.id}')"
+                  class="shrink-0 px-4 py-2.5 rounded-2xl ${
+                    isPlayingWhole ? 'bg-[#2E5A44] text-paper' : 'bg-ink hover:bg-stone-800 text-paper'
+                  } text-sm font-semibold cursor-pointer transition-colors"
+                >
+                  ${isPlayingWhole ? '▶ Odtwarzanie…' : '▶ Odsłuchaj cały dialog'}
+                </button>
+              </div>
+
+              <div class="space-y-2.5">
+                ${dlg.turns
+                  .map((turn, idx) => {
+                    const active = isPlayingWhole && seqActive.turnIdx === idx;
+                    const isPatient = turn.speaker === 'Pacjentka';
+                    return `
+                      <div class="rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors ${
+                        active
+                          ? 'bg-greenTint border-[#2E5A44] ring-1 ring-[#2E5A44]/40'
+                          : isPatient
+                          ? 'bg-blueTint/45 border-blueBorder'
+                          : 'bg-sand/80 border-hairline'
+                      }">
+                        <div class="min-w-0">
+                          <span class="text-xs font-bold uppercase tracking-wider ${
+                            isPatient ? 'text-blueAnchor' : 'text-muted'
+                          }">${turn.speaker}</span>
+                          <p class="font-serif text-lg sm:text-xl font-semibold text-ink mt-0.5">${turn.pl}</p>
+                          ${examplesShowRu ? `<p class="text-sm text-muted mt-1">${turn.ru}</p>` : ''}
+                        </div>
+                        <button
+                          type="button"
+                          onclick="stopSequentialPlayback(); speakPl('${esc(turn.pl)}')"
+                          class="shrink-0 self-start sm:self-center px-3.5 py-2 rounded-xl bg-paper hover:bg-stone-100 border border-hairline text-xs font-semibold text-ink cursor-pointer"
+                        >
+                          🔊 Replikę
+                        </button>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      bridge.innerHTML = bridgePatterns
+        .map(
+          (p) => `
+          <button
+            type="button"
+            onclick="applyBridgePattern('${esc(p.starter)}', '${p.scenarioId}')"
+            class="text-left rounded-2xl bg-sand hover:bg-stone-200/60 border border-hairline p-4 cursor-pointer transition-colors space-y-1"
+          >
+            <span class="block text-xs font-bold uppercase tracking-wider text-[#8A6A4B]">${p.label}</span>
+            <span class="block font-serif text-lg font-semibold text-ink">„${p.starter}…”</span>
+            <span class="block text-xs text-muted">${p.note} · kliknij, aby wstawić</span>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function applyBridgePattern(starter, scenarioId) {
+      activeScenarioId = scenarioId;
+      activeTurnIdx = 0;
+      const input = document.getElementById('dialogueReplyInput');
+      if (input) {
+        input.value = starter;
+        lastFocusedInput = input;
+      }
+      switchToTab('dialogue');
+      if (input) input.focus();
+    }
+
+    document.getElementById('examplesTranslationToggle').addEventListener('click', (e) => {
+      examplesShowRu = !examplesShowRu;
+      e.target.textContent = examplesShowRu ? 'Ukryj tłumaczenia' : 'Pokaż tłumaczenia';
+      renderReferenceDialogues();
+    });
+
+    document.getElementById('examplesStopSeqBtn').addEventListener('click', stopSequentialPlayback);
+    document.getElementById('goToScenarioBtn').addEventListener('click', () => switchToTab('dialogue'));
+
+    function selectScenario(id) {
+      activeScenarioId = id;
+      activeTurnIdx = 0;
+      renderDialogueTab();
+    }
+
+    document.querySelectorAll('.check-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const key = chip.getAttribute('data-check');
+        if (activeChecks.has(key)) {
+          activeChecks.delete(key);
+          chip.classList.remove('ring-2', 'ring-ink');
+        } else {
+          activeChecks.add(key);
+          chip.classList.add('ring-2', 'ring-ink');
+        }
+      });
+    });
+
+    document.getElementById('dialogueSendBtn').addEventListener('click', () => {
+      const input = document.getElementById('dialogueReplyInput');
+      const val = input.value.trim();
+      if (!val) return;
+      appendDialogueLog('Elena', val);
+      input.value = '';
+    });
+
+    document.getElementById('dialogueSpeakBtn').addEventListener('click', () => {
+      const val = document.getElementById('dialogueReplyInput').value.trim();
+      if (val) speakPl(val);
+    });
+
+    document.getElementById('dialogueNextTurnBtn').addEventListener('click', () => {
+      const scenario = scenariosData.find((s) => s.id === activeScenarioId) || scenariosData[0];
+      activeTurnIdx = (activeTurnIdx + 1) % scenario.turns.length;
+      const nextTurn = scenario.turns[activeTurnIdx];
+      appendDialogueLog(nextTurn.speaker, nextTurn.pl);
+      renderDialogueTab();
+      speakPl(nextTurn.pl);
+    });
+
+    document.getElementById('dialoguePlayAllBtn').addEventListener('click', () => {
+      const full = dialogueLog.map((e) => e.text).join('. ');
+      if (full) speakPl(full);
+    });
+
+    // ===== TAB 3: SENTENCE BUILDER =====
+    function composeBuilderText() {
+      const parts = slotTileIds
+        .map((id) => builderTiles.find((t) => t.id === id))
+        .filter(Boolean)
+        .map((t) => t.text);
+      const free = document.getElementById('builderFreeInput').value.trim();
+      return [parts.join(' '), free].filter(Boolean).join(' ').trim();
+    }
+
+    function renderBuilderTab() {
+      const slotBar = document.getElementById('builderSlotBar');
+      const bankHost = document.getElementById('builderBank');
+
+      slotBar.innerHTML = slotTileIds.length
+        ? slotTileIds
+            .map((id, idx) => {
+              const t = builderTiles.find((x) => x.id === id);
+              if (!t) return '';
+              return `
+                <button
+                  type="button"
+                  onclick="removeSlotTile(${idx})"
+                  class="inline-flex items-center gap-2 rounded-2xl bg-paper border border-ink px-4 py-2 text-base font-semibold text-ink cursor-pointer hover:bg-redTint/40"
+                  title="Kliknij, aby zdjąć z paska"
+                >
+                  <span>${t.text}</span>
+                  <span class="text-xs text-muted">×</span>
+                </button>
+              `;
+            })
+            .join('')
+        : `<span class="text-sm text-muted px-2">Przeciągnij kafelki tutaj lub kliknij je w puli poniżej.</span>`;
+
+      bankHost.innerHTML = bankOrder
+        .map((id) => {
+          const t = builderTiles.find((x) => x.id === id);
+          if (!t) return '';
+          const cls =
+            t.anchor === 'blue'
+              ? 'bg-blueTint border-blueBorder text-blueAnchor'
+              : t.anchor === 'red'
+              ? 'bg-redTint border-redBorder text-redAnchor'
+              : t.anchor === 'green'
+              ? 'bg-greenTint border-greenBorder text-greenAnchor'
+              : 'bg-sand border-hairline text-ink';
+          return `
+            <button
+              type="button"
+              draggable="true"
+              ondragstart="onTileDragStart(event, '${t.id}')"
+              onclick="addSlotTile('${t.id}')"
+              class="rounded-2xl border px-4 py-2.5 text-base font-semibold cursor-pointer hover:border-ink transition-colors ${cls}"
+            >
+              ${t.text}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function onTileDragStart(e, id) {
+      e.dataTransfer.setData('text/plain', id);
+    }
+
+    const slotBarEl = document.getElementById('builderSlotBar');
+    slotBarEl.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      slotBarEl.classList.add('drop-target');
+    });
+    slotBarEl.addEventListener('dragleave', () => slotBarEl.classList.remove('drop-target'));
+    slotBarEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      slotBarEl.classList.remove('drop-target');
+      const id = e.dataTransfer.getData('text/plain');
+      if (id) addSlotTile(id);
+    });
+
+    function addSlotTile(id) {
+      slotTileIds.push(id);
+      renderBuilderTab();
+    }
+
+    function removeSlotTile(idx) {
+      slotTileIds.splice(idx, 1);
+      renderBuilderTab();
+    }
+
+    document.getElementById('builderClearBtn').addEventListener('click', () => {
+      slotTileIds = [];
+      document.getElementById('builderFreeInput').value = '';
+      renderBuilderTab();
+    });
+
+    document.getElementById('builderShuffleBtn').addEventListener('click', () => {
+      bankOrder = [...bankOrder].sort(() => Math.random() - 0.5);
+      renderBuilderTab();
+    });
+
+    document.getElementById('builderSpeakBtn').addEventListener('click', () => {
+      const txt = composeBuilderText();
+      if (txt) speakPl(txt);
+    });
+
+    document.getElementById('builderSendBtn').addEventListener('click', () => {
+      const txt = composeBuilderText();
+      if (!txt) return;
+      appendDialogueLog('Elena (konstruktor)', txt);
+      speakPl(txt);
+      const status = document.getElementById('builderStatus');
+      status.classList.remove('hidden');
+      setTimeout(() => status.classList.add('hidden'), 2200);
+    });
+
+    // ===== TAB 4: 2-COLUMN CONNECTORS =====
+    function composePairText() {
+      const a = colAData.find((x) => x.id === colAId);
+      const b = colBData.find((x) => x.id === colBId);
+      const c = connectorList.find((x) => x.id === connId) || connectorList[1];
+      const spoken = c.id === 'bo / ponieważ' ? 'bo' : c.label;
+      if (!a && !b) return '';
+      if (a && !b) return a.text;
+      if (!a && b) return b.text;
+      return c.comma ? `${a.text}, ${spoken} ${b.text}.` : `${a.text} ${spoken} ${b.text}.`;
+    }
+
+    function renderConnectorsTab() {
+      const pills = document.getElementById('connectorPills');
+      const colA = document.getElementById('connColA');
+      const colB = document.getElementById('connColB');
+      const preview = document.getElementById('connPreviewInput');
+      const activeConn = connectorList.find((x) => x.id === connId) || connectorList[1];
+
+      document.getElementById('connCueText').textContent = activeConn.cue;
+      document.getElementById('connSummaryTag').textContent = `A + ${activeConn.label} + B`;
+
+      pills.innerHTML = connectorList
+        .map(
+          (c) => `
+          <button
+            type="button"
+            onclick="pickConnector('${esc(c.id)}')"
+            class="px-4 py-2 rounded-full border text-sm font-semibold cursor-pointer transition-colors ${
+              c.id === connId ? 'bg-ink text-paper border-ink' : 'bg-sand text-ink border-hairline hover:border-ink'
+            }"
+          >
+            ${c.label}
+          </button>
+        `
+        )
+        .join('');
+
+      colA.innerHTML = colAData
+        .map(
+          (item) => `
+          <button
+            type="button"
+            draggable="true"
+            ondragstart="onColADrag(event, '${item.id}')"
+            onclick="pickColA('${item.id}')"
+            class="w-full text-left rounded-2xl border bg-paper px-4 py-3 cursor-pointer transition-all ${
+              item.id === colAId ? 'col-selected' : 'border-hairline hover:border-stone-400'
+            }"
+          >
+            <span class="block text-base font-semibold text-ink">${item.text}</span>
+            <span class="block text-xs text-muted">${item.ru}</span>
+          </button>
+        `
+        )
+        .join('');
+
+      colB.innerHTML = colBData
+        .map(
+          (item) => `
+          <button
+            type="button"
+            ondragover="onColBOver(event)"
+            ondragleave="onColBLeave(event)"
+            ondrop="onColBDrop(event, '${item.id}')"
+            onclick="pickColB('${item.id}')"
+            class="w-full text-left rounded-2xl border bg-paper px-4 py-3 cursor-pointer transition-all ${
+              item.id === colBId ? 'col-selected' : 'border-hairline hover:border-stone-400'
+            }"
+          >
+            <span class="block text-base font-semibold text-ink">${item.text}</span>
+            <span class="block text-xs text-muted">${item.ru}</span>
+          </button>
+        `
+        )
+        .join('');
+
+      if (!connManual) {
+        preview.value = composePairText();
+      }
+    }
+
+    function pickConnector(id) {
+      connId = id;
+      connManual = false;
+      renderConnectorsTab();
+      speakPl(id === 'bo / ponieważ' ? 'bo. ponieważ' : id);
+    }
+
+    function pickColA(id) {
+      colAId = id;
+      connManual = false;
+      renderConnectorsTab();
+      const item = colAData.find((x) => x.id === id);
+      if (item) speakPl(item.text);
+    }
+
+    function pickColB(id) {
+      colBId = id;
+      connManual = false;
+      renderConnectorsTab();
+      const item = colBData.find((x) => x.id === id);
+      if (item) speakPl(item.text);
+    }
+
+    function onColADrag(e, id) {
+      e.dataTransfer.setData('text/plain', id);
+    }
+
+    function onColBOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drop-target');
+    }
+
+    function onColBLeave(e) {
+      e.currentTarget.classList.remove('drop-target');
+    }
+
+    function onColBDrop(e, bId) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drop-target');
+      const aId = e.dataTransfer.getData('text/plain');
+      if (aId) colAId = aId;
+      colBId = bId;
+      connManual = false;
+      renderConnectorsTab();
+      speakPl(composePairText());
+    }
+
+    document.getElementById('connPreviewInput').addEventListener('input', () => {
+      connManual = true;
+    });
+
+    document.getElementById('connResetBtn').addEventListener('click', () => {
+      colAId = null;
+      colBId = null;
+      connManual = false;
+      document.getElementById('connPreviewInput').value = '';
+      renderConnectorsTab();
+    });
+
+    document.getElementById('connSpeakBtn').addEventListener('click', () => {
+      const txt = document.getElementById('connPreviewInput').value.trim() || composePairText();
+      if (txt) speakPl(txt);
+    });
+
+    document.getElementById('connSendBtn').addEventListener('click', () => {
+      const txt = document.getElementById('connPreviewInput').value.trim() || composePairText();
+      if (!txt) return;
+      appendDialogueLog('Elena (para)', txt);
+      speakPl(txt);
+      const notice = document.getElementById('connSentNotice');
+      notice.classList.remove('hidden');
+      setTimeout(() => notice.classList.add('hidden'), 2200);
+    });
+
+    // ===== TAB 5: YES / NO TREE =====
+    function renderTreeTab() {
+      const crumbs = document.getElementById('treeBreadcrumbs');
+      const host = document.getElementById('treeNodeHost');
+      const currentKey = treePath[treePath.length - 1];
+      const node = treeNodes[currentKey] || treeNodes.root;
+
+      crumbs.innerHTML = treePath
+        .map((k, idx) => {
+          const label = k === 'root' ? 'Start' : k.replace('_', ' ');
+          return `<span class="px-2.5 py-1 rounded-full bg-paper border border-hairline text-ink">${idx + 1}. ${label}</span>`;
+        })
+        .join('<span class="text-stone-400">→</span>');
+
+      host.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-[0.12em] text-muted">${node.step}</span>
+          <button
+            type="button"
+            onclick="toggleTreeHint()"
+            class="px-3.5 py-1.5 rounded-xl bg-sand hover:bg-stone-200/70 border border-hairline text-xs font-semibold text-ink cursor-pointer"
+          >
+            ${treeHintVisible ? 'Ukryj słowa-klucze' : 'Podpowiedź (tylko słowa-klucze)'}
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-sand border border-hairline p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">${node.prompt}</p>
+            <p class="text-sm text-muted mt-1">${node.ru}</p>
+            ${treeHintVisible ? `<p class="text-xs font-semibold text-blueAnchor mt-2">Słowa-klucze: ${node.hint}</p>` : ''}
+          </div>
+          <button
+            type="button"
+            onclick="speakPl('${esc(node.prompt)}')"
+            class="shrink-0 px-4 py-2.5 rounded-2xl bg-paper hover:bg-stone-100 border border-hairline text-sm font-semibold text-ink cursor-pointer"
+          >
+            🔊 Odsłuchaj
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <label for="treeReplyInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+            Wpisz swoją odpowiedź przed wyborem ścieżki
+          </label>
+          <input
+            id="treeReplyInput"
+            type="text"
+            placeholder="Np. Tak, mam wizytę u lekarki… albo Nie, nie mam recepty…"
+            class="w-full rounded-2xl border border-hairline bg-paper px-4 py-3 text-lg text-ink focus:outline-none focus:border-ink"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          ${
+            node.yes
+              ? `<button type="button" onclick="stepTree('yes', '${node.yes}')" class="px-6 py-3 rounded-2xl bg-greenTint border border-greenBorder text-greenAnchor text-base font-bold cursor-pointer hover:opacity-90">Tak →</button>`
+              : ''
+          }
+          ${
+            node.no
+              ? `<button type="button" onclick="stepTree('no', '${node.no}')" class="px-6 py-3 rounded-2xl bg-redTint border border-redBorder text-redAnchor text-base font-bold cursor-pointer hover:opacity-90">Nie →</button>`
+              : ''
+          }
+          <button
+            type="button"
+            onclick="logTreeTurn()"
+            class="ml-auto px-5 py-3 rounded-2xl bg-ink hover:bg-stone-800 text-paper text-sm font-semibold cursor-pointer"
+          >
+            Zapisz turę do dialogu
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleTreeHint() {
+      treeHintVisible = !treeHintVisible;
+      renderTreeTab();
+    }
+
+    function logTreeTurn() {
+      const input = document.getElementById('treeReplyInput');
+      const val = input ? input.value.trim() : '';
+      if (!val) return;
+      appendDialogueLog('Elena (drzewo)', val);
+      speakPl(val);
+      input.value = '';
+    }
+
+    function stepTree(choice, nextKey) {
+      const input = document.getElementById('treeReplyInput');
+      const val = input ? input.value.trim() : '';
+      if (val) appendDialogueLog(`Elena (${choice === 'yes' ? 'Tak' : 'Nie'})`, val);
+      treeHintVisible = false;
+      treePath.push(nextKey);
+      renderTreeTab();
+      const nextNode = treeNodes[nextKey];
+      if (nextNode) speakPl(nextNode.prompt);
+    }
+
+    document.getElementById('treeRestartBtn').addEventListener('click', () => {
+      treePath = ['root'];
+      treeHintVisible = false;
+      renderTreeTab();
+    });
+
+    // ===== TAB 6: SUMMARY =====
+    function renderSummary() {
+      const chosenWords = starterWords.filter((w) => selectedTrayIds.has(w.id)).map((w) => w.pl);
+      const pairText = document.getElementById('connPreviewInput')?.value.trim() || composePairText();
+      const logLines = dialogueLog.slice(-6).map((e) => `• ${e.speaker}: ${e.text}`);
+
+      const text = [
+        'Lekcja 1 · W klinice — podsumowanie',
+        `Zestaw słów: ${chosenWords.join(', ') || '—'}`,
+        `Para z łącznikiem: ${pairText || '—'}`,
+        logLines.length ? `Ostatnie repliki:\n${logLines.join('\n')}` : '',
+        'Na start Lekcji 2: W zeszłym tygodniu byłam u lekarki. Dostałam receptę i nie czekałam długo w kolejce.',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
+      document.getElementById('summaryPreview').textContent = text;
+    }
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const text = document.getElementById('summaryPreview').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const st = document.getElementById('copyStatus');
+        st.classList.remove('hidden');
+        setTimeout(() => st.classList.add('hidden'), 2200);
+      } catch (e) {
+        // Ignore clipboard errors in restricted frames
+      }
+      document.body.removeChild(ta);
+    });
+
+    // ===== FLOATING STICKY NOTE =====
+    function insertIntoActive(word) {
+      const clean = word.replace(/\s*\/\s*lekarka/i, '');
+      const candidates = [
+        lastFocusedInput,
+        document.getElementById('connPreviewInput'),
+        document.getElementById('dialogueReplyInput'),
+        document.getElementById('builderFreeInput'),
+        document.getElementById('treeReplyInput'),
+      ].filter((el) => el && el.offsetParent !== null);
+
+      const target = candidates[0];
+      if (!target) return;
+      const current = target.value.trim();
+      target.value = current ? `${current} ${clean}` : clean;
+      target.focus();
+      if (target.id === 'connPreviewInput') connManual = true;
+    }
+
+    function renderStickyNote() {
+      const host = document.getElementById('stickyChips');
+      host.innerHTML = starterWords
+        .map((w) => {
+          const cls =
+            w.anchor === 'blue'
+              ? 'bg-blueTint border-blueBorder text-blueAnchor'
+              : w.anchor === 'red'
+              ? 'bg-redTint border-redBorder text-redAnchor'
+              : w.anchor === 'green'
+              ? 'bg-greenTint border-greenBorder text-greenAnchor'
+              : 'bg-paper border-stone-300 text-ink';
+          return `
+            <span class="inline-flex items-center rounded-xl border ${cls} overflow-hidden text-xs font-semibold">
+              <button type="button" onclick="insertIntoActive('${esc(w.pl)}')" title="${w.ru} — wstaw" class="px-2 py-1 hover:bg-black/5 cursor-pointer">
+                ${w.pl}
+              </button>
+              <button type="button" onclick="speakPl('${esc(w.speak || w.pl)}')" title="Odsłuchaj" class="px-1.5 py-1 border-l border-current/15 hover:bg-black/10 cursor-pointer">
+                🔊
+              </button>
+            </span>
+          `;
+        })
+        .join('');
+    }
+
+    function initStickyDrag() {
+      const note = document.getElementById('stickyNote');
+      const handle = document.getElementById('stickyHandle');
+      const body = document.getElementById('stickyBody');
+      const collapseBtn = document.getElementById('stickyCollapseBtn');
+      const snapBtn = document.getElementById('stickySnapBtn');
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let left0 = 0;
+      let top0 = 0;
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        const rect = note.getBoundingClientRect();
+        note.style.left = `${rect.left}px`;
+        note.style.top = `${rect.top}px`;
+        note.style.right = 'auto';
+        note.style.bottom = 'auto';
+        left0 = rect.left;
+        top0 = rect.top;
+        startX = e.clientX;
+        startY = e.clientY;
+        handle.setPointerCapture(e.pointerId);
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const maxL = Math.max(8, window.innerWidth - note.offsetWidth - 8);
+        const maxT = Math.max(8, window.innerHeight - note.offsetHeight - 8);
+        note.style.left = `${Math.min(maxL, Math.max(8, left0 + (e.clientX - startX)))}px`;
+        note.style.top = `${Math.min(maxT, Math.max(8, top0 + (e.clientY - startY)))}px`;
+      });
+
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try {
+          handle.releasePointerCapture(e.pointerId);
+        } catch (err) {
+          // Ignore release errors
+        }
+      };
+
+      handle.addEventListener('pointerup', endDrag);
+      handle.addEventListener('pointercancel', endDrag);
+
+      collapseBtn.addEventListener('click', () => {
+        stickyCollapsed = !stickyCollapsed;
+        body.classList.toggle('hidden', stickyCollapsed);
+        note.classList.toggle('collapsed', stickyCollapsed);
+        collapseBtn.textContent = stickyCollapsed ? '+' : '—';
+        collapseBtn.setAttribute('aria-expanded', String(!stickyCollapsed));
+      });
+
+      snapBtn.addEventListener('click', () => {
+        note.style.left = 'auto';
+        note.style.top = 'auto';
+        note.style.right = '22px';
+        note.style.bottom = '22px';
+      });
+    }
+
+    document.addEventListener('focusin', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+        lastFocusedInput = e.target;
+      }
+    });
+
+    // Boot
+    renderWordsTab();
+    renderReferenceDialogues();
+    renderDialogueTab();
+    renderBuilderTab();
+    renderConnectorsTab();
+    renderTreeTab();
+    renderSummary();
+    renderStickyNote();
+    initStickyDrag();
+  </script>
+</body>
+</html>

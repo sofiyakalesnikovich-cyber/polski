@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Неделя 2: закрепляем перенос визита — Интерактивное задание</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            warmbg: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#24292E',
+            muted: '#5C646D',
+            plum: {
+              50: '#F8F1F4',
+              100: '#EFE0E7',
+              600: '#6D2E46',
+              700: '#582438',
+              800: '#451C2C',
+            },
+            sage: {
+              50: '#F1F7F4',
+              100: '#DCEDE4',
+              700: '#2E6B4F',
+            },
+            amberSoft: {
+              50: '#FDF6EC',
+              200: '#F3D9B1',
+              800: '#8A5A19',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #24292E;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .step-panel {
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input:focus, select:focus, textarea:focus, button:focus-visible {
+      outline: 3px solid rgba(109, 46, 70, 0.28);
+      outline-offset: 2px;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Sticky Top Progress Header -->
+  <div class="sticky top-0 z-30 bg-warmbg/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex items-center justify-between gap-4 mb-2">
+        <span class="text-sm font-semibold text-plum-700 tracking-wide">Польский язык • A2+ → B1</span>
+        <span id="progress-label" class="text-sm font-medium text-muted">Прогресс: 0%</span>
+      </div>
+      <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-plum-600 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+    <!-- 1. Header & Stress Reminder -->
+    <header class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-plum-50 text-plum-700 text-sm font-semibold mb-3">
+          <span>🗓️</span> Неделя 2 из 2 • Возврат к уроку
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight leading-snug">
+          Неделя 2: закрепляем перенос визита (3 подхода × 15–20 мин)
+        </h1>
+        <p class="text-base sm:text-lg text-muted mt-2 leading-relaxed">
+          Всё та же ситуация — перенос или отмена визита. Без новых правил: чиним частые сбои, меняем день и собираем готовое сообщение.
+        </p>
+      </div>
+
+      <!-- Stress Reminder Banner -->
+      <div class="bg-amberSoft-50 border border-amberSoft-200 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-start gap-3">
+          <span class="text-xl leading-none mt-0.5" aria-hidden="true">🔊</span>
+          <div class="space-y-1">
+            <h2 class="text-base font-semibold text-amberSoft-800">
+              Ударение на предпоследний слог
+            </h2>
+            <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+              Нажмите на слово, чтобы послушать правильное польское звучание, и повторите вслух:
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="speakPolish('wizyty')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>wi-<span class="text-plum-700 underline decoration-2 underline-offset-2">ZY</span>-ty</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+          <button type="button" onclick="speakPolish('terminu')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>ter-<span class="text-plum-700 underline decoration-2 underline-offset-2">MI</span>-nu</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+          <button type="button" onclick="speakPolish('zadzwoniłam')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>za-dzwo-<span class="text-plum-700 underline decoration-2 underline-offset-2">NI</span>-łam</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+          <button type="button" onclick="speakPolish('gabinecie')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>ga-bi-<span class="text-plum-700 underline decoration-2 underline-offset-2">NE</span>-cie</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+          <button type="button" onclick="speakPolish('rezerwacja')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>re-zer-<span class="text-plum-700 underline decoration-2 underline-offset-2">WA</span>-cja</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+        </div>
+        <p id="speech-status" class="text-xs text-muted hidden"></p>
+      </div>
+    </header>
+
+    <!-- Step Navigation Tabs -->
+    <nav class="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Разделы урока">
+      <button type="button" id="tab-1" onclick="switchTab(1)" class="tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-plum-600 text-white border-plum-600">
+        <span class="block text-xs sm:text-sm font-medium opacity-85">Подход 1</span>
+        <span class="block text-sm sm:text-base font-bold mt-0.5 leading-tight">Spot &amp; Fix</span>
+      </button>
+      <button type="button" id="tab-2" onclick="switchTab(2)" class="tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-surface text-ink border-stone-200 hover:border-plum-600/40">
+        <span class="block text-xs sm:text-sm font-medium text-muted">Подход 2</span>
+        <span class="block text-sm sm:text-base font-bold mt-0.5 leading-tight">Другой день</span>
+      </button>
+      <button type="button" id="tab-3" onclick="switchTab(3)" class="tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-surface text-ink border-stone-200 hover:border-plum-600/40">
+        <span class="block text-xs sm:text-sm font-medium text-muted">Подход 3</span>
+        <span class="block text-sm sm:text-base font-bold mt-0.5 leading-tight">Сообщение</span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Spot & Fix -->
+    <section id="panel-1" class="step-panel space-y-6">
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-6">
+        <div>
+          <span class="text-sm font-semibold text-plum-700">15–20 минут • Найти и починить сбой</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-1">
+            Подход 1: Spot &amp; Fix — найди сбой
+          </h2>
+          <p class="text-base text-muted mt-2 leading-relaxed">
+            В каждой из 4 фраз спряталась одна частая ошибка (окончание после <em>nie</em>, форма на <em>-łam</em> или слово-ловушка). Впишите правильное слово или фразу и послушайте, как звучит верно.
+          </p>
+        </div>
+
+        <!-- Diacritic helper bar -->
+        <div class="bg-stone-100 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-medium text-muted mr-1">Польские буквы (клик — вставить):</span>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ą')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ą</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ć')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ć</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ę')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ę</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ł')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ł</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ń')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ń</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ó')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ó</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ś')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ś</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ź')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ź</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ż')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ż</button>
+        </div>
+
+        <!-- 4 Spot & Fix items -->
+        <div class="space-y-4">
+          <!-- Item 1 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-warmbg border border-stone-200 space-y-3">
+            <p class="text-base sm:text-lg text-ink leading-relaxed">
+              <span class="font-bold text-plum-700 mr-1.5">1.</span>
+              W piątek niestety nie mam wolny <span class="px-1.5 py-0.5 rounded bg-amberSoft-50 border border-amberSoft-200 font-semibold text-amberSoft-800">termin</span>.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm text-muted">Как верно сказать «нет чего?»</span>
+              <input id="sf-1" type="text" data-answer="wolnego terminu" onfocus="lastFocusedInput = this" oninput="saveInput('sf-1'); updateProgress();" placeholder="2 слова..." autocomplete="off" class="px-3 py-2 w-48 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              <button type="button" onclick="speakPolish('W piątek niestety nie mam wolnego terminu.')" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-plum-700 font-semibold text-sm hover:bg-plum-50 transition">
+                🔊 Послушать
+              </button>
+            </div>
+            <p id="sf-fb-1" class="text-sm hidden"></p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-warmbg border border-stone-200 space-y-3">
+            <p class="text-base sm:text-lg text-ink leading-relaxed">
+              <span class="font-bold text-plum-700 mr-1.5">2.</span>
+              Wczoraj <span class="px-1.5 py-0.5 rounded bg-amberSoft-50 border border-amberSoft-200 font-semibold text-amberSoft-800">napisała</span> wiadomość do przychodni, ale nikt nie odpowiedział.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm text-muted">Я (женщина) вчера написала:</span>
+              <input id="sf-2" type="text" data-answer="napisałam" onfocus="lastFocusedInput = this" oninput="saveInput('sf-2'); updateProgress();" placeholder="1 слово..." autocomplete="off" class="px-3 py-2 w-40 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              <button type="button" onclick="speakPolish('Wczoraj napisałam wiadomość do przychodni, ale nikt nie odpowiedział.')" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-plum-700 font-semibold text-sm hover:bg-plum-50 transition">
+                🔊 Послушать
+              </button>
+            </div>
+            <p id="sf-fb-2" class="text-sm hidden"></p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-warmbg border border-stone-200 space-y-3">
+            <p class="text-base sm:text-lg text-ink leading-relaxed">
+              <span class="font-bold text-plum-700 mr-1.5">3.</span>
+              Przepraszam, muszę przełożyć mój <span class="px-1.5 py-0.5 rounded bg-amberSoft-50 border border-amberSoft-200 font-semibold text-amberSoft-800">zapis</span> w <span class="px-1.5 py-0.5 rounded bg-amberSoft-50 border border-amberSoft-200 font-semibold text-amberSoft-800">kabinecie</span>.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm text-muted">Замените слово-ловушку <em>kabinecie</em> на польское:</span>
+              <input id="sf-3" type="text" data-answer="gabinecie" onfocus="lastFocusedInput = this" oninput="saveInput('sf-3'); updateProgress();" placeholder="1 слово..." autocomplete="off" class="px-3 py-2 w-40 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              <button type="button" onclick="speakPolish('Przepraszam, muszę przełożyć moją wizytę w gabinecie.')" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-plum-700 font-semibold text-sm hover:bg-plum-50 transition">
+                🔊 Послушать
+              </button>
+            </div>
+            <p id="sf-fb-3" class="text-sm hidden"></p>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-warmbg border border-stone-200 space-y-3">
+            <p class="text-base sm:text-lg text-ink leading-relaxed">
+              <span class="font-bold text-plum-700 mr-1.5">4.</span>
+              Niestety w czwartek nie mam <span class="px-1.5 py-0.5 rounded bg-amberSoft-50 border border-amberSoft-200 font-semibold text-amberSoft-800">czas</span> po południu.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm text-muted">Как верно сказать «нет времени»?</span>
+              <input id="sf-4" type="text" data-answer="czasu" onfocus="lastFocusedInput = this" oninput="saveInput('sf-4'); updateProgress();" placeholder="1 слово..." autocomplete="off" class="px-3 py-2 w-36 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              <button type="button" onclick="speakPolish('Niestety w czwartek nie mam czasu po południu.')" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-plum-700 font-semibold text-sm hover:bg-plum-50 transition">
+                🔊 Послушать
+              </button>
+            </div>
+            <p id="sf-fb-4" class="text-sm hidden"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" onclick="checkSpotAndFix()" class="px-6 py-3 rounded-xl bg-plum-600 text-white font-semibold text-base hover:bg-plum-700 active:scale-[0.98] transition shadow-xs">
+            Проверить ответы
+          </button>
+          <button type="button" onclick="fillSpotAndFix()" class="px-5 py-3 rounded-xl bg-stone-100 text-muted font-medium text-base hover:bg-stone-200 transition">
+            Показать правильные варианты
+          </button>
+        </div>
+        <p id="sf-summary" class="text-base font-medium hidden"></p>
+
+        <div class="flex justify-end pt-2 border-t border-stone-100">
+          <button type="button" onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-plum-50 text-plum-700 font-semibold hover:bg-plum-100 transition">
+            Перейти к Подходу 2 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Second variant of the same situation -->
+    <section id="panel-2" class="step-panel hidden space-y-6">
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-6">
+        <div>
+          <span class="text-sm font-semibold text-plum-700">15–20 минут • Конструктор-трансформер</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-1">
+            Подход 2: Второй вариант той же ситуации
+          </h2>
+          <p class="text-base text-muted mt-2 leading-relaxed">
+            Попробуйте перенести тот же визит на другой день и время суток. Выберите параметры — они помогут собрать живой текст.
+          </p>
+        </div>
+
+        <!-- Day & Time selectors -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-plum-50/60 border border-plum-100">
+          <div class="space-y-1.5">
+            <label for="sel-day" class="block text-sm font-semibold text-plum-700">Новый день</label>
+            <select id="sel-day" onchange="saveInput('sel-day'); updateBuilderPreview();" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-ink font-medium text-base">
+              <option value="w środę">w środę (в среду)</option>
+              <option value="w czwartek">w czwartek (в четверг)</option>
+              <option value="w przyszłym tygodniu">w przyszłym tygodniu (на следующей неделе)</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label for="sel-time" class="block text-sm font-semibold text-plum-700">Время суток</label>
+            <select id="sel-time" onchange="saveInput('sel-time'); updateBuilderPreview();" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-ink font-medium text-base">
+              <option value="rano">rano (утром)</option>
+              <option value="po południu">po południu (после обеда)</option>
+              <option value="wieczorem">wieczorem (вечером)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live template preview -->
+        <div class="p-4 rounded-2xl bg-warmbg border border-stone-200 space-y-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Ваша новая связка:</span>
+          <p id="builder-preview" class="text-lg font-semibold text-plum-700">
+            Czy jest wolny termin w środę rano?
+          </p>
+        </div>
+
+        <!-- 3-4 Custom sentences -->
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="var-1" class="block text-sm font-semibold text-ink">1. Какой визит переносите? (например: <em>Chcę przełożyć moją wizytę u lekarza...</em>)</label>
+            <input id="var-1" type="text" onfocus="lastFocusedInput = this" oninput="saveInput('var-1'); updateProgress();" placeholder="Напишите 1 предложение..." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-ink text-base" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="var-2" class="block text-sm font-semibold text-ink">2. Почему не получается? (используйте <em>wczoraj / nie mogłam / nie mam czasu</em>)</label>
+            <input id="var-2" type="text" onfocus="lastFocusedInput = this" oninput="saveInput('var-2'); updateProgress();" placeholder="Напишите 1 предложение..." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-ink text-base" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="var-3" class="block text-sm font-semibold text-ink">3. Когда вам удобно прийти вместо этого?</label>
+            <input id="var-3" type="text" onfocus="lastFocusedInput = this" oninput="saveInput('var-3'); updateProgress();" placeholder="Напишите 1 предложение..." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-ink text-base" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="var-4" class="block text-sm font-semibold text-ink">4. Дополнительная фраза (по желанию):</label>
+            <input id="var-4" type="text" onfocus="lastFocusedInput = this" oninput="saveInput('var-4'); updateProgress();" placeholder="Например: Ten termin mi pasuje." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-ink text-base" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="button" onclick="speakMyVariant()" class="px-5 py-3 rounded-xl bg-plum-600 text-white font-semibold hover:bg-plum-700 active:scale-[0.98] transition shadow-xs">
+            🔊 Озвучить мой текст
+          </button>
+          <span class="text-sm text-muted self-center">Все фразы сохраняются автоматически</span>
+        </div>
+
+        <div class="flex justify-between pt-2 border-t border-stone-100">
+          <button type="button" onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-stone-100 text-ink font-semibold hover:bg-stone-200 transition">
+            ← Подход 1
+          </button>
+          <button type="button" onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-plum-50 text-plum-700 font-semibold hover:bg-plum-100 transition">
+            Перейти к Подходу 3 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Draft message (55-70 words) -->
+    <section id="panel-3" class="step-panel hidden space-y-6">
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-6">
+        <div>
+          <span class="text-sm font-semibold text-plum-700">15–20 минут • Готовый вход в урок</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-1">
+            Подход 3: Черновик сообщения администратору (55–70 слов)
+          </h2>
+          <p class="text-base text-muted mt-2 leading-relaxed">
+            Соберите короткое сообщение по 4 шагам. Постарайтесь уложиться в спокойный объём <strong>55–70 слов</strong>.
+          </p>
+        </div>
+
+        <!-- 4-step skeleton -->
+        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-warmbg border border-stone-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-plum-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+            <span class="text-sm sm:text-base text-ink">Приветствие и какой визит</span>
+          </li>
+          <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-warmbg border border-stone-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-plum-600 text-white font-bold flex items-center justify-center text-sm">2</span>
+            <span class="text-sm sm:text-base text-ink">Что было вчера / почему не получается</span>
+          </li>
+          <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-warmbg border border-stone-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-plum-600 text-white font-bold flex items-center justify-center text-sm">3</span>
+            <span class="text-sm sm:text-base text-ink">Вопрос о новом времени</span>
+          </li>
+          <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-warmbg border border-stone-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-plum-600 text-white font-bold flex items-center justify-center text-sm">4</span>
+            <span class="text-sm sm:text-base text-ink">Благодарность и подпись</span>
+          </li>
+        </ol>
+
+        <!-- Diacritic helper bar -->
+        <div class="bg-stone-100 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-medium text-muted mr-1">Польские буквы:</span>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ą')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ą</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ć')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ć</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ę')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ę</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ł')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ł</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ń')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ń</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ó')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ó</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ś')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ś</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ź')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ź</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ż')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ż</button>
+        </div>
+
+        <!-- Textarea & live word counter -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="draft-msg" class="text-sm font-semibold text-ink">Ваш черновик сообщения:</label>
+            <span id="word-counter" class="text-sm font-semibold px-3 py-1 rounded-full bg-stone-100 text-muted">0 слов (цель: 55–70)</span>
+          </div>
+          <textarea id="draft-msg" rows="7" onfocus="lastFocusedInput = this" oninput="saveInput('draft-msg'); updateWordCount(); updateProgress();" placeholder="Dzień dobry, piszę w sprawie mojej wizyty..." class="w-full p-4 rounded-2xl border border-stone-300 bg-white text-ink text-base leading-relaxed resize-y"></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="speakDraft()" class="px-5 py-3 rounded-xl bg-plum-600 text-white font-semibold hover:bg-plum-700 active:scale-[0.98] transition shadow-xs">
+            🔊 Озвучить черновик
+          </button>
+          <button type="button" onclick="toggleHint('draft-sample')" class="px-5 py-3 rounded-xl bg-white border border-stone-300 text-ink font-semibold hover:bg-stone-50 transition">
+            Показать образец-подсказку
+          </button>
+        </div>
+
+        <!-- Sample Hint Box -->
+        <div id="draft-sample" class="hidden p-5 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 space-y-2">
+          <p class="text-sm font-semibold text-amberSoft-800">Образец-подсказка (не переписывайте дословно — подставьте свои детали):</p>
+          <p class="text-base text-ink leading-relaxed italic">
+            Dzień dobry, piszę w sprawie mojej wizyty u lekarza w piątek. Wczoraj próbowałam się dodzwonić, ale niestety nie mogłam przyjść do przychodni, ponieważ miałam pilną sprawę w pracy. W tym tygodniu nie mam wolnego czasu po południu, dlatego chciałabym przełożyć termin. Czy mają Państwo wolny termin w przyszłym tygodniu we wtorek albo w środę rano? Z góry dziękuję za odpowiedź. Pozdrawiam, Elena.
+          </p>
+        </div>
+
+        <div class="flex justify-start pt-2 border-t border-stone-100">
+          <button type="button" onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-stone-100 text-ink font-semibold hover:bg-stone-200 transition">
+            ← Подход 2
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Final Weekly Checklist -->
+    <section class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-xl font-bold text-ink">Итоговый чек-лист перед возвращением на урок</h2>
+        <button type="button" onclick="openResetModal()" class="text-sm font-medium text-muted hover:text-plum-700 underline underline-offset-2 transition">
+          Сбросить прогресс
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-warmbg border border-stone-200 cursor-pointer hover:border-plum-600/40 transition">
+          <input id="chk-1" type="checkbox" onchange="saveCheck('chk-1'); updateProgress();" class="w-5 h-5 accent-plum-600 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-base font-medium text-ink">Проверила окончания «есть что / нет чего»</span>
+        </label>
+
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-warmbg border border-stone-200 cursor-pointer hover:border-plum-600/40 transition">
+          <input id="chk-2" type="checkbox" onchange="saveCheck('chk-2'); updateProgress();" class="w-5 h-5 accent-plum-600 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-base font-medium text-ink">Использовала форму -łam для «вчера»</span>
+        </label>
+
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-warmbg border border-stone-200 cursor-pointer hover:border-plum-600/40 transition">
+          <input id="chk-3" type="checkbox" onchange="saveCheck('chk-3'); updateProgress();" class="w-5 h-5 accent-plum-600 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-base font-medium text-ink">Нет слов-ловушек вроде <em>kabinet / zapis</em></span>
+        </label>
+
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-warmbg border border-stone-200 cursor-pointer hover:border-plum-600/40 transition">
+          <input id="chk-4" type="checkbox" onchange="saveCheck('chk-4'); updateProgress();" class="w-5 h-5 accent-plum-600 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-base font-medium text-ink">Прочитала вслух с ударением на предпоследний слог</span>
+        </label>
+      </div>
+
+      <!-- Praise Banner -->
+      <div id="praise-banner" class="hidden p-4 rounded-2xl bg-sage-50 border border-sage-700/30 text-sage-700 font-medium text-base leading-relaxed">
+        Замечательно! Вы полностью готовы к возвращению на урок — на занятии сразу перейдём к живому разговору.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (no confirm()) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+    <div class="bg-surface rounded-3xl p-6 max-w-sm w-full shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-ink">Сбросить весь прогресс?</h3>
+      <p class="text-sm text-muted leading-relaxed">
+        Все ваши ответы, выбранный день, черновик сообщения и галочки чек-листа будут очищены.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 text-ink font-semibold hover:bg-stone-200 transition">
+          Отмена
+        </button>
+        <button type="button" onclick="confirmResetAll()" class="px-4 py-2.5 rounded-xl bg-plum-600 text-white font-semibold hover:bg-plum-700 transition">
+          Да, сбросить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_PREFIX = 'elena_week2_';
+    let lastFocusedInput = null;
+
+    // Web Speech API (Polish pronunciation)
+    function speakPolish(text) {
+      const statusEl = document.getElementById('speech-status');
+      if (!('speechSynthesis' in window)) {
+        statusEl.textContent = 'Озвучивание не поддерживается в этом браузере. Прочитайте вслух самостоятельно.';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+      if (!text || !text.trim()) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'pl-PL';
+      utterance.rate = 0.88;
+
+      const voices = window.speechSynthesis.getVoices();
+      const polishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('pl'));
+      if (polishVoice) utterance.voice = polishVoice;
+
+      statusEl.classList.add('hidden');
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Insert Polish diacritic character into the active field
+    function insertChar(ch) {
+      if (!lastFocusedInput) {
+        lastFocusedInput = document.getElementById('sf-1');
+      }
+      if (!lastFocusedInput) return;
+      const start = lastFocusedInput.selectionStart ?? lastFocusedInput.value.length;
+      const end = lastFocusedInput.selectionEnd ?? lastFocusedInput.value.length;
+      const val = lastFocusedInput.value;
+      lastFocusedInput.value = val.slice(0, start) + ch + val.slice(end);
+      lastFocusedInput.focus();
+      lastFocusedInput.selectionStart = lastFocusedInput.selectionEnd = start + 1;
+      saveInput(lastFocusedInput.id);
+      if (lastFocusedInput.id === 'draft-msg') updateWordCount();
+      updateProgress();
+    }
+
+    // Tab navigation
+    function switchTab(num) {
+      for (let i = 1; i <= 3; i++) {
+        const panel = document.getElementById(`panel-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        if (i === num) {
+          panel.classList.remove('hidden');
+          tab.className = 'tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-plum-600 text-white border-plum-600';
+          tab.querySelector('span:first-child').className = 'block text-xs sm:text-sm font-medium opacity-85';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-surface text-ink border-stone-200 hover:border-plum-600/40';
+          tab.querySelector('span:first-child').className = 'block text-xs sm:text-sm font-medium text-muted';
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function normalize(str) {
+      return (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Step 1: Check Spot & Fix
+    function checkSpotAndFix() {
+      const items = [
+        { id: 'sf-1', fb: 'sf-fb-1', ok: 'Верно! После nie mam — wolnego terminu.', err: 'Подсказка: после nie mam нужно сказать «нет чего?» → wolnego terminu.' },
+        { id: 'sf-2', fb: 'sf-fb-2', ok: 'Отлично! Вчера от женского лица — napisałam.', err: 'Подсказка: когда женщина говорит о «вчера», добавляем -łam → napisałam.' },
+        { id: 'sf-3', fb: 'sf-fb-3', ok: 'Точно! По-польски — w gabinecie (и вместо zapis лучше wizytę).', err: 'Подсказка: в польском слове буква g в начале → gabinecie.' },
+        { id: 'sf-4', fb: 'sf-fb-4', ok: 'Прекрасно! Нет времени → nie mam czasu.', err: 'Подсказка: после nie mam — «нет чего?» → czasu.' }
+      ];
+
+      let correct = 0;
+      items.forEach(item => {
+        const input = document.getElementById(item.id);
+        const fb = document.getElementById(item.fb);
+        const isOk = normalize(input.value) === normalize(input.dataset.answer);
+        input.classList.remove('border-stone-300', 'border-sage-700', 'bg-sage-50', 'border-amberSoft-800', 'bg-amberSoft-50');
+        fb.classList.remove('hidden', 'text-sage-700', 'text-amberSoft-800');
+        if (isOk) {
+          input.classList.add('border-sage-700', 'bg-sage-50');
+          fb.textContent = '✓ ' + item.ok;
+          fb.classList.add('text-sage-700');
+          correct++;
+        } else {
+          input.classList.add('border-amberSoft-800', 'bg-amberSoft-50');
+          fb.textContent = '• ' + item.err;
+          fb.classList.add('text-amberSoft-800');
+        }
+      });
+
+      const summary = document.getElementById('sf-summary');
+      summary.classList.remove('hidden', 'text-sage-700', 'text-amberSoft-800');
+      if (correct === items.length) {
+        summary.textContent = 'Супер! Все 4 сбоя найдены и исправлены. Прочитайте фразы вслух!';
+        summary.classList.add('text-sage-700');
+      } else {
+        summary.textContent = `Исправлено: ${correct} из ${items.length}. Посмотрите подсказки выше и попробуйте ещё раз.`;
+        summary.classList.add('text-amberSoft-800');
+      }
+      updateProgress();
+    }
+
+    function fillSpotAndFix() {
+      ['sf-1', 'sf-2', 'sf-3', 'sf-4'].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = el.dataset.answer;
+        saveInput(id);
+      });
+      checkSpotAndFix();
+    }
+
+    // Step 2: Live Builder Preview & Speak
+    function updateBuilderPreview() {
+      const day = document.getElementById('sel-day').value;
+      const time = document.getElementById('sel-time').value;
+      document.getElementById('builder-preview').textContent = `Czy jest wolny termin ${day} ${time}?`;
+    }
+
+    function speakMyVariant() {
+      const parts = [
+        document.getElementById('var-1').value,
+        document.getElementById('var-2').value,
+        document.getElementById('var-3').value,
+        document.getElementById('var-4').value
+      ].filter(s => s && s.trim());
+      if (parts.length === 0) {
+        speakPolish(document.getElementById('builder-preview').textContent);
+      } else {
+        speakPolish(parts.join('. '));
+      }
+    }
+
+    // Step 3: Word counter & Speak draft
+    function countWords(text) {
+      const trimmed = (text || '').trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    function updateWordCount() {
+      const words = countWords(document.getElementById('draft-msg').value);
+      const badge = document.getElementById('word-counter');
+      badge.classList.remove('bg-stone-100', 'text-muted', 'bg-sage-50', 'text-sage-700', 'bg-amberSoft-50', 'text-amberSoft-800');
+      if (words >= 55 && words <= 70) {
+        badge.classList.add('bg-sage-50', 'text-sage-700');
+        badge.textContent = `${words} слов — идеально! (цель: 55–70)`;
+      } else if (words > 70) {
+        badge.classList.add('bg-amberSoft-50', 'text-amberSoft-800');
+        badge.textContent = `${words} слов — чуть длиннее цели (55–70)`;
+      } else {
+        badge.classList.add('bg-stone-100', 'text-muted');
+        badge.textContent = `${words} слов (цель: 55–70)`;
+      }
+    }
+
+    function speakDraft() {
+      const text = document.getElementById('draft-msg').value.trim();
+      if (text) {
+        speakPolish(text);
+      } else {
+        speakPolish('Dzień dobry, piszę w sprawie mojej wizyty u lekarza w piątek.');
+      }
+    }
+
+    // LocalStorage helpers
+    function saveInput(id) {
+      try {
+        localStorage.setItem(STORAGE_PREFIX + id, document.getElementById(id).value);
+      } catch (e) {}
+    }
+
+    function saveCheck(id) {
+      try {
+        localStorage.setItem(STORAGE_PREFIX + id, document.getElementById(id).checked ? '1' : '0');
+      } catch (e) {}
+    }
+
+    // Global progress calculation (checklist + filled tasks)
+    function updateProgress() {
+      const chkIds = ['chk-1', 'chk-2', 'chk-3', 'chk-4'];
+      const chkDone = chkIds.filter(id => document.getElementById(id).checked).length;
+
+      const sfFilled = ['sf-1', 'sf-2', 'sf-3', 'sf-4'].filter(id => document.getElementById(id).value.trim().length > 0).length;
+      const varFilled = ['var-1', 'var-2', 'var-3'].filter(id => document.getElementById(id).value.trim().length > 0).length;
+      const draftDone = countWords(document.getElementById('draft-msg').value) >= 15 ? 1 : 0;
+
+      const totalPoints = 4 + 4 + 3 + 1; // 12 points total
+      const earnedPoints = chkDone + sfFilled + varFilled + draftDone;
+      const pct = Math.min(100, Math.round((earnedPoints / totalPoints) * 100));
+
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = `Прогресс: ${pct}%`;
+
+      const praise = document.getElementById('praise-banner');
+      if (chkDone === chkIds.length) {
+        praise.classList.remove('hidden');
+      } else {
+        praise.classList.add('hidden');
+      }
+    }
+
+    // Custom modal reset
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+      const inputs = ['sf-1', 'sf-2', 'sf-3', 'sf-4', 'var-1', 'var-2', 'var-3', 'var-4', 'draft-msg'];
+      inputs.forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.classList.remove('border-sage-700', 'bg-sage-50', 'border-amberSoft-800', 'bg-amberSoft-50');
+        try { localStorage.removeItem(STORAGE_PREFIX + id); } catch (e) {}
+      });
+      ['chk-1', 'chk-2', 'chk-3', 'chk-4'].forEach(id => {
+        document.getElementById(id).checked = false;
+        try { localStorage.removeItem(STORAGE_PREFIX + id); } catch (e) {}
+      });
+      ['sf-fb-1', 'sf-fb-2', 'sf-fb-3', 'sf-fb-4', 'sf-summary'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('sel-day').selectedIndex = 0;
+      document.getElementById('sel-time').selectedIndex = 0;
+      try {
+        localStorage.removeItem(STORAGE_PREFIX + 'sel-day');
+        localStorage.removeItem(STORAGE_PREFIX + 'sel-time');
+      } catch (e) {}
+      updateBuilderPreview();
+      updateWordCount();
+      updateProgress();
+      closeResetModal();
+    }
+
+    // Restore saved state on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const textIds = ['sf-1', 'sf-2', 'sf-3', 'sf-4', 'sel-day', 'sel-time', 'var-1', 'var-2', 'var-3', 'var-4', 'draft-msg'];
+      try {
+        textIds.forEach(id => {
+          const val = localStorage.getItem(STORAGE_PREFIX + id);
+          if (val !== null) document.getElementById(id).value = val;
+        });
+        ['chk-1', 'chk-2', 'chk-3', 'chk-4'].forEach(id => {
+          if (localStorage.getItem(STORAGE_PREFIX + id) === '1') {
+            document.getElementById(id).checked = true;
+          }
+        });
+      } catch (e) {}
+      updateBuilderPreview();
+      updateWordCount();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>

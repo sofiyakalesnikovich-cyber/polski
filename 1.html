@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Неделя 1: Перенос визита — Интерактивный урок</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            warmbg: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#24292E',
+            muted: '#5C646D',
+            plum: {
+              50: '#F8F1F4',
+              100: '#EFE0E7',
+              600: '#6D2E46',
+              700: '#582438',
+              800: '#451C2C',
+            },
+            sage: {
+              50: '#F1F7F4',
+              100: '#DCEDE4',
+              700: '#2E6B4F',
+            },
+            amberSoft: {
+              50: '#FDF6EC',
+              200: '#F3D9B1',
+              800: '#8A5A19',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #24292E;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth tab panel transitions */
+    .step-panel {
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Flip card effect for Anti-calque */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 112px;
+      transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.4, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Clear focus ring for accessibility */
+    input:focus, select:focus, button:focus-visible {
+      outline: 3px solid rgba(109, 46, 70, 0.28);
+      outline-offset: 2px;
+    }
+
+    /* Touch-friendly tap highlight removal */
+    button, .flip-card {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Sticky Top Progress Header -->
+  <div class="sticky top-0 z-30 bg-warmbg/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex items-center justify-between gap-4 mb-2">
+        <span class="text-sm font-semibold text-plum-700 tracking-wide">Польский язык • A2+</span>
+        <span id="progress-label" class="text-sm font-medium text-muted">Выполнено: 0 из 3 пунктов</span>
+      </div>
+      <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-plum-600 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+    <!-- 1. Header & Stress Reminder -->
+    <header class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-plum-50 text-plum-700 text-sm font-semibold mb-3">
+          <span>🗓️</span> Неделя 1 • Одна история
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight leading-snug">
+          Неделя 1: Перенос визита
+        </h1>
+        <p class="text-base sm:text-lg text-muted mt-2 leading-relaxed">
+          3 коротких подхода по 15–20 минут. Всё читаем вслух!
+        </p>
+      </div>
+
+      <!-- Stress Reminder Banner -->
+      <div class="bg-amberSoft-50 border border-amberSoft-200 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-start gap-3">
+          <span class="text-xl leading-none mt-0.5" aria-hidden="true">🔊</span>
+          <div class="space-y-1">
+            <h2 class="text-base font-semibold text-amberSoft-800">
+              Памятка по ударению: предпоследний слог
+            </h2>
+            <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+              Нажмите на любое слово ниже, чтобы послушать правильное польское ударение, и повторите вслух:
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="speakPolish('wizyty')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>wi-<span class="text-plum-700 underline decoration-2 underline-offset-2">ZY</span>-ty</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+          <button type="button" onclick="speakPolish('terminu')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>ter-<span class="text-plum-700 underline decoration-2 underline-offset-2">MI</span>-nu</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+          <button type="button" onclick="speakPolish('zadzwoniłam')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>za-dzwo-<span class="text-plum-700 underline decoration-2 underline-offset-2">NI</span>-łam</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+          <button type="button" onclick="speakPolish('nie mogłam')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>nie <span class="text-plum-700 underline decoration-2 underline-offset-2">MO</span>-głam</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+          <button type="button" onclick="speakPolish('gabinet')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amberSoft-200 text-ink font-semibold text-base shadow-xs hover:bg-plum-50 hover:border-plum-600/30 active:scale-[0.98] transition">
+            <span>ga-<span class="text-plum-700 underline decoration-2 underline-offset-2">BI</span>-net</span>
+            <span class="text-sm text-plum-600">▶</span>
+          </button>
+        </div>
+        <p id="speech-status" class="text-xs text-muted hidden"></p>
+      </div>
+    </header>
+
+    <!-- Step Navigation Tabs -->
+    <nav class="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Разделы урока">
+      <button type="button" id="tab-1" onclick="switchTab(1)" class="tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-plum-600 text-white border-plum-600">
+        <span class="block text-xs sm:text-sm font-medium opacity-85">Подход 1</span>
+        <span class="block text-sm sm:text-base font-bold mt-0.5 leading-tight">Есть / Нет</span>
+      </button>
+      <button type="button" id="tab-2" onclick="switchTab(2)" class="tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-surface text-ink border-stone-200 hover:border-plum-600/40">
+        <span class="block text-xs sm:text-sm font-medium text-muted">Подход 2</span>
+        <span class="block text-sm sm:text-base font-bold mt-0.5 leading-tight">Вчера и кальки</span>
+      </button>
+      <button type="button" id="tab-3" onclick="switchTab(3)" class="tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-surface text-ink border-stone-200 hover:border-plum-600/40">
+        <span class="block text-xs sm:text-sm font-medium text-muted">Подход 3</span>
+        <span class="block text-sm sm:text-base font-bold mt-0.5 leading-tight">Голосовое</span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Есть что / Нет чего -->
+    <section id="panel-1" class="step-panel space-y-6">
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-6">
+        <div>
+          <span class="text-sm font-semibold text-plum-700">15–20 минут • Читаем вслух</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-1">
+            Подход 1: «Есть что?» и «Нет чего?»
+          </h2>
+          <p class="text-base text-muted mt-2 leading-relaxed">
+            Посмотрите на готовые пары из нашей темы переноса визита. Нажмите на любую карточку, чтобы услышать фразу целиком, и повторите вслух.
+          </p>
+        </div>
+
+        <!-- Sample Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="speakPolish('Mam wizytę. Nie mam wizyty.')" class="text-left p-4 rounded-2xl bg-warmbg border border-stone-200 hover:border-plum-600/50 hover:bg-plum-50/40 transition group">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">есть что? → нет чего?</span>
+              <span class="text-plum-600 text-sm font-semibold group-hover:scale-110 transition">🔊</span>
+            </div>
+            <p class="text-lg font-semibold text-ink">
+              Mam <span class="text-plum-700">wizytę</span>.
+            </p>
+            <p class="text-lg font-semibold text-ink mt-1">
+              → Nie mam <span class="text-plum-700">wizyty</span>.
+            </p>
+          </button>
+
+          <button type="button" onclick="speakPolish('Mam czas w piątek. Nie mam czasu w piątek.')" class="text-left p-4 rounded-2xl bg-warmbg border border-stone-200 hover:border-plum-600/50 hover:bg-plum-50/40 transition group">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">есть что? → нет чего?</span>
+              <span class="text-plum-600 text-sm font-semibold group-hover:scale-110 transition">🔊</span>
+            </div>
+            <p class="text-lg font-semibold text-ink">
+              Mam <span class="text-plum-700">czas</span> w piątek.
+            </p>
+            <p class="text-lg font-semibold text-ink mt-1">
+              → Nie mam <span class="text-plum-700">czasu</span> w piątek.
+            </p>
+          </button>
+
+          <button type="button" onclick="speakPolish('Jest wolny termin. Nie ma wolnego terminu.')" class="text-left p-4 rounded-2xl bg-warmbg border border-stone-200 hover:border-plum-600/50 hover:bg-plum-50/40 transition group">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">есть что? → нет чего?</span>
+              <span class="text-plum-600 text-sm font-semibold group-hover:scale-110 transition">🔊</span>
+            </div>
+            <p class="text-lg font-semibold text-ink">
+              Jest <span class="text-plum-700">wolny termin</span>.
+            </p>
+            <p class="text-lg font-semibold text-ink mt-1">
+              → Nie ma <span class="text-plum-700">wolnego terminu</span>.
+            </p>
+          </button>
+
+          <button type="button" onclick="speakPolish('Mam skierowanie. Nie mam skierowania.')" class="text-left p-4 rounded-2xl bg-warmbg border border-stone-200 hover:border-plum-600/50 hover:bg-plum-50/40 transition group">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">есть что? → нет чего?</span>
+              <span class="text-plum-600 text-sm font-semibold group-hover:scale-110 transition">🔊</span>
+            </div>
+            <p class="text-lg font-semibold text-ink">
+              Mam <span class="text-plum-700">skierowanie</span>.
+            </p>
+            <p class="text-lg font-semibold text-ink mt-1">
+              → Nie mam <span class="text-plum-700">skierowania</span>.
+            </p>
+          </button>
+        </div>
+
+        <!-- Diacritic helper bar -->
+        <div class="bg-stone-100 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-medium text-muted mr-1">Польские буквы (клик — вставить):</span>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ą')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ą</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ć')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ć</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ę')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ę</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ł')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ł</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ń')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ń</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ó')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ó</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ś')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ś</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ź')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ź</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertChar('ż')" class="w-9 h-9 rounded-lg bg-white border border-stone-200 font-bold text-ink hover:bg-plum-50">ż</button>
+        </div>
+
+        <!-- Interactive Exercise 1 -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-ink">Допишите форму и прочитайте вслух:</h3>
+
+          <!-- Sentence 1 -->
+          <div class="p-4 rounded-2xl bg-warmbg border border-stone-200 space-y-2 text-base sm:text-lg leading-relaxed">
+            <div>
+              <span class="font-bold text-plum-700 mr-1.5">1.</span>
+              W czwartek mam <span class="text-muted text-sm">(wizyta)</span>
+              <input id="ex1-1a" type="text" data-answer="wizytę" onfocus="lastFocusedInput = this" placeholder="впишите..." autocomplete="off" class="mx-1 my-1 px-3 py-1.5 w-36 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              , ale w piątek nie mam
+              <input id="ex1-1b" type="text" data-answer="wizyty" onfocus="lastFocusedInput = this" placeholder="впишите..." autocomplete="off" class="mx-1 my-1 px-3 py-1.5 w-36 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              .
+            </div>
+            <p id="fb-1" class="text-sm hidden"></p>
+          </div>
+
+          <!-- Sentence 2 -->
+          <div class="p-4 rounded-2xl bg-warmbg border border-stone-200 space-y-2 text-base sm:text-lg leading-relaxed">
+            <div>
+              <span class="font-bold text-plum-700 mr-1.5">2.</span>
+              Chcę przełożyć <span class="text-muted text-sm">(rezerwacja)</span>
+              <input id="ex1-2a" type="text" data-answer="rezerwację" onfocus="lastFocusedInput = this" placeholder="впишите..." autocomplete="off" class="mx-1 my-1 px-3 py-1.5 w-40 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              , ponieważ nie mam <span class="text-muted text-sm">(czas)</span>
+              <input id="ex1-2b" type="text" data-answer="czasu" onfocus="lastFocusedInput = this" placeholder="впишите..." autocomplete="off" class="mx-1 my-1 px-3 py-1.5 w-32 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              .
+            </div>
+            <p id="fb-2" class="text-sm hidden"></p>
+          </div>
+
+          <!-- Sentence 3 -->
+          <div class="p-4 rounded-2xl bg-warmbg border border-stone-200 space-y-2 text-base sm:text-lg leading-relaxed">
+            <div>
+              <span class="font-bold text-plum-700 mr-1.5">3.</span>
+              W tym tygodniu nie ma <span class="text-muted text-sm">(wolny termin)</span>
+              <input id="ex1-3a" type="text" data-answer="wolnego terminu" onfocus="lastFocusedInput = this" placeholder="впишите 2 слова..." autocomplete="off" class="mx-1 my-1 px-3 py-1.5 w-52 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              .
+            </div>
+            <p id="fb-3" class="text-sm hidden"></p>
+          </div>
+
+          <!-- Sentence 4 -->
+          <div class="p-4 rounded-2xl bg-warmbg border border-stone-200 space-y-2 text-base sm:text-lg leading-relaxed">
+            <div>
+              <span class="font-bold text-plum-700 mr-1.5">4.</span>
+              Zawsze mam przy sobie <span class="text-muted text-sm">(karta)</span>
+              <input id="ex1-4a" type="text" data-answer="kartę" onfocus="lastFocusedInput = this" placeholder="впишите..." autocomplete="off" class="mx-1 my-1 px-3 py-1.5 w-32 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              , ale dzisiaj nie mam
+              <input id="ex1-4b" type="text" data-answer="karty" onfocus="lastFocusedInput = this" placeholder="впишите..." autocomplete="off" class="mx-1 my-1 px-3 py-1.5 w-32 rounded-xl border border-stone-300 bg-white text-ink font-medium" />
+              .
+            </div>
+            <p id="fb-4" class="text-sm hidden"></p>
+          </div>
+
+          <!-- Hint box (hidden by default) -->
+          <div id="ex1-hint" class="hidden p-4 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 text-sm sm:text-base text-ink/90 leading-relaxed">
+            <strong class="text-amberSoft-800">Мягкая подсказка:</strong>
+            <ul class="list-disc pl-5 mt-1 space-y-1">
+              <li>После <strong>mam / przełożyć</strong> (есть что? / переношу что?) женские слова на <strong>-a</strong> меняются на <strong>-ę</strong> (<em>wizytę, rezerwację, kartę</em>).</li>
+              <li>После <strong>nie mam / nie ma</strong> (нет чего?) женские слова меняются на <strong>-y</strong> (<em>wizyty, karty</em>), а мужские слова получают <strong>-u</strong> (<em>czasu, wolnego terminu</em>).</li>
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="checkEx1()" class="px-6 py-3 rounded-xl bg-plum-600 text-white font-semibold text-base hover:bg-plum-700 active:scale-[0.98] transition shadow-xs">
+              Проверить ответы
+            </button>
+            <button type="button" onclick="toggleHint('ex1-hint')" class="px-5 py-3 rounded-xl bg-white border border-stone-300 text-ink font-semibold text-base hover:bg-stone-50 active:scale-[0.98] transition">
+              Показать подсказку
+            </button>
+            <button type="button" onclick="fillEx1Answers()" class="px-5 py-3 rounded-xl bg-stone-100 text-muted font-medium text-base hover:bg-stone-200 transition">
+              Показать ответы
+            </button>
+          </div>
+          <p id="ex1-summary" class="text-base font-medium hidden"></p>
+        </div>
+
+        <div class="flex justify-end pt-2 border-t border-stone-100">
+          <button type="button" onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-plum-50 text-plum-700 font-semibold hover:bg-plum-100 transition">
+            Перейти к Подходу 2 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Вчера → Сегодня и Анти-калька -->
+    <section id="panel-2" class="step-panel hidden space-y-6">
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-6">
+        <div>
+          <span class="text-sm font-semibold text-plum-700">15–20 минут • Линия времени</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-1">
+            Подход 2: «Вчера → Сегодня» и фильтр анти-кальки
+          </h2>
+          <p class="text-base text-muted mt-2 leading-relaxed">
+            Когда женщина рассказывает о том, что сделала вчера, в конце действия звучит <strong>-łam</strong>. Нажмите на карточки и повторите вслух:
+          </p>
+        </div>
+
+        <!-- Sample Past Tense Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="speakPolish('wczoraj zadzwoniłam do przychodni')" class="text-left p-4 rounded-2xl bg-warmbg border border-stone-200 hover:border-plum-600/50 hover:bg-plum-50/40 transition">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">вчера (от себя)</span>
+              <span class="text-plum-600 text-sm">🔊</span>
+            </div>
+            <p class="text-sm text-muted">dzwonić do przychodni →</p>
+            <p class="text-lg font-semibold text-ink mt-0.5">wczoraj <span class="text-plum-700">zadzwoniłam</span> do przychodni</p>
+          </button>
+
+          <button type="button" onclick="speakPolish('wczoraj napisałam wiadomość')" class="text-left p-4 rounded-2xl bg-warmbg border border-stone-200 hover:border-plum-600/50 hover:bg-plum-50/40 transition">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">вчера (от себя)</span>
+              <span class="text-plum-600 text-sm">🔊</span>
+            </div>
+            <p class="text-sm text-muted">pisać wiadomość →</p>
+            <p class="text-lg font-semibold text-ink mt-0.5">wczoraj <span class="text-plum-700">napisałam</span> wiadomość</p>
+          </button>
+
+          <button type="button" onclick="speakPolish('wczoraj nie mogłam przyjść')" class="text-left p-4 rounded-2xl bg-warmbg border border-stone-200 hover:border-plum-600/50 hover:bg-plum-50/40 transition">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">вчера (от себя)</span>
+              <span class="text-plum-600 text-sm">🔊</span>
+            </div>
+            <p class="text-sm text-muted">nie móc przyjść →</p>
+            <p class="text-lg font-semibold text-ink mt-0.5">wczoraj <span class="text-plum-700">nie mogłam</span> przyjść</p>
+          </button>
+
+          <button type="button" onclick="speakPolish('wczoraj musiałam zmienić plan')" class="text-left p-4 rounded-2xl bg-warmbg border border-stone-200 hover:border-plum-600/50 hover:bg-plum-50/40 transition">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">вчера (от себя)</span>
+              <span class="text-plum-600 text-sm">🔊</span>
+            </div>
+            <p class="text-sm text-muted">musieć zmienić plan →</p>
+            <p class="text-lg font-semibold text-ink mt-0.5">wczoraj <span class="text-plum-700">musiałam</span> zmienić plan</p>
+          </button>
+        </div>
+
+        <!-- Mini-story Dropdown Exercise -->
+        <div class="p-5 rounded-2xl bg-warmbg border border-stone-200 space-y-4">
+          <h3 class="text-lg font-bold text-ink">Соберите мини-историю о вчерашнем дне:</h3>
+          <p class="text-base sm:text-lg leading-loose text-ink">
+            Wczoraj
+            <select id="ex2-1" data-answer="zadzwoniłam" class="mx-1 px-3 py-1.5 rounded-xl border border-stone-300 bg-white font-semibold text-ink">
+              <option value="">— выберите —</option>
+              <option value="dzwonię">dzwonię</option>
+              <option value="zadzwoniłam">zadzwoniłam</option>
+              <option value="zadzwoniłem">zadzwoniłem</option>
+            </select>
+            do przychodni, ponieważ
+            <select id="ex2-2" data-answer="nie mogłam" class="mx-1 px-3 py-1.5 rounded-xl border border-stone-300 bg-white font-semibold text-ink">
+              <option value="">— выберите —</option>
+              <option value="nie mogę">nie mogę</option>
+              <option value="nie mogłam">nie mogłam</option>
+              <option value="nie mogłem">nie mogłem</option>
+            </select>
+            przyjść na wizytę. Dzisiaj rano
+            <select id="ex2-3" data-answer="napisałam" class="mx-1 px-3 py-1.5 rounded-xl border border-stone-300 bg-white font-semibold text-ink">
+              <option value="">— выберите —</option>
+              <option value="piszę">piszę</option>
+              <option value="napisałam">napisałam</option>
+              <option value="napisałem">napisałem</option>
+            </select>
+            wiadomość i
+            <select id="ex2-4" data-answer="musiałam" class="mx-1 px-3 py-1.5 rounded-xl border border-stone-300 bg-white font-semibold text-ink">
+              <option value="">— выберите —</option>
+              <option value="musiałam">musiałam</option>
+              <option value="muszę">muszę</option>
+              <option value="musiałem">musiałem</option>
+            </select>
+            zmienić plan na ten tydzień.
+          </p>
+
+          <div class="flex flex-wrap gap-3 items-center">
+            <button type="button" onclick="checkEx2()" class="px-6 py-3 rounded-xl bg-plum-600 text-white font-semibold hover:bg-plum-700 active:scale-[0.98] transition">
+              Проверить историю
+            </button>
+            <button type="button" onclick="speakPolish('Wczoraj zadzwoniłam do przychodni, ponieważ nie mogłam przyjść na wizytę. Dzisiaj rano napisałam wiadomość i musiałam zmienić plan na ten tydzień.')" class="px-5 py-3 rounded-xl bg-white border border-stone-300 text-ink font-semibold hover:bg-stone-50 transition">
+              🔊 Послушать целиком
+            </button>
+          </div>
+          <p id="ex2-summary" class="text-base font-medium hidden"></p>
+        </div>
+
+        <!-- Anti-Calque Flip Cards -->
+        <div class="space-y-4 pt-2">
+          <div>
+            <h3 class="text-lg font-bold text-ink">Фильтр «Анти-калька»</h3>
+            <p class="text-sm sm:text-base text-muted mt-1">
+              Нажмите на карточку, чтобы перевернуть её и увидеть правильное польское слово:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Flip Card 1 -->
+            <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front bg-amberSoft-50 border-2 border-dashed border-amberSoft-200 text-center">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-amberSoft-800">Так не говорим</span>
+                  <span class="text-xl font-bold text-ink mt-1 line-through decoration-amberSoft-800/60">kabinet</span>
+                  <span class="text-xs text-muted mt-2">нажмите, чтобы проверить ↻</span>
+                </div>
+                <div class="flip-card-back bg-sage-50 border-2 border-sage-700/30 text-center">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-sage-700">Правильно по-польски</span>
+                  <span class="text-2xl font-bold text-sage-700 mt-1">gabinet</span>
+                  <span class="text-xs text-muted mt-1">ga-BI-net</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flip Card 2 -->
+            <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front bg-amberSoft-50 border-2 border-dashed border-amberSoft-200 text-center">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-amberSoft-800">Так не говорим</span>
+                  <span class="text-xl font-bold text-ink mt-1 line-through decoration-amberSoft-800/60">zapis</span>
+                  <span class="text-xs text-muted mt-2">нажмите, чтобы проверить ↻</span>
+                </div>
+                <div class="flip-card-back bg-sage-50 border-2 border-sage-700/30 text-center">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-sage-700">Правильно по-польски</span>
+                  <span class="text-xl font-bold text-sage-700 mt-1">wizyta / termin</span>
+                  <span class="text-xs text-muted mt-1">wi-ZY-ta / TER-min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Trap Words -->
+          <div class="p-4 rounded-2xl bg-warmbg border border-stone-200 space-y-3">
+            <h4 class="text-base font-semibold text-ink">Мои 2 «слова-ловушки» на этой неделе:</h4>
+            <p class="text-sm text-muted">Запишите слова, которые хотелось сказать по-русски или по-белорусски, и рядом — польский вариант. Они сохранятся автоматически.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="trap-word-1" type="text" oninput="saveText('trap-word-1')" placeholder="1. Например: czek → paragon" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-ink text-base" />
+              <input id="trap-word-2" type="text" oninput="saveText('trap-word-2')" placeholder="2. Ваше слово-ловушка..." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-ink text-base" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2 border-t border-stone-100">
+          <button type="button" onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-stone-100 text-ink font-semibold hover:bg-stone-200 transition">
+            ← Подход 1
+          </button>
+          <button type="button" onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-plum-50 text-plum-700 font-semibold hover:bg-plum-100 transition">
+            Перейти к Подходу 3 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Голосовое без опоры -->
+    <section id="panel-3" class="step-panel hidden space-y-6">
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-6">
+        <div>
+          <span class="text-sm font-semibold text-plum-700">15–20 минут • Говорим без чтения</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-1">
+            Подход 3: Голосовое без опоры на экран
+          </h2>
+          <p class="text-base text-muted mt-2 leading-relaxed">
+            Запишите короткое голосовое сообщение (4–5 предложений), идя по 4 простым шагам. Старайтесь не подглядывать в готовый текст!
+          </p>
+        </div>
+
+        <!-- 4-step plan -->
+        <ol class="space-y-3">
+          <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-warmbg border border-stone-200">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-plum-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+            <span class="text-base text-ink pt-1">Какой визит и когда был назначен.</span>
+          </li>
+          <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-warmbg border border-stone-200">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-plum-600 text-white font-bold flex items-center justify-center text-sm">2</span>
+            <span class="text-base text-ink pt-1">Что было вчера / почему не получается прийти.</span>
+          </li>
+          <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-warmbg border border-stone-200">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-plum-600 text-white font-bold flex items-center justify-center text-sm">3</span>
+            <span class="text-base text-ink pt-1">Когда у тебя нет времени.</span>
+          </li>
+          <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-warmbg border border-stone-200">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-plum-600 text-white font-bold flex items-center justify-center text-sm">4</span>
+            <span class="text-base text-ink pt-1">На какой день или время хочешь перенести.</span>
+          </li>
+        </ol>
+
+        <!-- 1-Minute Timer -->
+        <div class="p-5 rounded-2xl bg-plum-50/70 border border-plum-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <p class="text-sm font-semibold text-plum-700">Таймер для тренировки речи</p>
+            <p id="timer-display" class="text-4xl font-bold text-ink tabular-nums mt-1">01:00</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="timer-start-btn" onclick="toggleTimer()" class="px-5 py-3 rounded-xl bg-plum-600 text-white font-semibold hover:bg-plum-700 active:scale-[0.98] transition">
+              Старт
+            </button>
+            <button type="button" onclick="resetTimer()" class="px-4 py-3 rounded-xl bg-white border border-stone-300 text-ink font-semibold hover:bg-stone-50 transition">
+              Сброс
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Built-in Voice Recorder -->
+        <div class="p-5 rounded-2xl bg-warmbg border border-stone-200 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-base font-bold text-ink">Встроенный диктофон (по желанию)</h3>
+            <span id="rec-status" class="text-sm font-medium text-muted">Готов к записи</span>
+          </div>
+          <div class="flex flex-wrap gap-3 items-center">
+            <button type="button" id="rec-btn" onclick="toggleRecording()" class="px-5 py-3 rounded-xl bg-white border-2 border-plum-600 text-plum-700 font-semibold hover:bg-plum-50 transition">
+              🎙️ Начать запись
+            </button>
+            <span class="text-sm text-muted">или просто запишите себе на телефон</span>
+          </div>
+          <audio id="audio-playback" controls class="w-full hidden mt-2"></audio>
+          <p id="rec-error" class="text-sm text-amberSoft-800 hidden"></p>
+        </div>
+
+        <!-- Hidden Helper Phrases -->
+        <div class="space-y-2">
+          <button type="button" onclick="toggleHint('voice-hints')" class="px-5 py-3 rounded-xl bg-white border border-stone-300 text-ink font-semibold hover:bg-stone-50 transition">
+            Показать опорные фразы (если забыли)
+          </button>
+          <div id="voice-hints" class="hidden p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2 text-base text-ink">
+            <p>• <em>Dzień dobry, dzwonię w sprawie mojej wizyty w...</em></p>
+            <p>• <em>Wczoraj nie mogłam przyjść / zadzwoniłam, ponieważ...</em></p>
+            <p>• <em>Niestety w piątek nie mam czasu.</em></p>
+            <p>• <em>Czy jest wolny termin w przyszłym tygodniu?</em></p>
+          </div>
+        </div>
+
+        <div class="flex justify-start pt-2 border-t border-stone-100">
+          <button type="button" onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-stone-100 text-ink font-semibold hover:bg-stone-200 transition">
+            ← Подход 2
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Final Weekly Checklist -->
+    <section class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-xl font-bold text-ink">Итоговый чек-лист недели</h2>
+        <button type="button" onclick="resetAllProgress()" class="text-sm font-medium text-muted hover:text-plum-700 underline underline-offset-2 transition">
+          Сбросить прогресс
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-warmbg border border-stone-200 cursor-pointer hover:border-plum-600/40 transition">
+          <input id="chk-1" type="checkbox" onchange="updateChecklist()" class="w-5 h-5 accent-plum-600 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-base font-medium text-ink">Проговорила вслух пары «есть / нет»</span>
+        </label>
+
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-warmbg border border-stone-200 cursor-pointer hover:border-plum-600/40 transition">
+          <input id="chk-2" type="checkbox" onchange="updateChecklist()" class="w-5 h-5 accent-plum-600 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-base font-medium text-ink">Выписала 2 слова-ловушки (анти-калька)</span>
+        </label>
+
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-warmbg border border-stone-200 cursor-pointer hover:border-plum-600/40 transition">
+          <input id="chk-3" type="checkbox" onchange="updateChecklist()" class="w-5 h-5 accent-plum-600 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-base font-medium text-ink">Сделала 1 короткое голосовое без опоры на текст</span>
+        </label>
+      </div>
+
+      <!-- Praise Banner (shown when all 3 checked) -->
+      <div id="praise-banner" class="hidden p-4 rounded-2xl bg-sage-50 border border-sage-700/30 text-sage-700 font-medium text-base leading-relaxed">
+        Отличная работа! Все три подхода Недели 1 выполнены — на следующем уроке вы сразу уверенно войдёте в разговор без раскачки.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Track last focused input for Polish diacritic helper bar
+    let lastFocusedInput = null;
+
+    // Web Speech API (Polish pronunciation)
+    function speakPolish(text) {
+      const statusEl = document.getElementById('speech-status');
+      if (!('speechSynthesis' in window)) {
+        statusEl.textContent = 'Озвучивание не поддерживается в этом браузере. Прочитайте вслух самостоятельно.';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'pl-PL';
+      utterance.rate = 0.88; // Slightly slower for clear stress perception
+
+      const voices = window.speechSynthesis.getVoices();
+      const polishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('pl'));
+      if (polishVoice) utterance.voice = polishVoice;
+
+      statusEl.classList.add('hidden');
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Insert Polish diacritic character into the active input
+    function insertChar(ch) {
+      if (!lastFocusedInput) {
+        const first = document.getElementById('ex1-1a');
+        if (first) lastFocusedInput = first;
+      }
+      if (!lastFocusedInput) return;
+      const start = lastFocusedInput.selectionStart ?? lastFocusedInput.value.length;
+      const end = lastFocusedInput.selectionEnd ?? lastFocusedInput.value.length;
+      const val = lastFocusedInput.value;
+      lastFocusedInput.value = val.slice(0, start) + ch + val.slice(end);
+      lastFocusedInput.focus();
+      lastFocusedInput.selectionStart = lastFocusedInput.selectionEnd = start + 1;
+    }
+
+    // Tab navigation
+    function switchTab(num) {
+      for (let i = 1; i <= 3; i++) {
+        const panel = document.getElementById(`panel-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        if (i === num) {
+          panel.classList.remove('hidden');
+          tab.className = 'tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-plum-600 text-white border-plum-600';
+          tab.querySelector('span:first-child').className = 'block text-xs sm:text-sm font-medium opacity-85';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'tab-btn rounded-2xl p-3 sm:p-4 text-left border transition shadow-xs bg-surface text-ink border-stone-200 hover:border-plum-600/40';
+          tab.querySelector('span:first-child').className = 'block text-xs sm:text-sm font-medium text-muted';
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle hint blocks
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // Normalize user text for gentle checking
+    function normalize(str) {
+      return (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Check Exercise 1
+    function checkEx1() {
+      const fields = [
+        { id: 'ex1-1a', fb: 'fb-1', msg: 'В паре: есть что? → wizytę; нет чего? → wizyty.' },
+        { id: 'ex1-1b', fb: 'fb-1', msg: 'В паре: есть что? → wizytę; нет чего? → wizyty.' },
+        { id: 'ex1-2a', fb: 'fb-2', msg: 'Переношу что? → rezerwację; нет чего? → czasu.' },
+        { id: 'ex1-2b', fb: 'fb-2', msg: 'Переношу что? → rezerwację; нет чего? → czasu.' },
+        { id: 'ex1-3a', fb: 'fb-3', msg: 'Нет чего? → wolnego terminu.' },
+        { id: 'ex1-4a', fb: 'fb-4', msg: 'Есть что? → kartę; нет чего? → karty.' },
+        { id: 'ex1-4b', fb: 'fb-4', msg: 'Есть что? → kartę; нет чего? → karty.' }
+      ];
+
+      let correctCount = 0;
+      const fbStatus = { 'fb-1': true, 'fb-2': true, 'fb-3': true, 'fb-4': true };
+
+      fields.forEach(item => {
+        const input = document.getElementById(item.id);
+        const isCorrect = normalize(input.value) === normalize(input.dataset.answer);
+        input.classList.remove('border-stone-300', 'border-sage-700', 'bg-sage-50', 'border-amberSoft-800', 'bg-amberSoft-50');
+        if (isCorrect) {
+          input.classList.add('border-sage-700', 'bg-sage-50');
+          correctCount++;
+        } else {
+          input.classList.add('border-amberSoft-800', 'bg-amberSoft-50');
+          fbStatus[item.fb] = false;
+        }
+      });
+
+      const msgs = {
+        'fb-1': { ok: 'Отлично! wizytę / wizyty.', err: 'Проверьте пару: mam wizytę, ale nie mam wizyty.' },
+        'fb-2': { ok: 'Верно! rezerwację / czasu.', err: 'Проверьте пару: przełożyć rezerwację, nie mam czasu.' },
+        'fb-3': { ok: 'Точно! wolnego terminu.', err: 'Подсказка: nie ma wolnego terminu.' },
+        'fb-4': { ok: 'Замечательно! kartę / karty.', err: 'Проверьте пару: mam kartę, ale nie mam karty.' }
+      };
+
+      Object.keys(fbStatus).forEach(fbId => {
+        const el = document.getElementById(fbId);
+        el.classList.remove('hidden', 'text-sage-700', 'text-amberSoft-800');
+        if (fbStatus[fbId]) {
+          el.textContent = '✓ ' + msgs[fbId].ok;
+          el.classList.add('text-sage-700');
+        } else {
+          el.textContent = '• ' + msgs[fbId].err;
+          el.classList.add('text-amberSoft-800');
+        }
+      });
+
+      const summary = document.getElementById('ex1-summary');
+      summary.classList.remove('hidden', 'text-sage-700', 'text-amberSoft-800');
+      if (correctCount === fields.length) {
+        summary.textContent = `Прекрасно! Все ${fields.length} из ${fields.length} форм верны. Теперь прочитайте все 4 предложения вслух!`;
+        summary.classList.add('text-sage-700');
+      } else {
+        summary.textContent = `Верно: ${correctCount} из ${fields.length}. Поправьте поля, подсвеченные тёплым янтарным цветом, и попробуйте ещё раз.`;
+        summary.classList.add('text-amberSoft-800');
+      }
+    }
+
+    function fillEx1Answers() {
+      const ids = ['ex1-1a', 'ex1-1b', 'ex1-2a', 'ex1-2b', 'ex1-3a', 'ex1-4a', 'ex1-4b'];
+      ids.forEach(id => {
+        const input = document.getElementById(id);
+        input.value = input.dataset.answer;
+      });
+      checkEx1();
+    }
+
+    // Check Exercise 2 (Mini-story)
+    function checkEx2() {
+      const ids = ['ex2-1', 'ex2-2', 'ex2-3', 'ex2-4'];
+      let correct = 0;
+      ids.forEach(id => {
+        const sel = document.getElementById(id);
+        sel.classList.remove('border-stone-300', 'border-sage-700', 'bg-sage-50', 'border-amberSoft-800', 'bg-amberSoft-50');
+        if (sel.value === sel.dataset.answer) {
+          sel.classList.add('border-sage-700', 'bg-sage-50');
+          correct++;
+        } else {
+          sel.classList.add('border-amberSoft-800', 'bg-amberSoft-50');
+        }
+      });
+
+      const summary = document.getElementById('ex2-summary');
+      summary.classList.remove('hidden', 'text-sage-700', 'text-amberSoft-800');
+      if (correct === ids.length) {
+        summary.textContent = 'Отлично! Вся история собрана верно: zadzwoniłam, nie mogłam, napisałam, musiałam.';
+        summary.classList.add('text-sage-700');
+      } else {
+        summary.textContent = `Верно: ${correct} из ${ids.length}. Помните: когда женщина говорит о «вчера», выбираем окончание -łam.`;
+        summary.classList.add('text-amberSoft-800');
+      }
+    }
+
+    // Timer Logic (1 minute)
+    let timerSeconds = 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-start-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Продолжить';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 60;
+        btn.textContent = 'Пауза';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Заново';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 60;
+      updateTimerDisplay();
+      document.getElementById('timer-start-btn').textContent = 'Старт';
+    }
+
+    // Optional Voice Recorder (MediaRecorder API)
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    async function toggleRecording() {
+      const recBtn = document.getElementById('rec-btn');
+      const recStatus = document.getElementById('rec-status');
+      const recError = document.getElementById('rec-error');
+      const playback = document.getElementById('audio-playback');
+      recError.classList.add('hidden');
+
+      if (!isRecording) {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          recError.textContent = 'Браузер не даёт доступ к микрофону. Не страшно — запишите голосовое на телефон и отметьте галочку ниже.';
+          recError.classList.remove('hidden');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => {
+            if (e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            playback.src = URL.createObjectURL(blob);
+            playback.classList.remove('hidden');
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          recBtn.textContent = '⏹️ Остановить запись';
+          recStatus.textContent = 'Идёт запись...';
+        } catch (err) {
+          recError.textContent = 'Доступ к микрофону не разрешён. Вы можете записать голосовое прямо на телефон и отметить пункт в чек-листе.';
+          recError.classList.remove('hidden');
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        recBtn.textContent = '🎙️ Записать заново';
+        recStatus.textContent = 'Запись готова — можно прослушать';
+      }
+    }
+
+    // LocalStorage Persistence
+    const STORAGE_PREFIX = 'elena_week1_';
+
+    function saveText(id) {
+      try {
+        localStorage.setItem(STORAGE_PREFIX + id, document.getElementById(id).value);
+      } catch (e) {}
+    }
+
+    function updateChecklist() {
+      const checks = ['chk-1', 'chk-2', 'chk-3'];
+      let done = 0;
+      checks.forEach(id => {
+        const checked = document.getElementById(id).checked;
+        if (checked) done++;
+        try {
+          localStorage.setItem(STORAGE_PREFIX + id, checked ? '1' : '0');
+        } catch (e) {}
+      });
+      const pct = Math.round((done / checks.length) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = `Выполнено: ${done} из ${checks.length} пунктов`;
+
+      const praise = document.getElementById('praise-banner');
+      if (done === checks.length) {
+        praise.classList.remove('hidden');
+      } else {
+        praise.classList.add('hidden');
+      }
+    }
+
+    function resetAllProgress() {
+      ['chk-1', 'chk-2', 'chk-3'].forEach(id => {
+        document.getElementById(id).checked = false;
+        try { localStorage.removeItem(STORAGE_PREFIX + id); } catch (e) {}
+      });
+      ['trap-word-1', 'trap-word-2'].forEach(id => {
+        document.getElementById(id).value = '';
+        try { localStorage.removeItem(STORAGE_PREFIX + id); } catch (e) {}
+      });
+      updateChecklist();
+    }
+
+    // Load saved state on start
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        ['chk-1', 'chk-2', 'chk-3'].forEach(id => {
+          if (localStorage.getItem(STORAGE_PREFIX + id) === '1') {
+            document.getElementById(id).checked = true;
+          }
+        });
+        ['trap-word-1', 'trap-word-2'].forEach(id => {
+          const val = localStorage.getItem(STORAGE_PREFIX + id);
+          if (val !== null) document.getElementById(id).value = val;
+        });
+      } catch (e) {}
+      updateChecklist();
+    });
+  </script>
+</body>
+</html>

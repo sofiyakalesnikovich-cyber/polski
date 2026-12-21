@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивный урок польского — Спираль (Алина)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Editorial Design System (Old Money / European Print Magazine — FAKTURA)
+       ========================================================================= */
+    :root {
+      --bg: #F7F5F0;
+      --paper: #FCFBF8;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1EFE9;
+      --surface-tint: #EAE5DC;
+
+      --ink: #16161A;
+      --ink-secondary: #48464D;
+      --ink-muted: #6E6B73;
+
+      --accent: #5B1D2E;          /* Burgundy / Plum primary editorial accent */
+      --accent-hover: #461422;
+      --accent-soft: #F5ECEF;
+      --accent-border: #D4B7C0;
+
+      --accent-2: #3B5266;        /* Muted slate-blue secondary */
+      --accent-2-soft: #EBF0F4;
+      --accent-2-border: #BDCCD8;
+
+      --ok: #2D5A43;
+      --ok-soft: #E9F2ED;
+      --ok-border: #B5D0C1;
+
+      --warn: #8A4B1B;
+      --warn-soft: #F8EFE7;
+
+      --border: #DDD8CE;
+      --border-strong: #C5BEB0;
+
+      --radius-none: 0px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      --shadow-hair: 0 1px 0 rgba(22, 22, 26, 0.04);
+      --shadow-card: 0 8px 28px -14px rgba(22, 22, 26, 0.10), 0 1px 3px rgba(22, 22, 26, 0.04);
+      --shadow-elevated: 0 18px 44px -18px rgba(22, 22, 26, 0.16), 0 2px 6px rgba(22, 22, 26, 0.05);
+
+      --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+      --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(91, 29, 46, 0.035), transparent 42%),
+        radial-gradient(circle at 92% 18%, rgba(59, 82, 102, 0.04), transparent 45%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 24px 88px;
+    }
+
+    /* =========================================================================
+       Editorial Masthead & Header
+       ========================================================================= */
+    .header {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 32px 34px 28px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 34px;
+      position: relative;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .masthead-issue {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .header-copy {
+      flex: 1 1 540px;
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.6vw, 52px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+
+    .subtitle em {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    /* Lesson Brief & Goals Overview Grid */
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .brief-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .brief-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-hair);
+    }
+
+    .brief-card.brief-theme {
+      border-top-color: var(--accent);
+    }
+
+    .brief-card.brief-grammar {
+      border-top-color: var(--accent-2);
+    }
+
+    .brief-card.brief-vocab {
+      border-top-color: var(--ok);
+    }
+
+    .brief-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .brief-stat {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .brief-card.brief-grammar .brief-stat {
+      color: var(--accent-2);
+      background: var(--accent-2-soft);
+      border-color: var(--accent-2-border);
+    }
+
+    .brief-card.brief-vocab .brief-stat {
+      color: var(--ok);
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+    }
+
+    .brief-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brief-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    /* Timer Module — Print Instrument Card */
+    .timer-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      min-width: 284px;
+      box-shadow: var(--shadow-hair);
+    }
+
+    .timer-readout {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timer-digits {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .timer-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Progress & Jump Bar */
+    .progress-wrap {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .progress-seg {
+      height: 5px;
+      border-radius: 2px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .progress-seg.done {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .progress-seg.current {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    /* =========================================================================
+       Section Headings & Editorial Dividers
+       ========================================================================= */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       Buttons & Badges
+       ========================================================================= */
+    button {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FCFBF8;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.ghost-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      min-height: 31px;
+      background: var(--paper);
+    }
+
+    button.active-pill {
+      background: var(--accent-2-soft);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .case-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      border: 1px solid var(--accent-2-border);
+    }
+
+    .anchor-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       Core 5 Spiral Anchors Grid
+       ========================================================================= */
+    .anchors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .anchor-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-hair);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .anchor-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-1px);
+    }
+
+    .anchor-card.highlighted {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow-card);
+    }
+
+    .anchor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .anchor-phrase {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .anchor-ru {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================================
+       Spiral Tabs & Main Editorial Panel
+       ========================================================================= */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 12px 14px;
+      gap: 4px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: inset 0 3px 0 var(--accent), var(--shadow-card);
+    }
+
+    .tab-time {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .tab-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 640px) {
+      .header, .panel {
+        padding: 20px 18px;
+      }
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .panel-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      max-width: 72ch;
+    }
+
+    /* =========================================================================
+       Turn 1: Drag-and-Drop Situations <-> Replies & Cards
+       ========================================================================= */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 11px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .dnd-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .dnd-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dnd-column {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .dnd-col-title {
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+    }
+
+    .situation-slot {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 11px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .situation-slot.drag-over {
+      border-color: var(--accent-2);
+      background: var(--accent-2-soft);
+      border-style: solid;
+    }
+
+    .situation-slot.matched {
+      border-style: solid;
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+    }
+
+    .slot-dropped {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--ok-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ok);
+    }
+
+    .reply-chip {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: var(--shadow-hair);
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .reply-chip:hover {
+      box-shadow: var(--shadow-card);
+    }
+
+    .reply-chip:active {
+      cursor: grabbing;
+    }
+
+    .reply-chip.selected-tap {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .reply-chip.placed {
+      opacity: 0.45;
+      border-style: dashed;
+      border-left-color: var(--border-strong);
+    }
+
+    .register-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .phrase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .phrase-card.mastered {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+    }
+
+    .pl-text {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       Turn 2: Constructor & Explorer
+       ========================================================================= */
+    .constructor-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .constructor-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      min-height: 42px;
+    }
+
+    .output-banner {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-2);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .output-sentence {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .explorer-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .lex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-hair);
+    }
+
+    .lex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lex-lemma {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .calque-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .hints-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin-top: 8px;
+    }
+
+    /* =========================================================================
+       Turn 3, 4, 5: Quiz, Roleplay & Monologue
+       ========================================================================= */
+    .quiz-item {
+    .hints-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin-top: 8px;
+    }
+
+    /* Tweets / Routine Complaints & Idioms */
+    .tweets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .tweets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tweet-card {
+      background: #FFFFFF;
+      border: 1px solid #DFDAD0;
+      border-radius: 14px;
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 18px -6px rgba(22, 22, 26, 0.08), 0 1px 2px rgba(22, 22, 26, 0.04);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+    }
+
+    .tweet-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 10px 26px -10px rgba(22, 22, 26, 0.12), 0 2px 4px rgba(22, 22, 26, 0.04);
+    }
+
+    .tweet-card.discussed {
+      border-color: var(--ok-border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FAF6 100%);
+    }
+
+    .tweet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tweet-author {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .tweet-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tweet-avatar.tint-k { background: #F5ECEF; border-color: #D4B7C0; color: #5B1D2E; }
+    .tweet-avatar.tint-m { background: #EBF0F4; border-color: #BDCCD8; color: #3B5266; }
+    .tweet-avatar.tint-o { background: #E9F2ED; border-color: #B5D0C1; color: #2D5A43; }
+    .tweet-avatar.tint-t { background: #F6EFE6; border-color: #DBC7AE; color: #7C4D1E; }
+
+    .tweet-name-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.25;
+    }
+
+    .tweet-display-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tweet-verified {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    .tweet-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .tweet-handle {
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .tweet-more {
+      color: var(--ink-muted);
+      font-size: 14px;
+      letter-spacing: 1px;
+      padding: 2px 4px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .tweet-body {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.56;
+      color: var(--ink);
+      margin: 2px 0 0;
+    }
+
+    .tweet-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 2px;
+      border-top: 1px solid #EFECE6;
+      border-bottom: 1px solid #EFECE6;
+      margin-top: 2px;
+    }
+
+    .tweet-action-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 8px;
+      min-height: 30px;
+      border-radius: 999px;
+      gap: 5px;
+    }
+
+    .tweet-action-btn:hover {
+      background: var(--surface-subtle);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    .tweet-action-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .tweet-action-btn.liked {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tweet-action-btn.liked svg {
+      fill: var(--accent);
+      stroke: var(--accent);
+    }
+
+    .tweet-action-btn.bookmarked {
+      color: var(--accent-2);
+      background: var(--accent-2-soft);
+    }
+
+    .tweet-action-btn.bookmarked svg {
+      fill: var(--accent-2);
+      stroke: var(--accent-2);
+    }
+
+    .tweet-footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--paper);
+      border-left: 3px solid var(--accent);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      box-shadow: var(--shadow-elevated);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- =====================================================================
+         1. EDITORIAL MASTHEAD, TIMER & SPIRAL PROGRESS
+         ===================================================================== -->
+    <header class="header">
+      <div class="masthead-meta">
+        <span class="masthead-issue">Faktura · Выпуск 01 · Польский для жизни</span>
+        <span>Формат: спираль · 60 минут · Ученица: Алина (A1+/A2)</span>
+      </div>
+
+      <div class="header-top">
+        <div class="header-copy">
+          <h1>Личный ритм, досуг и город <em>без «трасянки»</em></h1>
+          <p class="subtitle">
+            Что нравится и раздражает в городе · <em>Biernik</em> vs отрицание <em>Dopełniacz</em> (<em>nie mam / nie lubię</em>) · цель: 1–2 минуты живой речи без пауз на поиск «того самого слова».
+          </p>
+        </div>
+
+        <div class="timer-box" aria-label="Таймер урока">
+          <div class="timer-readout">
+            <div>
+              <div class="timer-digits" id="timerDisplay">60:00</div>
+              <div class="timer-label" id="timerPhaseLabel">Виток 1 · 0–10 мин</div>
+            </div>
+            <span class="case-badge" id="saveStatus">Сохранено</span>
+          </div>
+          <div class="btn-row">
+            <button class="primary" id="timerToggleBtn" type="button">Старт</button>
+            <button id="timerPauseBtn" type="button">Пауза</button>
+            <button id="timerResetBtn" type="button">Сброс</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Суть и цель урока: видна с первого экрана -->
+      <section class="brief-grid" aria-label="Суть и цель урока">
+        <div class="brief-card brief-theme">
+          <div class="brief-kicker">
+            <span>1. Главная тема</span>
+            <span class="brief-stat">Без клише</span>
+          </div>
+          <div class="brief-title">Личный ритм, досуг и город</div>
+          <p class="brief-text">
+            Учимся уверенно говорить о своей рутине, привычках, усталости и городских раздражителях — без заученных «бытовых» шаблонов.
+          </p>
+        </div>
+
+        <div class="brief-card brief-grammar">
+          <div class="brief-kicker">
+            <span>2. Грамматическая модель</span>
+            <span class="brief-stat">50–60% · запуск</span>
+          </div>
+          <div class="brief-title">Biernik vs отрицательный Dopełniacz</div>
+          <p class="brief-text">
+            Контраст <em>mam / nie mam</em>, <em>oglądam / nie oglądam</em>, <em>lubię / nie lubię</em>. Цель — поймать модель в голове и замечать себя в речи; автоматизм придёт за 2–3 занятия.
+          </p>
+        </div>
+
+        <div class="brief-card brief-vocab">
+          <div class="brief-kicker">
+            <span>3. Рутина и словарь</span>
+            <span class="brief-stat">80–85% · база</span>
+          </div>
+          <div class="brief-title">Живые реакции и фразеологизмы</div>
+          <p class="brief-text">
+            Переход к небытовой лексике, 4 твитам с идиомами и 1–2 минутам связной речи без пауз на поиск «того самого слова».
+          </p>
+        </div>
+      </section>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Прогресс по спирали: <strong id="progressCount">0 / 5</strong> витков отмечено готовыми</span>
+          <span id="ttsStatus" class="muted">Озвучка: проверка голоса pl-PL…</span>
+        </div>
+        <div class="progress-track" id="progressTrack"></div>
+        <div class="jump-bar" id="jumpBar"></div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         2. CORE 5 SPIRAL ANCHORS
+         ===================================================================== -->
+    <div class="section-head">
+      <h2 class="section-title">Ядро спирали — пять опорных фраз темы</h2>
+      <span class="section-note">Нажмите на карточку для подсветки или «Слушать» для произношения pl-PL.</span>
+    </div>
+    <section class="anchors-grid" id="anchorsGrid" aria-label="5 опорных фраз спирали"></section>
+
+    <!-- =====================================================================
+         3. INTERACTIVE 5-TURN SPIRAL WORKSPACE
+         ===================================================================== -->
+    <div class="section-head">
+      <h2 class="section-title">Витки спирального урока и интерактив</h2>
+      <span class="section-note">Перетаскивайте реплики к ситуациям, собирайте формы и проверяйте кальки.</span>
+    </div>
+    <nav class="tabs" id="tabsBar" role="tablist" aria-label="Этапы урока"></nav>
+    <main class="panel" id="turnPanel" role="tabpanel"></main>
+
+    <!-- =====================================================================
+         4. TEACHER MODE: ANTI-TRASIANKA NOTE TAKER
+         ===================================================================== -->
+    <section class="teacher-drawer" aria-label="Режим преподавателя">
+      <div class="panel-header" style="margin-bottom:12px;padding-bottom:12px;">
+        <div>
+          <h2 class="panel-title" style="font-size:24px;">Режим преподавателя · Заметки «Анти-трасянка»</h2>
+          <p class="panel-desc">Фиксируйте белорусские слова или кальки Алины прямо во время урока и сразу давайте живую замену.</p>
+        </div>
+        <button type="button" class="ghost-sm" id="toggleTeacherBtn">Скрыть / показать</button>
+      </div>
+      <div id="teacherBody">
+        <div class="note-input-row">
+          <input type="text" class="text-input" id="calqueInput" placeholder="Что сказала (калька / беларусизм), напр.: patrzeć serial" />
+          <input type="text" class="text-input" id="fixInput" placeholder="Живой польский, напр.: oglądać serial" />
+          <button type="button" class="primary" id="addNoteBtn">Добавить</button>
+        </div>
+        <div class="note-list" id="teacherNotesList"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <span>Прогресс, сопоставления, слова и заметки сохраняются в localStorage.</span>
+      <button class="ghost-sm" id="resetProgressBtn" type="button">Очистить прогресс урока</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       State & Data Definitions (Theme: Личный ритм, досуг, город)
+       ========================================================================= */
+    const STORAGE_KEY = 'alina_polish_spiral_v2';
+
+    const ANCHORS = [
+      {
+        id: 'a1',
+        tag: 'Ритм дня',
+        pl: 'W tygodniu żyję na autopilocie, ale w piątek łapię oddech.',
+        speak: 'W tygodniu żyję na autopilocie, ale w piątek łapię oddech.',
+        ru: 'Каркас для рассказа о личном ритме без «бытовой» бедности.'
+      },
+      {
+        id: 'a2',
+        tag: 'Досуг · Biernik',
+        pl: 'Wieczorem chętnie oglądam serial albo spotykam znajomych.',
+        speak: 'Wieczorem chętnie oglądam serial albo spotykam znajomych.',
+        ru: 'Biernik после глаголов действия: кого? что?'
+      },
+      {
+        id: 'a3',
+        tag: 'Отрицание · Dopełniacz',
+        pl: 'Nie mam cierpliwości do korków i nie lubię hałasu.',
+        speak: 'Nie mam cierpliwości do korków i nie lubię hałasu.',
+        ru: 'Dopełniacz после nie mam / nie lubię.'
+      },
+      {
+        id: 'a4',
+        tag: 'Суть · Анти-калька',
+        pl: 'Chodzi o to, że w tym mieście brakuje mi spokoju.',
+        speak: 'Chodzi o to, że w tym mieście brakuje mi spokoju.',
+        ru: 'Естественная связка вместо «дело в том, что…».'
+      },
+      {
+        id: 'a5',
+        tag: 'Границы',
+        pl: 'W tym tygodniu odpuszczam — wolę spokojny spacer.',
+        speak: 'W tym tygodniu odpuszczam, wolę spokojny spacer.',
+        ru: 'Мягкий отказ от лишней активности.'
+      }
+    ];
+
+    const SITUATION_PAIRS = [
+      {
+        id: 'sit1',
+        situation: 'Друг зовёт в шумный бар во вторник после работы, а ты выжата.',
+        reply: 'Nie mam siły na hałas — wolę spokojny spacer.',
+        tag: 'Dopełniacz · границы'
+      },
+      {
+        id: 'sit2',
+        situation: 'Коллега спрашивает, как ты обычно перезагружаешься вечером.',
+        reply: 'Najchętniej oglądam dobry film albo nadrabiam podcast.',
+        tag: 'Biernik · досуг'
+      },
+      {
+        id: 'sit3',
+        situation: 'Знакомый жалуется на центр города, и ты хочешь добавить свой минус.',
+        reply: 'Zgadza się, nie lubię tych korków w godzinach szczytu.',
+        tag: 'Dopełniacz · город'
+      },
+      {
+        id: 'sit4',
+        situation: 'Нужно объяснить, почему ты не пошла на фестиваль в выходной.',
+        reply: 'Chodzi o to, że w ogóle nie mam czasu na tłum.',
+        tag: 'Анти-калька · суть'
+      }
+    ];
+
+    const LEXICON_CARDS = [
+      {
+        id: 'l1',
+        lemma: 'oglądać',
+        situation: 'Досуг',
+        calque: 'вместо «patrzeć film»',
+        biernik: 'Oglądam ciekawy serial po pracy.',
+        dopelniacz: 'Nie oglądam telewizji w tygodniu.',
+        ru: 'Смотреть кино/сериал (не «пялиться/глядеть» в бытовом смысле).'
+      },
+      {
+        id: 'l2',
+        lemma: 'nadrabiać',
+        situation: 'Ритм дня',
+        calque: 'вместо «dognat\' sen»',
+        biernik: 'W sobotę nadrabiam zaległy sen.',
+        dopelniacz: 'Nie nadrabiam pracy w niedzielę.',
+        ru: 'Навёрстывать упущенное (сон, сериал, встречи).'
+      },
+      {
+        id: 'l3',
+        lemma: 'odpuszczać',
+        situation: 'Границы',
+        calque: 'вместо «brosit\' ideju»',
+        biernik: 'Na razie odpuszczam ten wyjazd.',
+        dopelniacz: 'Nie odpuszczam porannej kawy.',
+        ru: 'Отпускать, не тянуть нагрузку силой.'
+      },
+      {
+        id: 'l4',
+        lemma: 'korki / hałas',
+        situation: 'Город',
+        calque: 'вместо «probki / szum»',
+        biernik: 'Widzę kolejne korki na moście.',
+        dopelniacz: 'Nie lubię hałasu pod oknem.',
+        ru: 'Пробки и городской шум — частая тема жалоб.'
+      },
+      {
+        id: 'l5',
+        lemma: 'pomysł',
+        situation: 'Досуг',
+        calque: 'вместо «idea» в быту',
+        biernik: 'Mam świetny pomysł na weekend.',
+        dopelniacz: 'Nie mam pomysłu na dzisiejszy wieczór.',
+        ru: 'Идея / задумка для встречи или отдыха.'
+      },
+      {
+        id: 'l6',
+        lemma: 'cierpliwość',
+        situation: 'Город',
+        calque: 'вместо «terpenije» по кальке',
+        biernik: 'Tracę cierpliwość w kolejce.',
+        dopelniacz: 'Nie mam cierpliwości do spóźnień.',
+        ru: 'Терпение — отлично работает в связке с nie mam.'
+      }
+    ];
+
+    const TURNS = [
+      {
+        id: 0,
+        short: 'Виток 1 · Ситуации',
+        time: '0–10 мин',
+        startSec: 0,
+        title: 'Виток 1: Перетащи реплику к ситуации',
+        desc: 'Соедините жизненные ситуации (ритм, досуг, город) с естественными польскими репликами. Перетаскивайте мышью или нажмите на реплику, а затем на ситуацию.',
+        cards: [
+          {
+            id: 't1_1',
+            register: 'Ритм дня',
+            pl: 'W tygodniu żyję na autopilocie, ale w piątek łapię oddech.',
+            ru: 'В будни живу на автопилоте, а в пятницу выдыхаю.'
+          },
+          {
+            id: 't1_2',
+            register: 'Досуг',
+            pl: 'Wieczorem chętnie oglądam serial albo spotykam znajomych.',
+            ru: 'Вечером охотно смотрю сериал или встречаюсь со знакомыми.'
+          },
+          {
+            id: 't1_3',
+            register: 'Город',
+            pl: 'Nie mam cierpliwości do korków i nie lubię hałasu.',
+            ru: 'У меня нет терпения к пробкам и я не люблю шум.'
+          },
+          {
+            id: 't1_4',
+            register: 'Границы',
+            pl: 'W tym tygodniu odpuszczam — wolę spokojny spacer.',
+            ru: 'На этой неделе отпускаю — предпочитаю спокойную прогулку.'
+          }
+        ]
+      },
+      {
+        id: 1,
+        short: 'Виток 2 · Падежи и слова',
+        time: '10–22 мин',
+        startSec: 10 * 60,
+        title: 'Виток 2: Конструктор Biernik / Dopełniacz + Explorer слов',
+        desc: 'Тренируем переключатель: утверждение с Biernik vs отрицание/нехватка с Dopełniacz (nie mam / nie lubię) и изучаем карточки слов по ситуациям.',
+        verbs: [
+          { id: 'ogladam', label: 'Oglądam… (смотрю)', mode: 'biernik' },
+          { id: 'nie_lubie', label: 'Nie lubię… (не люблю)', mode: 'dopelniacz' },
+          { id: 'mam', label: 'Mam… (у меня есть)', mode: 'biernik' },
+          { id: 'nie_mam', label: 'Nie mam… (у меня нет)', mode: 'dopelniacz' }
+        ],
+        objects: [
+          { id: 'serial', label: 'сериал / кино', biernik: 'dobry serial', dopelniacz: 'dobrego serialu' },
+          { id: 'korki', label: 'пробки', biernik: 'te korki', dopelniacz: 'tych korków' },
+          { id: 'pomysl', label: 'идея на вечер', biernik: 'fajny pomysł', dopelniacz: 'fajnego pomysłu' },
+          { id: 'czas', label: 'свободное время', biernik: 'wolny czas', dopelniacz: 'wolnego czasu' }
+        ]
+      },
+      {
+        id: 2,
+        short: 'Виток 3 · Анти-трасянка',
+        time: '22–36 мин',
+        startSec: 22 * 60,
+        title: 'Виток 3: Блиц-проверка калек и бедности глаголов',
+        desc: 'Убираем белорусские слова и кальки из тем досуга и города.',
+        quiz: [
+          {
+            id: 'q1',
+            trap: '«Я не люблю смотреть телевизор вечером»',
+            options: [
+              'Nie lubię oglądać telewizji wieczorem.',
+              'Nie lubię oglądać telewizję wieczorem.',
+              'Nie lubię patrzeć telewizor wieczorem.'
+            ],
+            correct: 0,
+            explain: 'После «nie lubię» ставим Dopełniacz (telewizji), а для просмотра используем «oglądać».'
+          },
+          {
+            id: 'q2',
+            trap: '«У меня нет идеи, куда пойти в пятницу»',
+            options: [
+              'Nie mam idei na piątek.',
+              'Nie mam pomysłu na piątek.',
+              'U mnie nie ma pomysłu na piątek.'
+            ],
+            correct: 1,
+            explain: 'В бытовом польском — «pomysł» и «nie mam pomysłu» (Dopełniacz).'
+          },
+          {
+            id: 'q3',
+            trap: '«Дело в том, что в центре слишком шумно»',
+            options: [
+              'Sprawa w tym, że w centrum głośno.',
+              'Chodzi o to, że w centrum jest za głośno.',
+              'Dla tego, że w centrum hałas.'
+            ],
+            correct: 1,
+            explain: '«Chodzi o to, że…» — живая связка для перехода к аргументу.'
+          },
+          {
+            id: 'q4',
+            trap: '«В будни я вообще не успеваю отдохнуть»',
+            options: [
+              'W tygodniu nie mam w ogóle czasu na odpoczynek.',
+              'W tygodniu w ogóle nie mam czas na odpoczynek.',
+              'W tygodniu nie mam żadny czas na odpoczynek.'
+            ],
+            correct: 0,
+            explain: 'При отрицании «nie mam» объект переходит в Dopełniacz: «czasu».'
+          }
+        ]
+      },
+      {
+        id: 3,
+        short: 'Виток 4 · Роли и твиты',
+        time: '36–50 мин',
+        startSec: 36 * 60,
+        title: 'Виток 4: Ролевые сценарии и твиты о рутине',
+        desc: 'Отрабатываем два живых разговора без «nie wiem» и обсуждаем 4 коротких твита о проблемах рутины с живыми польскими фразеологизмами.',
+        scenarios: [
+          {
+            id: 's1',
+            role: 'Сценарий А · Друг зовёт в шумный бар в будни',
+            task: 'Объясните свой ритм недели, используйте «nie mam / nie lubię» и предложите спокойную альтернативу.',
+            hints: [
+              'W tygodniu żyję na autopilocie i nie mam siły na hałas.',
+              'Nie lubię tłumów po pracy — może spacer?',
+              'W piątek chętnie coś obejrzę albo spotkamy się na kawie.'
+            ],
+            check: 'Отработала сценарий «Друг зовёт в бар»'
+          },
+          {
+            id: 's2',
+            role: 'Сценарий Б · Разговор о переезде / районе города',
+            task: 'Назовите 1 плюс и 1 минус района, употребив «Chodzi o to, że…» и правильный падеж.',
+            hints: [
+              'Chodzi o to, że brakuje mi tu zieleni.',
+              'Z drugiej strony nie lubię długich dojazdów.',
+              'Mam dobry pomysł — sprawdzimy inny kwartał.'
+            ],
+            check: 'Отработала сценарий «Район города»'
+          }
+        ],
+        tweets: [
+          {
+            id: 'tw1',
+            avatar: 'K',
+            avatarTint: 'tint-k',
+            displayName: 'Kasia Nowak',
+            handle: '@kasia_w_biegu',
+            meta: '2 год. temu',
+            replies: 14,
+            reposts: 28,
+            likes: 142,
+            text: 'Mam wrażenie, że cały tydzień {i1}. Praca, zakupy, szybki obiad i od nowa. Naprawdę {i2}, a w piątek wieczorem nie mam już siły na nic.',
+            speak: 'Mam wrażenie, że cały tydzień kręcę się w kółko. Praca, zakupy, szybki obiad i od nowa. Naprawdę nie mam kiedy odetchnąć, a w piątek wieczorem nie mam już siły na nic.',
+            idioms: [
+              {
+                key: 'i1',
+                phrase: 'kręcę się w kółko',
+                base: 'kręcić się w kółko',
+                translation: 'крутиться как белка в колесе / ходить по кругу',
+                literal: 'дословно: «кружиться по кругу»',
+                example: 'Bez planu tygodnia ciągle kręcę się w kółko.'
+              },
+              {
+                key: 'i2',
+                phrase: 'nie mam kiedy odetchnąć',
+                base: 'nie mieć kiedy odetchnąć',
+                translation: 'некогда передохнуть',
+                literal: 'дословно: «не иметь когда вздохнуть»',
+                example: 'W poniedziałki nie mam kiedy odetchnąć między spotkaniami.'
+              }
+            ],
+            prompts: [
+              'Czy u ciebie tydzień też tak wygląda? Zgadzasz się z Kasią czy masz swój sposób na oddech?',
+              'Co najbardziej zabiera ci czas w tygodniu i czego wtedy nie masz kiedy zrobić?'
+            ]
+          },
+          {
+            id: 'tw2',
+            avatar: 'M',
+            avatarTint: 'tint-m',
+            displayName: 'Marek Zieliński',
+            handle: '@marek_offline',
+            meta: '5 год. temu',
+            replies: 23,
+            reposts: 41,
+            likes: 219,
+            text: 'Zamiast odpocząć po pracy, siedzę i {i1} do północy. Czasem {i2} i najchętniej wyłączyłbym telefon na cały weekend, ale boję się, że coś mnie ominie.',
+            speak: 'Zamiast odpocząć po pracy, siedzę i gapię się w ekran do północy. Czasem mam wszystkiego dość i najchętniej wyłączyłbym telefon na cały weekend, ale boję się, że coś mnie ominie.',
+            idioms: [
+              {
+                key: 'i1',
+                phrase: 'gapię się w ekran',
+                base: 'gapić się w ekran',
+                translation: 'тупить / пялиться в экран',
+                literal: 'дословно: «уставиться в экран» (разговорное)',
+                example: 'Po 22:00 staram się już nie gapić w ekran.'
+              },
+              {
+                key: 'i2',
+                phrase: 'mam wszystkiego dość',
+                base: 'mieć wszystkiego dość',
+                translation: 'устать от всего / всё достало',
+                literal: 'дословно: «иметь всего достаточно» (в знач. «хватит»)',
+                example: 'Po długim tygodniu mam wszystkiego dość i chcę ciszy.'
+              }
+            ],
+            prompts: [
+              'Zdarza ci się wyłączyć telefon na weekend albo wieczór? Dlaczego to trudne?',
+              'Jakie masz pomysły na odpoczynek bez ekranu, kiedy masz wszystkiego dość?'
+            ]
+          },
+          {
+            id: 'tw3',
+            avatar: 'O',
+            avatarTint: 'tint-o',
+            displayName: 'Ola Kowalska',
+            handle: '@ola_miasto',
+            meta: '1 дн. temu',
+            replies: 31,
+            reposts: 19,
+            likes: 184,
+            text: 'Korki, hałas i ciągły pośpiech w centrum sprawiają, że codziennie {i1}. Obiecuję sobie, że {i2} i znajdę czas na spokojny spacer, ale kończy się na tym samym.',
+            speak: 'Korki, hałas i ciągły pośpiech w centrum sprawiają, że codziennie tracę nerwy. Obiecuję sobie, że wezmę się w garść i znajdę czas na spokojny spacer, ale kończy się na tym samym.',
+            idioms: [
+              {
+                key: 'i1',
+                phrase: 'tracę nerwy',
+                base: 'tracić nerwy',
+                translation: 'терять нервы / нервничать',
+                literal: 'дословно: «терять нервы»',
+                example: 'Kiedy tramwaj znów się spóźnia, tracę nerwy.'
+              },
+              {
+                key: 'i2',
+                phrase: 'wezmę się w garść',
+                base: 'wziąć się w garść',
+                translation: 'взять себя в руки',
+                literal: 'дословно: «взять себя в горсть»',
+                example: 'W poniedziałek biorę się w garść i wracam do spacerów.'
+              }
+            ],
+            prompts: [
+              'Co w twoim mieście najszybciej sprawia, że tracisz nerwy?',
+              'Jak łatwo jest ci wziąć się w garść, kiedy nie lubisz pogody albo korków?'
+            ]
+          },
+          {
+            id: 'tw4',
+            avatar: 'T',
+            avatarTint: 'tint-t',
+            displayName: 'Tomek Mazur',
+            handle: '@tomek_od_jutra',
+            meta: '3 дн. temu',
+            replies: 18,
+            reposts: 52,
+            likes: 306,
+            text: 'Nienawidzę tego, że {i1}. Cały rok mam poczucie, że {i2}, a w poniedziałek rano znowu nie mam chęci zaczynać od nowa.',
+            speak: 'Nienawidzę tego, że odkładam wszystko na później. Cały rok mam poczucie, że żyję od weekendu do weekendu, a w poniedziałek rano znowu nie mam chęci zaczynać od nowa.',
+            idioms: [
+              {
+                key: 'i1',
+                phrase: 'odkładam wszystko na później',
+                base: 'odkładać wszystko na później',
+                translation: 'откладывать всё на потом',
+                literal: 'дословно: «перекладывать всё на позже»',
+                example: 'Nie chcę już odkładać odpoczynku na później.'
+              },
+              {
+                key: 'i2',
+                phrase: 'żyję od weekendu do weekendu',
+                base: 'żyć od weekendu do weekendu',
+                translation: 'жить от выходных до выходных',
+                literal: 'дословно: «жить от уик-энда до уик-энда»',
+                example: 'Kiedy lubię swoją rutynę, nie żyję od weekendu do weekendu.'
+              }
+            ],
+            prompts: [
+              'Co ty najczęściej odkładasz na później w tygodniu?',
+              'Co trzeba zmienić w poniedziałku albo wtorku, żeby nie żyć od weekendu do weekendu?'
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        short: 'Виток 5 · Монолог 1–2 мин',
+        time: '50–60 мин',
+        startSec: 50 * 60,
+        title: 'Виток 5: Монолог 1–2 минуты без пауз + самопроверка',
+        desc: 'Включите таймер монолога на 90 секунд и проговорите тему целиком, опираясь на 4 маркера.',
+        checklist: [
+          'Сказала 1–2 минуты без пауз на поиск «того самого слова»',
+          'Использовала Biernik в утверждениях (oglądam, mam)',
+          'Использовала Dopełniacz после nie mam / nie lubię',
+          'Не проскользнули базовые кальки из списка анти-трасянки'
+        ],
+        prompts: [
+          'Расскажи за 60–90 секунд о своём ритме недели: что выматывает и как ты перезагружаешься.',
+          'Что тебе нравится и что раздражает в твоём районе города? Приведи 2 примера.',
+          'Какой досуг ты точно «отпускаешь» (odpuszczam) в будни и почему?',
+          'Сравни идеальный выходной дома и активный день в городе — что выбираешь сейчас?'
+        ]
+      }
+    ];
+
+    const defaultState = () => ({
+      activeTurn: 0,
+      highlightedAnchor: 'a1',
+      remainingSec: 60 * 60,
+      timerRunning: false,
+      completedTurns: [],
+      masteredCards: [],
+      dndMatches: {},
+      selectedReplyId: null,
+      dndFeedback: '',
+      explorerFilter: 'Все',
+      explorerCaseMode: {},
+      explorerRevealed: {},
+      constructorVerb: 'ogladam',
+      constructorObject: 'serial',
+      quizAnswers: {},
+      roleHintsOpen: { s1: true, s2: false },
+      roleChecks: {},
+      openIdioms: {},
+      discussedTweets: {},
+      likedTweets: {},
+      bookmarkedTweets: {},
+      finalChecks: {},
+      promptIndex: 0,
+      monologueSec: 90,
+      monologueRunning: false,
+      teacherOpen: true,
+      teacherNotes: [
+        { id: 'n1', calque: 'patrzeć serial', fix: 'oglądać serial' },
+        { id: 'n2', calque: 'nie lubię kawę', fix: 'nie lubię kawy' }
+      ]
+    });
+
+    let state = loadState();
+    let timerInterval = null;
+    let monologueInterval = null;
+    let polishVoice = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState(label = 'Сохранено') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById('saveStatus');
+        if (el) el.textContent = label;
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2100);
+    }
+
+    /* =========================================================================
+       Web Speech API Pronunciation
+       ========================================================================= */
+    function initVoices() {
+      const statusEl = document.getElementById('ttsStatus');
+      if (!('speechSynthesis' in window)) {
+        statusEl.textContent = 'Озвучка: недоступна (текст доступен)';
+        return;
+      }
+      const pickVoice = () => {
+        const voices = window.speechSynthesis.getVoices() || [];
+        polishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('pl')) || null;
+        statusEl.textContent = polishVoice
+          ? `Озвучка: ${polishVoice.name}`
+          : 'Озвучка: системный синтез (fallback)';
+      };
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+
+    function speakPolish(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка недоступна — прочтите вслух');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'pl-PL';
+        if (polishVoice) utter.voice = polishVoice;
+        utter.rate = 0.94;
+        window.speechSynthesis.speak(utter);
+        showToast('Воспроизведение (pl-PL)…');
+      } catch (e) {
+        showToast('Ошибка озвучки');
+      }
+    }
+
+    /* =========================================================================
+       Lesson & Monologue Timers
+       ========================================================================= */
+    function formatTime(sec) {
+      const safe = Math.max(0, sec);
+      const m = String(Math.floor(safe / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function currentTurnByElapsed() {
+      const elapsed = 60 * 60 - state.remainingSec;
+      for (let i = TURNS.length - 1; i >= 0; i--) {
+        if (elapsed >= TURNS[i].startSec) return i;
+      }
+      return 0;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerDisplay').textContent = formatTime(state.remainingSec);
+      const idx = currentTurnByElapsed();
+      document.getElementById('timerPhaseLabel').textContent = `${TURNS[idx].short} · ${TURNS[idx].time}`;
+      document.getElementById('timerToggleBtn').textContent = state.timerRunning ? 'Идёт…' : 'Старт';
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      state.timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (state.remainingSec > 0) {
+          state.remainingSec -= 1;
+          updateTimerUI();
+          if (state.remainingSec % 10 === 0) saveState('Сохранено');
+        } else {
+          pauseTimer();
+          showToast('Время урока (60 мин) завершено!');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      state.timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      updateTimerUI();
+      saveState('Пауза');
+    }
+
+    function toggleMonologueTimer() {
+      if (state.monologueRunning) {
+        state.monologueRunning = false;
+        clearInterval(monologueInterval);
+        monologueInterval = null;
+        renderPanel();
+        return;
+      }
+      state.monologueRunning = true;
+      renderPanel();
+      monologueInterval = setInterval(() => {
+        if (state.monologueSec > 0) {
+          state.monologueSec -= 1;
+          const el = document.getElementById('monologueDigits');
+          if (el) el.textContent = formatTime(state.monologueSec);
+        } else {
+          state.monologueRunning = false;
+          clearInterval(monologueInterval);
+          monologueInterval = null;
+          showToast('Монолог завершён — отметьте самопроверку!');
+          renderPanel();
+        }
+      }, 1000);
+    }
+
+    function jumpToTurn(idx, syncTimer = true) {
+      state.activeTurn = idx;
+      state.selectedReplyId = null;
+      if (syncTimer) {
+        state.remainingSec = 60 * 60 - TURNS[idx].startSec;
+      }
+      saveState();
+      renderProgress();
+      renderTabs();
+      renderPanel();
+      updateTimerUI();
+    }
+
+    /* =========================================================================
+       Drag-and-Drop + Tap-to-Pair Matching Logic
+       ========================================================================= */
+    function tryMatchReply(situationId, replyId) {
+      const target = SITUATION_PAIRS.find(p => p.id === situationId);
+      const replyObj = SITUATION_PAIRS.find(p => p.id === replyId);
+      if (!target || !replyObj) return;
+
+      if (target.id === replyObj.id) {
+        state.dndMatches[situationId] = replyId;
+        state.selectedReplyId = null;
+        state.dndFeedback = `Точно! «${replyObj.reply}» идеально подходит к ситуации.`;
+        showToast('Верное совпадение ✓');
+      } else {
+        state.dndFeedback = `Не совсем: «${replyObj.reply}» здесь звучит иначе. Попробуйте другую реплику.`;
+        showToast('Попробуйте другую реплику');
+      }
+      saveState();
+      renderPanel();
+    }
+
+    /* =========================================================================
+       Rendering Functions
+       ========================================================================= */
+    function renderProgress() {
+      const track = document.getElementById('progressTrack');
+      const jumpBar = document.getElementById('jumpBar');
+      track.innerHTML = '';
+      jumpBar.innerHTML = '';
+
+      TURNS.forEach((t, idx) => {
+        const seg = document.createElement('div');
+        const isDone = state.completedTurns.includes(idx);
+        const isCurrent = state.activeTurn === idx;
+        seg.className = `progress-seg ${isDone ? 'done' : ''} ${isCurrent ? 'current' : ''}`.trim();
+        seg.title = `${t.short} (${t.time})`;
+        track.appendChild(seg);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ghost-sm ${isCurrent ? 'active-pill' : ''}`;
+        btn.textContent = `${idx + 1}. ${t.time}`;
+        btn.addEventListener('click', () => jumpToTurn(idx, true));
+        jumpBar.appendChild(btn);
+      });
+
+      document.getElementById('progressCount').textContent = `${state.completedTurns.length} / ${TURNS.length}`;
+    }
+
+    function renderAnchors() {
+      const grid = document.getElementById('anchorsGrid');
+      grid.innerHTML = '';
+
+      ANCHORS.forEach((a, idx) => {
+        const card = document.createElement('article');
+        card.className = `anchor-card ${state.highlightedAnchor === a.id ? 'highlighted' : ''}`;
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div>
+            <div class="anchor-top">
+              <span class="anchor-tag">№ ${idx + 1} · ${a.tag}</span>
+              <button type="button" class="ghost-sm listen-btn" aria-label="Произнести по-польски">Слушать</button>
+            </div>
+            <div class="anchor-phrase" style="margin-top:10px;">${a.pl}</div>
+          </div>
+          <div class="anchor-ru">${a.ru}</div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.listen-btn')) return;
+          state.highlightedAnchor = a.id;
+          saveState();
+          renderAnchors();
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            state.highlightedAnchor = a.id;
+            saveState();
+            renderAnchors();
+          }
+        });
+        card.querySelector('.listen-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.highlightedAnchor = a.id;
+          saveState();
+          renderAnchors();
+          speakPolish(a.speak);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderTabs() {
+      const tabsBar = document.getElementById('tabsBar');
+      tabsBar.innerHTML = '';
+
+      TURNS.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.ariaSelected = state.activeTurn === idx;
+        btn.className = `tab-btn ${state.activeTurn === idx ? 'active' : ''}`;
+        const doneMark = state.completedTurns.includes(idx) ? ' ✓' : '';
+        btn.innerHTML = `
+          <span class="tab-time">${t.time}${doneMark}</span>
+          <span class="tab-name">${t.short}</span>
+        `;
+        btn.addEventListener('click', () => jumpToTurn(idx, false));
+        tabsBar.appendChild(btn);
+      });
+    }
+
+    function renderPanel() {
+      const turn = TURNS[state.activeTurn];
+      const panel = document.getElementById('turnPanel');
+      const isDone = state.completedTurns.includes(turn.id);
+
+      let bodyHtml = '';
+
+      if (turn.id === 0) {
+        const matchedCount = Object.keys(state.dndMatches).length;
+        const placedIds = new Set(Object.values(state.dndMatches));
+
+        bodyHtml = `
+          <div class="mode-bar">
+            <span class="case-badge">Совпадений: ${matchedCount} / ${SITUATION_PAIRS.length}</span>
+            <button type="button" class="ghost-sm" id="resetDndBtn">Сбросить перетаскивание</button>
+            <span class="muted">Подсказка: перетащите реплику или нажмите на неё, затем на ситуацию.</span>
+          </div>
+          ${state.dndFeedback ? `<div class="feedback show ok" style="margin-bottom:14px;">${state.dndFeedback}</div>` : ''}
+          <div class="dnd-layout">
+            <div class="dnd-column">
+              <h3 class="dnd-col-title">Ситуации (перетащите сюда)</h3>
+              ${SITUATION_PAIRS.map(p => {
+                const matchedReplyId = state.dndMatches[p.id];
+                const matchedReply = SITUATION_PAIRS.find(x => x.id === matchedReplyId);
+                return `
+                  <div class="situation-slot ${matchedReply ? 'matched' : ''}" data-drop-sit="${p.id}">
+                    <div class="anchor-tag" style="margin-bottom:7px;">${p.tag}</div>
+                    <div class="pl-text" style="font-size:18px;">${p.situation}</div>
+                    ${matchedReply ? `
+                      <div class="slot-dropped">
+                        <span>✓ ${matchedReply.reply}</span>
+                        <button type="button" class="ghost-sm" data-speak="${escapeAttr(matchedReply.reply)}">Слушать</button>
+                      </div>
+                    ` : `<div class="muted" style="margin-top:8px;">Отпустите реплику или нажмите сюда после выбора реплики</div>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="dnd-column">
+              <h3 class="dnd-col-title">Реплики на выбор</h3>
+              ${SITUATION_PAIRS.map(p => {
+                const isPlaced = placedIds.has(p.id);
+                const isSelected = state.selectedReplyId === p.id;
+                return `
+                  <div class="reply-chip ${isPlaced ? 'placed' : ''} ${isSelected ? 'selected-tap' : ''}"
+                       draggable="${!isPlaced}"
+                       data-drag-reply="${p.id}">
+                    <div class="pl-text" style="font-size:18px;">${p.reply}</div>
+                    <div class="btn-row">
+                      <button type="button" class="ghost-sm" data-speak="${escapeAttr(p.reply)}">Слушать</button>
+                      <span class="muted">${isPlaced ? 'На месте ✓' : (isSelected ? 'Выбрано — нажмите ситуацию' : 'Нажмите или тяните')}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-top:26px;">
+            <h3 class="section-title" style="font-size:21px;">Опорные карточки витка</h3>
+            <span class="section-note">Отметьте фразы, которые Алина уже проговорила вслух.</span>
+          </div>
+          <div class="register-cards">
+            ${turn.cards.map(c => {
+              const mastered = state.masteredCards.includes(c.id);
+              return `
+                <div class="phrase-card ${mastered ? 'mastered' : ''}">
+                  <span class="anchor-tag" style="align-self:flex-start;">${c.register}</span>
+                  <div class="pl-text">${c.pl}</div>
+                  <div class="muted">${c.ru}</div>
+                  <div class="btn-row" style="margin-top:auto;">
+                    <button type="button" class="ghost-sm" data-speak="${escapeAttr(c.pl)}">Слушать</button>
+                    <button type="button" class="ghost-sm" data-master="${c.id}">${mastered ? 'Отработано ✓' : 'Отметить'}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (turn.id === 1) {
+        const verb = turn.verbs.find(v => v.id === state.constructorVerb) || turn.verbs[0];
+        const obj = turn.objects.find(o => o.id === state.constructorObject) || turn.objects[0];
+        const form = verb.mode === 'biernik' ? obj.biernik : obj.dopelniacz;
+        const prefix = verb.label.split('…')[0];
+        const sentence = `${prefix} ${form}.`;
+        const caseLabel = verb.mode === 'biernik' ? 'Biernik (кого? что?)' : 'Dopełniacz (отрицание / нехватка)';
+
+        const filters = ['Все', 'Досуг', 'Ритм дня', 'Город', 'Границы'];
+        const filteredLex = LEXICON_CARDS.filter(
+          item => state.explorerFilter === 'Все' || item.situation === state.explorerFilter
+        );
+
+        bodyHtml = `
+          <div class="constructor-box">
+            <div>
+              <label class="field-label" for="verbSelect">1. Глагол / рамка</label>
+              <select id="verbSelect">
+                ${turn.verbs.map(v => `<option value="${v.id}" ${v.id === verb.id ? 'selected' : ''}>${v.label}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="objSelect">2. Объект контекста</label>
+              <select id="objSelect">
+                ${turn.objects.map(o => `<option value="${o.id}" ${o.id === obj.id ? 'selected' : ''}>${o.label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="output-banner" style="margin-bottom:26px;">
+            <div>
+              <span class="case-badge">${caseLabel}</span>
+              <div class="output-sentence" id="constructedSentence">${sentence}</div>
+              <div class="muted">Контекст: ${prefix} (${obj.label})</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="primary" id="speakConstructedBtn">Слушать фразу</button>
+              <button type="button" id="copyConstructedBtn">Копировать</button>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-top:0;">
+            <h3 class="section-title" style="font-size:21px;">Explorer слов и ситуаций</h3>
+            <span class="section-note">Переключайте Biernik и Dopełniacz для проверки окончаний.</span>
+          </div>
+          <div class="explorer-filters">
+            ${filters.map(f => `
+              <button type="button" class="ghost-sm ${state.explorerFilter === f ? 'active-pill' : ''}" data-filter="${f}">${f}</button>
+            `).join('')}
+          </div>
+          <div class="explorer-grid">
+            ${filteredLex.map(item => {
+              const mode = state.explorerCaseMode[item.id] || 'biernik';
+              const revealed = !!state.explorerRevealed[item.id];
+              const example = mode === 'biernik' ? item.biernik : item.dopelniacz;
+              return `
+                <div class="lex-card">
+                  <div class="lex-head">
+                    <span class="lex-lemma">${item.lemma}</span>
+                    <span class="anchor-tag">${item.situation}</span>
+                  </div>
+                  <div class="calque-pill">${item.calque}</div>
+                  <div class="muted">${item.ru}</div>
+                  <div class="btn-row">
+                    <button type="button" class="ghost-sm ${mode === 'biernik' ? 'active-pill' : ''}" data-lex-mode="${item.id}:biernik">Biernik</button>
+                    <button type="button" class="ghost-sm ${mode === 'dopelniacz' ? 'active-pill' : ''}" data-lex-mode="${item.id}:dopelniacz">Nie + Dopełniacz</button>
+                  </div>
+                  <div class="hints-box">
+                    <div style="font-size:14px;font-weight:600;">${revealed ? example : 'Нажмите «Показать пример» для проверки'}</div>
+                    <div class="btn-row" style="margin-top:8px;">
+                      <button type="button" class="ghost-sm" data-lex-reveal="${item.id}">${revealed ? 'Скрыть пример' : 'Показать пример'}</button>
+                      <button type="button" class="ghost-sm" data-speak="${escapeAttr(example)}">Слушать</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (turn.id === 2) {
+        bodyHtml = turn.quiz.map((q, idx) => {
+          const picked = state.quizAnswers[q.id];
+          const answered = typeof picked === 'number';
+          const isCorrect = answered && picked === q.correct;
+
+          return `
+            <div class="quiz-item">
+              <div class="muted" style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;">Ловушка ${idx + 1}</div>
+              <div class="pl-text" style="margin-top:4px;">${q.trap}</div>
+              <div class="quiz-options">
+                ${q.options.map((opt, oIdx) => {
+                  let cls = 'quiz-opt';
+                  if (answered) {
+                    if (oIdx === q.correct) cls += ' correct';
+                    else if (oIdx === picked) cls += ' wrong';
+                  }
+                  return `<button type="button" class="${cls}" data-qid="${q.id}" data-oid="${oIdx}">${opt}</button>`;
+                }).join('')}
+              </div>
+              <div class="feedback ${answered ? 'show ' + (isCorrect ? 'ok' : 'err') : ''}">
+                ${isCorrect ? 'Верно! ' : 'Есть калька. '}${q.explain}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else if (turn.id === 3) {
+        const discussedCount = Object.values(state.discussedTweets || {}).filter(Boolean).length;
+
+        bodyHtml = `
+          <div class="grid-2">
+            ${turn.scenarios.map(s => {
+              const open = !!state.roleHintsOpen[s.id];
+              const checked = !!state.roleChecks[s.id];
+              return `
+                <div class="card">
+                  <div class="anchor-tag" style="margin-bottom:10px;">Ролевая практика</div>
+                  <h3>${s.role}</h3>
+                  <p class="muted" style="margin:0 0 14px;">${s.task}</p>
+                  <div class="btn-row">
+                    <button type="button" class="ghost-sm" data-toggle-hint="${s.id}">
+                      ${open ? 'Скрыть подсказки' : 'Показать подсказки'}
+                    </button>
+                    <button type="button" class="ghost-sm ${checked ? 'active-pill' : ''}" data-role-check="${s.id}">
+                      ${checked ? 'Отработано ✓' : 'Отметить прогон'}
+                    </button>
+                  </div>
+                  ${open ? `
+                    <div class="hints-box">
+                      ${s.hints.map(h => `
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                          <span style="font-size:13.5px;font-weight:600;">${h}</span>
+                          <button type="button" class="ghost-sm" data-speak="${escapeAttr(h)}">Слушать</button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="section-head" style="margin-top:30px;">
+            <div>
+              <h3 class="section-title" style="font-size:23px;">Твиты о рутине: рассуждения и фразеологизмы</h3>
+              <span class="section-note">Нажимайте на выделенные выражения, чтобы раскрыть перевод, дословный смысл и пример.</span>
+            </div>
+            <span class="case-badge">Обсудили: ${discussedCount} / ${turn.tweets.length}</span>
+          </div>
+
+          <div class="tweets-grid">
+            ${turn.tweets.map(tw => {
+              const isDiscussed = !!(state.discussedTweets && state.discussedTweets[tw.id]);
+              const isLiked = !!(state.likedTweets && state.likedTweets[tw.id]);
+              const isBookmarked = !!(state.bookmarkedTweets && state.bookmarkedTweets[tw.id]);
+              const likeCount = tw.likes + (isLiked ? 1 : 0);
+              const activeIdiomKey = state.openIdioms ? state.openIdioms[tw.id] : null;
+              const activeIdiom = tw.idioms.find(i => i.key === activeIdiomKey);
+
+              let formattedText = escapeHtml(tw.text);
+              tw.idioms.forEach(i => {
+                const isOpen = activeIdiomKey === i.key;
+                const btnHtml = `<button type="button" class="idiom-inline ${isOpen ? 'open' : ''}" data-tweet-idiom="${tw.id}:${i.key}">${escapeHtml(i.phrase)}</button>`;
+                formattedText = formattedText.replace(`{${i.key}}`, btnHtml);
+              });
+
+              return `
+                <article class="tweet-card ${isDiscussed ? 'discussed' : ''}">
+                  <div class="tweet-head">
+                    <div class="tweet-author">
+                      <span class="tweet-avatar ${tw.avatarTint || ''}" aria-hidden="true">${tw.avatar}</span>
+                      <div>
+                        <div class="tweet-name-row">
+                          <span class="tweet-display-name">${escapeHtml(tw.displayName)}</span>
+                          <svg class="tweet-verified" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
+                            <path d="M12 2l2.39 2.13 3.19-.21.97 3.04 2.75 1.61-.81 3.09 1.24 2.94-2.46 2.04-.47 3.16-3.16.47L12 22l-2.64-1.73-3.16-.47-.47-3.16-2.46-2.04 1.24-2.94-.81-3.09 2.75-1.61.97-3.04 3.19.21L12 2zm-1.1 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.9-1.9-1.4 1.4 3.3 3.3z"/>
+                          </svg>
+                        </div>
+                        <div class="tweet-sub-row">
+                          <span class="tweet-handle">${escapeHtml(tw.handle)}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>${escapeHtml(tw.meta)}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="tweet-more" aria-hidden="true" title="Опции поста">•••</span>
+                  </div>
+
+                  <p class="tweet-body">${formattedText}</p>
+
+                  ${activeIdiom ? `
+                    <div class="idiom-drawer">
+                      <div class="idiom-drawer-title">${escapeHtml(activeIdiom.base)} — ${escapeHtml(activeIdiom.translation)}</div>
+                      <div class="muted">${escapeHtml(activeIdiom.literal)}</div>
+                      <div style="margin-top:4px;font-weight:500;">Пример: <em>${escapeHtml(activeIdiom.example)}</em></div>
+                      <div class="btn-row" style="margin-top:6px;">
+                        <button type="button" class="ghost-sm" data-speak="${escapeAttr(activeIdiom.example)}">Слушать пример</button>
+                      </div>
+                    </div>
+                  ` : `<div class="muted" style="font-size:12px;">Нажмите на выделенную фразу в посте, чтобы открыть разбор.</div>`}
+
+                  <div class="tweet-actions" role="group" aria-label="Действия с постом">
+                    <button type="button" class="tweet-action-btn" data-speak="${escapeAttr(tw.speak)}" title="Слушать">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      <span>${tw.replies}</span>
+                    </button>
+                    <button type="button" class="tweet-action-btn" data-copy-tweet="${escapeAttr(tw.speak)}" title="Копировать">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                      <span>${tw.reposts}</span>
+                    </button>
+                    <button type="button" class="tweet-action-btn ${isLiked ? 'liked' : ''}" data-tweet-like="${tw.id}" aria-pressed="${isLiked}" title="Нравится">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                      <span>${likeCount}</span>
+                    </button>
+                    <button type="button" class="tweet-action-btn ${isBookmarked ? 'bookmarked' : ''}" data-tweet-bookmark="${tw.id}" aria-pressed="${isBookmarked}" title="Сохранить">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                    <button type="button" class="tweet-action-btn" data-copy-tweet="${escapeAttr(tw.speak)}" title="Поделиться / скопировать">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="tweet-footer-tools">
+                    <button type="button" class="ghost-sm" data-speak="${escapeAttr(tw.speak)}">Слушать (pl-PL)</button>
+                    <button type="button" class="ghost-sm ${isDiscussed ? 'active-pill' : ''}" data-tweet-done="${tw.id}">
+                      ${isDiscussed ? 'Обсудили ✓' : 'Готово'}
+                    </button>
+                  </div>
+
+                  <div class="tweet-prompts">
+                    <div class="tweet-prompts-label">Вопросы для рассуждения</div>
+                    <ul>
+                      ${tw.prompts.map(q => `<li>${escapeHtml(q)}</li>`).join('')}
+                    </ul>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (turn.id === 4) {
+        const prompt = turn.prompts[state.promptIndex % turn.prompts.length];
+        bodyHtml = `
+          <div class="monologue-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+              <span class="case-badge">Таймер монолога (1–2 мин)</span>
+              <span class="monologue-timer" id="monologueDigits">${formatTime(state.monologueSec)}</span>
+            </div>
+            <div class="pl-text" style="margin-bottom:14px;">${prompt}</div>
+            <div class="btn-row">
+              <button type="button" class="primary" id="monologueToggleBtn">${state.monologueRunning ? 'Пауза монолога' : 'Старт 90 сек'}</button>
+              <button type="button" id="monologueResetBtn">Сброс 90 сек</button>
+              <button type="button" id="nextPromptBtn">Другая тема</button>
+            </div>
+          </div>
+          <h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:21px;">Чек-лист самопроверки</h3>
+          ${turn.checklist.map((item, idx) => {
+            const checked = !!state.finalChecks[idx];
+            return `
+              <label class="check-row">
+                <input type="checkbox" data-final-check="${idx}" ${checked ? 'checked' : ''} />
+                <span>${item}</span>
+              </label>
+            `;
+          }).join('')}
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">${turn.title}</h2>
+            <p class="panel-desc">${turn.desc}</p>
+          </div>
+          <button type="button" class="${isDone ? 'active-pill' : 'primary'}" id="toggleTurnDoneBtn">
+            ${isDone ? 'Виток завершён ✓' : 'Отметить виток готовым'}
+          </button>
+        </div>
+        ${bodyHtml}
+      `;
+
+      bindPanelEvents(turn);
+    }
+
+    function bindPanelEvents(turn) {
+      document.getElementById('toggleTurnDoneBtn').addEventListener('click', () => {
+        const i = state.completedTurns.indexOf(turn.id);
+        if (i >= 0) state.completedTurns.splice(i, 1);
+        else state.completedTurns.push(turn.id);
+        saveState();
+        renderProgress();
+        renderTabs();
+        renderPanel();
+      });
+
+      panelQueryAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakPolish(btn.getAttribute('data-speak'));
+        });
+      });
+
+      if (turn.id === 0) {
+        document.getElementById('resetDndBtn').addEventListener('click', () => {
+          state.dndMatches = {};
+          state.selectedReplyId = null;
+          state.dndFeedback = '';
+          saveState();
+          renderPanel();
+        });
+
+        panelQueryAll('[data-drag-reply]').forEach(chip => {
+          const replyId = chip.getAttribute('data-drag-reply');
+          chip.addEventListener('dragstart', (e) => {
+            if (chip.classList.contains('placed')) return;
+            e.dataTransfer.setData('text/plain', replyId);
+          });
+          chip.addEventListener('click', (e) => {
+            if (e.target.closest('[data-speak]') || chip.classList.contains('placed')) return;
+            state.selectedReplyId = state.selectedReplyId === replyId ? null : replyId;
+            renderPanel();
+          });
+        });
+
+        panelQueryAll('[data-drop-sit]').forEach(slot => {
+          const sitId = slot.getAttribute('data-drop-sit');
+          slot.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slot.classList.add('drag-over');
+          });
+          slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('drag-over');
+            const replyId = e.dataTransfer.getData('text/plain') || state.selectedReplyId;
+            if (replyId) tryMatchReply(sitId, replyId);
+          });
+          slot.addEventListener('click', (e) => {
+            if (e.target.closest('[data-speak]')) return;
+            if (state.selectedReplyId) tryMatchReply(sitId, state.selectedReplyId);
+          });
+        });
+
+        panelQueryAll('[data-master]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-master');
+            const i = state.masteredCards.indexOf(id);
+            if (i >= 0) state.masteredCards.splice(i, 1);
+            else state.masteredCards.push(id);
+            saveState();
+            renderPanel();
+          });
+        });
+      }
+
+      if (turn.id === 1) {
+        document.getElementById('verbSelect').addEventListener('change', (e) => {
+          state.constructorVerb = e.target.value;
+          saveState();
+          renderPanel();
+        });
+        document.getElementById('objSelect').addEventListener('change', (e) => {
+          state.constructorObject = e.target.value;
+          saveState();
+          renderPanel();
+        });
+        document.getElementById('speakConstructedBtn').addEventListener('click', () => {
+          speakPolish(document.getElementById('constructedSentence').textContent);
+        });
+        document.getElementById('copyConstructedBtn').addEventListener('click', () => {
+          copyText(document.getElementById('constructedSentence').textContent);
+        });
+
+        panelQueryAll('[data-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.explorerFilter = btn.getAttribute('data-filter');
+            saveState();
+            renderPanel();
+          });
+        });
+
+        panelQueryAll('[data-lex-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [id, mode] = btn.getAttribute('data-lex-mode').split(':');
+            state.explorerCaseMode[id] = mode;
+            state.explorerRevealed[id] = true;
+            saveState();
+            renderPanel();
+          });
+        });
+
+        panelQueryAll('[data-lex-reveal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-lex-reveal');
+            state.explorerRevealed[id] = !state.explorerRevealed[id];
+            saveState();
+            renderPanel();
+          });
+        });
+      }
+
+      if (turn.id === 2) {
+        panelQueryAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const oid = Number(btn.getAttribute('data-oid'));
+            state.quizAnswers[qid] = oid;
+            saveState();
+            renderPanel();
+          });
+        });
+      }
+
+      if (turn.id === 3) {
+        panelQueryAll('[data-toggle-hint]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-hint');
+            state.roleHintsOpen[id] = !state.roleHintsOpen[id];
+            saveState();
+            renderPanel();
+          });
+        });
+        panelQueryAll('[data-role-check]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-role-check');
+            state.roleChecks[id] = !state.roleChecks[id];
+            saveState();
+            renderPanel();
+          });
+        });
+
+        panelQueryAll('[data-tweet-idiom]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [twId, key] = btn.getAttribute('data-tweet-idiom').split(':');
+            if (!state.openIdioms) state.openIdioms = {};
+            state.openIdioms[twId] = state.openIdioms[twId] === key ? null : key;
+            saveState();
+            renderPanel();
+          });
+        });
+
+        panelQueryAll('[data-tweet-done]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const twId = btn.getAttribute('data-tweet-done');
+            if (!state.discussedTweets) state.discussedTweets = {};
+            state.discussedTweets[twId] = !state.discussedTweets[twId];
+            saveState();
+            renderPanel();
+          });
+        });
+
+        panelQueryAll('[data-tweet-like]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const twId = btn.getAttribute('data-tweet-like');
+            if (!state.likedTweets) state.likedTweets = {};
+            state.likedTweets[twId] = !state.likedTweets[twId];
+            saveState();
+            renderPanel();
+          });
+        });
+
+        panelQueryAll('[data-tweet-bookmark]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const twId = btn.getAttribute('data-tweet-bookmark');
+            if (!state.bookmarkedTweets) state.bookmarkedTweets = {};
+            state.bookmarkedTweets[twId] = !state.bookmarkedTweets[twId];
+            saveState();
+            renderPanel();
+          });
+        });
+
+        panelQueryAll('[data-copy-tweet]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            copyText(btn.getAttribute('data-copy-tweet'));
+          });
+        });
+      }
+    }
+
+    /* =========================================================================
+       Teacher Mode: Anti-Trasianka Notes
+       ========================================================================= */
+    function renderTeacherNotes() {
+      const body = document.getElementById('teacherBody');
+      body.style.display = state.teacherOpen ? 'block' : 'none';
+      const list = document.getElementById('teacherNotesList');
+      list.innerHTML = '';
+
+      if (!state.teacherNotes.length) {
+        list.innerHTML = '<div class="muted">Заметок пока нет — добавьте первую кальку во время разговора.</div>';
+        return;
+      }
+
+      state.teacherNotes.forEach(n => {
+        const row = document.createElement('div');
+        row.className = 'note-item';
+        row.innerHTML = `
+          <div>
+            <span class="calque-pill">${escapeHtml(n.calque)}</span>
+            <strong style="margin-left:8px;">→ ${escapeHtml(n.fix)}</strong>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="ghost-sm" data-speak-note="${escapeAttr(n.fix)}">Слушать</button>
+            <button type="button" class="ghost-sm" data-del-note="${n.id}">Удалить</button>
+          </div>
+        `;
+        row.querySelector('[data-speak-note]').addEventListener('click', () => speakPolish(n.fix));
+        row.querySelector('[data-del-note]').addEventListener('click', () => {
+          state.teacherNotes = state.teacherNotes.filter(item => item.id !== n.id);
+          saveState();
+          renderTeacherNotes();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function panelQueryAll(selector) {
+      return Array.from(document.getElementById('turnPanel').querySelectorAll(selector));
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function copyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Скопировано')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      } catch (e) {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Скопировано');
+      } catch (e) {
+        showToast('Не удалось скопировать');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================================
+       Boot
+       ========================================================================= */
+    document.getElementById('timerToggleBtn').addEventListener('click', startTimer);
+    document.getElementById('timerPauseBtn').addEventListener('click', pauseTimer);
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      pauseTimer();
+      state.remainingSec = 60 * 60;
+      updateTimerUI();
+      saveState('Сброшено');
+    });
+
+    document.getElementById('toggleTeacherBtn').addEventListener('click', () => {
+      state.teacherOpen = !state.teacherOpen;
+      saveState();
+      renderTeacherNotes();
+    });
+
+    document.getElementById('addNoteBtn').addEventListener('click', () => {
+      const calqueEl = document.getElementById('calqueInput');
+      const fixEl = document.getElementById('fixInput');
+      const calque = calqueEl.value.trim();
+      const fix = fixEl.value.trim();
+      if (!calque || !fix) {
+        showToast('Заполните оба поля');
+        return;
+      }
+      state.teacherNotes.unshift({ id: 'n_' + Date.now(), calque, fix });
+      calqueEl.value = '';
+      fixEl.value = '';
+      saveState();
+      renderTeacherNotes();
+      showToast('Заметка добавлена');
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      pauseTimer();
+      state.monologueRunning = false;
+      clearInterval(monologueInterval);
+      monologueInterval = null;
+      state = defaultState();
+      saveState('Очищено');
+      renderProgress();
+      renderAnchors();
+      renderTabs();
+      renderPanel();
+      renderTeacherNotes();
+      updateTimerUI();
+      showToast('Прогресс урока очищен');
+    });
+
+    initVoices();
+    renderProgress();
+    renderAnchors();
+    renderTabs();
+    renderPanel();
+    renderTeacherNotes();
+    updateTimerUI();
+    if (state.timerRunning) startTimer();
+  </script>
+</body>
+</html>
