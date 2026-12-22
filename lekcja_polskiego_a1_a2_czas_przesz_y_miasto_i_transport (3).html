@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polski A1–A2: Czas przeszły &amp; Miasto i transport</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: '#18181b',
+            paper: '#faf8f5',
+            accent: '#b91c1c',
+            polish: '#dc2626',
+            cobalt: '#1d4ed8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #faf8f5;
+      color: #18181b;
+    }
+    .editorial-card {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 1rem;
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #18181b;
+      color: #ffffff;
+      border-color: #18181b;
+    }
+    .flashcard-3d {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .flashcard-3d:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(24, 24, 27, 0.08);
+    }
+    .check-ok {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #14532d !important;
+    }
+    .check-bad {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
+    .map-hotspot {
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+    .map-hotspot:hover {
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+      opacity: 0.94;
+    }
+    .map-hotspot:hover rect {
+      stroke-width: 3;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-red-100 selection:text-red-900">
+  <!-- Top Editorial Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg overflow-hidden border border-stone-200 flex flex-col shrink-0" aria-hidden="true">
+          <div class="h-1/2 bg-white"></div>
+          <div class="h-1/2 bg-red-600"></div>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-semibold tracking-tight leading-tight">
+            Lekcja 13–14: Czas przeszły &amp; Miasto i transport
+          </h1>
+          <p class="text-xs text-stone-500">Интерактивный урок польского (A1–A2) • Повтор + Город, PKP, аренда</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <span>XP:</span>
+          <strong id="xp-display" class="tabular-nums">0</strong>
+          <span class="text-amber-600/80">/ <span id="xp-max">0</span></span>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 w-32">
+          <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-red-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progress-pct" class="text-xs font-medium text-stone-600 tabular-nums">0%</span>
+        </div>
+        <button
+          id="reset-all-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+        >
+          Сбросить всё
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto" role="tablist" aria-label="Разделы урока">
+      <button role="tab" aria-selected="true" data-tab="powtorka" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-stone-200 bg-white text-stone-700 whitespace-nowrap cursor-pointer transition">
+        1. Powtórka: Czas przeszły
+      </button>
+      <button role="tab" aria-selected="false" data-tab="slownictwo" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-stone-200 bg-white text-stone-700 whitespace-nowrap cursor-pointer transition">
+        2. Город, PKP и аренда
+      </button>
+      <button role="tab" aria-selected="false" data-tab="ruch" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-stone-200 bg-white text-stone-700 whitespace-nowrap cursor-pointer transition">
+        3. Iść/chodzić &amp; Narzędnik
+      </button>
+      <button role="tab" aria-selected="false" data-tab="miejscownik" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-stone-200 bg-white text-stone-700 whitespace-nowrap cursor-pointer transition">
+        4. Miejscownik &amp; Статика/Динамика
+      </button>
+      <button role="tab" aria-selected="false" data-tab="dialogi" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-stone-200 bg-white text-stone-700 whitespace-nowrap cursor-pointer transition">
+        5. Краков, карта и практика
+      </button>
+      <button role="tab" aria-selected="false" data-tab="speaking" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-stone-200 bg-white text-stone-700 whitespace-nowrap cursor-pointer transition">
+        6. Speaking: Przewodnicy
+      </button>
+    </nav>
+  </header>
+
+  <!-- Toast / Status Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-stone-900 text-white text-sm shadow-lg border border-stone-700"></div>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- ===================================================================== -->
+    <!-- TAB 1: POWTÓRKA — CZAS PRZESZŁY                                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-powtorka" class="space-y-8">
+      <div class="editorial-card p-5 sm:p-6 border-l-4 border-l-red-600">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full mb-2">
+              Часть 1 • Повторение урока 13
+            </span>
+            <h2 class="font-serif text-2xl font-semibold">Czas przeszły (Прошедшее время)</h2>
+            <p class="text-sm text-stone-600 mt-1 max-w-3xl">
+              Повторяем окончания по родам и числам, возвратные глаголы (<em>nazywać się, urodzić się, przeprowadzić się</em>),
+              а также разбираем упражнения из материалов: расписание недели (<em>Ćwiczenie 4</em>) и биографию Виткация (<em>Ćwiczenie 3</em>).
+            </p>
+          </div>
+          <div class="text-xs text-stone-500 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2">
+            <strong>Подсказка:</strong> в <em>m.os.</em> (они — мужчины/смешанная группа) часто чередуются <em>ł → l</em> или <em>-li</em> (np. <em>byli, chcieli, mieszkali</em>).
+          </div>
+        </div>
+      </div>
+
+      <!-- 1A. Interactive Review Cards -->
+      <div class="editorial-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-xl font-semibold">1A. Карточки форм прошедшего времени</h3>
+          <span class="text-xs text-stone-500">Нажмите на карточку, чтобы увидеть пример и перевод</span>
+        </div>
+        <div id="past-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- 1B. Ćwiczenie 4 — Co on robił w zeszłym tygodniu? -->
+      <div class="editorial-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Ćwiczenie 4 • Скриншот 1</span>
+            <h3 class="font-serif text-xl font-semibold mt-1">Co on robił w zeszłym tygodniu?</h3>
+            <p class="text-sm text-stone-600 mt-0.5">
+              Выберите день и время суток, затем соберите корректное предложение в прошедшем времени (мужской род, <em>on</em>) или пройдите блиц-проверку.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="schedule-hint-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 cursor-pointer">
+              Подсказка
+            </button>
+            <button type="button" id="schedule-reveal-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">
+              Показать ответ
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="schedule-days"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Расписание дня</div>
+            <div id="schedule-slots" class="space-y-2 text-sm"></div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wide text-stone-500">Конструктор фразы</span>
+              <span id="schedule-slot-label" class="text-xs font-medium text-blue-700"></span>
+            </div>
+            <p class="text-sm text-stone-700">
+              Допишите предложение: <strong id="schedule-prefix" class="text-stone-900"></strong>
+            </p>
+            <input
+              id="schedule-input"
+              type="text"
+              placeholder="Например: wstał wcześnie"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+            />
+            <div id="schedule-feedback" class="hidden text-xs sm:text-sm rounded-lg p-3 border"></div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="schedule-check-btn" class="px-4 py-2 rounded-lg text-sm font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer">
+                Проверить
+              </button>
+              <button type="button" id="schedule-next-btn" class="px-3.5 py-2 rounded-lg text-sm font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">
+                Следующий слот →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. Ćwiczenie 3 — Kim był Witkacy? -->
+      <div class="editorial-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Ćwiczenie 3 • Скриншот 2</span>
+            <h3 class="font-serif text-xl font-semibold mt-1">Kim był Witkacy?</h3>
+            <p class="text-sm text-stone-600 mt-0.5">
+              Впишите формы прошедшего времени (пример <em>nazywał się</em> уже дан). Учитываются также допустимые синонимы/аспекты там, где это важно.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="witkacy-check-btn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-red-600 text-white hover:bg-red-700 cursor-pointer">
+              Проверить текст
+            </button>
+            <button type="button" id="witkacy-hint-btn" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 cursor-pointer">
+              Подсказки
+            </button>
+            <button type="button" id="witkacy-reveal-btn" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">
+              Показать ответы
+            </button>
+          </div>
+        </div>
+
+        <div id="witkacy-hint-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-950"></div>
+
+        <div id="witkacy-text" class="rounded-xl bg-amber-50/50 border border-amber-200/80 p-4 sm:p-6 font-serif text-lg leading-loose text-stone-900"></div>
+        <div id="witkacy-summary" class="hidden text-sm font-medium rounded-xl p-3.5 border"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: NOWY TEMAT — MIASTO, PKP I ARENDA                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-slownictwo" class="hidden space-y-8">
+      <div class="editorial-card p-5 sm:p-6 border-l-4 border-l-stone-900">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-stone-700 bg-stone-100 px-2.5 py-0.5 rounded-full mb-2">
+          Часть 2 • Новая лексика
+        </span>
+        <h2 class="font-serif text-2xl font-semibold">Город, объекты, PKP и аренда жилья</h2>
+        <p class="text-sm text-stone-600 mt-1">
+          Фильтруйте карточки по категории, переворачивайте для проверки рода/перевода и запоминайте ключевые термины для жизни в Польше.
+        </p>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" id="vocab-filters">
+            <button type="button" data-filter="all" class="vocab-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white cursor-pointer">Все</button>
+            <button type="button" data-filter="city" class="vocab-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">Город и объекты</button>
+            <button type="button" data-filter="pkp" class="vocab-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">PKP и маршрут</button>
+            <button type="button" data-filter="rent" class="vocab-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">Аренда жилья</button>
+          </div>
+          <input
+            id="vocab-search"
+            type="search"
+            placeholder="Поиск (например: peron, czynsz)..."
+            class="px-3.5 py-1.5 rounded-lg border border-stone-300 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-stone-900"
+          />
+        </div>
+
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: IŚĆ/CHODZIĆ VS JECHAĆ/JEŹDZIĆ + NARZĘDNIK                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-ruch" class="hidden space-y-8">
+      <div class="editorial-card p-5 sm:p-6 border-l-4 border-l-blue-700">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full mb-2">
+          Грамматика движения • Ćwiczenia 2, 3, 4, 5
+        </span>
+        <h2 class="font-serif text-2xl font-semibold">iść/chodzić vs jechać/jeździć + Narzędnik</h2>
+        <p class="text-sm text-stone-600 mt-1">
+          <strong>iść / jechać</strong> — однократное/актуальное движение (<em>raz, teraz, zaraz</em>).<br />
+          <strong>chodzić / jeździć</strong> — регулярное, повторяющееся действие или туда-обратно (<em>zawsze, zwykle, często</em>).
+        </p>
+      </div>
+
+      <!-- 3A. Interactive Conjugation Table (Ćwiczenie 2) -->
+      <div class="editorial-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-xl font-semibold">3A. Таблица спряжения (Ćwiczenie 2)</h3>
+          <div class="flex gap-2">
+            <button type="button" id="conj-check-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer">
+              Проверить таблицу
+            </button>
+            <button type="button" id="conj-reveal-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">
+              Показать ответы
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-stone-100 text-left text-xs uppercase tracking-wider text-stone-600">
+                <th class="p-2.5 border border-stone-200">Osoba</th>
+                <th class="p-2.5 border border-stone-200">iść (teraz)</th>
+                <th class="p-2.5 border border-stone-200">chodzić (zwykle)</th>
+                <th class="p-2.5 border border-stone-200">jechać (teraz)</th>
+                <th class="p-2.5 border border-stone-200">jeździć (zwykle)</th>
+              </tr>
+            </thead>
+            <tbody id="conj-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3B. Narzędnik Transport Cards (Ćwiczenie 3) -->
+      <div class="editorial-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-xl font-semibold">3B. Транспорт в Narzędniku — <em>Czym?</em> (Ćwiczenie 3)</h3>
+            <p class="text-xs sm:text-sm text-stone-600">Обратите внимание на чередование <em>ó → o</em> (<em>samochodem, pociągiem</em>) и окончание <em>-ą</em> у женского рода (<em>taksówką, windą, dorożką</em>).</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="narzednik-check-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer">
+              Проверить
+            </button>
+            <button type="button" id="narzednik-reveal-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">
+              Показать ответы
+            </button>
+          </div>
+        </div>
+        <div id="narzednik-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 3C. Ćwiczenie 4 & 5 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="editorial-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-xl font-semibold">3C. Czym jeździsz? (Ćwiczenie 4)</h3>
+            <button type="button" id="cw4-reveal-btn" class="px-2.5 py-1 rounded-lg text-xs border border-stone-300 hover:bg-stone-100 cursor-pointer">Ответы</button>
+          </div>
+          <div id="cw4-list" class="space-y-3 text-sm"></div>
+          <button type="button" id="cw4-check-btn" class="px-4 py-2 rounded-lg text-sm font-medium bg-blue-700 text-white hover:bg-blue-800 cursor-pointer">
+            Проверить Ćw. 4
+          </button>
+        </div>
+
+        <div class="editorial-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-xl font-semibold">3D. iść / chodzić / jechać / jeździć? (Ćw. 5)</h3>
+            <button type="button" id="cw5-reveal-btn" class="px-2.5 py-1 rounded-lg text-xs border border-stone-300 hover:bg-stone-100 cursor-pointer">Ответы</button>
+          </div>
+          <div id="cw5-list" class="space-y-3 text-sm"></div>
+          <button type="button" id="cw5-check-btn" class="px-4 py-2 rounded-lg text-sm font-medium bg-blue-700 text-white hover:bg-blue-800 cursor-pointer">
+            Проверить Ćw. 5
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: MIEJSCOWNIK & STATYKA/DYNAMIKA                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-miejscownik" class="hidden space-y-8">
+      <div class="editorial-card p-5 sm:p-6 border-l-4 border-l-emerald-700">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full mb-2">
+          Грамматика пространства
+        </span>
+        <h2 class="font-serif text-2xl font-semibold">Miejscownik (ед. и мн. ч.) + Статика и динамика</h2>
+        <p class="text-sm text-stone-600 mt-1">
+          Главное правило: сначала задаём вопрос — <strong>Gdzie?</strong> (статика) или <strong>Dokąd?</strong> (динамика), а затем выбираем предлог и падеж.
+        </p>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6 space-y-4">
+        <h3 class="font-serif text-xl font-semibold">Контраст: Статика vs Динамика</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-stone-100 text-left text-xs uppercase tracking-wider text-stone-600">
+                <th class="p-3 border border-stone-200">Режим</th>
+                <th class="p-3 border border-stone-200">Вопрос</th>
+                <th class="p-3 border border-stone-200">Предлог + падеж</th>
+                <th class="p-3 border border-stone-200">Примеры (sg / pl)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 border border-stone-200 font-semibold text-emerald-800">Статика</td>
+                <td class="p-3 border border-stone-200">Gdzie? (Где?)</td>
+                <td class="p-3 border border-stone-200"><em>w / na</em> + Miejscownik</td>
+                <td class="p-3 border border-stone-200"><em>w Krakowie, na Rynku, w pociągach, na peronach</em></td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-stone-200 font-semibold text-blue-800">Динамика (объект)</td>
+                <td class="p-3 border border-stone-200">Dokąd? (Куда?)</td>
+                <td class="p-3 border border-stone-200"><em>do</em> + Dopełniacz</td>
+                <td class="p-3 border border-stone-200"><em>do Krakowa, do urzędu, do biura</em></td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-stone-200 font-semibold text-red-800">Динамика (событие/место)</td>
+                <td class="p-3 border border-stone-200">Dokąd? (Куда?)</td>
+                <td class="p-3 border border-stone-200"><em>na / w</em> + Biernik</td>
+                <td class="p-3 border border-stone-200"><em>na dworzec, na wieś, na pocztę, w góry</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h4 class="font-semibold text-stone-900 mb-1">Miejscownik — единственное число</h4>
+            <ul class="space-y-1 text-stone-700 list-disc list-inside">
+              <li><strong>-e</strong> (с чередованием): <em>miasto → w mieście, ulica → na ulicy, szkoła → w szkole</em></li>
+              <li><strong>-u</strong> (после <em>k, g, ch, c, dz, sz, cz, ż, rz</em> и мягких): <em>Rynek → na Rynku, dworzec → na dworcu, pokój → w pokoju</em></li>
+              <li><strong>-i / -y</strong>: <em>kawiarnia → w kawiarni, wieś → na wsi</em></li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h4 class="font-semibold text-stone-900 mb-1">Miejscownik — множественное число</h4>
+            <ul class="space-y-1 text-stone-700 list-disc list-inside">
+              <li><strong>-ach</strong> (базовое): <em>miasta → w miastach, ulice → na ulicach, perony → na peronach</em></li>
+              <li><strong>-ech</strong> (исключения): <em>Niemcy → w Niemczech (в Германии), Włochy → we Włoszech (в Италии), Węgry → na Węgrzech (в Венгрии), Prusy → w Prusech (в Пруссии), Czechy → в современном польском чаще w Czechach (ранее «w Czeszech»)</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-xl font-semibold">Практикум: Gdzie czy Dokąd? (sg &amp; pl)</h3>
+          <div class="flex gap-2">
+            <button type="button" id="miejsc-check-btn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer">
+              Проверить
+            </button>
+            <button type="button" id="miejsc-reveal-btn" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-stone-300 hover:bg-stone-100 cursor-pointer">
+              Показать ответы
+            </button>
+          </div>
+        </div>
+        <div id="miejsc-list" class="space-y-3 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: KRAKÓW, MAPA & PRAKTYKA (PKP, ARENDA, DROGA)                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-dialogi" class="hidden space-y-8">
+      <!-- 5A. Redesigned Interactive SVG City Map + Side Exercises -->
+      <div class="editorial-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full">Ćwiczenie 3 • Интерактивная карта города</span>
+            <h2 class="font-serif text-2xl font-semibold mt-1">Gdzie to jest? i Jak tam dojść?</h2>
+            <p class="text-sm text-stone-600 max-w-3xl">
+              Точка отсчёта — <strong>«Ty jesteś tutaj»</strong> внизу карты: вы смотрите <strong>на север (↑ na wprost)</strong>.
+              Все подписи сторон света строго совпадают с координатами на карте: слева — <em>po lewej stronie</em>, прямо — <em>na wprost</em>, справа — <em>po prawej stronie</em>, за мостом — <em>za mostem</em>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="map-hint-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 cursor-pointer">
+              Подсказка
+            </button>
+            <button type="button" id="map-check-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer">
+              Проверить
+            </button>
+            <button type="button" id="map-reveal-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-300 hover:bg-stone-100 cursor-pointer">
+              Ответы
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Clear Compass-Aligned SVG City Map + Inspector -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-stone-50 border border-stone-200 rounded-xl p-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" id="map-mode-explore" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white cursor-pointer">
+                  Обзор карты
+                </button>
+                <button type="button" id="map-mode-quest" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 cursor-pointer">
+                  Квест: Найди объект
+                </button>
+                <button type="button" id="map-mode-route" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 cursor-pointer">
+                  Построй маршрут
+                </button>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-700 cursor-pointer px-2">
+                <input type="checkbox" id="map-toggle-arrows" checked class="rounded border-stone-300 accent-red-600" />
+                Стрелки маршрута
+              </label>
+            </div>
+
+            <!-- Quest / Route Prompt Banner -->
+            <div id="map-quest-box" class="hidden rounded-xl bg-blue-50 border border-blue-200 p-3.5 text-sm text-blue-950 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span id="map-quest-badge" class="text-xs font-semibold uppercase tracking-wide text-blue-700 block">Задание</span>
+                <span id="map-quest-text" class="font-medium"></span>
+              </div>
+              <button type="button" id="map-quest-next" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-700 text-white hover:bg-blue-800 cursor-pointer">
+                Следующее →
+              </button>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-stone-200 bg-emerald-50/60">
+              <svg viewBox="0 0 680 430" class="w-full h-auto block" role="img" aria-label="Карта города с компасом и улицами">
+                <defs>
+                  <marker id="routeArrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+
+                <!-- Background zones -->
+                <rect x="0" y="0" width="680" height="430" fill="#ecfdf5" />
+                <!-- Hilltop park for Zamek & Wieża -->
+                <ellipse cx="340" cy="64" rx="220" ry="46" fill="#d1fae5" stroke="#a7f3d0" />
+                <!-- River across upper-mid zone (za mostem) -->
+                <path d="M0 155 Q180 142 340 155 T680 150 L680 198 Q500 205 340 194 T0 200 Z" fill="#bae6fd" />
+                <text x="585" y="182" font-size="12" font-weight="700" fill="#0369a1">Rzeka Wisła</text>
+
+                <!-- Streets -->
+                <rect x="312" y="0" width="56" height="430" fill="#ffffff" stroke="#d6d3d1" />
+                <line x1="340" y1="8" x2="340" y2="422" stroke="#a8a29e" stroke-width="2" stroke-dasharray="8 8" />
+                <rect x="0" y="274" width="680" height="48" fill="#ffffff" stroke="#d6d3d1" />
+                <line x1="8" y1="298" x2="672" y2="298" stroke="#a8a29e" stroke-width="2" stroke-dasharray="8 8" />
+
+                <!-- Bridge over river -->
+                <rect x="304" y="146" width="72" height="60" rx="6" fill="#78716c" stroke="#44403c" stroke-width="2" />
+                <text x="340" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Most</text>
+
+                <!-- Street labels -->
+                <text x="298" y="242" text-anchor="end" font-size="11" font-weight="600" fill="#57534e">ul. Grodzka ↑</text>
+                <text x="530" y="266" font-size="11" font-weight="600" fill="#57534e">ul. Floriańska →</text>
+
+                <!-- Compass (North = na wprost) -->
+                <g transform="translate(618, 60)">
+                  <circle r="28" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+                  <text y="-9" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">N ↑</text>
+                  <text y="16" text-anchor="middle" font-size="9" font-weight="600" fill="#57534e">na wprost</text>
+                </g>
+
+                <!-- Route Arrows Overlay -->
+                <g id="map-route-layer" opacity="0.9">
+                  <path d="M340 392 L340 330" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" fill="none" marker-end="url(#routeArrow)" />
+                  <path d="M312 298 L195 298" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" fill="none" marker-end="url(#routeArrow)" />
+                  <path d="M368 298 L485 298" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" fill="none" marker-end="url(#routeArrow)" />
+                  <path d="M340 265 L340 214" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" fill="none" marker-end="url(#routeArrow)" />
+                </g>
+
+                <!-- Hotspots (strictly aligned with orientation labels) -->
+                <g class="map-hotspot" data-spot="zamek" transform="translate(265, 58)">
+                  <rect x="-56" y="-22" width="112" height="44" rx="8" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2" />
+                  <text text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#3b0764">Zamek</text>
+                </g>
+                <g class="map-hotspot" data-spot="wieza" transform="translate(430, 58)">
+                  <rect x="-52" y="-22" width="104" height="44" rx="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2" />
+                  <text text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#7f1d1d">Wieża</text>
+                </g>
+                <g class="map-hotspot" data-spot="rzeka" transform="translate(135, 176)">
+                  <rect x="-52" y="-17" width="104" height="34" rx="17" fill="#0284c7" />
+                  <text text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#ffffff">Rzeka</text>
+                </g>
+                <g class="map-hotspot" data-spot="katedra" transform="translate(125, 298)">
+                  <rect x="-62" y="-22" width="124" height="44" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="2" />
+                  <text text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#422006">Katedra</text>
+                </g>
+                <g class="map-hotspot" data-spot="ratusz" transform="translate(340, 244)">
+                  <rect x="-56" y="-20" width="112" height="40" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="2" />
+                  <text text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#431407">Ratusz</text>
+                </g>
+                <g class="map-hotspot" data-spot="kosciol" transform="translate(555, 298)">
+                  <rect x="-62" y="-22" width="124" height="44" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2" />
+                  <text text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#451a03">Kościół</text>
+                </g>
+                <g class="map-hotspot" data-spot="pomnik" transform="translate(232, 366)">
+                  <circle r="26" fill="#ffffff" stroke="#57534e" stroke-width="2" />
+                  <text text-anchor="middle" y="4" font-size="11" font-weight="700" fill="#1c1917">Pomnik</text>
+                </g>
+                <g class="map-hotspot" data-spot="skrzyzowanie" transform="translate(340, 298)">
+                  <circle r="19" fill="#18181b" />
+                  <text text-anchor="middle" y="5" font-size="15" font-weight="700" fill="#ffffff">+</text>
+                </g>
+                <g class="map-hotspot" data-spot="przystanek" transform="translate(465, 366)">
+                  <rect x="-58" y="-18" width="116" height="36" rx="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+                  <text text-anchor="middle" y="4" font-size="11" font-weight="700" fill="#14532d">Przystanek</text>
+                </g>
+                <g class="map-hotspot" data-spot="schody" transform="translate(565, 366)">
+                  <rect x="-46" y="-18" width="92" height="36" rx="8" fill="#e7e5e4" stroke="#44403c" stroke-width="2" />
+                  <text text-anchor="middle" y="4" font-size="11" font-weight="700" fill="#1c1917">Schody</text>
+                </g>
+
+                <!-- Observer start pin -->
+                <g transform="translate(340, 408)">
+                  <rect x="-78" y="-16" width="156" height="22" rx="11" fill="#18181b" />
+                  <text text-anchor="middle" y="-1" font-size="10.5" font-weight="700" fill="#ffffff">Ty jesteś tutaj (↑ N)</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Selected Object Inspector Card -->
+            <div id="map-inspector" class="rounded-xl bg-stone-900 text-white p-4 text-sm space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong id="map-insp-title" class="text-amber-300">Инспектор объекта</strong>
+                <span id="map-insp-pos" class="text-xs px-2 py-0.5 rounded bg-stone-800 text-stone-200">Нажмите на карту</span>
+              </div>
+              <p id="map-insp-body" class="text-stone-200 text-xs sm:text-sm">
+                Выберите любой объект на карте, чтобы увидеть его положение (<em>Gdzie?</em>) и маршрут (<em>Jak dojść?</em>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Exercise A — Gdzie to jest? (10 items) -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-lg font-semibold">Упр. A. Gdzie to jest? (10 объектов)</h3>
+              <span class="text-xs text-stone-500">Выберите ориентацию</span>
+            </div>
+            <div id="map-questions" class="space-y-2 text-sm max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Exercise B: Jak tam dojść? (Route Builder Mini-Tasks) -->
+        <div class="pt-4 border-t border-stone-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif text-lg font-semibold">Упр. B. Jak tam dojść? (Мини-маршруты от точки А до точки Б)</h3>
+              <p class="text-xs text-stone-600">Выберите шаги объяснения без «тыканья» пальцем.</p>
+            </div>
+            <button type="button" id="route-task-check-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-blue-700 text-white hover:bg-blue-800 cursor-pointer">
+              Проверить маршруты
+            </button>
+          </div>
+          <div id="route-tasks-list" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm"></div>
+        </div>
+      </div>
+
+      <!-- 5B. Ćwiczenie 1 (Matching) & Ćwiczenie 4 (Dialogue) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="editorial-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-semibold">5B. Dialogi 1 &amp; 2 — Dopasowanie (Ćw. 1)</h3>
+            <button type="button" id="match-check-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white cursor-pointer">Проверить</button>
+          </div>
+          <div id="match-list" class="space-y-2.5 text-sm"></div>
+        </div>
+
+        <div class="editorial-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-semibold">5C. Dialog z turystą (Ćw. 4)</h3>
+            <button type="button" id="diag4-check-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white cursor-pointer">Проверить</button>
+          </div>
+          <p class="text-xs text-stone-500">Слова: <em>dość (дано), wieże, prawej, w prawo, hejnał, prosto, na górze</em></p>
+          <div id="diag4-list" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+
+      <!-- 5D. Practical Scenarios: Rent Negotiation, PKP Disruption, Directions -->
+      <div class="editorial-card p-5 sm:p-6 space-y-5">
+        <div>
+          <h3 class="font-serif text-xl font-semibold">5D. Sytuacje z życia (Практикум жизненных ситуаций)</h3>
+          <p class="text-sm text-stone-600">Разберите готовые формулы, затем проверьте себя в мини-сценариях.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Scenario 1: Rent -->
+          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+            <h4 class="font-semibold text-stone-900">1. Торг и вопросы арендодателю</h4>
+            <ul class="text-xs text-stone-700 space-y-1.5">
+              <li>• <em>Czy czynsz administracyjny jest wliczony w cenę?</em></li>
+              <li>• <em>Ile wynosi kaucja zwrotna i kiedy jest zwracana?</em></li>
+              <li>• <em>Czy możemy wynegocjować 2600 zł przy umowie na rok?</em></li>
+              <li>• <em>Czy właściciel zgadza się na meldunek?</em></li>
+            </ul>
+            <div class="pt-2 border-t border-stone-200 space-y-2">
+              <p class="text-xs font-medium text-stone-800">Как спросить про возвратный залог при долгосрочном договоре?</p>
+              <div class="flex flex-col gap-1.5" id="quiz-rent"></div>
+            </div>
+          </div>
+
+          <!-- Scenario 2: PKP -->
+          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+            <h4 class="font-semibold text-stone-900">2. Сбой маршрута / PKP</h4>
+            <ul class="text-xs text-stone-700 space-y-1.5">
+              <li>• <em>Pociąg ma 40 minut opóźnienia — czy ważny jest bilet na kolejny?</em></li>
+              <li>• <em>Kurs został odwołany, gdzie jest autobus zastępczy?</em></li>
+              <li>• <em>Zmieniono peron z 2 na 5.</em></li>
+              <li>• <em>Chcę złożyć reklamację i prosić o zwrot biletu.</em></li>
+            </ul>
+            <div class="pt-2 border-t border-stone-200 space-y-2">
+              <p class="text-xs font-medium text-stone-800">Поезд отменён, вам нужна пересадка. Что сказать в кассе?</p>
+              <div class="flex flex-col gap-1.5" id="quiz-pkp"></div>
+            </div>
+          </div>
+
+          <!-- Scenario 3: Directions without pointing -->
+          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+            <h4 class="font-semibold text-stone-900">3. Дорога без «тыканья» пальцем</h4>
+            <ul class="text-xs text-stone-700 space-y-1.5">
+              <li>• <em>Proszę iść prosto ulicą Grodzką przez około 5 minut.</em></li>
+              <li>• <em>Na drugim skrzyżowaniu należy skręcić w lewo.</em></li>
+              <li>• <em>Obiekt znajduje się naprzeciwko przystanku tramwajowego.</em></li>
+              <li>• <em>Można też podjechać tramwajem numer 8 dwa przystanki.</em></li>
+            </ul>
+            <div class="pt-2 border-t border-stone-200 space-y-2">
+              <p class="text-xs font-medium text-stone-800">Выберите корректное объяснение без указания жестом:</p>
+              <div class="flex flex-col gap-1.5" id="quiz-dir"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: SPEAKING — ZADANIE DLA PRZEWODNIKÓW                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-speaking" class="hidden space-y-8">
+      <div class="editorial-card p-5 sm:p-6 border-l-4 border-l-red-600">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full mb-2">
+              Speaking • Работа в парах
+            </span>
+            <h2 class="font-serif text-2xl font-semibold">Zadanie dla przewodników: Kraków vs Gdańsk</h2>
+            <p class="text-sm text-stone-600 mt-1 max-w-3xl">
+              Выступите в роли туристических гидов! Выберите достопримечательности, соберите логичный маршрут (кнопки <strong>↑ / ↓</strong>),
+              обоснуйте порядок (почему так, сколько времени, пешком или транспортом) и презентуйте его партнёру за 2–3 минуты.
+            </p>
+          </div>
+          <!-- Built-in Presentation Timer -->
+          <div class="rounded-xl border border-stone-200 bg-stone-50 p-3 flex items-center gap-3 shrink-0">
+            <div>
+              <div class="text-[11px] uppercase tracking-wide text-stone-500 font-semibold">Таймер речи</div>
+              <div id="timer-display" class="font-mono text-2xl font-bold text-stone-900 tabular-nums">02:30</div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex gap-1">
+                <button type="button" id="timer-start" class="px-2.5 py-1 rounded bg-red-600 text-white text-xs font-medium hover:bg-red-700 cursor-pointer">Старт</button>
+                <button type="button" id="timer-pause" class="px-2.5 py-1 rounded border border-stone-300 bg-white text-stone-700 text-xs font-medium hover:bg-stone-100 cursor-pointer">Пауза</button>
+              </div>
+              <div class="flex gap-1">
+                <button type="button" data-sec="120" class="timer-preset px-2 py-0.5 rounded border border-stone-200 bg-white text-[11px] cursor-pointer">2:00</button>
+                <button type="button" data-sec="150" class="timer-preset px-2 py-0.5 rounded border border-stone-200 bg-white text-[11px] cursor-pointer">2:30</button>
+                <button type="button" data-sec="180" class="timer-preset px-2 py-0.5 rounded border border-stone-200 bg-white text-[11px] cursor-pointer">3:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Columns: Student A (Kraków) & Student B (Gdańsk) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="editorial-card p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="text-xs font-semibold text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full">Ученик A</span>
+            <h3 class="font-serif text-xl font-semibold mt-1">Kraków (Краков)</h3>
+            <p class="text-xs text-stone-500">Нажимайте «+ В маршрут», чтобы добавить пункт, затем меняйте порядок стрелками ↑/↓.</p>
+          </div>
+          <div id="guide-pool-krakow" class="space-y-2"></div>
+          <div class="pt-3 border-t border-stone-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-semibold text-stone-900">Ваш план экскурсии:</h4>
+              <button type="button" data-reset-route="krakow" class="text-xs text-stone-500 hover:text-stone-900 underline cursor-pointer">Очистить</button>
+            </div>
+            <ol id="guide-route-krakow" class="space-y-1.5 text-sm"></ol>
+          </div>
+        </div>
+
+        <div class="editorial-card p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Ученик B</span>
+            <h3 class="font-serif text-xl font-semibold mt-1">Gdańsk (Гданьск)</h3>
+            <p class="text-xs text-stone-500">Нажимайте «+ В маршрут», чтобы добавить пункт, затем меняйте порядок стрелками ↑/↓.</p>
+          </div>
+          <div id="guide-pool-gdansk" class="space-y-2"></div>
+          <div class="pt-3 border-t border-stone-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-semibold text-stone-900">Ваш план экскурсии:</h4>
+              <button type="button" data-reset-route="gdansk" class="text-xs text-stone-500 hover:text-stone-900 underline cursor-pointer">Очистить</button>
+            </div>
+            <ol id="guide-route-gdansk" class="space-y-1.5 text-sm"></ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phrase Bank -->
+      <div class="editorial-card p-5 sm:p-6 space-y-3">
+        <h3 class="font-serif text-xl font-semibold">Bank fraz dla przewodnika (Полезные клише)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-stone-800">
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">• <em>Dzień dobry państwu! Nazywam się... i jestem Państwa przewodnikiem po...</em></div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">• <em>Naszą wycieczkę zaczynamy na/przy...</em></div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">• <em>Najpierw pójdziemy prosto ulicą..., potem skręcimy w prawo/lewo.</em></div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">• <em>Po prawej/lewej stronie znajduje się..., a na wprost...</em></div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">• <em>Wybrałem/Wybrałam taką kolejność, ponieważ...</em></div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">• <em>Następnie pojedziemy tramwajem/autobusem do... / pójdziemy pieszo.</em></div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">• <em>Polecam to miejsce, bo... / Warto zobaczyć...</em></div>
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">• <em>Na koniec zrobimy przerwę na kawę w...</em></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS
+    // =========================================================================
+    const PAST_CARDS = [
+      { verb: 'być', m: 'był', f: 'była', pl: 'byli / były', ex: 'Witkacy był malarzem i filozofem.', ru: 'быть' },
+      { verb: 'mieć', m: 'miał', f: 'miała', pl: 'mieli / miały', ex: 'Kiedy miał 20 lat, wyjechał.', ru: 'иметь (сколько лет)' },
+      { verb: 'nazywać się', m: 'nazywał się', f: 'nazywała się', pl: 'nazywali się', ex: 'Artysta nazywał się Witkiewicz.', ru: 'называться' },
+      { verb: 'urodzić się', m: 'urodził się', f: 'urodziła się', pl: 'urodzili się', ex: 'Urodził się w Warszawie w 1885 r.', ru: 'родиться' },
+      { verb: 'przeprowadzić się', m: 'przeprowadził się', f: 'przeprowadziła się', pl: 'przeprowadzili się', ex: 'Przeprowadził się do Krakowa.', ru: 'переехать' },
+      { verb: 'zacząć', m: 'zaczął', f: 'zaczęła', pl: 'zaczęli / zaczęły', ex: 'Zaczął studiować na ASP.', ru: 'начать' },
+    ];
+
+    const SCHEDULE_DATA = [
+      {
+        day: 'Poniedziałek',
+        slots: [
+          { time: 'rano', task: 'wstać wcześnie', ans: ['wstał wcześnie'], hint: 'wstać → wstał + wcześnie' },
+          { time: 'przed południem', task: 'kurs prawa jazdy', ans: ['miał kurs prawa jazdy', 'był na kursie prawa jazdy'], hint: 'mieć kurs / być na kursie' },
+          { time: 'po południu', task: 'spotkanie z Dominiką', ans: ['miał spotkanie z dominiką', 'spotkał się z dominiką'], hint: 'mieć spotkanie / spotkać się' },
+          { time: 'wieczorem', task: 'film — Kino Pod Baranami', ans: ['poszedł do kina', 'obejrzał film', 'był w kinie'], hint: 'pójść do kina / obejrzeć film' },
+        ],
+      },
+      {
+        day: 'Wtorek',
+        slots: [
+          { time: 'rano', task: 'słuchać muzyki', ans: ['słuchał muzyki'], hint: 'słuchać → słuchał' },
+          { time: 'przed południem', task: 'prezent dla Magdy', ans: ['kupił prezent dla magdy', 'miał prezent dla magdy'], hint: 'kupić / mieć prezent' },
+          { time: 'po południu', task: 'kurs tańca', ans: ['był na kursie tańca', 'poszedł na kurs tańca'], hint: 'być na kursie / pójść' },
+          { time: 'wieczorem', task: 'spaghetti', ans: ['zjadł spaghetti'], hint: 'zjeść → zjadł' },
+        ],
+      },
+      {
+        day: 'Środa',
+        slots: [
+          { time: 'rano', task: 'mocna kawa', ans: ['wypił mocną kawę', 'pił mocną kawę'], hint: 'pić / wypić + Biernik' },
+          { time: 'przed południem', task: 'pisanie maili', ans: ['pisał maile', 'napisał maile'], hint: 'pisać → pisał' },
+          { time: 'po południu', task: 'telewizja', ans: ['oglądał telewizję'], hint: 'oglądać → oglądał' },
+          { time: 'wieczorem', task: 'restauracja', ans: ['poszedł do restauracji', 'był w restauracji'], hint: 'do restauracji / w restauracji' },
+        ],
+      },
+      {
+        day: 'Czwartek',
+        slots: [
+          { time: 'rano', task: 'spacer nad Wisłą', ans: ['poszedł na spacer nad wisłą', 'był na spacerze nad wisłą'], hint: 'nad Wisłą' },
+          { time: 'przed południem', task: 'telefon do kolegi', ans: ['zadzwonił do kolegi'], hint: 'zadzwonić do kolegi' },
+          { time: 'po południu', task: 'obiad z kolegą', ans: ['zjadł obiad z kolegą'], hint: 'zjeść obiad z + Narzędnik' },
+          { time: 'wieczorem', task: 'granie w gry komputerowe z Adamem', ans: ['grał w gry komputerowe z adamem'], hint: 'grać → grał' },
+        ],
+      },
+      {
+        day: 'Piątek',
+        slots: [
+          { time: 'rano', task: 'kurs prawa jazdy', ans: ['był na kursie prawa jazdy', 'miał kurs prawa jazdy'], hint: 'kurs prawa jazdy' },
+          { time: 'przed południem', task: 'siedzieć przed komputerem', ans: ['siedział przed komputerem'], hint: 'siedzieć → siedział' },
+          { time: 'po południu', task: 'dentysta', ans: ['poszedł do dentysty', 'był u dentysty'], hint: 'do dentysty / u dentysty' },
+          { time: 'wieczorem', task: 'czytać książki', ans: ['czytał książki'], hint: 'czytać → czytał' },
+        ],
+      },
+      {
+        day: 'Sobota',
+        slots: [
+          { time: 'rano', task: 'zakupy', ans: ['zrobił zakupy', 'poszedł na zakupy'], hint: 'zrobić / pójść na zakupy' },
+          { time: 'przed południem', task: 'sprzątać dom', ans: ['sprzątał dom', 'posprzątał dom'], hint: 'sprzątać → sprzątał' },
+          { time: 'po południu', task: 'mecz', ans: ['obejrzał mecz', 'był na meczu'], hint: 'obejrzeć / być na meczu' },
+          { time: 'wieczorem', task: 'pub — urodziny Magdy', ans: ['poszedł do pubu na urodziny magdy', 'był w pubie'], hint: 'do pubu / w pubie' },
+        ],
+      },
+      {
+        day: 'Niedziela',
+        slots: [
+          { time: 'rano', task: 'spać długo', ans: ['spał długo'], hint: 'spać → spał' },
+          { time: 'przed południem', task: 'jeść smaczne śniadanie', ans: ['zjadł smaczne śniadanie', 'jadł smaczne śniadanie'], hint: 'jeść / zjeść' },
+          { time: 'po południu', task: 'wycieczka na wieś', ans: ['pojechał na wycieczkę na wieś'], hint: 'pojechać na wycieczkę' },
+          { time: 'wieczorem', task: 'granie na gitarze basowej', ans: ['grał na gitarze basowej'], hint: 'grać na gitarze' },
+        ],
+      },
+    ];
+
+    const WITKACY_SEGMENTS = [
+      { t: 'Witkacy to pseudonim, tak naprawdę artysta ' },
+      { fixed: 'nazywał się' },
+      { t: ' (nazywać się) Stanisław Ignacy Witkiewicz i ' },
+      { id: 'w1', cue: 'być', ans: ['był'], hint: '3 os. sg m.' },
+      { t: ' popularnym malarzem, pisarzem, dramaturgiem i filozofem. ' },
+      { id: 'w2', cue: 'urodzić się', ans: ['urodził się'], hint: 'urodzić się → urodził się' },
+      { t: ' w Warszawie w tysiąc osiemset osiemdziesiątym piątym roku (1885 r.), a później ' },
+      { id: 'w3', cue: 'mieszkać', ans: ['mieszkał'], hint: 'mieszkać → mieszkał' },
+      { t: ' w Zakopanem. Jego mama ' },
+      { id: 'w4', cue: 'być', ans: ['była'], hint: 'rodzaj żeński (mama)' },
+      { t: ' nauczycielką muzyki, a tata ' },
+      { id: 'w5', cue: 'być', ans: ['był'], hint: 'rodzaj męski (tata)' },
+      { t: ' znanym krytykiem i malarzem. Ojciec Witkacego ' },
+      { id: 'w6', cue: 'być', ans: ['był'], hint: 'ojciec — m.' },
+      { t: ' bardzo konserwatywny, nie ' },
+      { id: 'w7', cue: 'chcieć', ans: ['chciał'], hint: 'nie chciał' },
+      { t: ', żeby jego syn ' },
+      { id: 'w8', cue: 'chodzić', ans: ['chodził'], hint: 'chodził do szkoły' },
+      { t: ' do szkoły. Dlatego mały Staś ' },
+      { id: 'w9', cue: 'uczyć się', ans: ['uczył się'], hint: 'uczył się w domu' },
+      { t: ' tylko w domu. Kiedy ' },
+      { id: 'w10', cue: 'mieć', ans: ['miał'], hint: 'miał 20 lat' },
+      { t: ' 20 lat, wbrew woli ojca ' },
+      { id: 'w11', cue: 'przeprowadzić się', ans: ['przeprowadził się'], hint: 'przeprowadził się do Krakowa' },
+      { t: ' do Krakowa i ' },
+      { id: 'w12', cue: 'zacząć', ans: ['zaczął'], hint: 'zaczął studiować' },
+      { t: ' studiować na ASP. Dużo ' },
+      { id: 'w13', cue: 'podróżować', ans: ['podróżował'], hint: 'podróżował' },
+      { t: ', ' },
+      { id: 'w14', cue: 'czytać', ans: ['czytał'], hint: 'czytał' },
+      { t: ', ' },
+      { id: 'w15', cue: 'malować', ans: ['malował'], hint: 'malował' },
+      { t: ', ' },
+      { id: 'w16', cue: 'fotografować', ans: ['fotografował'], hint: 'fotografował' },
+      { t: ', ' },
+      { id: 'w17', cue: 'być', ans: ['był'], hint: 'był bardzo utalentowany' },
+      { t: ' bardzo utalentowany. ' },
+      { id: 'w18', cue: 'realizować się', ans: ['realizował się'], hint: 'realizował się' },
+      { t: ' jako artysta, ale w życiu osobistym nie ' },
+      { id: 'w19', cue: 'mieć', ans: ['miał'], hint: 'nie miał szczęścia' },
+      { t: ' szczęścia. ' },
+      { id: 'w20', cue: 'popełnić', ans: ['popełnił'], hint: 'popełnił samobójstwo' },
+      { t: ' samobójstwo, kiedy ' },
+      { id: 'w21', cue: 'mieć', ans: ['miał'], hint: 'miał 54 lata' },
+      { t: ' 54 lata. ' },
+      { id: 'w22', cue: 'być', ans: ['był'], hint: 'był szalonym...' },
+      { t: ' szalonym, ale jednocześnie genialnym artystą.' },
+    ];
+
+    const VOCAB = [
+      { pl: 'droga', ru: 'дорога', cat: 'city', ex: 'Jedziemy dobrą drogą.' },
+      { pl: 'skrzyżowanie', ru: 'перекрёсток', cat: 'city', ex: 'Na skrzyżowaniu skręć w lewo.' },
+      { pl: 'przystanek', ru: 'остановка', cat: 'city', ex: 'Przystanek jest za rogiem.' },
+      { pl: 'rynek', ru: 'рыночная площадь', cat: 'city', ex: 'Spotkajmy się na Rynku.' },
+      { pl: 'ratusz', ru: 'ратуша', cat: 'city', ex: 'Wieża ratuszowa jest w centrum.' },
+      { pl: 'zamek', ru: 'замок', cat: 'city', ex: 'Zamek królewski stoi na wzgórzu.' },
+      { pl: 'katedra / kościół', ru: 'кафедральный собор / костёл', cat: 'city', ex: 'Kościół jest po prawej stronie.' },
+      { pl: 'wieża / pomnik', ru: 'башня / памятник', cat: 'city', ex: 'Na wprost jest pomnik.' },
+      { pl: 'rzeka / schody', ru: 'река / лестница', cat: 'city', ex: 'Spacerujemy nad rzeką.' },
+      { pl: 'dworzec PKP', ru: 'вокзал PKP', cat: 'pkp', ex: 'Pociąg odjeżdża z dworca PKP.' },
+      { pl: 'peron / kasa', ru: 'перрон / касса', cat: 'pkp', ex: 'Zmiana peronu z 2 na 5.' },
+      { pl: 'przesiadka / opóźnienie', ru: 'пересадка / опоздание', cat: 'pkp', ex: 'Mam przesiadkę we Wrocławiu.' },
+      { pl: 'kawalerka', ru: 'студия / однокомнатная квартира', cat: 'rent', ex: 'Szukam kawalerki blisko metra.' },
+      { pl: 'czynsz (administracyjny)', ru: 'коммунальный платёж / взнос', cat: 'rent', ex: 'Czy czynsz jest wliczony?' },
+      { pl: 'kaucja zwrotna', ru: 'возвратный залог', cat: 'rent', ex: 'Kaucja wynosi jeden czynsz.' },
+    ];
+
+    const CONJ_ROWS = [
+      { p: 'ja', isc: ['idę'], chodz: ['chodzę'], jech: ['jadę'], jezdz: ['jeżdżę'] },
+      { p: 'ty', isc: ['idziesz'], chodz: ['chodzisz'], jech: ['jedziesz'], jezdz: ['jeździsz'] },
+      { p: 'on/ona/ono', isc: ['idzie'], chodz: ['chodzi'], jech: ['jedzie'], jezdz: ['jeździ'] },
+      { p: 'my', isc: ['idziemy'], chodz: ['chodzimy'], jech: ['jedziemy'], jezdz: ['jeździmy'] },
+      { p: 'wy', isc: ['idziecie'], chodz: ['chodzicie'], jech: ['jedziecie'], jezdz: ['jeździcie'] },
+      { p: 'oni/one', isc: ['idą'], chodz: ['chodzą'], jech: ['jadą'], jezdz: ['jeżdżą'] },
+    ];
+
+    const NARZEDNIK_ITEMS = [
+      { nom: 'samochód', ans: ['samochodem'], hint: 'ó → o + -em' },
+      { nom: 'taksówka', ans: ['taksówką'], hint: '-a → -ą' },
+      { nom: 'pociąg', ans: ['pociągiem'], hint: 'g → gie + -m' },
+      { nom: 'autobus', ans: ['autobusem'], hint: '+ -em' },
+      { nom: 'tramwaj', ans: ['tramwajem'], hint: '+ -em' },
+      { nom: 'metro', ans: ['metrem'], hint: '-o → -em' },
+      { nom: 'motocykl', ans: ['motocyklem'], hint: '+ -em' },
+      { nom: 'skuter', ans: ['skuterem'], hint: '+ -em' },
+      { nom: 'winda', ans: ['windą'], hint: '-a → -ą' },
+      { nom: 'dorożka', ans: ['dorożką'], hint: '-a → -ą' },
+      { nom: 'rower', ans: ['rowerem'], hint: '+ -em' },
+    ];
+
+    const CW4_ITEMS = [
+      { q: 'a) Czym jeździsz do szkoły? (samochód)', ans: ['samochodem'], fixed: 'samochodem' },
+      { q: 'b) Czym ludzie zwykle jeżdżą z Krakowa do Warszawy? (pociąg / autobus)', ans: ['pociągiem', 'autobusem'] },
+      { q: 'c) Czym Javier jedzie na basen? (rower)', ans: ['rowerem'] },
+      { q: 'd) Czym czasem jeździmy w nocy? (taksówka / autobus)', ans: ['taksówką', 'autobusem'] },
+      { q: 'e) Czym jeździ się bardzo szybko i relatywnie tanio? (pociąg / metro)', ans: ['pociągiem', 'metrem'] },
+      { q: 'f) Czym często jeżdżą turyści po Rynku w Krakowie? (dorożka)', ans: ['dorożką'] },
+      { q: 'g) Czym zwykle jeździ Włoch? (skuter / motocykl)', ans: ['skuterem', 'motocyklem'] },
+      { q: 'h) Czym ludzie jeżdżą, kiedy wysoko mieszkają? (winda)', ans: ['windą'] },
+      { q: 'i) Czym jeździ fan marki Harley Davidson? (motocykl)', ans: ['motocyklem'] },
+      { q: 'j) Czym jeżdżą dzieci na wycieczkę do Zakopanego? (autobus / pociąg)', ans: ['autobusem', 'pociągiem'] },
+      { q: 'k) Czym często jeździmy w dużych miastach? (tramwaj / metro / autobus)', ans: ['tramwajem', 'metrem', 'autobusem'] },
+    ];
+
+    const CW5_ITEMS = [
+      { q: 'a) Nigdy nie ___ (ja, jeździć) samochodem, kiedy piłem alkohol.', ans: ['jeżdżę'], fixed: 'jeżdżę' },
+      { q: 'b) Zawsze ___ (ja, chodzić) do szkoły pieszo.', ans: ['chodzę'] },
+      { q: 'c) ___ (my, jechać) jutro do Zakopanego autobusem?', ans: ['jedziemy'] },
+      { q: 'd) Nigdy nie ___ (wy, chodzić) do teatru, dlaczego?', ans: ['chodzicie'] },
+      { q: 'e) On teraz ___ (jechać) samochodem.', ans: ['jedzie'] },
+      { q: 'f) Państwo Maj zwykle ___ (jeździć) na wakacje do Hiszpanii.', ans: ['jeżdżą'] },
+      { q: 'g) W tym roku też tam ___ (oni, jechać).', ans: ['jadą'] },
+      { q: 'h) Co teraz robisz? ___ (ty, iść) spać?', ans: ['idziesz'] },
+    ];
+
+    const MIEJSC_ITEMS = [
+      { q: '1. Mieszkam ___ (w + Kraków, sg) już dwa lata.', ans: ['w krakowie'] },
+      { q: '2. Jutro jedziemy ___ (do + Kraków, dokąd?).', ans: ['do krakowa'] },
+      { q: '3. Pociągi często stoją ___ (na + perony, pl).', ans: ['na peronach'] },
+      { q: '4. Idziemy ___ (na + dworzec, dokąd?) kupić bilet.', ans: ['na dworzec'] },
+      { q: '5. W dużych ___ (miasta, pl) jest metro.', ans: ['miastach'] },
+      { q: '6. Spotkajmy się ___ (na + Rynek, sg) o 16:00.', ans: ['na rynku'] },
+    ];
+
+    const MAP_SPOTS = {
+      katedra: {
+        label: 'po lewej stronie',
+        ruPos: 'слева на перекрёстке',
+        info: 'Gdzie? Po lewej stronie (на перекрёстке). Jak dojść? Idź prosto ul. Grodzką i skręć w lewo.',
+      },
+      ratusz: {
+        label: 'na wprost',
+        ruPos: 'прямо за перекрёстком',
+        info: 'Gdzie? Na wprost (перед мостом). Jak dojść? Idź prosto do skrzyżowania i dalej na wprost.',
+      },
+      kosciol: {
+        label: 'po prawej stronie',
+        ruPos: 'справа на перекрёстке',
+        info: 'Gdzie? Po prawej stronie (на перекрёстке). Jak dojść? Idź prosto i skręć w prawo.',
+      },
+      pomnik: {
+        label: 'na lewo od punktu startu',
+        ruPos: 'слева перед перекрёстком',
+        info: 'Gdzie? Na lewo od punktu startu. Jak dojść? Zrób kilka kroków i spójrz w lewo.',
+      },
+      skrzyzowanie: {
+        label: 'w centrum',
+        ruPos: 'в центре карты',
+        info: 'Gdzie? W centrum (пересечение улиц). Jak dojść? Idź prosto od punktu startu.',
+      },
+      przystanek: {
+        label: 'na rogu (po prawej)',
+        ruPos: 'на углу справа от старта',
+        info: 'Gdzie? Na rogu po prawej stronie. Jak dojść? Skręć lekko w prawo przed skrzyżowaniem.',
+      },
+      schody: {
+        label: 'na dole po prawej',
+        ruPos: 'в правом нижнем углу',
+        info: 'Gdzie? Na dole po prawej stronie. Jak dojść? Idź wzdłuż ul. Floriańskiej w prawo.',
+      },
+      rzeka: {
+        label: 'za mostem',
+        ruPos: 'за мостом (поперёк карты)',
+        info: 'Gdzie? Za mostem (Rzeka Wisła). Jak dojść? Przejdź przez most na wprost.',
+      },
+      zamek: {
+        label: 'na wzgórzu (u góry po lewej)',
+        ruPos: 'на холме за рекой слева',
+        info: 'Gdzie? Na wzgórzu za rzeką. Jak dojść? Przejdź przez most i skręć w lewo na wzgórze.',
+      },
+      wieza: {
+        label: 'na górze (po prawej)',
+        ruPos: 'на холме за рекой справа',
+        info: 'Gdzie? Na górze po prawej stronie. Jak dojść? Przejdź przez most i wejdź na wzgórze w prawo.',
+      },
+    };
+
+    const MAP_OPTIONS = [
+      'po lewej stronie',
+      'na wprost',
+      'po prawej stronie',
+      'na lewo od punktu startu',
+      'w centrum',
+      'na rogu (po prawej)',
+      'na dole po prawej',
+      'za mostem',
+      'na wzgórzu (u góry po lewej)',
+      'na górze (po prawej)',
+    ];
+
+    const MAP_QUESTS = [
+      { target: 'katedra', text: 'Idź prosto ul. Grodzką i skręć w lewo — kliknij Katedra.' },
+      { target: 'ratusz', text: 'Minąłeś skrzyżowanie i patrzysz na wprost przed mostem — kliknij Ratusz.' },
+      { target: 'kosciol', text: 'Od skrzyżowania skręć w prawo — kliknij Kościół.' },
+      { target: 'zamek', text: 'Przejdź przez most i wejdź na wzgórze po lewej — kliknij Zamek.' },
+      { target: 'przystanek', text: 'Znajdź przystanek na rogu po prawej przed skrzyżowaniem.' },
+    ];
+
+    const ROUTE_TASKS = [
+      {
+        id: 'rt1',
+        title: 'Ty → Katedra',
+        options: [
+          'Idź prosto ul. Grodzką, na skrzyżowaniu skręć w lewo.',
+          'Przejdź przez most i wejdź na górę w prawo.',
+          'Skręć w prawo na rogu przed przystankiem.',
+        ],
+        correct: 0,
+      },
+      {
+        id: 'rt2',
+        title: 'Ty → Zamek (za rzeką)',
+        options: [
+          'Zostań na rogu po prawej.',
+          'Idź prosto przez most i skręć na wzgórze w lewo.',
+          'Skręć w lewo przed skrzyżowaniem i stań.',
+        ],
+        correct: 1,
+      },
+      {
+        id: 'rt3',
+        title: 'Skrzyżowanie → Kościół',
+        options: [
+          'Idź na dół do schodów.',
+          'Przejdź przez rzekę do wieży.',
+          'Skręć w prawo ul. Floriańską.',
+        ],
+        correct: 2,
+      },
+    ];
+
+    const GUIDE_DATA = {
+      krakow: [
+        { id: 'kr1', name: 'Rynek Główny', desc: 'Сердце старого города, отличная точка старта.' },
+        { id: 'kr2', name: 'Kościół Mariacki', desc: 'Две башни и трубач (hejnał) каждый час.' },
+        { id: 'kr3', name: 'Sukiennice', desc: 'Исторические торговые ряды в центре площади.' },
+        { id: 'kr4', name: 'Pomnik Adama Mickiewicza', desc: 'Известное место встречи туристов.' },
+        { id: 'kr5', name: 'ulica Grodzka', desc: 'Главная прогулочная дорога к Вавелю.' },
+        { id: 'kr6', name: 'Zamek Królewski na Wawelu', desc: 'Королевский замок на холме над Вислой.' },
+        { id: 'kr7', name: 'Uniwersytet Jagielloński', desc: 'Один из старейших университетов Европы.' },
+        { id: 'kr8', name: 'Kazimierz', desc: 'Атмосферный район с кафе и историей.' },
+      ],
+      gdansk: [
+        { id: 'gd1', name: 'Dworzec Gdańsk Główny', desc: 'Удобная стартовая точка у вокзала.' },
+        { id: 'gd2', name: 'Brama Wyżynna', desc: 'Торжественный вход в исторический центр.' },
+        { id: 'gd3', name: 'Złota Brama', desc: 'Парадные ворота на улицу Długa.' },
+        { id: 'gd4', name: 'ulica Długa i Długi Targ', desc: 'Главная пешеходная артерия Гданьска.' },
+        { id: 'gd5', name: 'Fontanna Neptuna', desc: 'Главный символ города и фото-стоп.' },
+        { id: 'gd6', name: 'Dwór Artusa', desc: 'Знаменитый дом купеческих братств.' },
+        { id: 'gd7', name: 'Kościół Mariacki w Gdańsku', desc: 'Один из крупнейших кирпичных храмов Европы.' },
+        { id: 'gd8', name: 'Żuraw nad Motławą', desc: 'Средневековый портовый кран на набережной.' },
+      ],
+    };
+
+    const MATCH_ITEMS = [
+      { q: '1. Co robią Mami i Angela po południu?', ans: 'e', opts: ['a) Rowerem.', 'b) Z Internetu.', 'c) Przewodnik po Krakowie.', 'd) Do Nowej Huty.', 'e) Idą na quiz.', 'f) Mami.'] },
+      { q: '2. Skąd Mami tak dużo wie?', ans: 'b', opts: ['a) Rowerem.', 'b) Z Internetu.', 'c) Przewodnik po Krakowie.', 'd) Do Nowej Huty.', 'e) Idą na quiz.', 'f) Mami.'] },
+      { q: '3. Kto wygrał quiz?', ans: 'f', opts: ['a) Rowerem.', 'b) Z Internetu.', 'c) Przewodnik po Krakowie.', 'd) Do Nowej Huty.', 'e) Idą na quiz.', 'f) Mami.'] },
+      { q: '5. Jaka była nagroda?', ans: 'c', opts: ['a) Rowerem.', 'b) Z Internetu.', 'c) Przewodnik po Krakowie.', 'd) Do Nowej Huty.', 'e) Idą na quiz.', 'f) Mami.'] },
+      { q: '7. Dokąd jedzie Mami jutro?', ans: 'd', opts: ['a) Rowerem.', 'b) Z Internetu.', 'c) Przewodnik po Krakowie.', 'd) Do Nowej Huty.', 'e) Idą na quiz.', 'f) Mami.'] },
+      { q: '8. Czym jedzie Javier?', ans: 'a', opts: ['a) Rowerem.', 'b) Z Internetu.', 'c) Przewodnik po Krakowie.', 'd) Do Nowej Huty.', 'e) Idą na quiz.', 'f) Mami.'] },
+    ];
+
+    const DIAG4_ITEMS = [
+      { label: 'Przepraszam, jak', fixed: 'dojść (dojść)', tail: 'do kościoła?' },
+      { label: 'Ten kościół ma dwie', id: 'd1', cue: 'wieże', ans: ['wieże'] },
+      { label: 'i krzyż', id: 'd2', cue: 'na górze', ans: ['na górze'] },
+      { label: 'A, rozumiem,', id: 'd3', cue: 'hejnał', ans: ['hejnał'] },
+      { label: 'Proszę skręcić', id: 'd4', cue: 'w prawo', ans: ['w prawo'] },
+      { label: ', iść', id: 'd5', cue: 'prosto', ans: ['prosto'] },
+      { label: ', kościół jest po', id: 'd6', cue: 'prawej', ans: ['prawej'], tail: 'stronie.' },
+    ];
+
+    const SCENARIO_QUIZZES = {
+      'quiz-rent': {
+        correct: 1,
+        options: [
+          'Ile kosztuje bilet na peron 3?',
+          'Czy kaucja jest zwrotna i czy czynsz administracyjny jest w cenie?',
+          'Proszę skręcić w lewo za ratuszem.',
+        ],
+      },
+      'quiz-pkp': {
+        correct: 0,
+        options: [
+          'Pociąg odwołano — czy mogę pojechać z przesiadką lub dostać zwrot biletu?',
+          'Czy właściciel zgadza się na meldunek?',
+          'Idę na quiz o Krakowie.',
+        ],
+      },
+      'quiz-dir': {
+        correct: 2,
+        options: [
+          'Tam, o, widzisz, tu!',
+          'Po prostu patrz na mnie.',
+          'Proszę iść prosto ulicą Grodzką przez 5 minut, potem w lewo na skrzyżowaniu.',
+        ],
+      },
+    };
+
+    // =========================================================================
+    // STATE & HELPERS
+    // =========================================================================
+    const state = {
+      activeTab: 'powtorka',
+      scheduleDayIdx: 0,
+      scheduleSlotIdx: 0,
+      vocabFilter: 'all',
+      vocabQuery: '',
+      awardedKeys: new Set(),
+      mapMode: 'explore',
+      mapQuestIdx: 0,
+      guideRoutes: { krakow: ['kr1', 'kr2'], gdansk: ['gd1', 'gd2'] },
+      timerSec: 150,
+      timerHandle: null,
+    };
+
+    const norm = (s) => (s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function awardXP(key, pts = 10) {
+      if (!state.awardedKeys.has(key)) {
+        state.awardedKeys.add(key);
+        updateXPDisplay();
+      }
+    }
+
+    function updateXPDisplay() {
+      const xp = state.awardedKeys.size * 10;
+      const maxXp = 520;
+      document.getElementById('xp-display').textContent = xp;
+      document.getElementById('xp-max').textContent = maxXp;
+      const pct = Math.min(100, Math.round((xp / maxXp) * 100));
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '%';
+    }
+
+    // =========================================================================
+    // TABS
+    // =========================================================================
+    document.querySelectorAll('[role="tab"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        state.activeTab = tab;
+        document.querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        document.querySelectorAll('main > section').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== 'tab-' + tab);
+        });
+      });
+    });
+
+    // =========================================================================
+    // 1A. PAST TENSE CARDS
+    // =========================================================================
+    function renderPastCards() {
+      const grid = document.getElementById('past-cards-grid');
+      grid.innerHTML = PAST_CARDS.map((c, idx) => `
+        <button type="button" data-idx="${idx}" class="past-card flashcard-3d text-left p-4 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-base text-stone-900">${c.verb}</span>
+            <span class="text-xs text-stone-500">${c.ru}</span>
+          </div>
+          <div class="mt-2 text-xs text-stone-700 space-y-0.5">
+            <div>m: <strong>${c.m}</strong> • f: <strong>${c.f}</strong></div>
+            <div>pl: <strong>${c.pl}</strong></div>
+          </div>
+          <div class="past-ex hidden mt-2.5 pt-2 border-t border-stone-200 text-xs italic text-red-800">${c.ex}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.past-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          card.querySelector('.past-ex').classList.toggle('hidden');
+          awardXP('past-card-' + card.dataset.idx);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 1B. SCHEDULE (ĆWICZENIE 4)
+    // =========================================================================
+    function renderSchedule() {
+      const daysWrap = document.getElementById('schedule-days');
+      daysWrap.innerHTML = SCHEDULE_DATA.map((d, i) => `
+        <button type="button" data-d="${i}" class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${
+          i === state.scheduleDayIdx ? 'bg-blue-700 text-white border-blue-700' : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+        }">${d.day}</button>
+      `).join('');
+
+      daysWrap.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.scheduleDayIdx = Number(btn.dataset.d);
+          state.scheduleSlotIdx = 0;
+          document.getElementById('schedule-feedback').classList.add('hidden');
+          document.getElementById('schedule-input').value = '';
+          renderSchedule();
+        });
+      });
+
+      const dayObj = SCHEDULE_DATA[state.scheduleDayIdx];
+      const slotsEl = document.getElementById('schedule-slots');
+      slotsEl.innerHTML = dayObj.slots.map((s, i) => `
+        <button type="button" data-s="${i}" class="w-full text-left px-3 py-2 rounded-lg border cursor-pointer flex items-center justify-between ${
+          i === state.scheduleSlotIdx ? 'bg-blue-50 border-blue-300 text-blue-950 font-medium' : 'bg-white border-stone-200 text-stone-700'
+        }">
+          <span><strong>${s.time}:</strong> ${s.task}</span>
+          <span class="text-xs text-stone-400">→</span>
+        </button>
+      `).join('');
+
+      slotsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.scheduleSlotIdx = Number(btn.dataset.s);
+          document.getElementById('schedule-feedback').classList.add('hidden');
+          document.getElementById('schedule-input').value = '';
+          renderSchedule();
+        });
+      });
+
+      const cur = dayObj.slots[state.scheduleSlotIdx];
+      document.getElementById('schedule-slot-label').textContent = `${dayObj.day} • ${cur.time}`;
+      document.getElementById('schedule-prefix').textContent = `W ${dayObj.day.toLowerCase()} ${cur.time} ...`;
+    }
+
+    function checkScheduleInput(reveal = false) {
+      const dayObj = SCHEDULE_DATA[state.scheduleDayIdx];
+      const cur = dayObj.slots[state.scheduleSlotIdx];
+      const input = document.getElementById('schedule-input');
+      const fb = document.getElementById('schedule-feedback');
+      fb.classList.remove('hidden', 'check-ok', 'check-bad');
+
+      if (reveal) {
+        input.value = cur.ans[0];
+        fb.classList.add('check-ok');
+        fb.textContent = `Эталон: W ${dayObj.day.toLowerCase()} ${cur.time} ${cur.ans[0]}.`;
+        return;
+      }
+
+      const val = norm(input.value);
+      const ok = cur.ans.some((a) => val.includes(norm(a)) || norm(a).includes(val) && val.length > 4);
+      if (ok) {
+        fb.classList.add('check-ok');
+        fb.textContent = `Отлично! Варианты: ${cur.ans.join(' / ')}`;
+        awardXP(`sched-${state.scheduleDayIdx}-${state.scheduleSlotIdx}`);
+      } else {
+        fb.classList.add('check-bad');
+        fb.textContent = `Проверьте форму. Ожидается: ${cur.ans.join(' / ')}`;
+      }
+    }
+
+    // =========================================================================
+    // 1C. WITKACY (ĆWICZENIE 3)
+    // =========================================================================
+    function renderWitkacy() {
+      const wrap = document.getElementById('witkacy-text');
+      wrap.innerHTML = WITKACY_SEGMENTS.map((seg) => {
+        if (seg.t) return seg.t;
+        if (seg.fixed) {
+          return `<span class="inline-block px-2 py-0.5 mx-0.5 rounded bg-blue-100 text-blue-900 font-semibold underline decoration-wavy">${seg.fixed}</span>`;
+        }
+        return `<span class="inline-flex items-baseline gap-1 mx-0.5">
+          <input type="text" data-wid="${seg.id}" placeholder="..." aria-label="${seg.cue}" class="w-28 sm:w-32 px-2 py-0.5 rounded border border-stone-400 bg-white font-sans text-sm focus:outline-none focus:ring-2 focus:ring-red-600" />
+          <span class="text-xs font-sans text-stone-600">(${seg.cue})</span>
+        </span>`;
+      }).join('');
+    }
+
+    function checkWitkacy(reveal = false) {
+      let correct = 0;
+      let total = 0;
+      WITKACY_SEGMENTS.forEach((seg) => {
+        if (!seg.id) return;
+        total++;
+        const inp = document.querySelector(`[data-wid="${seg.id}"]`);
+        inp.classList.remove('check-ok', 'check-bad');
+        if (reveal) {
+          inp.value = seg.ans[0];
+          inp.classList.add('check-ok');
+          correct++;
+          return;
+        }
+        if (seg.ans.includes(norm(inp.value))) {
+          inp.classList.add('check-ok');
+          correct++;
+          awardXP('wit-' + seg.id);
+        } else {
+          inp.classList.add('check-bad');
+        }
+      });
+      const sum = document.getElementById('witkacy-summary');
+      sum.classList.remove('hidden', 'check-ok', 'check-bad');
+      sum.classList.add(correct === total ? 'check-ok' : 'check-bad');
+      sum.textContent = `Результат: ${correct} из ${total} верных форм.`;
+    }
+
+    // =========================================================================
+    // 2. VOCABULARY
+    // =========================================================================
+    function renderVocab() {
+      const grid = document.getElementById('vocab-grid');
+      const q = norm(state.vocabQuery);
+      const list = VOCAB.filter((v) => {
+        const matchCat = state.vocabFilter === 'all' || v.cat === state.vocabFilter;
+        const matchQ = !q || norm(v.pl).includes(q) || norm(v.ru).includes(q);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = list.map((v, i) => `
+        <button type="button" class="vocab-card flashcard-3d text-left p-4 rounded-xl border border-stone-200 bg-white cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-stone-900">${v.pl}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${v.cat}</span>
+          </div>
+          <div class="text-sm text-stone-600 mt-1">${v.ru}</div>
+          <div class="vocab-ex hidden mt-2 pt-2 border-t border-stone-100 text-xs italic text-blue-800">${v.ex}</div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.vocab-card').forEach((card, i) => {
+        card.addEventListener('click', () => {
+          card.querySelector('.vocab-ex').classList.toggle('hidden');
+          awardXP('vocab-' + i);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 3. CONJUGATION, NARZĘDNIK, CW4, CW5
+    // =========================================================================
+    function renderConjTable() {
+      const tbody = document.getElementById('conj-tbody');
+      tbody.innerHTML = CONJ_ROWS.map((r, ri) => `
+        <tr>
+          <td class="p-2 border border-stone-200 font-semibold bg-stone-50">${r.p}</td>
+          ${['isc', 'chodz', 'jech', 'jezdz'].map((k) => `
+            <td class="p-1.5 border border-stone-200">
+              <input data-conj="${ri}-${k}" type="text" placeholder="..." class="w-full px-2 py-1 rounded border border-stone-300 text-sm" />
+            </td>
+          `).join('')}
+        </tr>
+      `).join('');
+    }
+
+    function checkConjTable(reveal = false) {
+      CONJ_ROWS.forEach((r, ri) => {
+        ['isc', 'chodz', 'jech', 'jezdz'].forEach((k) => {
+          const inp = document.querySelector(`[data-conj="${ri}-${k}"]`);
+          inp.classList.remove('check-ok', 'check-bad');
+          const expected = r[k];
+          if (reveal) {
+            inp.value = expected[0];
+            inp.classList.add('check-ok');
+            return;
+          }
+          if (expected.includes(norm(inp.value))) {
+            inp.classList.add('check-ok');
+            awardXP(`conj-${ri}-${k}`);
+          } else {
+            inp.classList.add('check-bad');
+          }
+        });
+      });
+    }
+
+    function renderNarzednik() {
+      const grid = document.getElementById('narzednik-grid');
+      grid.innerHTML = NARZEDNIK_ITEMS.map((item, i) => `
+        <div class="p-3 rounded-xl border border-stone-200 bg-stone-50/70 space-y-1.5">
+          <div class="flex items-center justify-between text-sm">
+            <span class="font-medium text-stone-900">${item.nom}</span>
+            <span class="text-xs text-stone-500">${item.hint}</span>
+          </div>
+          <input data-narz="${i}" type="text" placeholder="czym? ..." class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-sm" />
+        </div>
+      `).join('');
+    }
+
+    function checkNarzednik(reveal = false) {
+      NARZEDNIK_ITEMS.forEach((item, i) => {
+        const inp = document.querySelector(`[data-narz="${i}"]`);
+        inp.classList.remove('check-ok', 'check-bad');
+        if (reveal) {
+          inp.value = item.ans[0];
+          inp.classList.add('check-ok');
+          return;
+        }
+        if (item.ans.includes(norm(inp.value))) {
+          inp.classList.add('check-ok');
+          awardXP('narz-' + i);
+        } else {
+          inp.classList.add('check-bad');
+        }
+      });
+    }
+
+    function renderGapList(containerId, items, prefix) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map((it, i) => `
+        <div class="p-3 rounded-lg border border-stone-200 bg-stone-50/50 space-y-1.5">
+          <div class="text-stone-800">${it.q}</div>
+          <input data-gap="${prefix}-${i}" type="text" value="${it.fixed || ''}" ${it.fixed ? 'readonly' : ''} placeholder="wpisz odpowiedź" class="w-full sm:w-56 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-sm ${it.fixed ? 'bg-blue-50 text-blue-900 font-medium' : ''}" />
+        </div>
+      `).join('');
+    }
+
+    function checkGapList(items, prefix, reveal = false) {
+      items.forEach((it, i) => {
+        const inp = document.querySelector(`[data-gap="${prefix}-${i}"]`);
+        inp.classList.remove('check-ok', 'check-bad');
+        if (reveal) {
+          inp.value = it.ans[0];
+          inp.classList.add('check-ok');
+          return;
+        }
+        if (it.ans.includes(norm(inp.value))) {
+          inp.classList.add('check-ok');
+          awardXP(`${prefix}-${i}`);
+        } else {
+          inp.classList.add('check-bad');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. MIEJSCOWNIK
+    // =========================================================================
+    function checkMiejsc(reveal = false) {
+      MIEJSC_ITEMS.forEach((it, i) => {
+        const inp = document.querySelector(`[data-gap="miejsc-${i}"]`);
+        inp.classList.remove('check-ok', 'check-bad');
+        if (reveal) {
+          inp.value = it.ans[0];
+          inp.classList.add('check-ok');
+          return;
+        }
+        if (it.ans.includes(norm(inp.value))) {
+          inp.classList.add('check-ok');
+          awardXP('miejsc-' + i);
+        } else {
+          inp.classList.add('check-bad');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. MAP, MATCHING, DIALOGUE 4, SCENARIOS
+    // =========================================================================
+    function renderMapQuestions() {
+      const keys = Object.keys(MAP_SPOTS);
+      const wrap = document.getElementById('map-questions');
+      wrap.innerHTML = keys.map((k, idx) => `
+        <div class="p-2.5 rounded-lg border border-stone-200 bg-stone-50/70 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold capitalize text-stone-900">${String.fromCharCode(97 + idx)}) ${k} jest...</span>
+            <span class="text-stone-500">${MAP_SPOTS[k].ruPos}</span>
+          </div>
+          <select data-map="${k}" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-sm">
+            <option value="">— wybierz położenie —</option>
+            ${MAP_OPTIONS.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      const updateInspector = (k, prefix = '') => {
+        const spot = MAP_SPOTS[k];
+        document.getElementById('map-insp-title').textContent = `${prefix}${k.toUpperCase()}`;
+        document.getElementById('map-insp-pos').textContent = spot.label;
+        document.getElementById('map-insp-body').textContent = spot.info;
+      };
+
+      let routeSteps = [];
+      document.querySelectorAll('.map-hotspot').forEach((spot) => {
+        spot.addEventListener('click', () => {
+          const k = spot.dataset.spot;
+          if (state.mapMode === 'quest') {
+            const q = MAP_QUESTS[state.mapQuestIdx];
+            if (k === q.target) {
+              awardXP('mapq-hit-' + state.mapQuestIdx);
+              showToast(`Верно! Это ${k.toUpperCase()}.`);
+              updateInspector(k, '✅ ');
+            } else {
+              showToast(`Это ${k}, а в задании нужен объект «${q.target}».`);
+            }
+          } else if (state.mapMode === 'route') {
+            routeSteps.push(k);
+            awardXP('map-route-' + k);
+            document.getElementById('map-insp-title').textContent = 'Ваш маршрут';
+            document.getElementById('map-insp-pos').textContent = `${routeSteps.length} точек`;
+            document.getElementById('map-insp-body').textContent = 'Ty → ' + routeSteps.join(' → ');
+          } else {
+            updateInspector(k);
+            awardXP('map-' + k);
+          }
+        });
+      });
+
+      const setMode = (mode) => {
+        state.mapMode = mode;
+        routeSteps = [];
+        const qBox = document.getElementById('map-quest-box');
+        const badge = document.getElementById('map-quest-badge');
+        const text = document.getElementById('map-quest-text');
+        const nextBtn = document.getElementById('map-quest-next');
+
+        document.getElementById('map-mode-explore').className = mode === 'explore'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 cursor-pointer';
+        document.getElementById('map-mode-quest').className = mode === 'quest'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-700 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 cursor-pointer';
+        document.getElementById('map-mode-route').className = mode === 'route'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-700 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 cursor-pointer';
+
+        if (mode === 'quest') {
+          qBox.classList.remove('hidden');
+          nextBtn.classList.remove('hidden');
+          badge.textContent = 'Квест: Найди объект';
+          text.textContent = MAP_QUESTS[state.mapQuestIdx].text;
+        } else if (mode === 'route') {
+          qBox.classList.remove('hidden');
+          nextBtn.classList.add('hidden');
+          badge.textContent = 'Режим маршрута';
+          text.textContent = 'Кликайте по объектам на карте по порядку, чтобы составить прогулку от точки «Ty jesteś tutaj».';
+        } else {
+          qBox.classList.add('hidden');
+        }
+      };
+
+      document.getElementById('map-mode-explore').addEventListener('click', () => setMode('explore'));
+      document.getElementById('map-mode-quest').addEventListener('click', () => setMode('quest'));
+      document.getElementById('map-mode-route').addEventListener('click', () => setMode('route'));
+      document.getElementById('map-quest-next').addEventListener('click', () => {
+        state.mapQuestIdx = (state.mapQuestIdx + 1) % MAP_QUESTS.length;
+        document.getElementById('map-quest-text').textContent = MAP_QUESTS[state.mapQuestIdx].text;
+      });
+      document.getElementById('map-toggle-arrows').addEventListener('change', (e) => {
+        document.getElementById('map-route-layer').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('map-hint-btn').addEventListener('click', () => {
+        showToast('Подсказка: Katedra — слева, Ratusz — прямо, Kościół — справа, Zamek — за рекой слева.');
+      });
+
+      // Render Exercise B: Jak tam dojść?
+      const rtWrap = document.getElementById('route-tasks-list');
+      rtWrap.innerHTML = ROUTE_TASKS.map((rt, i) => `
+        <div class="p-3 rounded-xl border border-stone-200 bg-stone-50/70 space-y-2">
+          <div class="font-semibold text-stone-900">${i + 1}. ${rt.title}</div>
+          <select data-rt="${rt.id}" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm">
+            <option value="">— выберите объяснение —</option>
+            ${rt.options.map((o, idx) => `<option value="${idx}">${o}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      document.getElementById('route-task-check-btn').addEventListener('click', () => {
+        ROUTE_TASKS.forEach((rt) => {
+          const sel = document.querySelector(`[data-rt="${rt.id}"]`);
+          sel.classList.remove('check-ok', 'check-bad');
+          if (Number(sel.value) === rt.correct) {
+            sel.classList.add('check-ok');
+            awardXP('rt-' + rt.id);
+          } else {
+            sel.classList.add('check-bad');
+          }
+        });
+      });
+    }
+
+    function checkMap(reveal = false) {
+      Object.entries(MAP_SPOTS).forEach(([k, v]) => {
+        const sel = document.querySelector(`[data-map="${k}"]`);
+        sel.classList.remove('check-ok', 'check-bad');
+        if (reveal) {
+          sel.value = v.label;
+          sel.classList.add('check-ok');
+          return;
+        }
+        if (sel.value === v.label) {
+          sel.classList.add('check-ok');
+          awardXP('mapq-' + k);
+        } else {
+          sel.classList.add('check-bad');
+        }
+      });
+    }
+
+    function renderMatch() {
+      const wrap = document.getElementById('match-list');
+      wrap.innerHTML = MATCH_ITEMS.map((m, i) => `
+        <div class="p-3 rounded-lg border border-stone-200 bg-stone-50/60 space-y-1.5">
+          <div class="font-medium text-stone-900">${m.q}</div>
+          <select data-match="${i}" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-sm">
+            <option value="">— wybierz odpowiedź —</option>
+            ${m.opts.map((o) => `<option value="${o[0]}">${o}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+    }
+
+    function renderDiag4() {
+      const wrap = document.getElementById('diag4-list');
+      wrap.innerHTML = DIAG4_ITEMS.map((d) => `
+        <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-lg border border-stone-200 bg-stone-50/60">
+          <span>${d.label}</span>
+          ${d.fixed
+            ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-semibold">${d.fixed}</span>`
+            : `<input data-diag4="${d.id}" type="text" placeholder="..." class="w-28 px-2 py-1 rounded border border-stone-300 bg-white text-sm" /> <span class="text-xs text-stone-500">(${d.cue})</span>`
+          }
+          ${d.tail ? `<span>${d.tail}</span>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderScenarioQuizzes() {
+      Object.entries(SCENARIO_QUIZZES).forEach(([id, cfg]) => {
+        const wrap = document.getElementById(id);
+        wrap.innerHTML = cfg.options.map((opt, idx) => `
+          <button type="button" data-q="${id}" data-idx="${idx}" class="text-left text-xs px-3 py-2 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 cursor-pointer transition">
+            ${opt}
+          </button>
+        `).join('');
+
+        wrap.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            wrap.querySelectorAll('button').forEach((b) => b.classList.remove('check-ok', 'check-bad'));
+            const chosen = Number(btn.dataset.idx);
+            if (chosen === cfg.correct) {
+              btn.classList.add('check-ok');
+              awardXP('scen-' + id);
+              showToast('Верно! Отличная формулировка.');
+            } else {
+              btn.classList.add('check-bad');
+              showToast('Попробуйте другой вариант.');
+            }
+          });
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. SPEAKING: GUIDE ROUTE BUILDER & TIMER
+    // =========================================================================
+    function renderGuideCity(city) {
+      const pool = document.getElementById('guide-pool-' + city);
+      const routeEl = document.getElementById('guide-route-' + city);
+      const items = GUIDE_DATA[city];
+      const route = state.guideRoutes[city];
+
+      pool.innerHTML = items.map((it) => {
+        const added = route.includes(it.id);
+        return `
+          <div class="flex items-start justify-between gap-2 p-2.5 rounded-lg border border-stone-200 bg-stone-50/70">
+            <div>
+              <div class="text-sm font-medium text-stone-900">${it.name}</div>
+              <div class="text-xs text-stone-600">${it.desc}</div>
+            </div>
+            <button type="button" data-add-city="${city}" data-add-id="${it.id}" ${added ? 'disabled' : ''} class="shrink-0 px-2.5 py-1 rounded text-xs font-medium cursor-pointer ${
+              added ? 'bg-stone-200 text-stone-500 cursor-default' : 'bg-stone-900 text-white hover:bg-stone-800'
+            }">${added ? 'В плане' : '+ В маршрут'}</button>
+          </div>
+        `;
+      }).join('');
+
+      pool.querySelectorAll('button[data-add-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.addId;
+          if (!state.guideRoutes[city].includes(id)) {
+            state.guideRoutes[city].push(id);
+            awardXP(`guide-${city}-${id}`);
+            renderGuideCity(city);
+          }
+        });
+      });
+
+      routeEl.innerHTML = route.length
+        ? route.map((id, idx) => {
+            const it = items.find((x) => x.id === id);
+            return `
+              <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-stone-200 bg-white">
+                <span><strong class="text-red-700">Punkt ${idx + 1}:</strong> ${it.name}</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-move="${city}:${idx}:-1" class="px-1.5 py-0.5 rounded border border-stone-200 text-xs hover:bg-stone-100 cursor-pointer">↑</button>
+                  <button type="button" data-move="${city}:${idx}:1" class="px-1.5 py-0.5 rounded border border-stone-200 text-xs hover:bg-stone-100 cursor-pointer">↓</button>
+                  <button type="button" data-rem="${city}:${idx}" class="px-1.5 py-0.5 rounded border border-red-200 text-red-700 text-xs hover:bg-red-50 cursor-pointer">×</button>
+                </div>
+              </li>
+            `;
+          }).join('')
+        : '<li class="text-xs text-stone-400 italic">Добавьте объекты из списка выше...</li>';
+
+      routeEl.querySelectorAll('button[data-move]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [c, iStr, dirStr] = btn.dataset.move.split(':');
+          const i = Number(iStr);
+          const dir = Number(dirStr);
+          const arr = state.guideRoutes[c];
+          const ni = i + dir;
+          if (ni >= 0 && ni < arr.length) {
+            [arr[i], arr[ni]] = [arr[ni], arr[i]];
+            renderGuideCity(c);
+          }
+        });
+      });
+      routeEl.querySelectorAll('button[data-rem]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [c, iStr] = btn.dataset.rem.split(':');
+          state.guideRoutes[c].splice(Number(iStr), 1);
+          renderGuideCity(c);
+        });
+      });
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(state.timerSec / 60)).padStart(2, '0');
+      const s = String(state.timerSec % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function setupTimer() {
+      updateTimerDisplay();
+      document.getElementById('timer-start').addEventListener('click', () => {
+        if (state.timerHandle) return;
+        state.timerHandle = setInterval(() => {
+          if (state.timerSec > 0) {
+            state.timerSec--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(state.timerHandle);
+            state.timerHandle = null;
+            showToast('Время презентации вышло!');
+          }
+        }, 1000);
+      });
+      document.getElementById('timer-pause').addEventListener('click', () => {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      });
+      document.querySelectorAll('.timer-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+          state.timerSec = Number(btn.dataset.sec);
+          updateTimerDisplay();
+        });
+      });
+    }
+
+    // =========================================================================
+    // INIT & EVENTS
+    // =========================================================================
+    function init() {
+      renderPastCards();
+      renderSchedule();
+      renderWitkacy();
+      renderVocab();
+      renderConjTable();
+      renderNarzednik();
+      renderGapList('cw4-list', CW4_ITEMS, 'cw4');
+      renderGapList('cw5-list', CW5_ITEMS, 'cw5');
+      renderGapList('miejsc-list', MIEJSC_ITEMS, 'miejsc');
+      renderMapQuestions();
+      renderMatch();
+      renderDiag4();
+      renderScenarioQuizzes();
+      renderGuideCity('krakow');
+      renderGuideCity('gdansk');
+      setupTimer();
+      document.querySelectorAll('button[data-reset-route]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.guideRoutes[btn.dataset.resetRoute] = [];
+          renderGuideCity(btn.dataset.resetRoute);
+        });
+      });
+      updateXPDisplay();
+
+      document.getElementById('schedule-check-btn').addEventListener('click', () => checkScheduleInput(false));
+      document.getElementById('schedule-reveal-btn').addEventListener('click', () => checkScheduleInput(true));
+      document.getElementById('schedule-hint-btn').addEventListener('click', () => {
+        const cur = SCHEDULE_DATA[state.scheduleDayIdx].slots[state.scheduleSlotIdx];
+        showToast('Подсказка: ' + cur.hint);
+      });
+      document.getElementById('schedule-next-btn').addEventListener('click', () => {
+        const dayObj = SCHEDULE_DATA[state.scheduleDayIdx];
+        state.scheduleSlotIdx = (state.scheduleSlotIdx + 1) % dayObj.slots.length;
+        document.getElementById('schedule-feedback').classList.add('hidden');
+        document.getElementById('schedule-input').value = '';
+        renderSchedule();
+      });
+
+      document.getElementById('witkacy-check-btn').addEventListener('click', () => checkWitkacy(false));
+      document.getElementById('witkacy-reveal-btn').addEventListener('click', () => checkWitkacy(true));
+      document.getElementById('witkacy-hint-btn').addEventListener('click', () => {
+        const box = document.getElementById('witkacy-hint-box');
+        box.classList.toggle('hidden');
+        box.innerHTML = '<strong>Подсказки:</strong> mama → <em>była</em>; tata/ojciec/Witkacy → <em>był, chciał, chodził, uczył się, miał, przeprowadził się, zaczął, podróżował, czytał, malował, fotografował, realizował się, popełnił</em>.';
+      });
+
+      document.querySelectorAll('.vocab-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.vocabFilter = btn.dataset.filter;
+          document.querySelectorAll('.vocab-filter').forEach((b) => {
+            b.className = b === btn
+              ? 'vocab-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white cursor-pointer'
+              : 'vocab-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer';
+          });
+          renderVocab();
+        });
+      });
+      document.getElementById('vocab-search').addEventListener('input', (e) => {
+        state.vocabQuery = e.target.value;
+        renderVocab();
+      });
+
+      document.getElementById('conj-check-btn').addEventListener('click', () => checkConjTable(false));
+      document.getElementById('conj-reveal-btn').addEventListener('click', () => checkConjTable(true));
+      document.getElementById('narzednik-check-btn').addEventListener('click', () => checkNarzednik(false));
+      document.getElementById('narzednik-reveal-btn').addEventListener('click', () => checkNarzednik(true));
+      document.getElementById('cw4-check-btn').addEventListener('click', () => checkGapList(CW4_ITEMS, 'cw4', false));
+      document.getElementById('cw4-reveal-btn').addEventListener('click', () => checkGapList(CW4_ITEMS, 'cw4', true));
+      document.getElementById('cw5-check-btn').addEventListener('click', () => checkGapList(CW5_ITEMS, 'cw5', false));
+      document.getElementById('cw5-reveal-btn').addEventListener('click', () => checkGapList(CW5_ITEMS, 'cw5', true));
+
+      document.getElementById('miejsc-check-btn').addEventListener('click', () => checkMiejsc(false));
+      document.getElementById('miejsc-reveal-btn').addEventListener('click', () => checkMiejsc(true));
+
+      document.getElementById('map-check-btn').addEventListener('click', () => checkMap(false));
+      document.getElementById('map-reveal-btn').addEventListener('click', () => checkMap(true));
+
+      document.getElementById('match-check-btn').addEventListener('click', () => {
+        MATCH_ITEMS.forEach((m, i) => {
+          const sel = document.querySelector(`[data-match="${i}"]`);
+          sel.classList.remove('check-ok', 'check-bad');
+          if (sel.value === m.ans) {
+            sel.classList.add('check-ok');
+            awardXP('match-' + i);
+          } else {
+            sel.classList.add('check-bad');
+          }
+        });
+      });
+
+      document.getElementById('diag4-check-btn').addEventListener('click', () => {
+        DIAG4_ITEMS.forEach((d) => {
+          if (!d.id) return;
+          const inp = document.querySelector(`[data-diag4="${d.id}"]`);
+          inp.classList.remove('check-ok', 'check-bad');
+          if (d.ans.includes(norm(inp.value))) {
+            inp.classList.add('check-ok');
+            awardXP('diag4-' + d.id);
+          } else {
+            inp.classList.add('check-bad');
+          }
+        });
+      });
+
+      document.getElementById('reset-all-btn').addEventListener('click', () => {
+        state.awardedKeys.clear();
+        updateXPDisplay();
+        document.querySelectorAll('input').forEach((inp) => {
+          if (!inp.readOnly) inp.value = '';
+          inp.classList.remove('check-ok', 'check-bad');
+        });
+        document.querySelectorAll('select').forEach((s) => {
+          s.value = '';
+          s.classList.remove('check-ok', 'check-bad');
+        });
+        document.querySelectorAll('#schedule-feedback, #witkacy-summary, #witkacy-hint-box').forEach((el) => el.classList.add('hidden'));
+        showToast('Прогресс и ответы сброшены.');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
