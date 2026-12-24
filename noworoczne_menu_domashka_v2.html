@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Домашка v2: Новогоднее меню из продуктов урока</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf6ee;
+      --paper: #fcf9f2;
+      --burgundy: #8f1428;
+      --burgundy-deep: #6b0d1c;
+      --burgundy-soft: #f9ecef;
+      --ink: #221b1d;
+      --muted: #6c5b60;
+      --border: #e2d3bf;
+      --ok-bg: #eef7f0;
+      --ok-text: #1b5e34;
+      --warn-bg: #fff5e6;
+      --warn-text: #8c4a00;
+      --warn-border: #f2c88b;
+      --shadow: 0 18px 44px rgba(107, 13, 28, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #f4ece0 0%, #e7dccb 100%);
+      color: var(--ink);
+      line-height: 1.56;
+      padding: 24px 14px 80px;
+    }
+
+    .page {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 26px 20px 32px;
+    }
+
+    .card-sheet {
+      position: relative;
+      background: var(--cream);
+      border-radius: 26px;
+      padding: 42px 28px 54px;
+      overflow: hidden;
+    }
+
+    .wavy-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ribbon-corner {
+      position: absolute;
+      top: 4px;
+      left: 2px;
+      width: 128px;
+      height: 114px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .holly-bottom {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 122px;
+      height: 44px;
+      background: var(--cream);
+      padding: 0 10px;
+      pointer-events: none;
+      z-index: 3;
+      border-radius: 999px;
+    }
+
+    .sheet-content { position: relative; z-index: 2; }
+
+    .top-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      color: var(--burgundy);
+      line-height: 0.98;
+      text-align: center;
+      margin: 0 0 6px;
+    }
+
+    .title-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      text-align: center;
+      margin: 0 0 6px;
+      font-size: clamp(1.3rem, 2.5vw, 1.88rem);
+      color: var(--ink);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin: 0 auto 18px;
+      max-width: 760px;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: #fff;
+      border: 1.5px solid var(--burgundy);
+      color: var(--burgundy-deep);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0 0 8px;
+      font-size: 1.22rem;
+      color: var(--burgundy-deep);
+    }
+
+    .hint { font-size: 0.86rem; color: var(--muted); margin: 0 0 12px; }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .audit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+    }
+
+    .audit-name { font-weight: 700; font-size: 0.9rem; }
+
+    .status-group { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .st-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .st-btn.active[data-st="mam"] { background: var(--ok-bg); color: var(--ok-text); border-color: #9fd6b0; }
+    .st-btn.active[data-st="dokupic"] { background: var(--burgundy-soft); color: var(--burgundy-deep); border-color: var(--burgundy); }
+    .st-btn.active[data-st="brak"] { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+
+    .dish-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .dish-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+
+    .verb-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0; }
+
+    .v-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--burgundy-deep);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .v-chip:hover { background: var(--burgundy-soft); border-color: var(--burgundy); }
+
+    input[type="text"], select, textarea {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input[type="text"] { flex: 1 1 180px; }
+    textarea { width: 100%; resize: vertical; }
+
+    .btn {
+      border: 1.5px solid var(--burgundy);
+      background: var(--burgundy);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn.secondary { background: #fff; color: var(--burgundy-deep); }
+    .btn.small { padding: 5px 10px; font-size: 0.8rem; }
+
+    .role-cards { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .role-btn {
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .role-btn.active { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+
+    .role-box {
+      background: var(--burgundy-soft);
+      border-left: 4px solid var(--burgundy);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .idea-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .menu-preview {
+      background: #fff;
+      border: 2px dashed var(--burgundy);
+      border-radius: 16px;
+      padding: 16px;
+      white-space: pre-line;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .dup-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .dup-banner.show { display: block; }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cheat-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--burgundy-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; padding: 0; }
+      .tabs, .hud, .btn, .role-cards, .toast { display: none !important; }
+      .panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card-sheet">
+      <svg class="wavy-border-svg" viewBox="0 0 1000 1200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24,26 C44,12 68,38 92,24 C118,10 142,36 168,24 C194,12 220,38 246,24 C272,10 298,36 324,24 C350,12 376,38 402,24 C428,10 454,36 480,24 C506,12 532,38 558,24 C584,10 610,36 636,24 C662,12 688,38 714,24 C740,10 766,36 792,24 C818,12 844,38 870,24 C896,10 922,36 948,24 C968,14 978,24 976,46 C964,72 988,102 976,132 C964,162 988,192 976,222 C964,252 988,282 976,312 C964,342 988,372 976,402 C964,432 988,462 976,492 C964,522 988,552 976,582 C964,612 988,642 976,672 C964,702 988,732 976,762 C964,792 988,822 976,852 C964,882 988,912 976,942 C964,972 988,1002 976,1032 C964,1062 988,1092 976,1122 C976,1152 970,1172 946,1174 C920,1162 894,1186 868,1174 C842,1162 816,1186 790,1174 C764,1162 738,1186 712,1174 C686,1162 660,1186 634,1174 C608,1162 582,1186 556,1174 C530,1162 504,1186 478,1174 C452,1162 426,1186 400,1174 C374,1162 348,1186 322,1174 C296,1162 270,1186 244,1174 C218,1162 192,1186 166,1174 C140,1162 114,1186 88,1174 C62,1162 38,1184 24,1168 C16,1150 24,1128 24,1104 C36,1074 12,1044 24,1014 C36,984 12,954 24,924 C36,894 12,864 24,834 C36,804 12,774 24,744 C36,714 12,684 24,654 C36,624 12,594 24,564 C36,534 12,504 24,474 C36,444 12,414 24,384 C36,354 12,324 24,294 C36,264 12,234 24,204 C36,174 12,144 24,114 C36,84 12,54 24,26 Z"
+              fill="none" stroke="#8f1428" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="ribbon-corner" viewBox="0 0 140 120" fill="none" aria-hidden="true">
+        <path d="M26 30 C12 10, 44 2, 54 24 C62 8, 92 14, 72 34 C94 34, 96 62, 62 44 C56 76, 48 98, 60 112" stroke="#8f1428" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M54 34 C38 64, 24 84, 34 110" stroke="#8f1428" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="56" cy="34" r="7" fill="#faf6ee" stroke="#8f1428" stroke-width="5"/>
+      </svg>
+
+      <div class="sheet-content">
+        <p class="top-script">Menu Wigilijne v2</p>
+        <h1 class="title-serif">Домашка: меню, аудит остатков и голосовой челлендж</h1>
+        <p class="subtitle">Версия с 5 доработками: аудит остатков (<em>mam / dokupić / nie ma</em>), глагольные чипсы для блюд, анти-повтор, 3 голосовые роли и 1 фокус на разбор.</p>
+
+        <div class="hud">
+          <span class="pill" id="auditPill">Аудит: 0/0</span>
+          <span class="pill" id="dishPill">Блюд: 0</span>
+          <span class="pill" id="dupPill">Повторов: 0</span>
+          <button class="btn secondary small" onclick="window.print()">🖨 Шпаргалка / PDF</button>
+        </div>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="dishes">1. Аудит и блюда</button>
+          <button class="tab" data-tab="voice">2. Гости, тост и роли</button>
+          <button class="tab" data-tab="card">3. Карточка и разбор</button>
+        </nav>
+
+        <!-- ВКЛАДКА 1: АУДИТ ОСТАТКОВ + КОНСТРУКТОР БЛЮД -->
+        <section id="dishes" class="panel active">
+          <div class="grid-2">
+            <div class="box">
+              <h2>1. Аудит остатков (мост к уроку)</h2>
+              <p class="hint">Отметь статус каждого продукта: что уже дома, что нужно докупить, а чего не хватило (<em>nie ma + D</em>).</p>
+              <div class="audit-list" id="auditList"></div>
+              <div style="display:flex;gap:8px;">
+                <input type="text" id="addProdInp" placeholder="Добавить продукт (напр. grzyby)" />
+                <button class="btn small" id="addProdBtn">+ Добавить</button>
+              </div>
+            </div>
+
+            <div class="box">
+              <h2>2. Блюда + глагольные чипсы</h2>
+              <p class="hint">Нажми на глагол, чтобы подставить его в подачу, и укажи, чего не хватает для идеального вкуса.</p>
+              <div id="dishesWrap"></div>
+              <button class="btn secondary small" id="addDishBtn">+ Ещё блюдо</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 2: ГОСТИ, ТОСТ И 3 ГОЛОСОВЫЕ РОЛИ -->
+        <section id="voice" class="panel">
+          <div class="grid-2">
+            <div class="box">
+              <h2>Голосовой челлендж (45–60 сек)</h2>
+              <div class="role-cards">
+                <button class="role-btn active" data-role="host">Хозяйка / официант</button>
+                <button class="role-btn" data-role="guest">Придирчивый гость</button>
+                <button class="role-btn" data-role="toastmaster">Тостмейстер</button>
+              </div>
+              <div class="role-box" id="roleDesc"></div>
+
+              <h3 style="margin:10px 0 6px;font-size:0.95rem;">Ограничения за столом</h3>
+              <div id="guestIdeas"></div>
+            </div>
+
+            <div class="box">
+              <h2>Сервировка, тост и вопрос к гостям</h2>
+              <label style="font-weight:700;font-size:0.86rem;">Декор и сервировка (PL)</label>
+              <input type="text" id="decorInp" placeholder="świeczki, obrus, talerze" style="width:100%;margin:6px 0 10px;" />
+
+              <label style="font-weight:700;font-size:0.86rem;">Тост или пожелание (PL)</label>
+              <textarea id="toastInp" rows="2" placeholder="Życzę wszystkim zdrowia, spokoju i smacznego!" style="margin:6px 0 10px;"></textarea>
+
+              <label style="font-weight:700;font-size:0.86rem;">1 вопрос к гостям (PL)</label>
+              <input type="text" id="qGuestInp" placeholder="Które danie smakowało wam najbardziej?" style="width:100%;margin-top:6px;" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 3: КАРТОЧКА МЕНЮ, АНТИ-ПОВТОР И 1 ФОКУС -->
+        <section id="card" class="panel">
+          <div class="box">
+            <h2>Карточка меню, анти-повтор и фокус на разбор</h2>
+            <div class="dup-banner" id="dupBanner"></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+              <button class="btn secondary small" id="checkDupBtn">🔍 Подсветить повторы</button>
+              <label style="font-size:0.84rem;font-weight:700;">1 фокус для преподавателя:</label>
+              <select id="focusSelect">
+                <option value="окончания блюд и падежи">Окончания блюд и падежи</option>
+                <option value="mam / muszę dokupić / nie ma + D">mam / muszę dokupić / nie ma + D</option>
+                <option value="предлоги bez, z, dla, zamiast">Предлоги bez, z, dla, zamiast</option>
+                <option value="звучание тоста и интонация">Звучание тоста и интонация</option>
+              </select>
+            </div>
+
+            <div class="menu-preview" id="menuPreview"></div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card"><strong>Опорное слово 1:</strong><br><span id="refWord1">—</span></div>
+              <div class="cheat-card"><strong>Опорное слово 2:</strong><br><span id="refWord2">—</span></div>
+              <div class="cheat-card"><strong>Опорное слово 3:</strong><br><span id="refWord3">—</span></div>
+            </div>
+
+            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn" id="copyMenuBtn">📋 Скопировать в чат</button>
+              <button class="btn secondary" id="speakMenuBtn">🔊 Озвучить (PL)</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <svg class="holly-bottom" viewBox="0 0 120 44" fill="none" aria-hidden="true">
+        <path d="M58 24 C42 8, 18 12, 14 24 C26 26, 34 32, 58 24 Z" stroke="#8f1428" stroke-width="2.5" fill="#faf6ee"/>
+        <path d="M62 24 C78 8, 102 12, 106 24 C94 26, 86 32, 62 24 Z" stroke="#8f1428" stroke-width="2.5" fill="#faf6ee"/>
+        <circle cx="55" cy="31" r="4" fill="#8f1428"/>
+        <circle cx="65" cy="31" r="4" fill="#8f1428"/>
+        <circle cx="60" cy="37" r="4" fill="#8f1428"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script>
+    const VERB_CHIPS = ['upiec', 'ugotować', 'podać na zimno', 'doprawić', 'zamienić'];
+    const ROLES = {
+      host: 'Роль «Хозяйка / официант»: презентуй меню за 45–60 сек, назови что уже есть дома и что пришлось докупить.',
+      guest: 'Роль «Придирчивый гость»: задай 1–2 уточнения про ограничения (bez ryby, zamiast karpia) и предложи замену.',
+      toastmaster: 'Роль «Тостмейстер»: скажи короткий тост, опиши декор стола и задай гостям 1 вопрос.'
+    };
+    const GUEST_IDEAS = [
+      ['Вегетарианец', 'danie bez ryby i mięsa (zamiast karpia)'],
+      ['Сладкоежка', 'coś z miodem, makiem albo orzechami'],
+      ['Детский стол', 'coś łagodnego, np. mandarynki'],
+      ['Подарок хозяевам', 'drobiazg dla gospodarzy']
+    ];
+
+    const KEY = 'ny_menu_hw_v2_state';
+    let state = {
+      audit: {
+        karp: 'brak',
+        barszcz: 'mam',
+        mak: 'dokupic',
+        miód: 'mam',
+        orzechy: 'dokupic',
+        mandarynki: 'mam'
+      },
+      dishes: [
+        { course: 'Зупа / первое', name: 'barszcz z uszkami', desc: 'podać na gorąco', missing: 'czosnek' },
+        { course: 'Горячее', name: 'karp pieczony z cytryną', desc: 'zamienić na łososia', missing: 'świeży karp' },
+        { course: 'Десерт', name: 'ciasto z makiem i miodem', desc: 'upiec z orzechami', missing: 'cukier puder' }
+      ],
+      role: 'host',
+      guests: [true, false, false, false],
+      decor: 'świeczki i gałązki choinki',
+      toast: 'Życzę wszystkim zdrowia, spokoju i smacznego!',
+      qGuest: 'Które danie smakowało wam najbardziej?',
+      focus: 'mam / muszę dokupić / nie ma + D'
+    };
+    try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      updateHud();
+      renderPreview();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function findDuplicates() {
+      const text = [
+        ...state.dishes.map(d => `${d.name} ${d.desc} ${d.missing}`),
+        state.decor, state.toast, state.qGuest
+      ].join(' ').toLowerCase();
+      const tokens = text.match(/[a-ząćęłńóśźż]{4,}/gi) || [];
+      const counts = {};
+      tokens.forEach(w => { counts[w] = (counts[w] || 0) + 1; });
+      return Object.entries(counts).filter(([, c]) => c >= 2).map(([w, c]) => `${w} (×${c})`);
+    }
+
+    function updateHud() {
+      const items = Object.entries(state.audit);
+      const checked = items.filter(([, v]) => v).length;
+      const dups = findDuplicates();
+      document.getElementById('auditPill').textContent = `Аудит: ${checked}/${items.length}`;
+      document.getElementById('dishPill').textContent = `Блюд: ${state.dishes.length}`;
+      document.getElementById('dupPill').textContent = `Повторов: ${dups.length}`;
+      const keys = Object.keys(state.audit);
+      document.getElementById('refWord1').textContent = keys[0] || '—';
+      document.getElementById('refWord2').textContent = keys[1] || '—';
+      document.getElementById('refWord3').textContent = keys[2] || '—';
+    }
+
+    function renderAudit() {
+      const wrap = document.getElementById('auditList');
+      wrap.innerHTML = '';
+      Object.entries(state.audit).forEach(([prod, st]) => {
+        const row = document.createElement('div');
+        row.className = 'audit-row';
+        row.innerHTML = `<span class="audit-name">${prod}</span>`;
+        const grp = document.createElement('div');
+        grp.className = 'status-group';
+        [
+          ['mam', 'mam w domu'],
+          ['dokupic', 'muszę dokupić'],
+          ['brak', 'nie ma (brak)']
+        ].forEach(([code, label]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'st-btn' + (st === code ? ' active' : '');
+          b.dataset.st = code;
+          b.textContent = label;
+          b.onclick = () => { state.audit[prod] = code; save(); renderAudit(); };
+          grp.appendChild(b);
+        });
+        row.appendChild(grp);
+        wrap.appendChild(row);
+      });
+    }
+
+    function renderDishes() {
+      const wrap = document.getElementById('dishesWrap');
+      wrap.innerHTML = '';
+      state.dishes.forEach((d, i) => {
+        const card = document.createElement('div');
+        card.className = 'dish-card';
+        card.innerHTML = `
+          <div class="dish-top">
+            <select data-i="${i}" data-f="course">
+              <option ${d.course === 'Закуска' ? 'selected' : ''}>Закуска</option>
+              <option ${d.course === 'Зупа / первое' ? 'selected' : ''}>Зупа / первое</option>
+              <option ${d.course === 'Горячее' ? 'selected' : ''}>Горячее</option>
+              <option ${d.course === 'Десерт' ? 'selected' : ''}>Десерт</option>
+              <option ${d.course === 'Напиток' ? 'selected' : ''}>Напиток</option>
+            </select>
+            <input type="text" data-i="${i}" data-f="name" value="${d.name}" placeholder="Название блюда (PL)" />
+          </div>
+          <div class="verb-chips"></div>
+          <div style="display:flex;gap:8px;margin-bottom:6px;">
+            <input type="text" data-i="${i}" data-f="desc" value="${d.desc}" placeholder="Как подаём / готовим (PL)" />
+            <button class="btn secondary small" onclick="removeDish(${i})">✕</button>
+          </div>
+          <input type="text" data-i="${i}" data-f="missing" value="${d.missing || ''}" placeholder="Чего не хватает для идеального вкуса..." style="width:100%;" />
+        `;
+        const vWrap = card.querySelector('.verb-chips');
+        VERB_CHIPS.forEach(v => {
+          const vb = document.createElement('button');
+          vb.type = 'button';
+          vb.className = 'v-chip';
+          vb.textContent = `+ ${v}`;
+          vb.onclick = () => {
+            state.dishes[i].desc = state.dishes[i].desc ? `${state.dishes[i].desc}, ${v}` : v;
+            save(); renderDishes();
+          };
+          vWrap.appendChild(vb);
+        });
+        wrap.appendChild(card);
+      });
+      wrap.querySelectorAll('input, select').forEach(el => {
+        el.oninput = el.onchange = () => {
+          const i = Number(el.dataset.i);
+          state.dishes[i][el.dataset.f] = el.value;
+          save();
+        };
+      });
+    }
+
+    window.removeDish = (i) => { state.dishes.splice(i, 1); save(); renderDishes(); };
+
+    function renderRole() {
+      document.getElementById('roleDesc').textContent = ROLES[state.role] || ROLES.host;
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === state.role));
+    }
+
+    function renderGuests() {
+      const wrap = document.getElementById('guestIdeas');
+      wrap.innerHTML = '';
+      GUEST_IDEAS.forEach(([title, tip], i) => {
+        const row = document.createElement('div');
+        row.className = 'idea-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!state.guests[i];
+        cb.onchange = () => { state.guests[i] = cb.checked; save(); };
+        const span = document.createElement('span');
+        span.innerHTML = `<strong>${title}</strong> — <span style="color:#6c5b60;">${tip}</span>`;
+        row.append(cb, span);
+        wrap.appendChild(row);
+      });
+    }
+
+    function buildMenuText() {
+      const mam = Object.entries(state.audit).filter(([, v]) => v === 'mam').map(([k]) => k);
+      const dok = Object.entries(state.audit).filter(([, v]) => v === 'dokupic').map(([k]) => k);
+      const brak = Object.entries(state.audit).filter(([, v]) => v === 'brak').map(([k]) => k);
+      const lines = ['🎄 MENU NOWOROCZNE v2'];
+      if (mam.length) lines.push(`Mam w domu: ${mam.join(', ')}.`);
+      if (dok.length) lines.push(`Muszę dokupić: ${dok.join(', ')}.`);
+      if (brak.length) lines.push(`Nie ma / zabrakło: ${brak.join(', ')}.`);
+      lines.push('\nDania:');
+      state.dishes.forEach((d, i) => {
+        const miss = d.missing ? ` (brakuje: ${d.missing})` : '';
+        lines.push(`${i + 1}. [${d.course}] ${d.name || '___'} — ${d.desc || ''}${miss}`);
+      });
+      const g = GUEST_IDEAS.filter((_, i) => state.guests[i]).map(x => x[0]);
+      if (g.length) lines.push(`\nGoście: ${g.join(', ')}.`);
+      if (state.decor) lines.push(`Stół: ${state.decor}.`);
+      if (state.toast) lines.push(`Toast: „${state.toast}”`);
+      if (state.qGuest) lines.push(`Pytanie: ${state.qGuest}`);
+      lines.push(`\nRola głosowa: ${ROLES[state.role]}`);
+      lines.push(`1 фокус на разбор: ${state.focus}`);
+      return lines.join('\n');
+    }
+
+    function renderPreview() {
+      document.getElementById('menuPreview').textContent = buildMenuText();
+    }
+
+    document.querySelectorAll('.tab').forEach(t => {
+      t.onclick = () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === t.dataset.tab));
+      };
+    });
+
+    document.querySelectorAll('.role-btn').forEach(b => {
+      b.onclick = () => { state.role = b.dataset.role; save(); renderRole(); };
+    });
+
+    document.getElementById('addProdBtn').onclick = () => {
+      const inp = document.getElementById('addProdInp');
+      const v = inp.value.trim();
+      if (!v) return;
+      state.audit[v] = 'dokupic';
+      inp.value = '';
+      save(); renderAudit();
+    };
+
+    document.getElementById('addDishBtn').onclick = () => {
+      state.dishes.push({ course: 'Закуска', name: '', desc: '', missing: '' });
+      save(); renderDishes();
+    };
+
+    const decorInp = document.getElementById('decorInp');
+    const toastInp = document.getElementById('toastInp');
+    const qGuestInp = document.getElementById('qGuestInp');
+    const focusSel = document.getElementById('focusSelect');
+    decorInp.value = state.decor; toastInp.value = state.toast; qGuestInp.value = state.qGuest; focusSel.value = state.focus;
+    [decorInp, toastInp, qGuestInp].forEach(el => {
+      el.oninput = () => {
+        state.decor = decorInp.value; state.toast = toastInp.value; state.qGuest = qGuestInp.value; save();
+      };
+    });
+    focusSel.onchange = () => { state.focus = focusSel.value; save(); };
+
+    document.getElementById('checkDupBtn').onclick = () => {
+      const dups = findDuplicates();
+      const b = document.getElementById('dupBanner');
+      if (!dups.length) {
+        b.className = 'dup-banner show';
+        b.textContent = 'Повторов слов длиннее 3 букв не найдено — можно заменить на to / ono / zamiast tego.';
+      } else {
+        b.className = 'dup-banner show';
+        b.textContent = `Найдены повторы: ${dups.join(', ')}. Попробуйте заменить на «to», «ono» или «zamiast tego».`;
+      }
+    };
+
+    document.getElementById('copyMenuBtn').onclick = () => {
+      navigator.clipboard?.writeText(buildMenuText());
+      showToast('Карточка меню v2 скопирована');
+    };
+
+    document.getElementById('speakMenuBtn').onclick = () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(buildMenuText());
+      u.lang = 'pl-PL';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    };
+
+    updateHud();
+    renderAudit();
+    renderDishes();
+    renderRole();
+    renderGuests();
+    renderPreview();
+  </script>
+</body>
+</html>

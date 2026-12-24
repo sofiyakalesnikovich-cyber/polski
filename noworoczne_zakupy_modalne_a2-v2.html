@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новогодний список покупок v2 · Модальные глаголы, падежи и местоимения (A2+/B1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf6ee;
+      --paper: #fcf9f2;
+      --burgundy: #8f1428;
+      --burgundy-deep: #6b0d1c;
+      --burgundy-soft: #f9ecef;
+      --ink: #221b1d;
+      --muted: #6c5b60;
+      --border: #e2d3bf;
+      --ok-bg: #eef7f0;
+      --ok-text: #1b5e34;
+      --ok-border: #9fd6b0;
+      --warn-bg: #fff5e6;
+      --warn-text: #8c4a00;
+      --warn-border: #f2c88b;
+      --bad-bg: #fdecec;
+      --bad-text: #9b1c1c;
+      --bad-border: #f0b2b2;
+      --shadow: 0 18px 44px rgba(107, 13, 28, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #f4ece0 0%, #e7dccb 100%);
+      color: var(--ink);
+      line-height: 1.56;
+      padding: 24px 14px 80px;
+    }
+
+    .page {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      padding: 28px 22px 34px;
+    }
+
+    /* Настоящая волнистая бордовая рамка в стиле референсного бланка */
+    .card-sheet {
+      position: relative;
+      background: var(--cream);
+      border-radius: 26px;
+      padding: 44px 30px 54px;
+      overflow: hidden;
+    }
+
+    .wavy-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sheet-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ribbon-corner {
+      position: absolute;
+      top: 4px;
+      left: 2px;
+      width: 132px;
+      height: 118px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .holly-bottom {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 126px;
+      height: 46px;
+      background: var(--cream);
+      padding: 0 10px;
+      pointer-events: none;
+      z-index: 3;
+      border-radius: 999px;
+    }
+
+    .top-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.5rem, 5.2vw, 3.7rem);
+      color: var(--burgundy);
+      line-height: 0.98;
+      text-align: center;
+      margin: 0 0 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .title-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      text-align: center;
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.7vw, 1.95rem);
+      color: var(--ink);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 auto 18px;
+      max-width: 720px;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: #fff;
+      border: 1.5px solid var(--burgundy);
+      color: var(--burgundy-deep);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill.over-budget {
+      background: var(--bad-bg);
+      border-color: var(--bad-text);
+      color: var(--bad-text);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab:hover { border-color: var(--burgundy); }
+    .tab.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0 0 8px;
+      font-size: 1.24rem;
+      color: var(--burgundy-deep);
+    }
+
+    h3 {
+      margin: 12px 0 6px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .catalog-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .item-btn {
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .item-btn:hover { border-color: var(--burgundy); }
+    .item-btn.selected {
+      background: var(--burgundy-soft);
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 2px rgba(143, 20, 40, 0.12);
+    }
+
+    .item-name { font-weight: 700; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 6px; }
+    .item-meta { font-size: 0.74rem; color: var(--muted); display: block; margin-top: 2px; }
+    .item-price { font-size: 0.75rem; color: var(--burgundy-deep); font-weight: 700; }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--burgundy-deep);
+    }
+
+    .toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .custom-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input[type="text"] { flex: 1 1 180px; }
+    input[type="number"] { width: 92px; }
+
+    .btn {
+      border: 1.5px solid var(--burgundy);
+      background: var(--burgundy);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+
+    .btn:hover { background: var(--burgundy-deep); border-color: var(--burgundy-deep); }
+    .btn.secondary {
+      background: #fff;
+      color: var(--burgundy-deep);
+    }
+    .btn.secondary:hover { background: var(--burgundy-soft); }
+    .btn.small { padding: 5px 10px; font-size: 0.8rem; }
+
+    .basket-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .basket-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+    }
+
+    .basket-row.out-of-stock {
+      background: #fff4f5;
+      border-style: dashed;
+      border-color: var(--burgundy);
+    }
+
+    .basket-left { display: flex; flex-direction: column; gap: 2px; min-width: 110px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #efe5d6;
+      color: #5b433a;
+      margin-right: 4px;
+    }
+    .badge.must { background: #fbe3e6; color: var(--burgundy-deep); }
+    .badge.nice { background: #e8f1fb; color: #1b4f82; }
+    .badge.custom { background: #fff0d6; color: #8c4a00; }
+
+    .budget-bar-wrap {
+      margin: 10px 0 12px;
+      background: #f6efe4;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .budget-track {
+      height: 10px;
+      background: #e5d8c5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .budget-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--burgundy);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .budget-fill.over { background: #b42318; }
+
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .scenario-btn {
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scenario-btn.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .story-paper {
+      width: 100%;
+      background: #fff;
+      border: 2px dashed var(--burgundy);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 1rem;
+      line-height: 1.72;
+      min-height: 185px;
+      resize: vertical;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .feedback.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .feedback.bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad-border); }
+
+    .pronoun-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .pronoun-prompt { font-weight: 700; margin-bottom: 8px; }
+    .pronoun-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .timer-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--burgundy-deep);
+      min-width: 72px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .checklist label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+    .error-log {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .error-log li {
+      background: #fff8f0;
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+
+    .rule-table th, .rule-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .rule-table th { background: var(--cream); color: var(--burgundy-deep); }
+
+    /* Тост-уведомление вместо тихого копирования */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--burgundy-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; padding: 0; max-width: 100%; }
+      .card-sheet { padding: 34px 28px 46px; }
+      .tabs, .hud, .btn, .catalog-cats, .items-grid, .custom-row, .scenario-bar, .toggle-row, .timer-box, .toast, .no-print { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      .story-paper { border: 1.5px solid var(--burgundy); min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card-sheet">
+      <!-- Волнистая бордовая рамка SVG (по мотивам референса) -->
+      <svg class="wavy-border-svg" viewBox="0 0 1000 1200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24,26 C44,12 68,38 92,24 C118,10 142,36 168,24 C194,12 220,38 246,24 C272,10 298,36 324,24 C350,12 376,38 402,24 C428,10 454,36 480,24 C506,12 532,38 558,24 C584,10 610,36 636,24 C662,12 688,38 714,24 C740,10 766,36 792,24 C818,12 844,38 870,24 C896,10 922,36 948,24 C968,14 978,24 976,46 C964,72 988,102 976,132 C964,162 988,192 976,222 C964,252 988,282 976,312 C964,342 988,372 976,402 C964,432 988,462 976,492 C964,522 988,552 976,582 C964,612 988,642 976,672 C964,702 988,732 976,762 C964,792 988,822 976,852 C964,882 988,912 976,942 C964,972 988,1002 976,1032 C964,1062 988,1092 976,1122 C976,1152 970,1172 946,1174 C920,1162 894,1186 868,1174 C842,1162 816,1186 790,1174 C764,1162 738,1186 712,1174 C686,1162 660,1186 634,1174 C608,1162 582,1186 556,1174 C530,1162 504,1186 478,1174 C452,1162 426,1186 400,1174 C374,1162 348,1186 322,1174 C296,1162 270,1186 244,1174 C218,1162 192,1186 166,1174 C140,1162 114,1186 88,1174 C62,1162 38,1184 24,1168 C16,1150 24,1128 24,1104 C36,1074 12,1044 24,1014 C36,984 12,954 24,924 C36,894 12,864 24,834 C36,804 12,774 24,744 C36,714 12,684 24,654 C36,624 12,594 24,564 C36,534 12,504 24,474 C36,444 12,414 24,384 C36,354 12,324 24,294 C36,264 12,234 24,204 C36,174 12,144 24,114 C36,84 12,54 24,26 Z"
+              fill="none" stroke="#8f1428" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Бордовый бант в левом верхнем углу -->
+      <svg class="ribbon-corner" viewBox="0 0 140 120" fill="none" aria-hidden="true">
+        <path d="M26 30 C12 10, 44 2, 54 24 C62 8, 92 14, 72 34 C94 34, 96 62, 62 44 C56 76, 48 98, 60 112" stroke="#8f1428" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M54 34 C38 64, 24 84, 34 110" stroke="#8f1428" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="56" cy="34" r="7" fill="#faf6ee" stroke="#8f1428" stroke-width="5"/>
+      </svg>
+
+      <div class="sheet-content">
+        <p class="top-script">Nowy Rok &amp; Wigilia</p>
+        <h1 class="title-serif">Новогодний список покупок · A2+ / B1</h1>
+        <p class="subtitle">Конструктор с бюджетом, связным пересказом на союзах, сценариями «нет в наличии / замена / подарок», тренажёром местоимений и карточкой ошибок урока.</p>
+
+        <div class="hud">
+          <span class="pill" id="countPill">В списке: 0</span>
+          <span class="pill" id="budgetPill">Бюджет: 0 / 250 zł</span>
+          <span class="pill" id="errorCountPill">Ошибки урока: 0</span>
+          <button class="btn secondary small" onclick="window.print()">🖨 Печать листа</button>
+        </div>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="builder">1. Список и бюджет</button>
+          <button class="tab" data-tab="story">2. Связный пересказ</button>
+          <button class="tab" data-tab="pronouns">3. Анти-повтор (местоимения)</button>
+          <button class="tab" data-tab="cheat">4. Шпаргалка и ошибки</button>
+        </nav>
+
+        <!-- ВКЛАДКА 1: КОНСТРУКТОР + БЮДЖЕТ -->
+        <section id="builder" class="panel active">
+          <div class="grid-2">
+            <div class="box">
+              <h2>Шаг 1. Выберите продукты и вещи</h2>
+              <div class="toggle-row">
+                <label><input type="checkbox" id="hideHintsToggle" /> Скрыть подсказки форм (тренировка памяти)</label>
+              </div>
+
+              <div class="catalog-cats" id="catBar"></div>
+              <div class="items-grid" id="catalogGrid"></div>
+
+              <h3>Добавить свою позицию</h3>
+              <div class="custom-row">
+                <input type="text" id="customName" placeholder="Напр. sernik, świeczka" />
+                <input type="number" id="customPrice" min="0" step="1" placeholder="zł" value="25" />
+                <select id="customCase">
+                  <option value="B">Biernik (кого? что?)</option>
+                  <option value="D">Dopełniacz (кого? чего?)</option>
+                </select>
+                <select id="customPrio">
+                  <option value="must">Обязательное</option>
+                  <option value="nice">Приятное</option>
+                </select>
+                <button class="btn small" id="addCustomBtn">+ Добавить</button>
+              </div>
+              <p class="hint" style="margin-top:6px;">Для своих слов автоматическая проверка отметит: <em>«своё слово — проверь с преподавателем»</em>.</p>
+            </div>
+
+            <div class="box">
+              <h2>Шаг 2. Корзина, бюджет и модальность</h2>
+              <div class="budget-bar-wrap">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.86rem;">
+                  <span><strong>Лимит:</strong> <input type="number" id="budgetLimitInput" min="20" step="10" value="250" style="width:78px;padding:4px 6px;" /> zł</span>
+                  <span id="prioSummary">Обязательное: 0 · Приятное: 0</span>
+                </div>
+                <div class="budget-track"><div class="budget-fill" id="budgetFill"></div></div>
+                <div id="budgetAdvice" class="hint" style="margin:6px 0 0;"></div>
+              </div>
+
+              <ul class="basket-list" id="basketList"></ul>
+
+              <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="btn" id="goStoryBtn">Собрать связный пересказ →</button>
+                <button class="btn secondary" id="presetBtn">Пример списка</button>
+                <button class="btn secondary" id="clearBtn">Очистить</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 2: СВЯЗНЫЙ ПЕРЕСКАЗ + СЦЕНАРИИ + ШЕДОУИНГ + ТАЙМЕР -->
+        <section id="story" class="panel">
+          <div class="box">
+            <h2>Связный пересказ и сценарии-перевороты</h2>
+            <p class="hint">Текст автоматически склеивается в один абзац с союзами (<em>najpierw, oprócz tego, ponieważ, ale, dlatego, żeby</em>). Выберите сценарий, чтобы усложнить задачу:</p>
+
+            <div class="scenario-bar" id="scenarioBar">
+              <button class="scenario-btn active" data-sc="normal">Обычный план</button>
+              <button class="scenario-btn" data-sc="missing">В магазине не оказалось (nie ma / zabrakło + D)</button>
+              <button class="scenario-btn" data-sc="guest">Гость не ест рыбу/мясо (замена)</button>
+              <button class="scenario-btn" data-sc="gift">Покупаем другу (Celownik: mu / jej / im)</button>
+            </div>
+
+            <div class="custom-row" style="margin-bottom:10px;">
+              <select id="speakerMode">
+                <option value="ja">От 1-го лица (ja)</option>
+                <option value="my">От «мы» (my)</option>
+                <option value="imp">Безлично (trzeba / warto)</option>
+              </select>
+              <button class="btn small" id="regenBtn">Пересобрать абзац</button>
+              <button class="btn small secondary" id="speakAllBtn">🔊 Прочитать весь текст</button>
+              <button class="btn small secondary" id="shadowBtn">🗣 По 1 предложению (пауза)</button>
+            </div>
+
+            <textarea id="storyEditor" class="story-paper" rows="8"></textarea>
+
+            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn" id="checkStoryBtn">Проверить модальность и падежи</button>
+              <button class="btn secondary" id="copyStoryBtn">📋 Скопировать пересказ</button>
+            </div>
+
+            <div id="storyFeedback" class="feedback"></div>
+
+            <!-- Таймер устного пересказа и чек-лист -->
+            <div class="timer-box">
+              <div class="timer-display" id="timerDisplay">01:30</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button class="btn small" id="timer60Btn">60 сек</button>
+                <button class="btn small" id="timer90Btn">90 сек</button>
+                <button class="btn small secondary" id="timerToggleBtn">Старт / Пауза</button>
+                <button class="btn small secondary" id="timerResetBtn">Сброс</button>
+              </div>
+              <div class="checklist">
+                <label><input type="checkbox" /> 1+ модальная связка (muszę / warto / trzeba / wolę)</label>
+                <label><input type="checkbox" /> 1+ отрицание или «нет в наличии» с Dopełniacz</label>
+                <label><input type="checkbox" /> 1+ связка или местоимение (go / ją / je / mu / jej / im)</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 3: АНТИ-ПОВТОР (МЕСТОИМЕНИЯ) -->
+        <section id="pronouns" class="panel">
+          <div class="box">
+            <h2>Тренажёр «Убрать повторы» (местоимения)</h2>
+            <p class="hint">Замените выделенное существительное подходящим местоимением (<em>go, ją, je, do niego, dla niej, mu, jej</em>), чтобы речь звучала естественно.</p>
+            <div id="pronounList"></div>
+            <button class="btn secondary small" id="resetPronounsBtn">Сбросить ответы</button>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 4: ШПАРГАЛКА + КАРТОЧКА ОШИБОК УРОКА -->
+        <section id="cheat" class="panel">
+          <div class="grid-2">
+            <div class="box">
+              <h2>Карточка ошибок урока (память)</h2>
+              <p class="hint">Сюда автоматически сохраняются частые ошибки из проверки, чтобы на следующем занятии начать с них за 3 минуты.</p>
+              <ul class="error-log" id="errorLogList"></ul>
+              <div style="margin-top:10px;">
+                <button class="btn secondary small" id="clearErrorsBtn">Очистить карточку ошибок</button>
+              </div>
+            </div>
+
+            <div class="box">
+              <h2>Шпаргалка по падежам</h2>
+              <table class="rule-table">
+                <thead>
+                  <tr>
+                    <th>Конструкция</th>
+                    <th>Падеж</th>
+                    <th>Пример</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>muszę / chcę / warto kupić</strong></td>
+                    <td>Biernik</td>
+                    <td><em>Muszę kupić karpia i choinkę.</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>potrzebuję / nie mam / brakuje / nie ma</strong></td>
+                    <td>Dopełniacz</td>
+                    <td><em>Potrzebuję maku. Nie ma choinki.</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>muszę zrezygnować z…</strong></td>
+                    <td>Dopełniacz</td>
+                    <td><em>Muszę zrezygnować z prezentów.</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>zamiast + D / wolę kupić + B</strong></td>
+                    <td>D / B</td>
+                    <td><em>Zamiast karpia wolę kupić pierogi.</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>kupię mu / jej / im</strong></td>
+                    <td>Celownik</td>
+                    <td><em>Kupię jej świeczki, a mu orzechy.</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Остролист внизу страницы -->
+      <svg class="holly-bottom" viewBox="0 0 120 44" fill="none" aria-hidden="true">
+        <path d="M58 24 C42 8, 18 12, 14 24 C26 26, 34 32, 58 24 Z" stroke="#8f1428" stroke-width="2.5" fill="#faf6ee"/>
+        <path d="M62 24 C78 8, 102 12, 106 24 C94 26, 86 32, 62 24 Z" stroke="#8f1428" stroke-width="2.5" fill="#faf6ee"/>
+        <circle cx="55" cy="31" r="4" fill="#8f1428"/>
+        <circle cx="65" cy="31" r="4" fill="#8f1428"/>
+        <circle cx="60" cy="37" r="4" fill="#8f1428"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Скопировано в буфер обмена</div>
+
+  <script>
+    const CATALOG = [
+      { id: 'karp', name: 'karp', cat: 'Еда', m: 'karp', b: 'karpia', d: 'karpia', n: 'karpiem', ru: 'карп', price: 45, prio: 'must', pron: 'go', isFish: true },
+      { id: 'barszcz', name: 'barszcz', cat: 'Еда', m: 'barszcz', b: 'barszcz', d: 'barszczu', n: 'barszczem', ru: 'борщ', price: 22, prio: 'must', pron: 'go' },
+      { id: 'pierogi', name: 'pierogi', cat: 'Еда', m: 'pierogi', b: 'pierogi', d: 'pierogów', n: 'pierogami', ru: 'вареники', price: 28, prio: 'must', pron: 'je' },
+      { id: 'sledz', name: 'śledź', cat: 'Еда', m: 'śledź', b: 'śledzia', d: 'śledzia', n: 'śledziem', ru: 'сельдь', price: 18, prio: 'nice', pron: 'go', isFish: true },
+      { id: 'mak', name: 'mak', cat: 'Выпечка', m: 'mak', b: 'mak', d: 'maku', n: 'makiem', ru: 'мак', price: 16, prio: 'must', pron: 'go' },
+      { id: 'miod', name: 'miód', cat: 'Выпечка', m: 'miód', b: 'miód', d: 'miodu', n: 'miodem', ru: 'мёд', price: 32, prio: 'nice', pron: 'go' },
+      { id: 'orzechy', name: 'orzechy', cat: 'Выпечка', m: 'orzechy', b: 'orzechy', d: 'orzechów', n: 'orzechami', ru: 'орехи', price: 24, prio: 'nice', pron: 'je' },
+      { id: 'mandarynki', name: 'mandarynki', cat: 'Фрукты', m: 'mandarynki', b: 'mandarynki', d: 'mandarynek', n: 'mandarynkami', ru: 'мандарины', price: 19, prio: 'nice', pron: 'je' },
+      { id: 'kompot', name: 'kompot z suszu', cat: 'Напитки', m: 'kompot z suszu', b: 'kompot z suszu', d: 'kompotu z suszu', n: 'kompotem z suszu', ru: 'компот', price: 14, prio: 'must', pron: 'go' },
+      { id: 'choinka', name: 'choinka', cat: 'Декор', m: 'choinka', b: 'choinkę', d: 'choinki', n: 'choinką', ru: 'ёлка', price: 95, prio: 'must', pron: 'ją' },
+      { id: 'swieczki', name: 'świeczki', cat: 'Декор', m: 'świeczki', b: 'świeczki', d: 'świeczek', n: 'świeczkami', ru: 'свечи', price: 26, prio: 'nice', pron: 'je' },
+      { id: 'prezenty', name: 'prezenty', cat: 'Подарки', m: 'prezenty', b: 'prezenty', d: 'prezentów', n: 'prezentami', ru: 'подарки', price: 110, prio: 'must', pron: 'je' }
+    ];
+
+    const MODALS = [
+      { id: 'musiec_kupic', label: 'muszę kupić (+ B)' },
+      { id: 'potrzebowac', label: 'potrzebuję (+ D)' },
+      { id: 'nie_miec', label: 'nie mam (+ D)' },
+      { id: 'warto_kupic', label: 'warto kupić (+ B)' },
+      { id: 'chciec_kupic', label: 'chcę kupić (+ B)' },
+      { id: 'zrezygnowac', label: 'zrezygnuję z (+ D)' }
+    ];
+
+    const PRONOUN_DRILLS = [
+      {
+        id: 'p1',
+        prompt: 'Muszę kupić karpia, ale nie chcę smażyć ____ samemu.',
+        options: ['go', 'ją', 'je', 'mu'],
+        answer: 'go',
+        note: 'karp (rodzaj męski) → Biernik/Dopełniacz: go.'
+      },
+      {
+        id: 'p2',
+        prompt: 'Nie mamy choinki. Musimy ____ kupić jeszcze dzisiaj.',
+        options: ['go', 'ją', 'je', 'jej'],
+        answer: 'ją',
+        note: 'choinka (rodzaj żeński) → Biernik: ją.'
+      },
+      {
+        id: 'p3',
+        prompt: 'Kupiłam prezenty i teraz muszę ____ zapakować.',
+        options: ['go', 'ją', 'je', 'im'],
+        answer: 'je',
+        note: 'prezenty (liczba mnoga niemęskoosobowa) → Biernik: je.'
+      },
+      {
+        id: 'p4',
+        prompt: 'To prezent dla mamy — chcę ____ kupić ciepłe świeczki.',
+        options: ['go', 'jej', 'mu', 'im'],
+        answer: 'jej',
+        note: 'dla mamy (Celownik, komu?) → jej.'
+      },
+      {
+        id: 'p5',
+        prompt: 'Mój brat kocha orzechy, więc kupię ____ całą paczkę.',
+        options: ['go', 'jej', 'mu', 'ich'],
+        answer: 'mu',
+        note: 'bratu (Celownik, komu?) → mu.'
+      }
+    ];
+
+    const STORE_KEY = 'ny_zakupy_v2_state';
+    const ERR_KEY = 'ny_zakupy_v2_errors';
+
+    let activeCat = 'Все';
+    let activeScenario = 'normal';
+    let state = loadState();
+    let errorLog = loadErrors();
+    let hideHints = false;
+
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (s && Array.isArray(s.basket)) return s;
+      } catch {}
+      return {
+        budget: 250,
+        basket: [
+          { id: 'karp', name: 'karp', b: 'karpia', d: 'karpia', m: 'karp', price: 45, prio: 'must', modal: 'musiec_kupic', pron: 'go', isFish: true, custom: false },
+          { id: 'mak', name: 'mak', b: 'mak', d: 'maku', m: 'mak', price: 16, prio: 'must', modal: 'potrzebowac', pron: 'go', custom: false },
+          { id: 'choinka', name: 'choinka', b: 'choinkę', d: 'choinki', m: 'choinka', price: 95, prio: 'must', modal: 'nie_miec', pron: 'ją', custom: false },
+          { id: 'mandarynki', name: 'mandarynki', b: 'mandarynki', d: 'mandarynek', m: 'mandarynki', price: 19, prio: 'nice', modal: 'warto_kupic', pron: 'je', custom: false }
+        ]
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      updateHud();
+    }
+
+    function loadErrors() {
+      try { return JSON.parse(localStorage.getItem(ERR_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function pushError(msg) {
+      if (!errorLog.includes(msg)) {
+        errorLog.unshift(msg);
+        errorLog = errorLog.slice(0, 6);
+        localStorage.setItem(ERR_KEY, JSON.stringify(errorLog));
+      }
+      renderErrors();
+      updateHud();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function updateHud() {
+      const basket = state.basket;
+      const total = basket.reduce((sum, x) => sum + (Number(x.price) || 0), 0);
+      const limit = Number(state.budget) || 250;
+      const over = total > limit;
+
+      document.getElementById('countPill').textContent = `В списке: ${basket.length}`;
+      const bp = document.getElementById('budgetPill');
+      bp.textContent = `Бюджет: ${total} / ${limit} zł`;
+      bp.classList.toggle('over-budget', over);
+
+      document.getElementById('errorCountPill').textContent = `Ошибки урока: ${errorLog.length}`;
+
+      const mustCount = basket.filter(x => x.prio === 'must').length;
+      const niceCount = basket.filter(x => x.prio === 'nice').length;
+      document.getElementById('prioSummary').textContent = `Обязательное: ${mustCount} · Приятное: ${niceCount}`;
+
+      const fill = document.getElementById('budgetFill');
+      fill.style.width = Math.min(100, (total / Math.max(1, limit)) * 100) + '%';
+      fill.classList.toggle('over', over);
+
+      const adv = document.getElementById('budgetAdvice');
+      if (over) {
+        adv.textContent = `Превышение на ${total - limit} zł — скажите по-польски: „Muszę zrezygnować z…, bo jest za drogo.”`;
+      } else {
+        adv.textContent = `В запасе ${limit - total} zł.`;
+      }
+    }
+
+    function renderCats() {
+      const cats = ['Все', ...new Set(CATALOG.map(x => x.cat))];
+      const bar = document.getElementById('catBar');
+      bar.innerHTML = '';
+      cats.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'cat-btn' + (c === activeCat ? ' active' : '');
+        b.textContent = c;
+        b.onclick = () => { activeCat = c; renderCats(); renderCatalog(); };
+        bar.appendChild(b);
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = '';
+      const list = activeCat === 'Все' ? CATALOG : CATALOG.filter(x => x.cat === activeCat);
+      list.forEach(item => {
+        const inBasket = state.basket.some(x => x.id === item.id);
+        const btn = document.createElement('button');
+        btn.className = 'item-btn' + (inBasket ? ' selected' : '');
+        const hintLine = hideHints ? `${item.ru}` : `${item.ru} · B: ${item.b} · D: ${item.d}`;
+        btn.innerHTML = `<span class="item-name"><span>${inBasket ? '✓ ' : '+ '}${item.name}</span><span class="item-price">${item.price} zł</span></span><span class="item-meta">${hintLine}</span>`;
+        btn.onclick = () => toggleCatalogItem(item);
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleCatalogItem(item) {
+      const idx = state.basket.findIndex(x => x.id === item.id);
+      if (idx >= 0) state.basket.splice(idx, 1);
+      else state.basket.push({
+        id: item.id, name: item.name, m: item.m, b: item.b, d: item.d,
+        price: item.price, prio: item.prio, modal: 'musiec_kupic', pron: item.pron,
+        isFish: !!item.isFish, custom: false
+      });
+      saveState();
+      renderCatalog();
+      renderBasket();
+    }
+
+    function renderBasket() {
+      const ul = document.getElementById('basketList');
+      ul.innerHTML = '';
+      if (!state.basket.length) {
+        ul.innerHTML = '<li class="hint">Список пуст — выберите позиции слева или нажмите «Пример списка».</li>';
+        return;
+      }
+      state.basket.forEach((row, i) => {
+        const li = document.createElement('li');
+        li.className = 'basket-row' + (activeScenario === 'missing' && i === 0 ? ' out-of-stock' : '');
+        const left = document.createElement('div');
+        left.className = 'basket-left';
+        const badgeCls = row.prio === 'must' ? 'must' : 'nice';
+        const badgeTxt = row.prio === 'must' ? 'обязат.' : 'приятн.';
+        const customTag = row.custom ? `<span class="badge custom">своё</span>` : '';
+        left.innerHTML = `<strong>${row.name} <small style="color:#6c5b60;">(${row.price} zł)</small></strong><span><span class="badge ${badgeCls}">${badgeTxt}</span>${customTag}</span>`;
+
+        const sel = document.createElement('select');
+        MODALS.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = m.label;
+          if (row.modal === m.id) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.onchange = () => { state.basket[i].modal = sel.value; saveState(); };
+
+        const del = document.createElement('button');
+        del.className = 'btn secondary small';
+        del.textContent = '✕';
+        del.onclick = () => { state.basket.splice(i, 1); saveState(); renderCatalog(); renderBasket(); };
+
+        li.appendChild(left);
+        li.appendChild(sel);
+        li.appendChild(del);
+        ul.appendChild(li);
+      });
+    }
+
+    function buildConnectedParagraph() {
+      const mode = document.getElementById('speakerMode').value;
+      const items = state.basket;
+      if (!items.length) {
+        return 'Na razie nie mam nic na liście. Najpierw wybierz produkty na pierwszej zakładce.';
+      }
+
+      const connectors = ['Najpierw', 'Oprócz tego', 'Ponieważ to święta,', 'Potem', 'Na koniec'];
+      const lead = mode === 'my'
+        ? 'Przed Nowym Rokiem mamy sporo planów i musimy dobrze zaplanować zakupy.'
+        : mode === 'imp'
+        ? 'Przed Nowym Rokiem trzeba dobrze zaplanować zakupy świąteczne.'
+        : 'Przed Nowym Rokiem mam sporo planów, dlatego muszę dobrze zaplanować zakupy.';
+
+      const parts = items.map((row, idx) => {
+        const c = connectors[idx % connectors.length];
+        if (activeScenario === 'missing' && idx === 0) {
+          return `W sklepie niestety nie ma ${row.d} — zabrakło ${row.pron || 'tego'}, dlatego muszę kupić coś innego.`;
+        }
+        if (activeScenario === 'guest' && row.isFish) {
+          return `Jeden gość nie je ryby, więc zamiast ${row.d} wolę kupić pierogi lub orzechy.`;
+        }
+        if (activeScenario === 'gift' && idx === items.length - 1) {
+          return `${c} chcę zrobić niespodziankę przyjacielowi i kupić mu ${row.b}, żeby się ucieszył.`;
+        }
+        if (row.modal === 'potrzebowac') {
+          const v = mode === 'my' ? 'potrzebujemy' : mode === 'imp' ? 'trzeba mieć' : 'potrzebuję';
+          return `${c} ${v} ${row.d}.`;
+        }
+        if (row.modal === 'nie_miec') {
+          const v = mode === 'my' ? 'nie mamy jeszcze' : mode === 'imp' ? 'brakuje' : 'nie mam jeszcze';
+          return `${c} ${v} ${row.d}.`;
+        }
+        if (row.modal === 'zrezygnowac') {
+          const v = mode === 'my' ? 'rezygnujemy z' : mode === 'imp' ? 'warto zrezygnować z' : 'muszę zrezygnować z';
+          return `Ale ze względu na budżet ${v} ${row.d}.`;
+        }
+        if (row.modal === 'warto_kupic') {
+          return `${c} warto kupić ${row.b}.`;
+        }
+        if (row.modal === 'chciec_kupic') {
+          const v = mode === 'my' ? 'chcemy kupić' : mode === 'imp' ? 'dobrze byłoby kupić' : 'chcę kupić';
+          return `${c} ${v} ${row.b}.`;
+        }
+        const v = mode === 'my' ? 'musimy kupić' : mode === 'imp' ? 'trzeba kupić' : 'muszę kupić';
+        return `${c} ${v} ${row.b}.`;
+      });
+
+      return `${lead} ${parts.join(' ')}`;
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === name));
+      if (name === 'story') {
+        document.getElementById('storyEditor').value = buildConnectedParagraph();
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+      btn.onclick = () => {
+        activeScenario = btn.dataset.sc;
+        document.querySelectorAll('.scenario-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('storyEditor').value = buildConnectedParagraph();
+        renderBasket();
+      };
+    });
+
+    document.getElementById('hideHintsToggle').onchange = (e) => {
+      hideHints = e.target.checked;
+      renderCatalog();
+    };
+
+    document.getElementById('budgetLimitInput').onchange = (e) => {
+      state.budget = Number(e.target.value) || 250;
+      saveState();
+    };
+
+    document.getElementById('addCustomBtn').onclick = () => {
+      const val = document.getElementById('customName').value.trim();
+      if (!val) return;
+      const price = Number(document.getElementById('customPrice').value) || 0;
+      const caseSel = document.getElementById('customCase').value;
+      const prio = document.getElementById('customPrio').value;
+      state.basket.push({
+        id: 'c_' + Date.now(),
+        name: val, m: val, b: val, d: val,
+        price, prio,
+        modal: caseSel === 'D' ? 'potrzebowac' : 'musiec_kupic',
+        pron: 'to', custom: true
+      });
+      document.getElementById('customName').value = '';
+      saveState();
+      renderBasket();
+      showToast('Добавлена своя позиция');
+    };
+
+    document.getElementById('presetBtn').onclick = () => {
+      state.basket = [
+        { id: 'karp', name: 'karp', m: 'karp', b: 'karpia', d: 'karpia', price: 45, prio: 'must', modal: 'musiec_kupic', pron: 'go', isFish: true, custom: false },
+        { id: 'mak', name: 'mak', m: 'mak', b: 'mak', d: 'maku', price: 16, prio: 'must', modal: 'potrzebowac', pron: 'go', custom: false },
+        { id: 'choinka', name: 'choinka', m: 'choinka', b: 'choinkę', d: 'choinki', price: 95, prio: 'must', modal: 'nie_miec', pron: 'ją', custom: false },
+        { id: 'mandarynki', name: 'mandarynki', m: 'mandarynki', b: 'mandarynki', d: 'mandarynek', price: 19, prio: 'nice', modal: 'warto_kupic', pron: 'je', custom: false },
+        { id: 'prezenty', name: 'prezenty', m: 'prezenty', b: 'prezenty', d: 'prezentów', price: 110, prio: 'must', modal: 'chciec_kupic', pron: 'je', custom: false }
+      ];
+      saveState();
+      renderCatalog();
+      renderBasket();
+    };
+
+    document.getElementById('clearBtn').onclick = () => {
+      state.basket = [];
+      saveState();
+      renderCatalog();
+      renderBasket();
+    };
+
+    document.getElementById('goStoryBtn').onclick = () => switchTab('story');
+    document.getElementById('regenBtn').onclick = () => {
+      document.getElementById('storyEditor').value = buildConnectedParagraph();
+      showToast('Абзац пересобран');
+    };
+
+    document.getElementById('speakAllBtn').onclick = () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(document.getElementById('storyEditor').value);
+      u.lang = 'pl-PL';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    };
+
+    // По одному предложению с паузой для тенирования (shadowing)
+    document.getElementById('shadowBtn').onclick = () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const text = document.getElementById('storyEditor').value;
+      const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+      if (!sentences.length) return;
+      let idx = 0;
+      const speakNext = () => {
+        if (idx >= sentences.length) return;
+        const u = new SpeechSynthesisUtterance(sentences[idx]);
+        u.lang = 'pl-PL';
+        u.rate = 0.88;
+        u.onend = () => {
+          idx++;
+          if (idx < sentences.length) setTimeout(speakNext, 1400);
+        };
+        window.speechSynthesis.speak(u);
+      };
+      speakNext();
+      showToast('Режим тенирования: пауза 1.4 сек');
+    };
+
+    // Честная проверка: словарь словоформ каталога + явная пометка для своих слов
+    document.getElementById('checkStoryBtn').onclick = () => {
+      const txt = document.getElementById('storyEditor').value;
+      const low = txt.toLowerCase();
+      const fb = document.getElementById('storyFeedback');
+      const issues = [];
+      const goods = [];
+
+      const hasModal = /\b(musz[eę]|musimy|trzeba|warto|chc[eę]|chcemy|potrzebuj[eę]|potrzebujemy|nie mam|nie mamy|nie ma|zabrakło|brakuje|wol[eę]|zrezygnować)\b/i.test(low);
+      if (!hasModal) {
+        issues.push('Не найдена ни одна модальная конструкция (muszę, trzeba, warto, potrzebuję, nie ma, wolę).');
+      } else {
+        goods.push('Модальные конструкции на месте.');
+      }
+
+      const hasConnector = /\b(najpierw|oprócz tego|ponieważ|dlatego|ale|więc|żeby|zamiast|potem|na koniec)\b/i.test(low);
+      if (!hasConnector) {
+        issues.push('Добавьте связки (najpierw, oprócz tego, ale, ponieważ, dlatego, żeby), чтобы не было списка отдельных фраз.');
+      } else {
+        goods.push('Есть союзы и связность.');
+      }
+
+      // Проверка словоформ из каталога
+      CATALOG.forEach(item => {
+        if (item.m !== item.d) {
+          const reGenErr = new RegExp(`(potrzebuj[eę]|potrzebujemy|nie mam|nie mamy|nie ma|brakuje|zabrakło|zamiast|zrezygnować z)\\s+${item.m}\\b`, 'i');
+          if (reGenErr.test(low)) {
+            const msg = `После родительной конструкции нужно «${item.d}», а не «${item.m}».`;
+            issues.push(msg);
+            pushError(msg);
+          }
+        }
+        if (item.b !== item.d) {
+          const reAccErr = new RegExp(`(kupić|kupię|muszę kupić|warto kupić|wolę kupić)\\s+${item.d}\\b`, 'i');
+          if (reAccErr.test(low)) {
+            const msg = `После «kupić» (утверждение) обычно нужен Biernik: «${item.b}», а не «${item.d}».`;
+            issues.push(msg);
+            pushError(msg);
+          }
+        }
+      });
+
+      const customItems = state.basket.filter(x => x.custom);
+      if (customItems.length) {
+        issues.push(`Свои слова (${customItems.map(x => x.name).join(', ')}) — проверь окончания с преподавателем.`);
+      }
+
+      fb.classList.add('show');
+      if (!issues.length) {
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '<strong>Отлично!</strong> ' + goods.join(' ') + ' Падежи согласованы с глаголами.';
+      } else {
+        fb.className = 'feedback show warn';
+        fb.innerHTML = '<strong>Разбор:</strong><br>• ' + issues.join('<br>• ');
+      }
+    };
+
+    document.getElementById('copyStoryBtn').onclick = () => {
+      const t = document.getElementById('storyEditor').value;
+      navigator.clipboard?.writeText(t).then(() => {
+        showToast('Пересказ скопирован!');
+      }).catch(() => {
+        showToast('Выделите текст и нажмите Ctrl+C');
+      });
+    };
+
+    // Таймер устного пересказа
+    let timerSec = 90;
+    let timerInt = null;
+    function renderTimer() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+    document.getElementById('timer60Btn').onclick = () => { clearInterval(timerInt); timerInt = null; timerSec = 60; renderTimer(); };
+    document.getElementById('timer90Btn').onclick = () => { clearInterval(timerInt); timerInt = null; timerSec = 90; renderTimer(); };
+    document.getElementById('timerResetBtn').onclick = () => { clearInterval(timerInt); timerInt = null; timerSec = 90; renderTimer(); };
+    document.getElementById('timerToggleBtn').onclick = () => {
+      if (timerInt) { clearInterval(timerInt); timerInt = null; return; }
+      timerInt = setInterval(() => {
+        if (timerSec <= 0) { clearInterval(timerInt); timerInt = null; showToast('Время вышло! Отличная работа.'); return; }
+        timerSec--;
+        renderTimer();
+      }, 1000);
+    };
+
+    // Тренажёр местоимений (анти-повтор)
+    function renderPronouns() {
+      const wrap = document.getElementById('pronounList');
+      wrap.innerHTML = '';
+      PRONOUN_DRILLS.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'pronoun-card';
+        const res = document.createElement('div');
+        res.className = 'hint';
+        res.style.margin = '4px 0 0';
+        const opts = document.createElement('div');
+        opts.className = 'pronoun-opts';
+        d.options.forEach(o => {
+          const b = document.createElement('button');
+          b.className = 'btn secondary small';
+          b.textContent = o;
+          b.onclick = () => {
+            if (o === d.answer) {
+              b.style.background = '#eef7f0';
+              b.style.borderColor = '#1b5e34';
+              b.style.color = '#1b5e34';
+              res.textContent = '✓ Верно! ' + d.note;
+            } else {
+              b.style.background = '#fdecec';
+              b.style.borderColor = '#9b1c1c';
+              b.style.color = '#9b1c1c';
+              res.textContent = 'Попробуй ещё раз. Подсказка: ' + d.note;
+              pushError(`Местоимения: ${d.prompt.replace('____', '…')} → ${d.answer}`);
+            }
+          };
+          opts.appendChild(b);
+        });
+        card.innerHTML = `<div class="pronoun-prompt">${d.prompt}</div>`;
+        card.appendChild(opts);
+        card.appendChild(res);
+        wrap.appendChild(card);
+      });
+    }
+    document.getElementById('resetPronounsBtn').onclick = renderPronouns;
+
+    function renderErrors() {
+      const ul = document.getElementById('errorLogList');
+      ul.innerHTML = '';
+      if (!errorLog.length) {
+        ul.innerHTML = '<li class="hint" style="background:var(--cream);border-color:var(--border);color:var(--muted);">Пока чисто — ошибки из проверки появятся здесь.</li>';
+        return;
+      }
+      errorLog.forEach((msg, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${msg}</span>`;
+        const del = document.createElement('button');
+        del.className = 'btn secondary small';
+        del.textContent = '✓';
+        del.onclick = () => { errorLog.splice(i, 1); localStorage.setItem(ERR_KEY, JSON.stringify(errorLog)); renderErrors(); updateHud(); };
+        li.appendChild(del);
+        ul.appendChild(li);
+      });
+    }
+    document.getElementById('clearErrorsBtn').onclick = () => {
+      errorLog = [];
+      localStorage.setItem(ERR_KEY, JSON.stringify(errorLog));
+      renderErrors();
+      updateHud();
+    };
+
+    document.getElementById('budgetLimitInput').value = state.budget;
+    renderCats();
+    renderCatalog();
+    renderBasket();
+    renderPronouns();
+    renderErrors();
+    renderTimer();
+    updateHud();
+  </script>
+</body>
+</html>
