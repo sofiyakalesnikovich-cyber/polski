@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Большой интерактивный практикум (A2) — Zaimki + Polskie Wigilie dawniej i dziś</title>
+  <style>
+    :root {
+      --bg: #f4f2ec;
+      --surface: #ffffff;
+      --surface-2: #f8f6f1;
+      --text: #18202c;
+      --muted: #5a6475;
+      --border: #dfd9cc;
+      --accent: #1e293b;
+      --accent-2: #7f1d1d;
+      --accent-text: #ffffff;
+      --ok-bg: #ecfdf3;
+      --ok-border: #86efac;
+      --ok-text: #166534;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --bad-text: #991b1b;
+      --hl-bg: #fef08a;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fef2f2;
+      color: var(--accent-2);
+      border: 1px solid #fecaca;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.38rem, 2.6vw, 1.95rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .progress-box {
+      min-width: 240px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #e2ddd2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+
+    .tab.is-active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.is-active { display: block; }
+
+    h2 { margin: 0 0 10px; font-size: 1.28rem; }
+    h3 { margin: 18px 0 8px; font-size: 1.04rem; }
+
+    .note {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--surface-2); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn.danger {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .text-card, .q-card, .speak-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #fffefb;
+    }
+
+    .line { margin: 0 0 10px; font-size: 1rem; }
+    .line:last-child { margin-bottom: 0; }
+
+    .hl {
+      background: var(--hl-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .tr {
+      display: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .show-tr .tr { display: block; }
+
+    .q-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .q-prompt {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .opt:hover { border-color: var(--accent); }
+
+    .opt.is-right {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .opt.is-wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      display: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .feedback.is-visible { display: block; }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .input-row input[type="text"] {
+      flex: 1 1 260px;
+      height: 40px;
+      padding: 0 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .glossary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .gloss-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
+    .footer-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .session-plan {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .session-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="pill">A2 · Большой интерактивный практикум (на 3–4 подхода)</span>
+        <h1>Zaimki + Polskie Wigilie dawniej i dziś</h1>
+        <p class="subtitle">Адаптированный текст A2 · 55+ заданий с автопроверкой · сохранение прогресса · письмо и говорение</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-top">
+          <span>Общий прогресс</span>
+          <span id="progressText">0 / 50</span>
+        </div>
+        <div class="bar"><i id="progressBar"></i></div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="rules">0. Шпаргалка и план</button>
+      <button class="tab" data-tab="text">1. Текст A2 + чтение (10)</button>
+      <button class="tab" data-tab="choice">2. Выбор формы (15)</button>
+      <button class="tab" data-tab="preps">3. После предлогов и n- (10)</button>
+      <button class="tab" data-tab="rewrite">4. Без повторов (10)</button>
+      <button class="tab" data-tab="errors">5. Найди ошибку (5)</button>
+      <button class="tab" data-tab="writing">6. Письмо и речь</button>
+    </nav>
+
+    <!-- 0. ШПАРГАЛКА И ПЛАН -->
+    <section id="rules" class="panel is-active">
+      <h2>Как проходить практикум (на несколько подходов)</h2>
+      <div class="session-plan">
+        <div class="session-card"><strong>Подход 1 (20–25 мин)</strong><br />Вкладки 1 и 2: чтение текста A2, 10 вопросов на понимание и первые 15 тестов на выбор формы.</div>
+        <div class="session-card"><strong>Подход 2 (20 мин)</strong><br />Вкладка 3: отработка ударных форм и форм на <code>n-</code> после предлогов.</div>
+        <div class="session-card"><strong>Подход 3 (20–25 мин)</strong><br />Вкладки 4 и 5: вписываем местоимения вместо повторов и ищем ошибки.</div>
+        <div class="session-card"><strong>Подход 4 (15–20 мин)</strong><br />Вкладка 6: мини-текст о празднике и устный пересказ с опорой на чек-лист.</div>
+      </div>
+
+      <h3>Краткая таблица местоимений</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Лицо</th>
+            <th>Короткая (внутри фразы)</th>
+            <th>Ударная (начало / контраст)</th>
+            <th>После предлога (<code>do, dla, na, o, z...</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ja</strong></td><td><code>mi</code> (мне)</td><td><code>mnie</code> (мне / меня)</td><td><code>do mnie, dla mnie, o mnie</code></td></tr>
+          <tr><td><strong>ty</strong></td><td><code>ci</code> (тебе), <code>cię</code> (тебя)</td><td><code>tobie</code>, <code>ciebie</code></td><td><code>do ciebie, dla ciebie, o tobie</code></td></tr>
+          <tr><td><strong>on</strong></td><td><code>go</code> (его), <code>mu</code> (ему)</td><td><code>jego</code>, <code>jemu</code></td><td><code>do niego, dla niego, z nim</code></td></tr>
+          <tr><td><strong>ona</strong></td><td><code>ją</code> (её), <code>jej</code> (ей)</td><td><code>ją</code>, <code>jej</code></td><td><code>do niej, dla niej, z nią</code></td></tr>
+          <tr><td><strong>oni / one</strong></td><td><code>ich / je</code> (их), <code>im</code> (им)</td><td><code>ich / je</code>, <code>im</code></td><td><code>do nich, dla nich, z nimi</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Две золотые подсказки:</strong><br />
+        1. <strong><code>swój</code></strong> ставим, когда владелец = <strong>подлежащее</strong> предложения (<em>Tato szuka <strong>swojego</strong> talerza. Ludzie gotują <strong>swoje</strong> zupy.</em>).<br />
+        2. <strong><code>sobie</code></strong> = «для себя / себе» (<em>Zrób <strong>sobie</strong> herbatę</em>), <strong><code>siebie</code></strong> = после предлога / «кого? себя» (<em>Dla <strong>siebie</strong>, o <strong>siebie</strong></em>).
+      </div>
+    </section>
+
+    <!-- 1. ТЕКСТ A2 + ПОНИМАНИЕ (10) -->
+    <section id="text" class="panel">
+      <h2>Текст A2: «Polskie Wigilie dawniej i dziś»</h2>
+      <div class="toolbar">
+        <button class="btn primary" id="toggleTextHl">Подсветить местоимения</button>
+        <button class="btn" id="toggleTextTr">Показать / скрыть перевод</button>
+        <button class="btn" id="speakStoryBtn">🔊 Озвучить текст (PL)</button>
+      </div>
+
+      <div class="text-card" id="storyCard">
+        <div id="storyPl">
+          <p class="line">
+            Wigilia to bardzo ważny wieczór w Polsce. Większość ludzi spędza <span class="z">go</span> w domu z rodziną. Przygotowanie jedzenia zajmuje dużo czasu, ale lubimy tradycyjne dania. Pod obrus kładziemy siano, a na stole stawiamy dodatkowy talerz dla niespodziewanego gościa. Kolację zaczynamy, kiedy na niebie pojawia się pierwsza gwiazdka. Dzielimy się opłatkiem i próbujemy wszystkich potraw, żeby przyniosły <span class="z">nam</span> szczęście.
+          </p>
+          <p class="line">
+            Dawniej liczba dań była różna. Biedniejsi ludzie mieli na stole pięć lub siedem potraw, szlachta — dziewięć, a bardzo bogaci — jedenaście lub trzynaście. Dziś najczęściej robimy dwanaście dań. Ta liczba symbolizuje dwanaście miesięcy w roku.
+          </p>
+          <p class="line">
+            Wigilia zwykle zaczyna się od czerwonego barszczu z uszkami albo zupy grzybowej. Na Śląsku ludzie gotują <span class="z">swoje</span> tradycyjne zupy: siemieniotkę i moczkę. Ważną rybą jest karp. W czasach PRL-u był tani i łatwy w hodowli, dlatego państwo wybrało właśnie <span class="z">jego</span> na polski stół. Dziś często smażymy <span class="z">go</span> w panierce, ale na południu Polski nadal popularny jest karp po żydowsku.
+          </p>
+          <p class="line">
+            Na stole zawsze są też śledzie i pierogi. Pierogi często mają nadzienie z kapusty i grzybów, ale niektóre rodziny robią <span class="z">je</span> z makiem albo ze śliwkami. Na deser mamy makowiec, kutię lub piernik, a na koniec pijemy kompot z suszonych owoców. Każdy znajdzie coś dla <span class="z">siebie</span> i może zrobić <span class="z">sobie</span> miły, spokojny wieczór.
+          </p>
+        </div>
+        <div class="tr">
+          <p>Сочельник (Wigilia) — очень важный вечер в Польше. Большинство людей проводит его дома с семьёй. Приготовление еды занимает много времени, но мы любим традиционные блюда. Под скатерть мы кладём сено, а на стол ставим дополнительную тарелку для неожиданного гостя. Ужин начинаем, когда на небе появляется первая звёздочка. Делимся облаткой и пробуем все блюда, чтобы они принесли нам счастье.</p>
+          <p>Раньше количество блюд было разным. Более бедные люди имели на столе пять или семь блюд, шляхта — девять, а очень богатые — одиннадцать или тринадцать. Сегодня чаще всего мы делаем двенадцать блюд. Это число символизирует двенадцать месяцев в году.</p>
+          <p>Сочельник обычно начинается с красного борща с ушками или грибного супа. В Силезии люди варят свои традиционные супы: семенетку и мочку. Важной рыбой является карп. Во времена ПНР он был дешёвым и простым в разведении, поэтому государство выбрало именно его для польского стола. Сегодня мы часто жарим его в панировке, но на юге Польши до сих пор популярен карп по-еврейски.</p>
+          <p>На столе всегда есть также сельдь и вареники (pierogi). У вареников часто начинка из капусты и грибов, но некоторые семьи делают их с маком или со сливами. На десерт у нас маковец, кутья или пряник, а в конце мы пьём компот из сухофруктов. Каждый найдёт что-то для себя и может устроить себе приятный, спокойный вечер.</p>
+        </div>
+      </div>
+
+      <div class="glossary">
+        <div class="gloss-item"><strong>obrus / siano</strong> — скатерть / сено</div>
+        <div class="gloss-item"><strong>opłatek</strong> — рождественская облатка</div>
+        <div class="gloss-item"><strong>barszcz z uszkami</strong> — борщ с ушками</div>
+        <div class="gloss-item"><strong>tani i łatwy w hodowli</strong> — дешёвый и простой в разведении</div>
+        <div class="gloss-item"><strong>w panierce</strong> — в панировке</div>
+        <div class="gloss-item"><strong>kompot z suszu</strong> — компот из сухофруктов</div>
+      </div>
+
+      <h3>Блок 1. Понимание текста (10 вопросов: выбор + P/F/BI)</h3>
+      <div id="textQuizContainer"></div>
+    </section>
+
+    <!-- 2. ВЫБОР ФОРМЫ (15) -->
+    <section id="choice" class="panel">
+      <h2>Блок 2. Выбери правильное местоимение (15 заданий)</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">Короткие и ударные формы, <code>swój</code> vs <code>jego/jej/ich</code>, <code>sobie</code> vs <code>siebie</code>.</p>
+      <div id="choiceContainer"></div>
+    </section>
+
+    <!-- 3. ПОСЛЕ ПРЕДЛОГОВ И N- (10) -->
+    <section id="preps" class="panel">
+      <h2>Блок 3. Местоимения после предлогов и формы на <code>n-</code> (10 заданий)</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">Помните: после <code>do, dla, na, o, od, u, z</code> вместо <code>jego/jej/ich</code> часто появляются <code>niego, niej, nich, nią, nim, nimi</code>.</p>
+      <div id="prepsContainer"></div>
+    </section>
+
+    <!-- 4. БЕЗ ПОВТОРОВ (10) -->
+    <section id="rewrite" class="panel">
+      <h2>Блок 4. Убираем повторы существительных (10 заданий)</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">Впишите одно или два слова (с учётом предлога, если он указан в задании).</p>
+      <div id="rewriteContainer"></div>
+    </section>
+
+    <!-- 5. НАЙДИ И ИСПРАВЬ ОШИБКУ (5) -->
+    <section id="errors" class="panel">
+      <h2>Блок 5. Найди правильную корректу ошибки (5 заданий)</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">В каждом предложении допущена типичная ошибка в местоимении. Выберите верный вариант.</p>
+      <div id="errorsContainer"></div>
+    </section>
+
+    <!-- 6. ПИСЬМО И РЕЧЬ -->
+    <section id="writing" class="panel">
+      <h2>Блок 6. Мини-письмо и устная практика</h2>
+      <div class="grid-2">
+        <div class="speak-card">
+          <h3>Задание A: Письменный ответ (5–7 предложений)</h3>
+          <p class="line">Опиши, как проходит твой любимый праздник или семейный ужин. Обязательно используй минимум <strong>5 разных местоимений</strong> из списка:</p>
+          <p class="subtitle"><code>mi / mnie</code> · <code>go / jego / niego</code> · <code>jej / niej / nią</code> · <code>swój / swoje</code> · <code>sobie</code> · <code>o siebie</code> · <code>im / nich</code></p>
+          <textarea id="essayBox" rows="6" placeholder="Np. Mój ulubiony wieczór spędzam z rodziną. Pomagam mamie i podaję jej... Zawsze robię sobie..."></textarea>
+        </div>
+
+        <div class="speak-card">
+          <h3>Задание B: Устный пересказ без повторов</h3>
+          <p class="line">Перескажи текст <em>«Polskie Wigilie dawniej i dziś»</em> вслух за 60–90 секунд. Постарайся не повторять слова <strong>karp, pierogi, mama, rodzina</strong> дважды подряд.</p>
+          <div style="font-size:0.9rem; margin-top:10px;">
+            <label style="display:flex;gap:8px;margin-bottom:6px;cursor:pointer;"><input type="checkbox" /> Не начинала фразу с <code>mi / ci / go / mu</code>.</label>
+            <label style="display:flex;gap:8px;margin-bottom:6px;cursor:pointer;"><input type="checkbox" /> После предлогов использовала формы на <code>n-</code> (<code>do niego, dla niej, na nich</code>).</label>
+            <label style="display:flex;gap:8px;margin-bottom:6px;cursor:pointer;"><input type="checkbox" /> Поставила <code>swój</code> там, где владелец = подлежащее.</label>
+            <label style="display:flex;gap:8px;cursor:pointer;"><input type="checkbox" /> Использовала <code>sobie</code> и <code>siebie</code> по смыслу.</label>
+          </div>
+          <div style="margin-top:14px;">
+            <button class="btn primary" id="copyReportBtn">📋 Скопировать отчёт и текст для репетитора</button>
+            <div id="copyStatus" class="subtitle" style="margin-top:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <span class="subtitle">Прогресс автоматически сохраняется в браузере (localStorage) — можно спокойно делать в несколько подходов.</span>
+      <button class="btn danger" id="resetBtn">Сбросить весь прогресс</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ania_wigilia_zaimki_mega_v1';
+
+    const textQuizData = [
+      { id: 't1', meta: 'Выбор варианта', prompt: '1. Z kim większość ludzi spędza Wigilię?', options: ['Z przyjaciółmi w restauracji', 'Z rodziną w domu', 'W pracy'], answer: 'Z rodziną w domu', explain: 'В тексте: „Większość ludzi spędza go w domu z rodziną”.' },
+      { id: 't2', meta: 'Выбор варианта', prompt: '2. Co kładziemy pod obrus na stole wigilijnym?', options: ['Siano', 'Pieniądze', 'Kwiaty'], answer: 'Siano', explain: '„Pod obrus kładziemy siano”.' },
+      { id: 't3', meta: 'Выбор варианта', prompt: '3. Ile potraw najczęściej robimy dziś na Wigilię?', options: ['Pięć', 'Siedem', 'Dwanaście'], answer: 'Dwanaście', explain: '„Dziś najczęściej robimy dwanaście dań”.' },
+      { id: 't4', meta: 'Выбор варианта', prompt: '4. Dlaczego w czasach PRL-u karp stał się tak popularny?', options: ['Bo był bardzo drogi', 'Bo był tani i łatwy w hodowli', 'Bo był jedyną rybą w Europie'], answer: 'Bo był tani i łatwy w hodowli', explain: '„Był tani i łatwy w hodowli, dlatego państwo wybrało właśnie jego”.' },
+      { id: 't5', meta: 'Выбор варианта', prompt: '5. Co pijemy na koniec kolacji wigilijnej?', options: ['Kawę z mlekiem', 'Kompot z suszonych owoców', 'Zimne piwo'], answer: 'Kompot z suszonych owoców', explain: '„Na koniec pijemy kompot z suszonych owoców”.' },
+      { id: 't6', meta: 'Prawda / Fałsz / Brak info', prompt: '6. Dodatkowy talerz na stole jest dla niespodziewanego gościa.', options: ['Prawda', 'Fałsz', 'Brak info'], answer: 'Prawda', explain: 'Подтверждается прямо в первом абзаце.' },
+      { id: 't7', meta: 'Prawda / Fałsz / Brak info', prompt: '7. Dawniej wszyscy ludzie w Polsce mieli zawsze 12 dań na stole.', options: ['Prawda', 'Fałsz', 'Brak info'], answer: 'Fałsz', explain: 'Раньше число блюд различалось: 5/7, 9, 11/13.' },
+      { id: 't8', meta: 'Prawda / Fałsz / Brak info', prompt: '8. Na Śląsku gotuje się tradycyjne zupy: siemieniotkę i moczkę.', options: ['Prawda', 'Fałsz', 'Brak info'], answer: 'Prawda', explain: 'Об этом сказано в третьем абзаце.' },
+      { id: 't9', meta: 'Prawda / Fałsz / Brak info', prompt: '9. Pierogi na Wigilię mogą mieć nadzienie z maku albo ze śliwek.', options: ['Prawda', 'Fałsz', 'Brak info'], answer: 'Prawda', explain: '„Niektóre rodziny robią je z makiem albo ze śliwkami”.' },
+      { id: 't10', meta: 'Prawda / Fałsz / Brak info', prompt: '10. W tekście jest dokładny przepis, jak zrobić ciasto na makowiec.', options: ['Prawda', 'Fałsz', 'Brak info'], answer: 'Brak info', explain: 'Текст только упоминает makowiec, без рецепта.' }
+    ];
+
+    const choiceData = [
+      { id: 'c1', meta: 'go / jego', prompt: 'To jest ważny wieczór i lubimy ___.', options: ['go', 'jego'], answer: 'go', explain: 'Внутри фразы без контраста — короткая форма go.' },
+      { id: 'c2', meta: 'mi / mnie', prompt: 'Mama prosi: „Pomóż ___ z kolacją!”.', options: ['mi', 'mnie'], answer: 'mi', explain: 'Безударное «мне» при глаголе — mi.' },
+      { id: 'c3', meta: 'go / jego', prompt: 'Państwo wybrało właśnie ___, a nie inną rybę! (контраст)', options: ['go', 'jego'], answer: 'jego', explain: 'Акцент / контраст требует ударной формы jego.' },
+      { id: 'c4', meta: 'swój / ich', prompt: 'Na Śląsku ludzie gotują ___ tradycyjne zupy.', options: ['swoje', 'ich'], answer: 'swoje', explain: 'Владелец совпадает с подлежащим ludzie → swoje.' },
+      { id: 'c5', meta: 'swój / jego', prompt: 'Tato szuka ___ talerza na stole. (своей тарелки)', options: ['swojego', 'jego'], answer: 'swojego', explain: 'Владелец = подлежащее tato → swojego.' },
+      { id: 'c6', meta: 'je / ich', prompt: 'Dzieci jedzą pierogi, bo bardzo ___ lubią.', options: ['je', 'ich'], answer: 'je', explain: 'Неодушевлённое множественное число (pierogi) → je.' },
+      { id: 'c7', meta: 'sobie / siebie', prompt: 'Zrób ___ herbatę i usiądź przy stole.', options: ['sobie', 'siebie'], answer: 'sobie', explain: '«Для себя» (кому?) — sobie.' },
+      { id: 'c8', meta: 'ci / tobie', prompt: 'Czy mogę ___ jakoś pomóc w kuchni?', options: ['ci', 'tobie'], answer: 'ci', explain: 'Нейтральное безударное «тебе» — ci.' },
+      { id: 'c9', meta: 'mu / jemu', prompt: 'Dziadek czeka na prezent — damy ___ książkę.', options: ['mu', 'jemu'], answer: 'mu', explain: 'Безударное «ему» внутри предложения — mu.' },
+      { id: 'c10', meta: 'im / ich', prompt: 'Dzieci są głodne, więc zaraz podamy ___ barszcz.', options: ['im', 'ich'], answer: 'im', explain: 'Дательный падеж («им»): im.' },
+      { id: 'c11', meta: 'go / jego', prompt: '___ nie było w domu, kiedy przyszli goście. (начало фразы)', options: ['Go', 'Jego'], answer: 'Jego', explain: 'В начале фразы нельзя ставить короткое go → Jego.' },
+      { id: 'c12', meta: 'ci / ciebie', prompt: 'Bardzo ___ dziękuję za pomoc przy stole.', options: ['ci', 'ciebie'], answer: 'ci', explain: 'После очень частого выражения dziękuję ci — безударная форма ci.' },
+      { id: 'c13', meta: 'swój / jej', prompt: 'Ania kocha ___ rodzinę i zawsze wraca na święta.', options: ['swoją', 'jej'], answer: 'swoją', explain: 'Владелец = подлежащее Ania → swoją.' },
+      { id: 'c14', meta: 'sobie / siebie', prompt: 'Babcia upiekła piernik i zostawiła kawałek dla ___.', options: ['sobie', 'siebie'], answer: 'siebie', explain: 'После предлога dla → siebie.' },
+      { id: 'c15', meta: 'mi / mnie', prompt: '___ też smakuje karp po żydowsku! (начало, акцент)', options: ['Mi', 'Mnie'], answer: 'Mnie', explain: 'Начало предложения и акцент → Mnie.' }
+    ];
+
+    const prepsData = [
+      { id: 'p1', meta: 'do + она', prompt: 'Ania idzie do ___, żeby oddać przepis na barszcz.', options: ['jej', 'niej'], answer: 'niej', explain: 'После предлога do в ж. р. нужна форма на n-: do niej.' },
+      { id: 'p2', meta: 'dla + он', prompt: 'To jest prezent wigilijny dla ___.', options: ['go', 'niego', 'jego'], answer: 'niego', explain: 'После предлога dla в м. р. — niego.' },
+      { id: 'p3', meta: 'na + они', prompt: 'Dziadkowie mówią, że zawsze możemy na ___ liczyć.', options: ['ich', 'nich'], answer: 'nich', explain: 'После предлога na во мн. ч. — nich.' },
+      { id: 'p4', meta: 'o + себя', prompt: 'Nie zapomnij o ___ w tym przedświątecznym pośpiechu!', options: ['sobie', 'siebie'], answer: 'siebie', explain: 'После предлога o («о себе») — siebie.' },
+      { id: 'p5', meta: 'z + она', prompt: 'Wigilijny wieczór spędzę z ___ i z jej bratem.', options: ['ją', 'nią'], answer: 'nią', explain: 'После предлога z в творительном падеже ж. р. — nią.' },
+      { id: 'p6', meta: 'u + он', prompt: 'W tym roku kolacja będzie u ___ w domu.', options: ['jego', 'niego'], answer: 'niego', explain: 'После предлога u — niego.' },
+      { id: 'p7', meta: 'do + ты', prompt: 'Mam ważną wiadomość do ___.', options: ['ci', 'ciebie'], answer: 'ciebie', explain: 'После предлога do («к тебе») — ciebie.' },
+      { id: 'p8', meta: 'dla + я', prompt: 'Ta zupa grzybowa jest zrobiona specjalnie dla ___.', options: ['mi', 'mnie'], answer: 'mnie', explain: 'После предлога dla («для меня») — mnie.' },
+      { id: 'p9', meta: 'z + они', prompt: 'Usiądziemy razem z ___ przy jednym stole.', options: ['im', 'nimi'], answer: 'nimi', explain: 'Творительный падеж с предлогом z во мн. ч. — z nimi.' },
+      { id: 'p10', meta: 'od + он', prompt: 'Dostałam miły list z życzeniami od ___.', options: ['go', 'niego'], answer: 'niego', explain: 'После предлога od — niego.' }
+    ];
+
+    const rewriteData = [
+      { id: 'r1', meta: 'Biernik', prompt: 'Mama gotuje barszcz, bo rodzina bardzo lubi [barszcz] →', accepted: ['go'], hint: 'одно слово (м. р., без контраста)' },
+      { id: 'r2', meta: 'После предлога', prompt: 'To jest prezent dla [taty] → dla ___', accepted: ['niego'], hint: 'форма на n- после dla' },
+      { id: 'r3', meta: 'Возвратное', prompt: 'Kasia robi [Kasi] kanapkę → Kasia robi ___ kanapkę.', accepted: ['sobie'], hint: 'кому? для себя' },
+      { id: 'r4', meta: 'Притяжательное', prompt: 'Tomek nie może znaleźć [Tomka] kurtki → ___ kurtki.', accepted: ['swojej'], hint: 'владелец = подлежащее Tomek, ж. р. род. пад.' },
+      { id: 'r5', meta: 'Biernik', prompt: 'Babcia upiekła piernik i przyniosła [piernik] na stół →', accepted: ['go'], hint: 'м. р., внутри фразы' },
+      { id: 'r6', meta: 'Мн. ч. неодушевл.', prompt: 'Zrobiliśmy pierogi i zjedliśmy [pierogi] od razu →', accepted: ['je'], hint: 'неодушевлённое мн. ч.' },
+      { id: 'r7', meta: 'После предлога', prompt: 'Dzieci czekają na [babcię] → czekają na ___', accepted: ['nią'], hint: 'ж. р. винит. падеж после na' },
+      { id: 'r8', meta: 'Дательный (я)', prompt: 'Brat pomógł [mnie] z zakupami → Brat ___ pomógł.', accepted: ['mi'], hint: 'безударная форма внутри фразы' },
+      { id: 'r9', meta: 'Притяжательное', prompt: 'Rodzice zaprosili [rodziców] przyjaciół → ___ przyjaciół.', accepted: ['swoich'], hint: 'владелец = подлежащее rodzice' },
+      { id: 'r10', meta: 'После предлога', prompt: 'Każdy musi zadbać o [siebie] → zadbać o ___', accepted: ['siebie'], hint: 'после o в значении «о себе»' }
+    ];
+
+    const errorsData = [
+      { id: 'e1', meta: 'Начало фразы', prompt: '«Mi bardzo smakuje czerwony barszcz.»', options: ['Mnie bardzo smakuje czerwony barszcz.', 'Mi bardzo smakuje... (ошибки нет)'], answer: 'Mnie bardzo smakuje czerwony barszcz.', explain: 'В начале фразы нельзя ставить безударное mi → ставим Mnie.' },
+      { id: 'e2', meta: 'После предлога', prompt: '«Kupiliśmy opłatek dla jego.»', options: ['Kupiliśmy opłatek dla niego.', 'Kupiliśmy opłatek dla go.'], answer: 'Kupiliśmy opłatek dla niego.', explain: 'После предлога dla нужна форма с n-: dla niego.' },
+      { id: 'e3', meta: 'swój vs jego', prompt: '«Janek położył jego książkę na stole.» (книгу самого Янека)', options: ['Janek położył swoją książkę na stole.', 'Janek położył go książkę na stole.'], answer: 'Janek położył swoją książkę na stole.', explain: 'Когда владелец совпадает с подлежащим, правильно swoją.' },
+      { id: 'e4', meta: 'sobie vs siebie', prompt: '«Zrób siebie herbatę z cytryną!»', options: ['Zrób sobie herbatę z cytryną!', 'Zrób się herbatę z cytryną!'], answer: 'Zrób sobie herbatę z cytryną!', explain: '«Сделай себе (кому?)» → sobie.' },
+      { id: 'e5', meta: 'После предлога мн. ч.', prompt: '«Pójdziemy do ich na kolację.»', options: ['Pójdziemy do nich na kolację.', 'Pójdziemy do im na kolację.'], answer: 'Pójdziemy do nich na kolację.', explain: 'После предлога do во множественном числе — do nich.' }
+    ];
+
+    const ALL_COUNT = textQuizData.length + choiceData.length + prepsData.length + rewriteData.length + errorsData.length;
+    let state = loadState();
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { solved: {}, essay: '' }; }
+      catch { return { solved: {}, essay: '' }; }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderProgress();
+    }
+
+    function renderProgress() {
+      const done = Object.keys(state.solved).length;
+      document.getElementById('progressText').textContent = `${done} / ${ALL_COUNT}`;
+      document.getElementById('progressBar').style.width = `${Math.round((done / ALL_COUNT) * 100)}%`;
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('is-active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        document.getElementById(tab.dataset.tab).classList.add('is-active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Text toggles
+    let textHl = false;
+    document.getElementById('toggleTextHl').addEventListener('click', () => {
+      textHl = !textHl;
+      document.querySelectorAll('#storyPl .z').forEach(el => el.classList.toggle('hl', textHl));
+    });
+    document.getElementById('toggleTextTr').addEventListener('click', () => {
+      document.getElementById('storyCard').classList.toggle('show-tr');
+    });
+    document.getElementById('speakStoryBtn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(document.getElementById('storyPl').textContent);
+      u.lang = 'pl-PL';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    });
+
+    function mountMcq(items, containerId) {
+      const el = document.getElementById(containerId);
+      items.forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-meta">${q.meta}</div>
+          <div class="q-prompt">${q.prompt}</div>
+          <div class="opts"></div>
+          <div class="feedback" id="fb-${q.id}"></div>
+        `;
+        const opts = card.querySelector('.opts');
+        const fb = card.querySelector('.feedback');
+
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'opt';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            opts.querySelectorAll('.opt').forEach(b => b.classList.remove('is-right', 'is-wrong'));
+            if (opt === q.answer) {
+              btn.classList.add('is-right');
+              fb.textContent = '✓ Верно! ' + q.explain;
+              fb.style.color = 'var(--ok-text)';
+              state.solved[q.id] = true;
+              saveState();
+            } else {
+              btn.classList.add('is-wrong');
+              fb.textContent = '✗ Пока не так. ' + q.explain;
+              fb.style.color = 'var(--bad-text)';
+            }
+            fb.classList.add('is-visible');
+          });
+          opts.appendChild(btn);
+        });
+
+        if (state.solved[q.id]) {
+          const rightBtn = Array.from(opts.children).find(b => b.textContent === q.answer);
+          if (rightBtn) rightBtn.classList.add('is-right');
+          fb.textContent = '✓ Верно! ' + q.explain;
+          fb.style.color = 'var(--ok-text)';
+          fb.classList.add('is-visible');
+        }
+        el.appendChild(card);
+      });
+    }
+
+    mountMcq(textQuizData, 'textQuizContainer');
+    mountMcq(choiceData, 'choiceContainer');
+    mountMcq(prepsData, 'prepsContainer');
+    mountMcq(errorsData, 'errorsContainer');
+
+    const rewriteEl = document.getElementById('rewriteContainer');
+    rewriteData.forEach((r, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `
+        <div class="q-meta">${idx + 1}. ${r.meta}</div>
+        <div class="q-prompt">${r.prompt}</div>
+        <div class="input-row">
+          <input type="text" id="in-${r.id}" placeholder="Впиши форму..." autocomplete="off" />
+          <button class="btn primary" id="chk-${r.id}">Проверить</button>
+          <button class="btn" id="hnt-${r.id}">Подсказка</button>
+        </div>
+        <div class="feedback" id="fb-${r.id}"></div>
+      `;
+      rewriteEl.appendChild(card);
+      const input = card.querySelector(`#in-${r.id}`);
+      const fb = card.querySelector(`#fb-${r.id}`);
+
+      if (state.solved[r.id]) {
+        input.value = r.accepted[0];
+        fb.textContent = `✓ Зачтено: ${r.accepted[0]}`;
+        fb.style.color = 'var(--ok-text)';
+        fb.classList.add('is-visible');
+      }
+
+      card.querySelector(`#chk-${r.id}`).addEventListener('click', () => {
+        const val = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (r.accepted.includes(val)) {
+          fb.textContent = `✓ Отлично! Правильно: «${r.accepted[0]}».`;
+          fb.style.color = 'var(--ok-text)';
+          state.solved[r.id] = true;
+          saveState();
+        } else {
+          fb.textContent = '✗ Проверь форму. Подсказка: ' + r.hint;
+          fb.style.color = 'var(--bad-text)';
+        }
+        fb.classList.add('is-visible');
+      });
+
+      card.querySelector(`#hnt-${r.id}`).addEventListener('click', () => {
+        fb.textContent = 'Подсказка: ' + r.hint;
+        fb.style.color = 'var(--muted)';
+        fb.classList.add('is-visible');
+      });
+    });
+
+    // Essay persistence & report copy
+    const essayBox = document.getElementById('essayBox');
+    essayBox.value = state.essay || '';
+    essayBox.addEventListener('input', () => {
+      state.essay = essayBox.value;
+      saveState();
+    });
+
+    document.getElementById('copyReportBtn').addEventListener('click', () => {
+      const done = Object.keys(state.solved).length;
+      const report = `Практикум A2 (Zaimki + Polskie Wigilie)\nПрогресс: ${done} / ${ALL_COUNT}\n\nМини-письмо:\n${essayBox.value.trim() || '(не заполнено)'}`;
+      const ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copyStatus').textContent = '✓ Отчёт скопирован — можно отправить репетитору.';
+      } catch (e) {
+        document.getElementById('copyStatus').textContent = 'Не удалось скопировать автоматически.';
+      }
+      document.body.removeChild(ta);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state = { solved: {}, essay: '' };
+      saveState();
+      location.reload();
+    });
+
+    renderProgress();
+  </script>
+</body>
+</html>
