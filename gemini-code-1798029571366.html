@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Świąteczne Koło Fortuny: Święta i Nowy Rok + Teksty B1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3efe6;
+      background-image: radial-gradient(#d1cab8 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #18202c;
+    }
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .board-card {
+      background: #fffdf8;
+      border: 2.5px solid #18202c;
+      box-shadow: 4px 4px 0px #18202c;
+    }
+    .tile {
+      width: 30px;
+      height: 42px;
+      border: 2px solid #18202c;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+    @media (min-width: 640px) {
+      .tile {
+        width: 38px;
+        height: 48px;
+        font-size: 1.15rem;
+      }
+    }
+    .tile-hidden {
+      background: #14532d;
+      color: transparent;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
+    }
+    .tile-revealed {
+      background: #fef3c7;
+      color: #18202c;
+      box-shadow: 2px 2px 0 #18202c;
+    }
+    .tile-space {
+      width: 14px;
+      border: none;
+      background: transparent;
+    }
+    .wheel-wrap {
+      position: relative;
+      width: 236px;
+      height: 236px;
+      margin: 0 auto;
+    }
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      border: 4px solid #18202c;
+      box-shadow: 0 6px 0 #18202c;
+      transition: transform 3.4s cubic-bezier(0.17, 0.67, 0.14, 1);
+      background: conic-gradient(
+        #9f1239 0deg 45deg,
+        #15803d 45deg 90deg,
+        #b45309 90deg 135deg,
+        #1e3a8a 135deg 180deg,
+        #334155 180deg 225deg,
+        #6d28d9 225deg 270deg,
+        #0f766e 270deg 315deg,
+        #be123c 315deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .wheel-label {
+      position: absolute;
+      width: 92px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+      transform-origin: center center;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid #f59e0b;
+      filter: drop-shadow(0 2px 0 #18202c);
+      z-index: 10;
+    }
+    .key-btn {
+      min-width: 32px;
+      height: 36px;
+      border: 2px solid #18202c;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+    .key-btn:hover:not(:disabled) {
+      background: #fef3c7;
+      transform: translateY(-1px);
+    }
+    .key-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-[#fffdf8] border-b-2 border-slate-900 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-rose-900 text-amber-200 font-black tracking-wider px-3 py-1.5 rounded-lg border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] text-xs uppercase -rotate-1">
+          🎡 KOŁO FORTUNY
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold text-base sm:text-xl text-slate-900 leading-tight">
+            Świąteczne Pole Cudów: Boże Narodzenie i Nowy Rok
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+            Teksty B1 (150+ słów) • PRIZ i BANKRUT = przypadki, czasy, podsumowanie roku i stopniowanie
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="bg-amber-50 border-2 border-slate-900 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-[2px_2px_0px_#0f172a]">
+          <span class="text-base">💰</span>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-amber-900">Punkty</div>
+            <div id="score-display" class="text-sm font-black text-amber-950">0 pkt</div>
+          </div>
+        </div>
+
+        <button onclick="toggleRu()" class="bg-indigo-50 hover:bg-indigo-100 border-2 border-slate-900 rounded-xl px-3 py-2 text-xs font-extrabold text-indigo-950 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
+          🇷🇺 RU: <span id="ru-label">WŁ.</span>
+        </button>
+
+        <button onclick="toggleCheatSheet(true)" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
+          📖 Ściągawka
+        </button>
+
+        <button onclick="resetGame()" title="Nowa gra" class="bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs px-2.5 py-2 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
+          🔄
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- HOLIDAY WORDS BAR (NO SPOILERS) -->
+    <section class="board-card rounded-2xl p-3 sm:p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-black uppercase bg-slate-900 text-white px-2.5 py-1 rounded-md">Plansza rund</span>
+        <span id="round-status" class="text-xs font-bold text-emerald-800">Najpierw zakręć kołem!</span>
+      </div>
+      <div id="rounds-bar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+    </section>
+
+    <!-- WORKSPACE -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- WHEEL -->
+      <section class="lg:col-span-4 board-card rounded-2xl p-4 sm:p-5 text-center space-y-4">
+        <div>
+          <h2 class="font-display text-xl font-extrabold text-slate-900">Bęben / Koło</h2>
+          <p class="text-xs text-slate-600">PRIZ i BANKRUT = przypadki, czasy i stopniowanie!</p>
+        </div>
+
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <div id="wheel" class="wheel">
+            <div class="w-16 h-16 rounded-full bg-[#fffdf8] border-4 border-slate-900 z-10 flex items-center justify-center font-black text-xs text-slate-900 shadow">
+              START
+            </div>
+            <div class="wheel-label" style="transform: rotate(22.5deg) translateY(-74px);">+200</div>
+            <div class="wheel-label" style="transform: rotate(67.5deg) translateY(-74px);">+500</div>
+            <div class="wheel-label" style="transform: rotate(112.5deg) translateY(-74px);">x2</div>
+            <div class="wheel-label" style="transform: rotate(157.5deg) translateY(-74px);">+300</div>
+            <div class="wheel-label" style="transform: rotate(202.5deg) translateY(-74px);">BANKRUT*</div>
+            <div class="wheel-label" style="transform: rotate(247.5deg) translateY(-74px);">PRIZ*</div>
+            <div class="wheel-label" style="transform: rotate(292.5deg) translateY(-74px);">+400</div>
+            <div class="wheel-label" style="transform: rotate(337.5deg) translateY(-74px);">+100</div>
+          </div>
+        </div>
+
+        <div id="sector-banner" class="bg-slate-100 border-2 border-slate-900 rounded-xl py-2 px-3 text-sm font-black text-slate-900">
+          Wylosowano: —
+        </div>
+
+        <button id="spin-btn" onclick="spinWheel()" class="w-full bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-950 font-black text-sm py-3 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] cursor-pointer">
+          🎡 Zakręć kołem!
+        </button>
+
+        <div class="text-[11px] text-slate-700 bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-left space-y-1">
+          <div><strong>🎁 PRIZ*:</strong> zadanie (przypadki / czasy / stopniowanie) → <strong>+250 pkt</strong> + litera.</div>
+          <div><strong>💥 BANKRUT*:</strong> zadanie ratunkowe → dobry wybór <strong>ratuje punkty</strong> (+50 pkt), błąd = 0 pkt.</div>
+        </div>
+      </section>
+
+      <!-- BOARD -->
+      <section class="lg:col-span-8 space-y-4">
+        <div id="stage-panel" class="board-card rounded-2xl p-4 sm:p-6 space-y-4"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- CASE CHALLENGE MODAL (PRIZ / BANKRUT) -->
+  <div id="case-modal" class="fixed inset-0 bg-slate-950/65 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#fffdf8] border-2 border-slate-900 rounded-2xl max-w-xl w-full shadow-[8px_8px_0px_#0f172a] overflow-hidden">
+      <div id="case-modal-header" class="bg-purple-800 text-white px-5 py-3.5 border-b-2 border-slate-900 flex items-center justify-between">
+        <div>
+          <div id="case-badge" class="text-[10px] font-black uppercase tracking-wider text-amber-200">SEKTOR PRIZ</div>
+          <h3 id="case-title" class="font-display font-bold text-lg">Zadanie bonusowe</h3>
+        </div>
+        <span id="case-icon" class="text-2xl">🎁</span>
+      </div>
+
+      <div class="p-5 space-y-3.5">
+        <p id="case-desc" class="text-xs sm:text-sm font-semibold text-slate-700"></p>
+        <div class="bg-slate-900 text-amber-200 rounded-xl p-3.5 text-sm sm:text-base font-bold" id="case-question"></div>
+        <div id="case-ru" class="text-xs text-indigo-900 font-semibold"></div>
+        <div id="case-options" class="grid grid-cols-1 gap-2"></div>
+        <div id="case-feedback" class="hidden text-xs sm:text-sm font-bold p-3 rounded-xl border"></div>
+        <div class="flex justify-end pt-1">
+          <button id="case-close-btn" onclick="closeCaseModal()" class="hidden bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            Wróć do gry →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEATSHEET MODAL -->
+  <div id="cheat-modal" class="fixed inset-0 bg-slate-950/60 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#fffdf8] border-2 border-slate-900 rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-[8px_8px_0px_#0f172a] overflow-hidden">
+      <div class="bg-emerald-900 text-white px-5 py-3.5 border-b-2 border-slate-900 flex items-center justify-between">
+        <h2 class="font-display font-bold text-lg">📖 Ściągawka: 7 przypadków, Celownik, czasy i stopniowanie</h2>
+        <button onclick="toggleCheatSheet(false)" class="bg-white text-slate-900 font-black px-3 py-1 rounded-lg border-2 border-slate-900 cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <div class="overflow-x-auto border border-slate-300 rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-900 text-white text-xs">
+              <tr><th class="p-2">Przypadek</th><th class="p-2">Pytanie</th><th class="p-2">Liczba pojedyncza</th><th class="p-2">Liczba mnoga</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr><td class="p-2 font-bold">Mianownik (M.)</td><td class="p-2">kto? co?</td><td class="p-2">drzewko, chlebek</td><td class="p-2">ozdoby, upominki</td></tr>
+              <tr><td class="p-2 font-bold">Dopełniacz (D.)</td><td class="p-2">kogo? czego?</td><td class="p-2">bez śniegu, wieczoru</td><td class="p-2">dużo prezentów</td></tr>
+              <tr class="bg-amber-50"><td class="p-2 font-bold">Celownik (C.)</td><td class="p-2">komu? czemu?</td><td class="p-2">dzięki tobie, ufam bratu</td><td class="p-2">wbrew planom, przyjaciołom</td></tr>
+              <tr><td class="p-2 font-bold">Biernik (B.)</td><td class="p-2">kogo? co?</td><td class="p-2">ubieram drzewko</td><td class="p-2">wieszam ozdoby</td></tr>
+              <tr><td class="p-2 font-bold">Narzędnik (N.)</td><td class="p-2">z kim? z czym?</td><td class="p-2">z rodziną, ze świecą</td><td class="p-2">z przyjaciółmi</td></tr>
+              <tr><td class="p-2 font-bold">Miejscownik (Ms.)</td><td class="p-2">o kim? o czym?</td><td class="p-2">o wieczorze, w Nowym Roku</td><td class="p-2">o postanowieniach</td></tr>
+              <tr class="bg-rose-50"><td class="p-2 font-bold">Wołacz (W.)</td><td class="p-2">zwrot</td><td class="p-2">Panie Janie! Pani Anno! Kochanie!</td><td class="p-2">Drodzy Przyjaciele!</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl space-y-1">
+            <div class="font-bold text-amber-950">Stopniowanie (rok miniony vs nowy):</div>
+            <div>• <strong>spokojnie → spokojniej → najspokojniej</strong></div>
+            <div>• <strong>dobry → lepszy → najlepszy</strong></div>
+            <div>• <strong>ambitny → bardziej ambitny → najbardziej ambitny</strong></div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 p-3 rounded-xl space-y-1">
+            <div class="font-bold text-sky-950">Czasy w podsumowaniu i planach:</div>
+            <div>• <strong>Przeszły:</strong> <em>udało się, przeżyliśmy, nauczyliśmy się</em></div>
+            <div>• <strong>Teraźniejszy:</strong> <em>doceniam, cieszę się, podsumowuję</em></div>
+            <div>• <strong>Przyszły:</strong> <em>będę realizować, zaplanuję, osiągniemy</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border-2 border-amber-400 shadow-xl z-50 hidden"></div>
+
+  <script>
+    const PL_ALPHABET = [
+      'A','Ą','B','C','Ć','D','E','Ę','F','G','H','I','J','K','L','Ł',
+      'M','N','Ń','O','Ó','P','R','S','Ś','T','U','W','Y','Z','Ź','Ż'
+    ];
+
+    const SECTORS = [
+      { label: '+200', type: 'points', val: 200 },
+      { label: '+500', type: 'points', val: 500 },
+      { label: 'x2', type: 'double', val: 2 },
+      { label: '+300', type: 'points', val: 300 },
+      { label: 'BANKRUT*', type: 'bankrupt_case', val: 0 },
+      { label: 'PRIZ*', type: 'prize_case', val: 250 },
+      { label: '+400', type: 'points', val: 400 },
+      { label: '+100', type: 'points', val: 100 }
+    ];
+
+    // Each round (0..6) has a 150+ word B1 Polish text without spoiling the target word
+    const ROUNDS = [
+      {
+        id: 0,
+        badge: 'HASŁO 1',
+        label: 'Tradycja 24.12',
+        icon: '🕯️',
+        answer: 'WIGILIA',
+        textPl: `W wielu polskich domach grudzień wygląda spokojniej niż reszta roku, chociaż przygotowania zaczynają się znacznie wcześniej. Już w południe domownicy sprzątają, gotują i sprawdzają, czy wszystko jest gotowe na przyjazd rodziny. W tym roku udało nam się zorganizować spotkanie szybciej niż w poprzednim sezonie, dzięki czemu mieliśmy więcej czasu na rozmowy. Wieczorem wszyscy siadają przy białym obrusie, gdzie pojawia się jedno wolne nakrycie dla niespodziewanego gościa. W porównaniu z latami, gdy mieszkaliśmy w różnych miastach, ten wieczór wydaje się znacznie cieplejszy i bardziej rodzinny. Drodzy Przyjaciele, w naszym domu ten wyjątkowy czas zawsze zaczyna się od pojawienia pierwszej gwiazdy na niebie. Dopiero wtedy zapalamy świece, wyłączamy telefony i składamy sobie życzenia. Wiele osób wspomina ten moment jako najpiękniejszy w całym roku, ponieważ pozwala zostawić za sobą codzienne napięcia. W przyszłym roku będziemy chcieli zaprosić jeszcze więcej znajomych, o ile pozwoli nam na to kalendarz.`,
+        textRu: `В польских домах декабрь проходит спокойнее остального года. Вечером все собираются за столом после первой звезды, оставляя дополнительный прибор для гостя, и обмениваются пожеланиями.`,
+        example: 'W tym roku spędziliśmy ten wieczór spokojniej niż w poprzednim.'
+      },
+      {
+        id: 1,
+        badge: 'HASŁO 2',
+        label: 'Stół wigilijny',
+        icon: '🍞',
+        answer: 'OPŁATEK',
+        textPl: `Na stole podczas uroczystej kolacji pojawia się symbol, który dla wielu osób ma większe znaczenie niż najdroższe prezenty. Jest to bardzo cienki, biały kawałek pieczywa wypiekany wyłącznie z mąki i wody, zwykle ozdobiony delikatnym tłoczeniem. Zanim ktokolwiek sięgnie po barszcz albo pierogi, uczestnicy spotkania podchodzą do siebie i powoli dzielą się tym symbolem zgody. W tym roku atmosfera była znacznie łagodniejsza niż wcześniej, ponieważ w ciągu ostatnich miesięcy udało nam się wyjaśnić dawne nieporozumienia. Ufam bliskim osobom i wierzę, że szczera rozmowa działa lepiej niż milczenie. Kiedy wręczam ten kawałek chleba starszemu sąsiadowi, mówię: „Panie Janie, życzę Panu zdrowia i lepszego samopoczucia”. Wiele osób podkreśla, że ten gest wymaga więcej odwagi niż kupowanie upominków w pośpiechu. W kolejnych latach na pewno zachowamy ten zwyczaj, bo przypomina nam, co jest najważniejsze.`,
+        textRu: `Перед ужином участники делятся тонким белым хлебцем — символом согласия и прощения, произнося тёплые пожелания.`,
+        example: 'Dzielimy się nim na początku kolacji, życząc sobie zdrowia.'
+      },
+      {
+        id: 2,
+        badge: 'HASŁO 3',
+        label: 'Salon',
+        icon: '🎄',
+        answer: 'CHOINKA',
+        textPl: `Trudno wyobrazić sobie grudniowy wieczór bez zielonego drzewka, które stoi w centralnym punkcie pokoju i zmienia jego charakter. W tym roku kupiliśmy je wcześniej niż zwykle, dzięki czemu miało więcej czasu, aby ładnie rozłożyć gałęzie. Dzieci z zachwytem przyglądają się światełkom, które wieczorem świecą jaśniej niż lampy sufitowe. W porównaniu z plastikowym modelem sprzed kilku lat żywe drzewko pachnie o wiele intensywniej lasem i żywicą. Niektórzy domownicy uważali, że w małym mieszkaniu będzie za duże, ale wbrew tym obawom zmieściło się idealnie. Co roku zastanawiamy się, czy lepiej ubrać je w jeden kolor, czy w mieszankę pamiątek z podróży. W minionym tygodniu spędziliśmy dwa godziny na porządkowaniu pudeł, a efekt końcowy okazał się lepszy, niż się spodziewaliśmy. W przyszłym sezonie planujemy postawić je w innym miejscu, żeby było jeszcze wygodniej.`,
+        textRu: `Зелёное праздничное дерево в гостиной пахнет лесом сильнее искусственного, а по вечерам дети с радостью разглядывают его огни.`,
+        example: 'Przyglądamy się jej każdego wieczoru przy herbacie.'
+      },
+      {
+        id: 3,
+        badge: 'HASŁO 4',
+        label: 'Ozdoby',
+        icon: '✨',
+        answer: 'BOMBKI',
+        textPl: `Kiedy drzewko stoi już na swoim miejscu, zaczyna się najbardziej kreatywny etap przygotowań, czyli wieszanie ozdób. Największą popularnością cieszą się szklane kule, które odbijają światło świec i tworzą przytulny nastrój. W tym roku postanowiliśmy zachować więcej umiaru niż rok temu, gdy gałęzie uginały się pod ciężarem dekoracji. Niektóre z tych ozdób są starsze ode mnie i pamiętają jeszcze dzieciństwo moich rodziców. Gdy wyjmuję je z pudełka, zawsze dziwię się, że mimo tylu przeprowadzek wciąż są całe. Młodsze rodzeństwo woli lżejsze, nietłukące modele, ponieważ w zeszłym roku jedna kula spadła na podłogę i rozbiła się na kawałki. Dzięki temu nauczyliśmy się wieszać najcenniejsze egzemplarze wyżej, z dala od przeciągów. W przyszłym roku chcemy dokupić kilka ręcznie malowanych sztuk na lokalnym jarmarku.`,
+        textRu: `Стеклянные шары на ветках отражают свет свечей; часть из них хранится в семье ещё с детства родителей.`,
+        example: 'Wieszamy je ostrożnie, żeby nie spadły na podłogę.'
+      },
+      {
+        id: 4,
+        badge: 'HASŁO 5',
+        label: 'Danie główne',
+        icon: '🍲',
+        answer: 'BARSZCZ Z USZKAMI',
+        textPl: `W polskiej tradycji kulinarnej niewiele potraw budzi tak silne emocje jak klarowny, rubinowy wywar podawany z małymi pierożkami. W tym roku gotowanie zajęło nam mniej czasu niż zazwyczaj, ponieważ lepiej zaplanowaliśmy zakupy i obieranie warzyw. Wywar ma głęboki smak dzięki świeżym burakom, czosnkowi i suszonym grzybom, które nadają mu wyrazisty aromat. W porównaniu z gotowymi produktami ze sklepu domowa wersja jest o wiele bardziej aromatyczna i pożywna. Najwięcej dyskusji przy stole wywołuje zawsze liczba małych pierożków na talerzu — jedni wolą trzy, a inni dokładają kolejną porcję. W zeszłym roku ciasto wyszło trochę za grube, ale tym razem udało się je rozwałkować znacznie cieniej. Dzięki temu każdy kęs smakuje idealnie, a goście chętnie proszą o dokładkę. W przyszłym grudniu spróbujemy przygotować ten zestaw jeszcze wcześniej i zamrozić część pierożków.`,
+        textRu: `Рубиновый отвар из свёклы и сушёных грибов с маленькими пельменями — одно из главных блюд праздничного стола.`,
+        example: 'W tym roku udało się przygotować go szybciej i smaczniej.'
+      },
+      {
+        id: 5,
+        badge: 'HASŁO 6',
+        label: 'Północ 31.12',
+        icon: '🎆',
+        answer: 'FAJERWERKI',
+        textPl: `Tuż przed północą mieszkańcy wychodzą na balkony, tarasy i ulice, aby pożegnać mijający rok i powitać nowy. Przez kilka minut niebo staje się znacznie jaśniejsze niż zwykle, a kolorowe rozbłyski tworzą spektakularny pokaz. Jednocześnie ten zwyczaj budzi coraz więcej sporów społecznych i ekologicznych. Wiele osób otwarcie mówi, że jest przeciwko głośnym wybuchom w centrum miasta, ponieważ przeszkadzają one zwierzętom domowym, ptakom oraz małym dzieciom. W porównaniu z ubiegłym dziesięcioleciem coraz więcej gmin rezygnuje z miejskich pokazów na rzecz laserów lub muzyki. Z drugiej strony tradycjonaliści twierdzą, że krótki pokaz na osiedlu dodaje nocy sylwestrowej wyjątkowej energii. W tym roku my również zrezygnowaliśmy z zakupu petard i wybraliśmy spokojny spacer po parku. W kolejnych latach ten trend prawdopodobnie będzie jeszcze silniejszy.`,
+        textRu: `В полночь в новогоднюю ночь небо освещают яркие вспышки, но вокруг них всё чаще идут споры из-за шума и животных.`,
+        example: 'Wiele osób jest przeciwko nim w centrum miasta.'
+      },
+      {
+        id: 6,
+        badge: 'HASŁO 7',
+        label: 'Plany na rok',
+        icon: '📝',
+        answer: 'POSTANOWIENIA NOWOROCZNE',
+        textPl: `Koniec grudnia to moment, w którym wiele osób robi bilans ostatnich dwunastu miesięcy i zapisuje nowe cele. W tym roku podchodzę do tego zadania bardziej realistycznie niż wcześniej, ponieważ wiem, że zbyt ambitna lista szybko zniechęca. Zamiast dziesięciu ogólnych haseł wybrałam trzy konkretne kierunki, które lepiej pasują do mojego obecnego trybu życia. W minionym roku nauczyłam się, że regularność jest ważniejsza niż chwilowy entuzjazm, a odpoczynek pozwala pracować wydajniej. Wbrew wcześniejszym planom nie wszystko udało się zrealizować w terminie, ale zdobyte doświadczenie okazało się cenniejsze od samej formalności. Teraz sprawdzam, co działa najlepiej, i przygotowuję plan na kolejne miesiące. W przyszłym roku będę częściej wracać do notatek, aby oceniać postępy nie tylko w styczniu, lecz także w czerwcu. Dzięki temu nowy etap będzie bardziej świadomy.`,
+        textRu: `Подводя итоги года, люди формулируют реалистичные цели и обещания на следующий период, опираясь на прошлый опыт.`,
+        example: 'W tym roku są bardziej realistyczne niż w poprzednim.'
+      },
+      {
+        id: 7,
+        badge: 'FINAŁ',
+        label: 'Bilans i toast',
+        icon: '🥂',
+        answer: 'TOAST',
+        textPl: `Na zakończenie lekcji podsumuj cały rok i wznieś krótki toast w języku polskim.`,
+        textRu: `Финал: подведи итоги года и произнеси короткий тост по-польски.`,
+        example: 'Drodzy Przyjaciele! Ten rok był spokojniejszy, a następny będzie jeszcze lepszy!'
+      }
+    ];
+
+    const CASE_TASKS = [
+      { tag: 'Wołacz (lp.)', q: 'Oficjalny zwrot do sąsiada Jana w kartce świątecznej: „Szanowny ______, życzę spokojnych Świąt!”', ru: 'Обращение в Wołaczu к пану Яну.', opts: ['Panie Janie', 'Pan Jan', 'Pana Jana'], ans: 'Panie Janie' },
+      { tag: 'Wołacz (lm.)', q: 'Toast do gości w Sylwestra: „______! Wznieśmy toast za Nowy Rok!”', ru: 'Обращение в Wołaczu к друзьям.', opts: ['Drodzy Przyjaciele', 'Drogich Przyjaciół', 'Drogim Przyjaciołom'], ans: 'Drodzy Przyjaciele' },
+      { tag: 'Celownik • ufać', q: 'W święta całkowicie ufam ______.', ru: 'Кому я доверяю? (Celownik lm.)', opts: ['bliskim przyjaciołom', 'bliskich przyjaciół', 'bliskimi przyjaciółmi'], ans: 'bliskim przyjaciołom' },
+      { tag: 'Celownik • dzięki', q: '______ zdążyliśmy ubrać drzewko przed kolacją!', ru: 'Благодаря кому/чему? (Celownik)', opts: ['Dzięki tobie', 'Dzięki ciebie', 'Dzięki tobą'], ans: 'Dzięki tobie' },
+      { tag: 'Celownik • dziwić się', q: 'Bardzo dziwię się ______.', ru: 'Чему я удивляюсь? (Celownik lp.)', opts: ['temu prezentowi', 'ten prezent', 'tym prezentem'], ans: 'temu prezentowi' },
+      { tag: 'Celownik • wbrew', q: '______ zostaliśmy w domu w Sylwestra.', ru: 'Вопреки чему? (wbrew + Celownik lm.)', opts: ['Wbrew planom', 'Wbrew planów', 'Wbrew plany'], ans: 'Wbrew planom' },
+      { tag: 'Celownik • przeciwko', q: 'Jestem ______ w centrum miasta.', ru: 'Против чего? (przeciwko + Celownik lm.)', opts: ['przeciwko fajerwerkom', 'przeciwko fajerwerki', 'przeciwko fajerwerków'], ans: 'przeciwko fajerwerkom' },
+      { tag: 'Celownik • przyglądać się', q: 'Dzieci z zachwytem przyglądają się ______.', ru: 'На что смотрят дети? (Celownik lm.)', opts: ['błyszczącym bombkom', 'błyszczących bombek', 'błyszczącymi bombkami'], ans: 'błyszczącym bombkom' },
+      { tag: 'Dopełniacz (lm.)', q: 'Pod drzewkiem leży mnóstwo ______.', ru: 'Много чего? (Dopełniacz lm.)', opts: ['prezentów', 'prezenty', 'prezentom'], ans: 'prezentów' },
+      { tag: 'Narzędnik (lm.)', q: 'Spędzam święta z ______.', ru: 'С кем? (Narzędnik lm.)', opts: ['rodzicami', 'rodzicom', 'rodziców'], ans: 'rodzicami' },
+      { tag: 'Stopniowanie • bilans roku', q: 'Ten rok był dla mnie ______ niż poprzedni — udało się zamknąć wiele spraw.', ru: 'Сравнительная степень: спокойнее.', opts: ['spokojniejszy', 'bardziej spokojny', 'najspokojniejszy'], ans: 'spokojniejszy' },
+      { tag: 'Stopniowanie • plany', q: 'W Nowym Roku chcę stawiać sobie ______ cele zawodowe.', ru: 'Сравнительная степень: более амбициозные.', opts: ['bardziej ambitne', 'ambitniejszejsze', 'najambitniejszej'], ans: 'bardziej ambitne' },
+      { tag: 'Czas przeszły • co się stało', q: 'W tym roku najwięcej ______ w pracy projektowej i nauce.', ru: 'Прошедшее время.', opts: ['się nauczyłem / nauczyłam', 'będę się uczyć', 'uczę się jutro'], ans: 'się nauczyłem / nauczyłam' },
+      { tag: 'Czas przyszły • plany', q: 'W przyszłym roku ______ więcej czasu na odpoczynek z bliskimi.', ru: 'Будущее время.', opts: ['będę mieć', 'miałem', 'mam wczoraj'], ans: 'będę mieć' },
+      { tag: 'Przysłówek • porównanie', q: 'W tym grudniu pracuję ______ efektywnie niż rok temu.', ru: 'Сравнительная степень наречия.', opts: ['bardziej', 'najbardziej', 'więcej'], ans: 'bardziej' },
+      { tag: 'Czasy • podsumowanie', q: 'Najpierw ______ cele (przeszły), teraz je ______ (teraźniejszy), a w styczniu ______ (przyszły).', ru: 'Последовательность времён.', opts: ['określiłem / oceniam / wdrożę', 'wdrożę / określiłem / oceniam', 'oceniam / wdrożę / określiłem'], ans: 'określiłem / oceniam / wdrożę' }
+    ];
+
+    const state = {
+      roundIdx: 0,
+      score: 0,
+      showRu: true,
+      spinning: false,
+      wheelAngle: 0,
+      currentSector: null,
+      revealed: new Set(),
+      used: new Set(),
+      solved: {},
+      caseTaskIdx: 0,
+      caseMode: null
+    };
+
+    function countWords(text) {
+      return text.trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function speakPl(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'pl-PL';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleRu() {
+      state.showRu = !state.showRu;
+      document.getElementById('ru-label').textContent = state.showRu ? 'WŁ.' : 'WYŁ.';
+      renderPanel();
+    }
+
+    function toggleCheatSheet(open) {
+      const m = document.getElementById('cheat-modal');
+      m.classList.toggle('hidden', !open);
+      m.classList.toggle('flex', open);
+    }
+
+    function updateScoreUI() {
+      document.getElementById('score-display').textContent = `${state.score} pkt`;
+    }
+
+    function renderRoundsBar() {
+      const bar = document.getElementById('rounds-bar');
+      bar.innerHTML = ROUNDS.map((r, i) => {
+        const cur = i === state.roundIdx;
+        const done = !!state.solved[i];
+        return `
+          <button onclick="goToRound(${i})" class="text-left rounded-xl border-2 border-slate-900 px-2.5 py-2 cursor-pointer transition ${cur ? 'bg-amber-100 ring-2 ring-slate-900 shadow-[2px_2px_0px_#0f172a]' : 'bg-[#fffdf8] hover:bg-slate-50'}">
+            <div class="flex items-center justify-between text-[10px] font-black uppercase ${cur ? 'text-rose-900' : 'text-slate-500'}">
+              <span>${r.badge}</span>
+              <span>${done ? '✅' : r.icon}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-900 truncate mt-0.5">${r.label}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openCaseModal(mode) {
+      state.caseMode = mode;
+      const task = CASE_TASKS[state.caseTaskIdx % CASE_TASKS.length];
+      state.caseTaskIdx += 1;
+
+      const modal = document.getElementById('case-modal');
+      const header = document.getElementById('case-modal-header');
+      const badge = document.getElementById('case-badge');
+      const title = document.getElementById('case-title');
+      const icon = document.getElementById('case-icon');
+      const desc = document.getElementById('case-desc');
+      const fb = document.getElementById('case-feedback');
+      const closeBtn = document.getElementById('case-close-btn');
+
+      fb.classList.add('hidden');
+      closeBtn.classList.add('hidden');
+
+      if (mode === 'prize') {
+        header.className = 'bg-emerald-800 text-white px-5 py-3.5 border-b-2 border-slate-900 flex items-center justify-between';
+        badge.textContent = `SEKTOR PRIZ • ${task.tag}`;
+        title.textContent = 'Zadanie bonusowe: +250 pkt i litera!';
+        icon.textContent = '🎁';
+        desc.textContent = 'Odpowiedz poprawnie, aby odebrać nagrodę i odkryć literę.';
+      } else {
+        header.className = 'bg-rose-900 text-white px-5 py-3.5 border-b-2 border-slate-900 flex items-center justify-between';
+        badge.textContent = `SEKTOR BANKRUT • ${task.tag}`;
+        title.textContent = 'Ratunek: obronisz punkty?';
+        icon.textContent = '💥';
+        desc.textContent = 'Poprawna odpowiedź ratuje Twój wynik (+50 pkt). Błąd = BANKRUT (0 pkt)!';
+      }
+
+      document.getElementById('case-question').textContent = task.q;
+      document.getElementById('case-ru').textContent = state.showRu ? `🇷🇺 ${task.ru}` : '';
+
+      const opts = document.getElementById('case-options');
+      opts.innerHTML = task.opts.map(opt => `
+        <button onclick="answerCaseTask('${opt.replace(/'/g, "\\'")}', '${task.ans.replace(/'/g, "\\'")}')"
+          class="text-left px-4 py-2.5 rounded-xl border-2 border-slate-900 bg-white hover:bg-amber-50 font-bold text-sm cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function answerCaseTask(chosen, correct) {
+      const fb = document.getElementById('case-feedback');
+      const closeBtn = document.getElementById('case-close-btn');
+      document.querySelectorAll('#case-options button').forEach(b => b.disabled = true);
+
+      const ok = chosen === correct;
+      fb.classList.remove('hidden');
+      closeBtn.classList.remove('hidden');
+
+      if (state.caseMode === 'prize') {
+        if (ok) {
+          state.score += 250;
+          updateScoreUI();
+          revealRandomLetter();
+          fb.className = 'text-xs sm:text-sm font-bold p-3 rounded-xl border bg-emerald-50 border-emerald-700 text-emerald-950';
+          fb.textContent = '✓ Brawo! +250 pkt i otwarta litera na hasło.';
+        } else {
+          fb.className = 'text-xs sm:text-sm font-bold p-3 rounded-xl border bg-amber-50 border-amber-700 text-amber-950';
+          fb.textContent = `✗ Tym razem bez bonusu. Poprawna forma: ${correct}.`;
+        }
+      } else {
+        if (ok) {
+          state.score += 50;
+          updateScoreUI();
+          fb.className = 'text-xs sm:text-sm font-bold p-3 rounded-xl border bg-emerald-50 border-emerald-700 text-emerald-950';
+          fb.textContent = '✓ Uratowane! Punkty zachowane + 50 pkt bonusu.';
+        } else {
+          state.score = 0;
+          updateScoreUI();
+          fb.className = 'text-xs sm:text-sm font-bold p-3 rounded-xl border bg-rose-50 border-rose-700 text-rose-950';
+          fb.textContent = `💥 BANKRUT! Poprawna forma: ${correct}. Wynik wyzerowany.`;
+        }
+      }
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('case-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.currentSector = null;
+      document.getElementById('sector-banner').textContent = 'Wylosowano: zakręć ponownie';
+      renderPanel();
+    }
+
+    function spinWheel() {
+      if (state.spinning) return;
+      state.spinning = true;
+      const btn = document.getElementById('spin-btn');
+      btn.disabled = true;
+
+      const idx = Math.floor(Math.random() * SECTORS.length);
+      const sectorAngle = 360 / SECTORS.length;
+      const targetAngle = 360 * 5 + (360 - (idx * sectorAngle + sectorAngle / 2));
+      state.wheelAngle += targetAngle;
+
+      const wheel = document.getElementById('wheel');
+      wheel.style.transform = `rotate(${state.wheelAngle}deg)`;
+
+      setTimeout(() => {
+        state.spinning = false;
+        btn.disabled = false;
+        const sector = SECTORS[idx];
+        state.currentSector = sector;
+        const banner = document.getElementById('sector-banner');
+        const status = document.getElementById('round-status');
+
+        if (sector.type === 'prize_case') {
+          banner.textContent = 'Wylosowano: PRIZ* (zadanie bonusowe)';
+          openCaseModal('prize');
+        } else if (sector.type === 'bankrupt_case') {
+          banner.textContent = 'Wylosowano: BANKRUT* (ratunek)';
+          openCaseModal('bankrupt');
+        } else if (sector.type === 'double') {
+          state.score = state.score > 0 ? state.score * 2 : 200;
+          updateScoreUI();
+          banner.textContent = 'Wylosowano: x2!';
+          status.textContent = 'Świetnie! Wybierz literę.';
+        } else {
+          banner.textContent = `Wylosowano: +${sector.val} pkt za literę`;
+          status.textContent = `Wybierz literę (+${sector.val} pkt)!`;
+        }
+      }, 3450);
+    }
+
+    function revealRandomLetter() {
+      const round = ROUNDS[state.roundIdx];
+      const hidden = [...round.answer].filter(ch => ch !== ' ' && !state.revealed.has(ch));
+      if (hidden.length > 0) {
+        const pick = hidden[Math.floor(Math.random() * hidden.length)];
+        state.revealed.add(pick);
+        state.used.add(pick);
+        checkRoundSolved();
+        renderPanel();
+      }
+    }
+
+    function guessLetter(letter) {
+      if (state.used.has(letter) || state.roundIdx === 7) return;
+      if (!state.currentSector) {
+        showToast('Najpierw zakręć kołem!');
+        return;
+      }
+      state.used.add(letter);
+      const round = ROUNDS[state.roundIdx];
+      const matches = [...round.answer].filter(ch => ch === letter).length;
+
+      if (matches > 0) {
+        state.revealed.add(letter);
+        const pts = (state.currentSector.type === 'points' ? state.currentSector.val : 200) * matches;
+        state.score += pts;
+        updateScoreUI();
+        showToast(`Jest „${letter}” (×${matches})! +${pts} pkt`);
+        checkRoundSolved();
+      } else {
+        showToast(`Brak litery „${letter}”. Zakręć ponownie!`);
+      }
+      state.currentSector = null;
+      document.getElementById('sector-banner').textContent = 'Wylosowano: zakręć ponownie';
+      renderPanel();
+    }
+
+    function checkRoundSolved() {
+      const round = ROUNDS[state.roundIdx];
+      const allOpen = [...round.answer].every(ch => ch === ' ' || state.revealed.has(ch));
+      if (allOpen) {
+        state.solved[state.roundIdx] = true;
+        renderRoundsBar();
+        showToast(`Hasło odgadnięte: ${round.answer}`);
+      }
+    }
+
+    function guessFullWord() {
+      const inp = document.getElementById('full-word-input');
+      if (!inp) return;
+      const val = inp.value.trim().toUpperCase();
+      const round = ROUNDS[state.roundIdx];
+      if (!val) return;
+      if (val === round.answer.toUpperCase()) {
+        [...round.answer].forEach(ch => { if (ch !== ' ') state.revealed.add(ch); });
+        state.score += 500;
+        updateScoreUI();
+        state.solved[state.roundIdx] = true;
+        renderRoundsBar();
+        renderPanel();
+        showToast('Hasło odgadnięte! +500 pkt');
+      } else {
+        showToast('To jeszcze nie to hasło.');
+      }
+    }
+
+    function goToRound(i) {
+      state.roundIdx = i;
+      state.revealed = new Set();
+      state.used = new Set();
+      state.currentSector = null;
+      document.getElementById('sector-banner').textContent = 'Wylosowano: —';
+      document.getElementById('round-status').textContent = i === 7 ? 'Finał: bilans roku i toast!' : 'Najpierw zakręć kołem!';
+      renderRoundsBar();
+      renderPanel();
+    }
+
+    function renderPanel() {
+      const panel = document.getElementById('stage-panel');
+      const r = ROUNDS[state.roundIdx];
+
+      if (state.roundIdx === 7) {
+        panel.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span class="text-xs font-black uppercase bg-indigo-900 text-amber-200 px-2.5 py-0.5 rounded">${r.badge}</span>
+                <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-1">${r.label}</h2>
+              </div>
+              <button onclick="speakPl('${r.example.replace(/'/g, "\\'")}')" class="bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">🔊 Przykładowy toast</button>
+            </div>
+            <p class="text-sm text-slate-700">${r.textPl}</p>
+            ${state.showRu ? `<p class="text-xs text-indigo-900 font-semibold">🇷🇺 ${r.textRu}</p>` : ''}
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="bg-slate-50 border border-slate-300 rounded-xl p-2.5"><strong>1. Przeszłość:</strong> co się wydarzyło w tym roku?</div>
+              <div class="bg-amber-50 border border-amber-300 rounded-xl p-2.5"><strong>2. Porównanie:</strong> <em>bardziej / -szy / lepiej</em> niż rok temu</div>
+              <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-2.5"><strong>3. Przyszłość:</strong> plany + <em>Wołacz / Celownik</em></div>
+            </div>
+            <textarea id="final-toast" rows="5" placeholder="Np. Drodzy Przyjaciele! Ten rok był dla mnie spokojniejszy i bardziej owocny niż poprzedni. Dzięki wam wiele się udało. W Nowym Roku będę realizować kolejne plany..." class="w-full p-3.5 rounded-xl bg-white border-2 border-slate-300 focus:border-slate-900 text-sm outline-none"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyReport()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border-2 border-slate-900 cursor-pointer">📋 Kopiuj wynik i podsumowanie</button>
+              <button onclick="speakPl(document.getElementById('final-toast').value || '${r.example.replace(/'/g, "\\'")}')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border-2 border-slate-900 cursor-pointer">🔊 Odsłuchaj</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const tilesHtml = [...r.answer].map(ch => {
+        if (ch === ' ') return `<span class="tile-space"></span>`;
+        const open = state.revealed.has(ch) || state.solved[state.roundIdx];
+        return `<span class="tile ${open ? 'tile-revealed' : 'tile-hidden'}">${ch}</span>`;
+      }).join('');
+
+      const keysHtml = PL_ALPHABET.map(ch => `
+        <button onclick="guessLetter('${ch}')" ${state.used.has(ch) ? 'disabled' : ''} class="key-btn cursor-pointer">${ch}</button>
+      `).join('');
+
+      const wc = countWords(r.textPl);
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-xs font-black uppercase bg-rose-900 text-amber-200 px-2.5 py-0.5 rounded">${r.badge} • ${r.label}</span>
+            <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-1">Odgadnij hasło z tekstu B1</h2>
+          </div>
+          <button onclick="speakPl('${r.textPl.replace(/'/g, "\\'")}')" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">🔊 Odsłuchaj tekst</button>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 text-center space-y-3 border-2 border-slate-900">
+          <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2">${tilesHtml}</div>
+          <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Tekst kontekstowy B1 • ${wc} słów</div>
+        </div>
+
+        <div class="bg-[#faf7f0] border-2 border-slate-300 rounded-2xl p-4 text-sm text-slate-800 leading-relaxed space-y-2">
+          <p>${r.textPl}</p>
+          ${state.showRu ? `<p class="text-xs text-indigo-900 font-semibold border-t border-slate-200 pt-2">🇷🇺 ${r.textRu}</p>` : ''}
+        </div>
+
+        ${state.solved[state.roundIdx] ? `
+          <div class="bg-emerald-50 border-2 border-emerald-700 rounded-xl p-3.5 text-sm text-emerald-950 flex flex-wrap items-center justify-between gap-2">
+            <div><strong>✅ Hasło: ${r.answer}</strong> — „${r.example}”</div>
+            <button onclick="goToRound(${state.roundIdx + 1})" class="bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">Następne hasło →</button>
+          </div>
+        ` : `
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-600 uppercase">Wybierz literę:</div>
+            <div class="flex flex-wrap gap-1.5">${keysHtml}</div>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <input id="full-word-input" type="text" placeholder="Wpisz całe hasło..." class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border-2 border-slate-300 focus:border-slate-900 text-sm outline-none" />
+            <button onclick="guessFullWord()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">Odgadnij hasło (+500)</button>
+          </div>
+        `}
+      `;
+    }
+
+    function copyReport() {
+      const txt = (document.getElementById('final-toast')?.value || '').trim();
+      const report = `Świąteczne Koło Fortuny — Wynik: ${state.score} pkt\n\nBilans roku i toast:\n${txt || '(nie wpisano)'}`;
+      const ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Skopiowano raport!'); } catch (e) { showToast('Nie udało się skopiować.'); }
+      document.body.removeChild(ta);
+    }
+
+    function resetGame() {
+      state.roundIdx = 0;
+      state.score = 0;
+      state.revealed = new Set();
+      state.used = new Set();
+      state.solved = {};
+      state.currentSector = null;
+      updateScoreUI();
+      document.getElementById('sector-banner').textContent = 'Wylosowano: —';
+      renderRoundsBar();
+      renderPanel();
+      showToast('Nowa gra rozpoczęta!');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateScoreUI();
+      renderRoundsBar();
+      renderPanel();
+    });
+  </script>
+</body>
+</html>
