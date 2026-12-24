@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Урок 90 мин v2: Modalne, przypadki i Wigilia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf6ee;
+      --paper: #fcf9f2;
+      --burgundy: #8f1428;
+      --burgundy-deep: #6b0d1c;
+      --burgundy-soft: #f9ecef;
+      --ink: #221b1d;
+      --muted: #6c5b60;
+      --border: #e2d3bf;
+      --ok-bg: #eef7f0;
+      --ok-text: #1b5e34;
+      --warn-bg: #fff5e6;
+      --warn-text: #8c4a00;
+      --shadow: 0 18px 44px rgba(107, 13, 28, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #f4ece0 0%, #e7dccb 100%);
+      color: var(--ink);
+      line-height: 1.62;
+      padding: 24px 14px 80px;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 26px 20px 32px;
+    }
+
+    .card-sheet {
+      position: relative;
+      background: var(--cream);
+      border-radius: 26px;
+      padding: 42px 28px 54px;
+      overflow: hidden;
+    }
+
+    .wavy-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ribbon-corner {
+      position: absolute;
+      top: 4px;
+      left: 2px;
+      width: 128px;
+      height: 114px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .holly-bottom {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 122px;
+      height: 44px;
+      background: var(--cream);
+      padding: 0 10px;
+      pointer-events: none;
+      z-index: 3;
+      border-radius: 999px;
+    }
+
+    .sheet-content { position: relative; z-index: 2; }
+
+    .top-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      color: var(--burgundy);
+      line-height: 0.98;
+      text-align: center;
+      margin: 0 0 6px;
+    }
+
+    .title-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      text-align: center;
+      margin: 0 0 6px;
+      font-size: clamp(1.32rem, 2.5vw, 1.9rem);
+      color: var(--ink);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0 auto 18px;
+      max-width: 800px;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: #fff;
+      border: 1.5px solid var(--burgundy);
+      color: var(--burgundy-deep);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0 0 8px;
+      font-size: 1.24rem;
+      color: var(--burgundy-deep);
+    }
+
+    h3 {
+      margin: 14px 0 8px;
+      font-size: 1.02rem;
+      color: var(--burgundy-deep);
+    }
+
+    .hint { font-size: 0.87rem; color: var(--muted); margin: 0 0 12px; }
+
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .tbl th, .tbl td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tbl th {
+      background: var(--burgundy-soft);
+      color: var(--burgundy-deep);
+      font-weight: 800;
+    }
+
+    .text-card {
+      background: var(--cream);
+      border-left: 4px solid var(--burgundy);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    .text-card p { margin: 0 0 10px; }
+    .text-card p:last-child { margin-bottom: 0; }
+
+    .q-item {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 9px;
+    }
+
+    .v-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .v-card strong { color: var(--burgundy-deep); }
+
+    .ex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .ex-row select, .ex-row input {
+      border: 1.5px solid var(--burgundy);
+      border-radius: 8px;
+      padding: 5px 9px;
+      background: #fff;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ex-row input { min-width: 220px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--burgundy-deep);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .btn {
+      border: 1.5px solid var(--burgundy);
+      background: var(--burgundy);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn.secondary { background: #fff; color: var(--burgundy-deep); }
+    .btn.small { padding: 5px 10px; font-size: 0.8rem; }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+
+    .shop-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+
+    .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .answer-box {
+      background: #fff;
+      border: 2px dashed var(--burgundy);
+      border-radius: 14px;
+      padding: 14px;
+      white-space: pre-line;
+      font-size: 0.94rem;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--burgundy-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; padding: 0; }
+      .tabs, .hud, .btn, .toast { display: none !important; }
+      .panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card-sheet">
+      <svg class="wavy-border-svg" viewBox="0 0 1000 1200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24,26 C44,12 68,38 92,24 C118,10 142,36 168,24 C194,12 220,38 246,24 C272,10 298,36 324,24 C350,12 376,38 402,24 C428,10 454,36 480,24 C506,12 532,38 558,24 C584,10 610,36 636,24 C662,12 688,38 714,24 C740,10 766,36 792,24 C818,12 844,38 870,24 C896,10 922,36 948,24 C968,14 978,24 976,46 C964,72 988,102 976,132 C964,162 988,192 976,222 C964,252 988,282 976,312 C964,342 988,372 976,402 C964,432 988,462 976,492 C964,522 988,552 976,582 C964,612 988,642 976,672 C964,702 988,732 976,762 C964,792 988,822 976,852 C964,882 988,912 976,942 C964,972 988,1002 976,1032 C964,1062 988,1092 976,1122 C976,1152 970,1172 946,1174 C920,1162 894,1186 868,1174 C842,1162 816,1186 790,1174 C764,1162 738,1186 712,1174 C686,1162 660,1186 634,1174 C608,1162 582,1186 556,1174 C530,1162 504,1186 478,1174 C452,1162 426,1186 400,1174 C374,1162 348,1186 322,1174 C296,1162 270,1186 244,1174 C218,1162 192,1186 166,1174 C140,1162 114,1186 88,1174 C62,1162 38,1184 24,1168 C16,1150 24,1128 24,1104 C36,1074 12,1044 24,1014 C36,984 12,954 24,924 C36,894 12,864 24,834 C36,804 12,774 24,744 C36,714 12,684 24,654 C36,624 12,594 24,564 C36,534 12,504 24,474 C36,444 12,414 24,384 C36,354 12,324 24,294 C36,264 12,234 24,204 C36,174 12,144 24,114 C36,84 12,54 24,26 Z"
+              fill="none" stroke="#8f1428" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="ribbon-corner" viewBox="0 0 140 120" fill="none" aria-hidden="true">
+        <path d="M26 30 C12 10, 44 2, 54 24 C62 8, 92 14, 72 34 C94 34, 96 62, 62 44 C56 76, 48 98, 60 112" stroke="#8f1428" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M54 34 C38 64, 24 84, 34 110" stroke="#8f1428" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="56" cy="34" r="7" fill="#faf6ee" stroke="#8f1428" stroke-width="5"/>
+      </svg>
+
+      <div class="sheet-content">
+        <p class="top-script">Lekcja 90 min v2</p>
+        <h1 class="title-serif">Modalne, przypadki i Wigilia — расширенная практика</h1>
+        <p class="subtitle">Полный урок с разбором модальных и падежей, текстом, лексикой, 4 блоками практики (выбор формы, трансформация, исправление ошибок, сборка фразы) и выходом в красивый ответ по списку покупок.</p>
+
+        <div class="hud">
+          <span class="pill">90 минут</span>
+          <span class="pill">A2+ / B1</span>
+          <span class="pill" id="scorePill">Практика: 0/8</span>
+          <a class="btn secondary small" href="noworoczne_menu_domashka_v2.html">Домашка v2</a>
+        </div>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="grammar">1. Грамматика (20 мин)</button>
+          <button class="tab" data-tab="text">2. Текст и вопросы (15 мин)</button>
+          <button class="tab" data-tab="vocab">3. Лексика стола (10 мин)</button>
+          <button class="tab" data-tab="drill">4. Практикум ×4 (30 мин)</button>
+          <button class="tab" data-tab="speech">5. Интерактив и ответ (15 мин)</button>
+        </nav>
+
+        <!-- 1. ГРАММАТИКА -->
+        <section id="grammar" class="panel active">
+          <div class="box">
+            <h2>Часть 1. Модальные глаголы и падежи в контексте Wigilia</h2>
+            <p class="hint">Нажми 🔊, чтобы отработать интонацию перед переходом к заданиям.</p>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Конструкция</th>
+                  <th>Когда берём</th>
+                  <th>Пример (PL)</th>
+                  <th>Озвучка</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>muszę / trzeba / warto + bezokolicznik</strong></td>
+                  <td>план, обязанность, совет</td>
+                  <td><em>Muszę kupić karpia, a warto upiec ciasto z makiem.</em></td>
+                  <td><button class="btn secondary small" onclick="say('Muszę kupić karpia, a warto upiec ciasto z makiem.')">🔊</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Biernik (kogo? co?)</strong></td>
+                  <td>что кладём в корзину / берём</td>
+                  <td><em>Biorę barszcz, pakuję mandarynki i kupuję śledzia.</em></td>
+                  <td><button class="btn secondary small" onclick="say('Biorę barszcz, pakuję mandarynki i kupuję śledzia.')">🔊</button></td>
+                </tr>
+                <tr>
+                  <td><strong>nie ma / brakuje + Dopełniacz</strong></td>
+                  <td>чего нет в магазине, отказ</td>
+                  <td><em>W sklepie nie ma karpia, maku ani świeżych grzybów.</em></td>
+                  <td><button class="btn secondary small" onclick="say('W sklepie nie ma karpia, maku ani świeżych grzybów.')">🔊</button></td>
+                </tr>
+                <tr>
+                  <td><strong>zamiast + Dopełniacz</strong></td>
+                  <td>замена продукта / блюда</td>
+                  <td><em>Zamiast karpia wezmę łososia dla gości.</em></td>
+                  <td><button class="btn secondary small" onclick="say('Zamiast karpia wezmę łososia dla gości.')">🔊</button></td>
+                </tr>
+                <tr>
+                  <td><strong>z + Narzędnik (z czym?)</strong></td>
+                  <td>подача, соус, добавки</td>
+                  <td><em>Podam barszcz z uszkami i herbatę z miodem.</em></td>
+                  <td><button class="btn secondary small" onclick="say('Podam barszcz z uszkami i herbatę z miodem.')">🔊</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. ТЕКСТ И ВОПРОСЫ -->
+        <section id="text" class="panel">
+          <div class="grid-2">
+            <div class="box">
+              <h2>Часть 2. Текст: «Zakupy w ostatniej chwili»</h2>
+              <div class="text-card">
+                <p>W tym roku Ania postanowiła zrobić zakupy wigilijne dzień wcześniej. W domu miała już trochę miodu, mandarynki i świeczki, ale resztę musiała dokupić. Na kartce zapisała: barszcz, karpia, mak, orzechy oraz drobny prezent dla gospodarzy.</p>
+                <p>W supermarkecie okazało się, że nie ma już świeżego karpia, a cena orzechów jest wyższa niż zwykle. — Trzeba zmienić plan — pomyślała. — Zamiast karpia wezmę łososia, a ciasto upiekę z miodem i cytryną, bo nie ma maku.</p>
+                <p>Wieczorem stół wyglądał pięknie. Goście chwalili barszcz z uszkami i pytali, czy warto dodać jeszcze przypraw. Ania uśmiechnęła się i powiedziała, że najważniejsze jest spotkanie, a nie idealny rachunek.</p>
+              </div>
+              <button class="btn secondary small" onclick="say('W tym roku Ania postanowiła zrobić zakupy wigilijne dzień wcześniej. W domu miała już trochę miodu, mandarynki i świeczki, ale resztę musiała dokupić. W supermarkecie okazało się, że nie ma już świeżego karpia. Zamiast karpia wezmę łososia.')">🔊 Прочитать отрывок</button>
+            </div>
+
+            <div class="box">
+              <h2>Вопросы для обсуждения текста</h2>
+              <div class="q-item"><strong>1.</strong> Co Ania miała już w domu, a co musiała dokupić?</div>
+              <div class="q-item"><strong>2.</strong> Czego zabrakło w supermarkecie? (<em>nie ma + D</em>)</div>
+              <div class="q-item"><strong>3.</strong> Jakie zamienniki wybrała i dlaczego?</div>
+              <div class="q-item"><strong>4.</strong> Z czym podała barszcz i co było ważniejsze od rachunku?</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ЛЕКСИКА -->
+        <section id="vocab" class="panel">
+          <div class="box">
+            <h2>Часть 3. Активная лексика для разговорной части</h2>
+            <div class="vocab-grid">
+              <div class="v-card"><strong>dokupić</strong> — докупить чего-то</div>
+              <div class="v-card"><strong>zabraknąć / nie ma</strong> — не хватить / нет</div>
+              <div class="v-card"><strong>zamiennik / w zamian</strong> — замена / взамен</div>
+              <div class="v-card"><strong>upiec / ugotować</strong> — испечь / сварить</div>
+              <div class="v-card"><strong>doprawić</strong> — приправить</div>
+              <div class="v-card"><strong>podawać na gorąco</strong> — подавать горячим</div>
+              <div class="v-card"><strong>wystarczyć</strong> — хватить (по бюджету/порциям)</div>
+              <div class="v-card"><strong>zrezygnować z…</strong> — отказаться от…</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. РАСШИРЕННЫЙ ПРАКТИКУМ (4 БЛОКА, 8+ ЗАДАНИЙ) -->
+        <section id="drill" class="panel">
+          <div class="box">
+            <h2>Часть 4. Расширенный практикум перед корзиной</h2>
+            <p class="hint">4 разных типа заданий: выбор формы, трансформация «покупка → замена», поиск ошибки и сборка фразы.</p>
+
+            <h3>Задание А. Выбор падежа и модальности</h3>
+            <div class="ex-row">
+              <span>1. W sklepie nie ma już ___ (karp).</span>
+              <select class="dr" data-ans="karpia">
+                <option value="">—</option>
+                <option value="karp">karp</option>
+                <option value="karpia">karpia</option>
+                <option value="karpiem">karpiem</option>
+              </select>
+            </div>
+            <div class="ex-row">
+              <span>2. Zamiast ___ (mak) wezmę orzechy.</span>
+              <select class="dr" data-ans="maku">
+                <option value="">—</option>
+                <option value="mak">mak</option>
+                <option value="maku">maku</option>
+                <option value="makiem">makiem</option>
+              </select>
+            </div>
+            <div class="ex-row">
+              <span>3. Podam barszcz ___ (uszka).</span>
+              <select class="dr" data-ans="z uszkami">
+                <option value="">—</option>
+                <option value="uszka">uszka</option>
+                <option value="uszek">uszek</option>
+                <option value="z uszkami">z uszkami</option>
+              </select>
+            </div>
+            <div class="ex-row">
+              <span>4. ___ (warto / nie ma) kupić świeże mandarynki.</span>
+              <select class="dr" data-ans="Warto">
+                <option value="">—</option>
+                <option value="Warto">Warto</option>
+                <option value="Nie ma">Nie ma</option>
+                <option value="Zamiast">Zamiast</option>
+              </select>
+            </div>
+
+            <h3>Задание Б. Трансформация (замени «не могу купить» на <em>zamiast + D</em>)</h3>
+            <div class="ex-row">
+              <span>5. Nie ma karpia → <em>Zamiast ___ wezmę łososia.</em></span>
+              <select class="dr" data-ans="karpia">
+                <option value="">—</option>
+                <option value="karp">karp</option>
+                <option value="karpia">karpia</option>
+                <option value="karpiem">karpiem</option>
+              </select>
+            </div>
+            <div class="ex-row">
+              <span>6. Brakuje miodu → <em>Doprawię ciasto ___ (cytryna).</em></span>
+              <select class="dr" data-ans="cytryną">
+                <option value="">—</option>
+                <option value="cytryna">cytryna</option>
+                <option value="cytryny">cytryny</option>
+                <option value="cytryną">cytryną</option>
+              </select>
+            </div>
+
+            <h3>Задание В. Найди «ловушку» в фразе</h3>
+            <div class="ex-row">
+              <span>7. «W sklepie nie ma karp.» — что исправляем?</span>
+              <select class="dr" data-ans="nie ma karpia">
+                <option value="">—</option>
+                <option value="nie ma karpia">nie ma karpia</option>
+                <option value="w sklepie">w sklepie</option>
+                <option value="nic">nic</option>
+              </select>
+            </div>
+            <div class="ex-row">
+              <span>8. «Muszę dokupić świeży cytryna.» — что исправляем?</span>
+              <select class="dr" data-ans="świeżą cytrynę">
+                <option value="">—</option>
+                <option value="świeżą cytrynę">świeżą cytrynę</option>
+                <option value="muszę">muszę</option>
+                <option value="dokupić">dokupić</option>
+              </select>
+            </div>
+
+            <h3>Задание Г. Мини-конструктор реплики вслух</h3>
+            <div class="chips" id="phraseChunks">
+              <button type="button" class="chip" data-chunk="Muszę dokupić">Muszę dokupić</button>
+              <button type="button" class="chip" data-chunk="barszczu">barszczu</button>
+              <button type="button" class="chip" data-chunk="zamiast karpia">zamiast karpia</button>
+              <button type="button" class="chip" data-chunk="z miodem.">z miodem.</button>
+            </div>
+            <div class="ex-row">
+              <input type="text" id="chunkOut" placeholder="Собери фразу кликами или впиши свою..." />
+              <button type="button" class="btn secondary small" onclick="say(document.getElementById('chunkOut').value || 'Muszę dokupić barszczu.')">🔊</button>
+            </div>
+
+            <button class="btn" id="checkBtn">Проверить задания 1–8</button>
+            <div class="feedback" id="fbBox"></div>
+          </div>
+        </section>
+
+        <!-- 5. ИНТЕРАКТИВ И КРАСИВЫЙ ОТВЕТ -->
+        <section id="speech" class="panel">
+          <div class="grid-2">
+            <div class="box">
+              <h2>Часть 5. Интерактив: корзина</h2>
+              <div id="shopList"></div>
+            </div>
+            <div class="box">
+              <h2>Красивый связный ответ (PL)</h2>
+              <div class="answer-box" id="ansBox"></div>
+              <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="btn" id="copyAnsBtn">📋 Копировать ответ</button>
+                <button class="btn secondary" id="sayAnsBtn">🔊 Озвучить</button>
+                <a class="btn secondary" href="noworoczne_menu_domashka_v2.html">Перейти к домашке v2</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <svg class="holly-bottom" viewBox="0 0 120 44" fill="none" aria-hidden="true">
+        <path d="M58 24 C42 8, 18 12, 14 24 C26 26, 34 32, 58 24 Z" stroke="#8f1428" stroke-width="2.5" fill="#faf6ee"/>
+        <path d="M62 24 C78 8, 102 12, 106 24 C94 26, 86 32, 62 24 Z" stroke="#8f1428" stroke-width="2.5" fill="#faf6ee"/>
+        <circle cx="55" cy="31" r="4" fill="#8f1428"/>
+        <circle cx="65" cy="31" r="4" fill="#8f1428"/>
+        <circle cx="60" cy="37" r="4" fill="#8f1428"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script>
+    const ITEMS = [
+      { id: 'karp', label: 'karp', gen: 'karpia', acc: 'karpia' },
+      { id: 'barszcz', label: 'barszcz', gen: 'barszczu', acc: 'barszcz' },
+      { id: 'mak', label: 'mak', gen: 'maku', acc: 'mak' },
+      { id: 'miod', label: 'miód', gen: 'miodu', acc: 'miód' },
+      { id: 'orzechy', label: 'orzechy', gen: 'orzechów', acc: 'orzechy' }
+    ];
+    let status = { karp: 'swap', barszcz: 'buy', mak: 'miss', miod: 'home', orzechy: 'buy' };
+
+    function say(t) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'pl-PL';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    document.querySelectorAll('.tab').forEach(t => {
+      t.onclick = () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === t.dataset.tab));
+      };
+    });
+
+    document.querySelectorAll('#phraseChunks .chip').forEach(ch => {
+      ch.onclick = () => {
+        const inp = document.getElementById('chunkOut');
+        inp.value = (inp.value ? inp.value + ' ' : '') + ch.dataset.chunk;
+      };
+    });
+
+    document.getElementById('checkBtn').onclick = () => {
+      let ok = 0;
+      const sels = document.querySelectorAll('.dr');
+      sels.forEach(s => {
+        const good = s.value === s.dataset.ans;
+        if (good) ok++;
+        s.style.borderColor = good ? '#1b5e34' : '#8f1428';
+      });
+      document.getElementById('scorePill').textContent = `Практика: ${ok}/${sels.length}`;
+      const fb = document.getElementById('fbBox');
+      fb.className = 'feedback show';
+      fb.textContent = `Верно: ${ok} из ${sels.length}. Отлично — можно переходить к корзине и красивому ответу.`;
+    };
+
+    function renderShop() {
+      const wrap = document.getElementById('shopList');
+      wrap.innerHTML = '';
+      ITEMS.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'shop-row';
+        row.innerHTML = `<strong>${it.label}</strong>`;
+        const seg = document.createElement('div');
+        seg.className = 'seg';
+        [['home','Mam'],['buy','Kupuję (B)'],['miss','Nie ma (D)'],['swap','Zamieniam']].forEach(([c,l]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'seg-btn' + (status[it.id] === c ? ' active' : '');
+          b.textContent = l;
+          b.onclick = () => { status[it.id] = c; renderShop(); renderAns(); };
+          seg.appendChild(b);
+        });
+        row.appendChild(seg);
+        wrap.appendChild(row);
+      });
+    }
+
+    function buildAns() {
+      const home = ITEMS.filter(i => status[i.id] === 'home').map(i => i.label);
+      const buy = ITEMS.filter(i => status[i.id] === 'buy').map(i => i.acc);
+      const miss = ITEMS.filter(i => status[i.id] === 'miss').map(i => i.gen);
+      const swap = ITEMS.filter(i => status[i.id] === 'swap').map(i => i.gen);
+      const out = ['W planie na Wigilię mam kilka ważnych decyzji.'];
+      if (home.length) out.push(`W domu mam już: ${home.join(', ')}.`);
+      if (buy.length) out.push(`Muszę kupić: ${buy.join(', ')}.`);
+      if (miss.length) out.push(`W sklepie nie ma: ${miss.join(', ')}.`);
+      if (swap.length) out.push(`Zamiast ${swap.join(' i ')} wybiorę coś lżejszego.`);
+      out.push('Na koniec podam herbatę z miodem i złożę życzenia.');
+      return out.join('\n');
+    }
+
+    function renderAns() { document.getElementById('ansBox').textContent = buildAns(); }
+
+    document.getElementById('copyAnsBtn').onclick = () => {
+      navigator.clipboard?.writeText(buildAns());
+      showToast('Ответ скопирован');
+    };
+    document.getElementById('sayAnsBtn').onclick = () => say(buildAns());
+
+    renderShop();
+    renderAns();
+  </script>
+</body>
+</html>
