@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praca domowa dla Elliny: Tradycje wigilijne (B1+)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f0e8;
+      background-image: radial-gradient(#d3ccbc 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #18202c;
+    }
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .hw-card {
+      background: #fffdf8;
+      border: 2.5px solid #18202c;
+      box-shadow: 4px 4px 0 #18202c;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-[#fffdf8] border-b-2 border-slate-900 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-rose-900 text-amber-200 font-black px-3 py-1.5 rounded-lg border-2 border-slate-900 shadow-[2px_2px_0_#0f172a] text-xs uppercase -rotate-1">
+          🎄 PRACA DOMOWA B1+
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-tight">
+            Tradycje wigilijne w Polsce — dla Elliny (wersja rozszerzona)
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">
+            Prawda/Fałsz/Brak info • Kontekst i regiony • Gramatyka (7 przypadków, Celownik, czasy) • Korekta błędów
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="bg-emerald-50 border-2 border-slate-900 rounded-xl px-3 py-1.5 text-xs font-black text-emerald-950 shadow-[2px_2px_0_#0f172a]">
+          Wynik: <span id="score-box">0 / 20</span>
+        </div>
+        <button onclick="toggleRu()" class="bg-indigo-50 hover:bg-indigo-100 border-2 border-slate-900 rounded-xl px-3 py-1.5 text-xs font-extrabold text-indigo-950 shadow-[2px_2px_0_#0f172a] cursor-pointer">
+          🇷🇺 RU: <span id="ru-state">WŁ.</span>
+        </button>
+        <button onclick="resetHw()" class="bg-white hover:bg-slate-100 border-2 border-slate-900 rounded-xl px-2.5 py-1.5 text-xs font-bold shadow-[2px_2px_0_#0f172a] cursor-pointer" title="Resetuj">
+          🔄
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- 0. TEXT SECTION -->
+    <section class="hw-card rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-black uppercase bg-emerald-900 text-amber-200 px-2.5 py-0.5 rounded">Zadanie 0 • Tekst źródłowy</span>
+          <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-1">Przegląd polskich tradycji wigilijnych</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleArticle()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+            Zwiń / Rozwiń tekst
+          </button>
+          <button onclick="speakArticle()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+            🔊 Czytaj fragment
+          </button>
+        </div>
+      </div>
+
+      <div id="article-body" class="space-y-3 text-sm text-slate-800 leading-relaxed max-h-[320px] overflow-y-auto pr-2 bg-[#faf7f0] border border-slate-300 rounded-xl p-4">
+        <p>Mimo że przyrządzenie tradycyjnych dań wigilijnych zabiera mnóstwo czasu, to większość z nas nie wyobraża sobie tego wieczoru bez potraw przygotowanych w domu zgodnie z rodzinnymi recepturami. Oto przegląd polskich tradycji wigilijnych – staropolskich i lokalnych.</p>
+        <p>Boże Narodzenie to czas, gdy większość z nas jest szczególnie wierna tradycji. Wigilię nadal spędzamy z najbliższą rodziną. Przy stole musi się też znaleźć dodatkowe nakrycie dla niespodziewanego gościa. Choć nie zawsze pamiętamy, jakie jest znaczenie czy pochodzenie wszystkich wigilijnych obrzędów, a przedświąteczna komercja utrudnia nam wyciszenie się przed Świętami, to nadal pod odświętny obrus wkładamy siano, a postny posiłek zaczynamy po wypatrzeniu na niebie pierwszej gwiazdki i przełamaniu się opłatkiem. Próbujemy też wszystkich wigilijnych potraw, bo ma to przynieść szczęście i pomyślność.</p>
+        <p>Dzisiaj, gdy tyle mówi się o lokalności, jeszcze bardziej warto zadbać o to, by na stole wigilijnym znalazły się rodzime, sezonowe (i niekiedy zapomniane) płody pola, sadu, ogrodu, lasu i wody. A stare książki kucharskie to kopalnia arcyciekawych inspiracji.</p>
+        <p><strong>Ile dań?</strong> Dawniej liczba wigilijnych dań różniła się w zależności od regionu, stanu czy pochodzenia. „Na jednych stołach smakołyków wiele, na innych kasza, śledzie i korpiele” – to powiedzenie podkreślało różnice w świętowaniu Wigilii przez różne warstwy społeczne. Pięć lub siedem dań podawano u włościan, dziewięć u szlachty, a 11 lub 13 u arystokracji. Zwyczaj przyrządzania 12 potraw wigilijnych ukształtował się prawdopodobnie na przełomie XIX i XX wieku. „Dwunastka” symbolizowała 12 miesięcy w roku, bogactwo, czy 12 Apostołów.</p>
+        <p><strong>Czy tylko barszcz?</strong> Wigilijna wieczerza proponowana przez autorki książek kucharskich z XIX wieku: Lucynę Ćwierciakiewiczową, Marię Ochorowicz-Monatową czy Marię Gruszecką nie mogła się odbyć bez barszczu z uszkami z farszem grzybowym. Dzisiaj Wigilię najczęściej zaczyna się właśnie od tej zupy (z ręcznie robionymi uszkami wielkości naparstka albo, tak jak na Podhalu, z wyjątkową fasolą Piękny Jaś). W kuchni bieszczadzkiej (Łemkowie) przyrządzano kisełycię, kuchnia śląska stała „siemieniotką” i moczką, a w dawnych menu pojawiały się też zupy owocowe czy rybne.</p>
+        <p><strong>Karp?</strong> Już w XVII-wiecznych dziełach kulinarnych receptur na karpiowe dania było sporo. Decyzja o masowej produkcji karpi w okresie PRL-u zapadła pod koniec lat 40. XX wieku (hasło „karp na każdym polskim wigilijnym stole” wiązano z Hilarym Mincem). Dziś popularny jest panierowany i smażony, na południu – po żydowsku, a jako lokalny rarytas – karp zatorski. Dawniej podawano też szczupaka, liny, sandacze czy karasie.</p>
+        <p><strong>Świąteczny śledź</strong> przed 1939 rokiem był podstawową przekąską w restauracjach; dziś króluje matjas, podawany w oleju, z jabłkami, śmietaną, grzybami czy po stanisławowsku.</p>
+        <p><strong>Pierogi, kulebiaki, kapuśniaczki</strong> towarzyszą zapachowi duszonej kapusty kiszonej i suszonych grzybów. W zależności od regionu nadziewa się je kapustą z grzybami, soczewicą, makiem lub suszonymi śliwkami; na Dolnym Śląsku przetrwały „bimby wigilijne”, a tradycję mają też postne gołąbki.</p>
+        <p><strong>Wigilijne desery</strong> to przede wszystkim mak: kutia (na Kresach i w Galicji), makowiec, strucla, śląskie makówki/makiełki, dojrzewający staropolski piernik (np. z książki Marii Lemnis i Henryka Vitry) oraz na koniec kompot z suszu.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><strong>zakwas buraczany</strong> <span class="ru-note text-indigo-900">• закваска из свёклы</span></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><strong>siemieniotka / moczka</strong> <span class="ru-note text-indigo-900">• силезские супы (конопляный / пряничный)</span></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><strong>karp po żydowsku</strong> <span class="ru-note text-indigo-900">• карп в заливном с изюмом и миндалём</span></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><strong>kisełycia</strong> <span class="ru-note text-indigo-900">• лемковский суп на овсяной муке и капустном рассоле</span></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><strong>bimby wigilijne</strong> <span class="ru-note text-indigo-900">• региональные пирожки/изделия из картофельного теста</span></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><strong>kompot z suszu</strong> <span class="ru-note text-indigo-900">• компот из сухофруктов</span></div>
+      </div>
+    </section>
+
+    <!-- 1. P / F / BRAK INFO (6 pkt) -->
+    <section class="hw-card rounded-2xl p-4 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl font-extrabold text-slate-900">Zadanie 1 • Prawda, Fałsz czy Brak informacji w tekście? (6 pkt)</h2>
+        <span class="text-xs font-bold text-slate-500">B1+</span>
+      </div>
+      <div id="tf-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- 2. REGIONY, HISTORIA I INTERPRETACJA (5 pkt) -->
+    <section class="hw-card rounded-2xl p-4 sm:p-6 space-y-3">
+      <h2 class="font-display text-xl font-extrabold text-slate-900">Zadanie 2 • Analiza tekstu, kuchnia regionalna i niuanse (5 pkt)</h2>
+      <div id="mcq-list" class="space-y-3"></div>
+    </section>
+
+    <!-- 3. GRAMATYKA B1+ (6 pkt) -->
+    <section class="hw-card rounded-2xl p-4 sm:p-6 space-y-3">
+      <h2 class="font-display text-xl font-extrabold text-slate-900">Zadanie 3 • Gramatyka: 7 przypadków, Celownik, stopniowanie i czasy (6 pkt)</h2>
+      <div id="gram-list" class="space-y-3"></div>
+    </section>
+
+    <!-- 4. KOREKTA BŁĘDÓW (3 pkt) -->
+    <section class="hw-card rounded-2xl p-4 sm:p-6 space-y-3">
+      <h2 class="font-display text-xl font-extrabold text-slate-900">Zadanie 4 • Znajdź poprawną korektę błędu (3 pkt)</h2>
+      <div id="err-list" class="space-y-3"></div>
+    </section>
+
+    <!-- 5. WYPOWIEDŹ PISEMNA -->
+    <section class="hw-card rounded-2xl p-4 sm:p-6 space-y-3">
+      <h2 class="font-display text-xl font-extrabold text-slate-900">Zadanie 5 • Esej / komentarz dla lektora (6–8 zdań)</h2>
+      <p class="text-xs sm:text-sm text-slate-700">
+        Porównaj tradycje z tekstu ze swoim domem i podsumuj mijający rok. Wymagania: <strong>1 Wołacz</strong> (<em>Panie Janie / Drodzy Przyjaciele</em>), <strong>2 formy z Celownikiem</strong> (<em>dzięki / wbrew / przeciwko / ufam / dziwię się</em>), <strong>2 stopniowania</strong> (<em>bardziej / -szy / lepiej</em>) oraz <strong>czas przeszły i przyszły</strong>.
+      </p>
+      <textarea id="essay-box" rows="6" placeholder="Np. Drodzy Przyjaciele! Wbrew współczesnemu pośpiechowi w moim domu nadal cenimy... Dzięki rodzinnym recepturom barszcz jest smaczniejszy niż..." class="w-full p-3.5 rounded-xl bg-white border-2 border-slate-300 focus:border-slate-900 text-sm outline-none"></textarea>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="checkAll()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border-2 border-slate-900 cursor-pointer">
+          ✅ Sprawdź zadania 1–4 (max 20 pkt)
+        </button>
+        <button onclick="copyReport()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl border-2 border-slate-900 cursor-pointer">
+          📋 Kopiuj wynik i komentarz
+        </button>
+      </div>
+      <div id="toast" class="text-xs font-bold text-emerald-900 min-h-[18px]"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // P = Prawda, F = Fałsz, N = Brak informacji
+    const TF_ITEMS = [
+      { id: 'tf1', q: 'Zwyczaj 12 potraw wigilijnych istniał w Polsce już w średniowieczu jako jedyna norma.', ans: 'F', note: 'W tekście: ukształtował się prawdopodobnie na przełomie XIX i XX wieku.' },
+      { id: 'tf2', q: 'Według autora karp w okresie PRL-u wyparł inne ryby wyłącznie ze względu na swoje walory smakowe.', ans: 'F', note: 'Był tani i łatwy w hodowli, a decyzja miała charakter polityczno-gospodarczy.' },
+      { id: 'tf3', q: 'Karp zatorski posiada unijne oznaczenie Chronionej Nazwy Pochodzenia.', ans: 'P', note: 'Tekst potwierdza to w akapicie o karpie.' },
+      { id: 'tf4', q: 'W XIX wieku autorki książek kucharskich zakazywały podawania zupy grzybowej zamiast barszczu.', ans: 'N', note: 'Tekst nie wspomina o takim zakazie.' },
+      { id: 'tf5', q: 'Śledzie w przeszłości jedzono wyłącznie w domach chłopskich, bo arystokracja ich unikała.', ans: 'F', note: 'Podawano je także u arystokracji (np. u Potockich).' },
+      { id: 'tf6', q: 'Dojrzewający staropolski piernik wymaga fermentacji ciasta trwającej kilka tygodni.', ans: 'P', note: 'Tekst mówi wprost o kilkutygodniowym procesie.' }
+    ];
+
+    const MCQ_ITEMS = [
+      { id: 'm1', q: 'Jaki jest główny sens powiedzenia „Na jednych stołach smakołyków wiele, na innych kasza, śledzie i korpiele”?', opts: ['Różnice majątkowe i stanowe w dawnych obchodach Wigilii', 'Zakaz jedzenia mięsa w całym kraju', 'Zmiana daty pasterki w XIX wieku'], ans: 'Różnice majątkowe i stanowe w dawnych obchodach Wigilii' },
+      { id: 'm2', q: 'Które połączenie „region — potrawa” jest zgodne z tekstem?', opts: ['Śląsk — siemieniotka i moczka', 'Podhale — kutia z jęczmienia', 'Kresy — karp zatorski w panierce'], ans: 'Śląsk — siemieniotka i moczka' },
+      { id: 'm3', q: 'Co w tekście łączy dawne przepisy na ryby słodkowodne ze współczesnością?', opts: ['Digitalizacja bibliotek i większa dostępność składników', 'Całkowity zakaz połowu szczupaka', 'Zastąpienie wszystkich przypraw cukrem'], ans: 'Digitalizacja bibliotek i większa dostępność składników' },
+      { id: 'm4', q: 'Dlaczego autor wspomina o „matjasie” w kontekście współczesnych sklepów?', opts: ['Całe solone śledzie są trudniejsze do kupienia niż filety matjas', 'Matjas to tradycyjna zupa z buraków', 'W PRL-u matjas był jedynym dozwolonym deserem'], ans: 'Całe solone śledzie są trudniejsze do kupienia niż filety matjas' },
+      { id: 'm5', q: 'Jaka funkcja symboliczna maku pojawia się w części o deserach?', opts: ['Ziarna maku symbolizowały szczęście', 'Mak miał zastępować sól w zakwasie', 'Mak stosowano wyłącznie do marynowania śledzi'], ans: 'Ziarna maku symbolizowały szczęście' }
+    ];
+
+    const GRAM_ITEMS = [
+      { id: 'g1', q: '______ starym przepisom możemy odświeżyć zapomniane dania. (Celownik)', opts: ['Dzięki', 'Przez', 'Bez'], ans: 'Dzięki' },
+      { id: 'g2', q: '______ wcześniejszym obawom stół zmieścił się w jadalni. (wbrew + Celownik)', opts: ['Wbrew', 'Wobec', 'Według'], ans: 'Wbrew' },
+      { id: 'g3', q: 'Domowy zakwas jest dla mnie ______ niż gotowy wywar. (stopniowanie)', opts: ['bardziej wyrazisty', 'najbardziej wyrazisty', 'wyraźnie'], ans: 'bardziej wyrazisty' },
+      { id: 'g4', q: 'W tym roku ______ mniej potraw niż planowaliśmy. (czas przeszły, lm.)', opts: ['przygotowaliśmy', 'przygotujemy', 'przygotowujemy'], ans: 'przygotowaliśmy' },
+      { id: 'g5', q: 'Wigilię spędzamy z najbliższą ______ i dzielimy się opłatkiem. (Narzędnik lp.)', opts: ['rodziną', 'rodziny', 'rodzinie'], ans: 'rodziną' },
+      { id: 'g6', q: 'Nie wyobrażam sobie świąt bez mnóstwa ______ i rozmów. (Dopełniacz lm.)', opts: ['wspomnień', 'wspomnieniom', 'wspomnieniami'], ans: 'wspomnień' }
+    ];
+
+    const ERR_ITEMS = [
+      { id: 'e1', bad: '„Dziękuję wszystkim gościom za przybycie, ale ufam bliskich przyjaciół.”', opts: ['...ufam bliskim przyjaciołom.', '...ufam bliskimi przyjaciółmi.', '...ufam bliskich przyjaciółmi.'], ans: '...ufam bliskim przyjaciołom.' },
+      { id: 'e2', bad: '„Szanowny Pan Jan, życzę zdrowia w Nowym Roku.”', opts: ['„Szanowny Panie Janie, życzę zdrowia...”', '„Szanowny Pana Jana, życzę zdrowia...”', '„Szanowny Panu Janowi, życzę zdrowia...”'], ans: '„Szanowny Panie Janie, życzę zdrowia...”' },
+      { id: 'e3', bad: '„W przyszłym roku będziemy gotować więcej, niż w tym roku było bardziej spokojnie.”', opts: ['„...będzie jeszcze spokojniej niż w tym roku.”', '„...będzie bardziej spokojniej niż...”', '„...będzie najspokojniej niż...”'], ans: '„...będzie jeszcze spokojniej niż w tym roku.”' }
+    ];
+
+    const state = { showRu: true, tf: {}, mcq: {}, gram: {}, err: {}, checked: false };
+
+    function toggleRu() {
+      state.showRu = !state.showRu;
+      document.getElementById('ru-state').textContent = state.showRu ? 'WŁ.' : 'WYŁ.';
+      document.querySelectorAll('.ru-note').forEach(el => el.classList.toggle('hidden', !state.showRu));
+    }
+
+    function toggleArticle() {
+      document.getElementById('article-body').classList.toggle('hidden');
+    }
+
+    function speakArticle() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const firstP = document.querySelector('#article-body p')?.textContent || '';
+      const u = new SpeechSynthesisUtterance(firstP);
+      u.lang = 'pl-PL';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderGroup(targetId, items, storeKey, optsConfig) {
+      document.getElementById(targetId).innerHTML = items.map((it, idx) => {
+        const val = state[storeKey][it.id];
+        const options = optsConfig ? optsConfig(it) : it.opts;
+        return `
+          <div class="p-3.5 rounded-xl bg-[#faf7f0] border border-slate-300 space-y-2">
+            <div class="text-sm font-bold text-slate-900">
+              ${idx + 1}. ${it.bad ? `<span class="line-through text-rose-800 mr-1">${it.bad}</span> →` : it.q}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${options.map(o => {
+                const key = typeof o === 'object' ? o.v : o;
+                const label = typeof o === 'object' ? o.l : o;
+                const active = val === key;
+                let cls = active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-300 hover:border-slate-900';
+                if (state.checked && key === it.ans) cls = 'bg-emerald-700 text-white border-emerald-700';
+                return `<button onclick="state['${storeKey}']['${it.id}']=${typeof key === 'string' ? `'${key.replace(/'/g, "\\'")}'` : key}; render();" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${cls}">${label}</button>`;
+              }).join('')}
+            </div>
+            ${state.checked && it.note ? `<div class="text-xs text-slate-600 pt-0.5">${it.note}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function render() {
+      renderGroup('tf-list', TF_ITEMS, 'tf', () => [
+        { v: 'P', l: 'Prawda' },
+        { v: 'F', l: 'Fałsz' },
+        { v: 'N', l: 'Brak info' }
+      ]);
+      renderGroup('mcq-list', MCQ_ITEMS, 'mcq');
+      renderGroup('gram-list', GRAM_ITEMS, 'gram');
+      renderGroup('err-list', ERR_ITEMS, 'err');
+    }
+
+    function checkAll() {
+      state.checked = true;
+      let pts = 0;
+      TF_ITEMS.forEach(i => { if (state.tf[i.id] === i.ans) pts += 1; });
+      MCQ_ITEMS.forEach(i => { if (state.mcq[i.id] === i.ans) pts += 1; });
+      GRAM_ITEMS.forEach(i => { if (state.gram[i.id] === i.ans) pts += 1; });
+      ERR_ITEMS.forEach(i => { if (state.err[i.id] === i.ans) pts += 1; });
+      document.getElementById('score-box').textContent = `${pts} / 20`;
+      document.getElementById('toast').textContent = `Sprawdzono! Wynik: ${pts} / 20 pkt (plus zadanie 5 — esej).`;
+      render();
+    }
+
+    function copyReport() {
+      const score = document.getElementById('score-box').textContent;
+      const essay = (document.getElementById('essay-box').value || '').trim();
+      const report = `Praca domowa B1+ — Ellina (Tradycje wigilijne)\nWynik (zad. 1–4): ${score}\n\nZadanie 5:\n${essay || '(brak)'}`;
+      const ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('toast').textContent = 'Skopiowano raport dla lektora!';
+      } catch (e) {
+        document.getElementById('toast').textContent = 'Nie udało się skopiować.';
+      }
+      document.body.removeChild(ta);
+    }
+
+    function resetHw() {
+      state.tf = {};
+      state.mcq = {};
+      state.gram = {};
+      state.err = {};
+      state.checked = false;
+      document.getElementById('essay-box').value = '';
+      document.getElementById('score-box').textContent = '0 / 20';
+      document.getElementById('toast').textContent = '';
+      render();
+    }
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
